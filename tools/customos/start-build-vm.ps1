@@ -3,8 +3,9 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $qemuPath = Join-Path $projectRoot 'artifacts/toolchain/qemu/qemu-system-x86_64.exe'
 $vmPath = Join-Path $projectRoot 'artifacts/vm'
-if (Get-Process qemu-system-x86_64 -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $qemuPath }) {
-    throw 'Project QEMU already running; inspect artifacts/vm before starting another VM.'
+if ((Get-NetTCPConnection -LocalPort 58241 -ErrorAction SilentlyContinue) -or
+    (Get-CimInstance Win32_Process -Filter "Name='qemu-system-x86_64.exe'" | Where-Object { $_.ExecutablePath -eq $qemuPath -and $_.CommandLine -match '-name\s+customos-builder(?:\s|$)' })) {
+    throw 'Project builder already running; inspect its QMP port and disk before starting another builder.'
 }
 foreach ($media in @('build.qcow2','seed.iso')) {
     if (!(Test-Path -LiteralPath (Join-Path $vmPath $media))) { throw "Missing $media" }

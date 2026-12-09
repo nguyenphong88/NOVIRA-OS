@@ -1,11 +1,26 @@
 # Installer bridge validation
 
-**DRAFT / NOT INTEGRATED.** Subsequent security review blocked the first revision: absent live-only enforcement and privileged GTK reading user HOME/config. Master added fail-closed boot=casper enforcement, root-owned privileged configuration, literal-path trust checks, original wrapper exec and removed the package's NOPASSWD grant. These subsequent changes are syntax-checked only; the 12-test result below applies to the prior revision. Updated Linux tests, sudoers validation, independent review and VM runtime remain required. Do not build/ship this as accepted functionality.
+Master checks after final build: Windows source SHA256 matched the packaged LF source identity `8bdd8bc80f24b08f62c8174bb254a3f06f4dd8ef29f4422f6a5c7599544772bc`; downloaded DEB independently matched `5922e01d010a433f576fc5f2c850f08cf1cbab1d25c04dfb0f8559afce9547f5`. Running this source as the ordinary builder user on the installed Ubuntu builder rejected the non-Live environment with exit1, before installer launch. No package was installed by that check.
+
+Independent final static review found no remaining confirmed privilege-escalation blocker in this revision, while retaining explicit runtime limits: noninteractive sudo relies on the upstream Live policy/cached authentication; probe and privileged installer environments differ; X11 and user-owned cookies are not sandboxes. Actual Live normal launch, negative cases and removal remain NOT RUN. This is not security certification or release acceptance.
+
+**NOT INTEGRATED / VM acceptance pending.** The first revision was blocked for absent Live-only enforcement and privileged GTK user configuration. The current revision corroborates `boot=casper` using overlay root/read-only squashfs, uses separate root config directories and an allowlisted privileged environment, checks literal/resolved path trust, executes the unchanged wrapper through its own interpreter and grants no NOPASSWD authorization. Current source and tests are validated below; independent review and real Live/package/removal validation remain required.
 
 2026-12-09: headless Python unit tests executed as unprivileged `builder` in a separate directory on Ubuntu 24.04. No package installed, no guest/host system configuration changed, no UI or Ubiquity process launched by these tests. Root integration owns DEB build, sudoers validation and live VM acceptance.
 
-The suite checks valid fixed-command user dispatch and environment sanitization; missing/remote/malformed display; explicit or LightDM fallback authentication; invalid owner/permissions/type/symlink; foreign bus/private runtime requirements; root SUDO identity/extra arguments; untrusted code ownership; and failed GDK probe preventing any installer execution. Mocked root tests never call real exec or change UID.
+Validation directory: `/home/builder/customos-installer-validation/revision-20261209`. No baseline rootfs or QA VM was touched. The suite checks valid/invalid kernel and mount evidence; non-Live refusal before sudo/probe/exec; fixed no-argument dispatch; session validation; root identity; failed GDK; caller loader/module-variable exclusion; root HOME/XDG separation; root config symlink/owner/mode rejection; and a user-owned symlink pointing at an otherwise trusted system binary. Mocked root tests never call real exec or change UID.
 
 Run: `python3 -m unittest discover -s tests -v`.
 
-Result: **12 tests passed** in 0.181 seconds on the final source/test revision. Headless success does not validate real GTK display, sudo command restrictions, package install/removal, installer completion or installed boot. Those remain NOT RUN for this package.
+Result: **24 tests passed** in 0.360s on Ubuntu24.04 as unprivileged builder. Native `dpkg-buildpackage -us -uc -b` completed; its test stage also passed all 24 tests in 0.347s. Source and extracted-package `visudo -cf` both parsed OK without modifying system sudoers. The earlier 12-test result is superseded. Headless/build success does not validate actual Live GTK, sudo integration, install/removal, installer completion or installed boot; those remain NOT RUN for this package.
+
+Local unsigned review artifact: `/home/builder/customos-installer-validation/customos-installer_0.1.0_all.deb`.
+
+- DEB SHA256: `5922e01d010a433f576fc5f2c850f08cf1cbab1d25c04dfb0f8559afce9547f5`.
+- Metadata: Package `customos-installer`, Version `0.1.0`, Architecture `all`; dependencies match `debian/control`.
+- Payload listing: root/root ownership, launcher0755, sudoers0440, desktop0644; no setuid/setgid entry was listed. Relative entrypoints target `launcher.py` and `../lib/customos-installer/launcher.py` as intended.
+- Source and extracted payload `launcher.py` have identical LF SHA256: `8bdd8bc80f24b08f62c8174bb254a3f06f4dd8ef29f4422f6a5c7599544772bc`.
+- Final test source LF SHA256: `307be11c2e645ba25635a1adc6a9798fb07550be9a43bc7df89a82377b009a77`.
+- Build log: `/home/builder/customos-installer-validation/build-final.log`. Payload inspection copy: sibling `inspected-payload/`. No package installed; no baseline rootfs or QA VM touched.
+
+The package is still **NOT INTEGRATED**. Independent final review and live-session/negative-case/package-removal tests are the next gates; artifact integrity is not a security certification.

@@ -2,6 +2,7 @@ import importlib.util
 import os
 from pathlib import Path
 import socket
+import stat
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
@@ -13,6 +14,9 @@ spec.loader.exec_module(launcher)
 
 class SessionTests(unittest.TestCase):
     def setUp(self):
+        self.live_patch = patch.object(launcher, 'require_live_session')
+        self.live_patch.start()
+        self.addCleanup(self.live_patch.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.base = Path(self.tmp.name)
         self.uid = os.getuid()
@@ -71,7 +75,7 @@ class SessionTests(unittest.TestCase):
             launcher.launch_user(dict(self.env, PYTHONPATH='/evil'), 1000,
                                  str(self.home), runner, validator)
         self.assertEqual(runner.call_args.args[0],
-                         ['/usr/bin/sudo', '--', launcher.ROOT_LAUNCHER])
+                         ['/usr/bin/sudo', '--non-interactive', '--', launcher.ROOT_LAUNCHER])
         self.assertNotIn('PYTHONPATH', runner.call_args.kwargs['env'])
         self.assertEqual(runner.call_args.kwargs['env']['XAUTHORITY'], str(self.cookie))
 
@@ -147,6 +151,135 @@ class SessionTests(unittest.TestCase):
             self.skipTest('run tests as an unprivileged user')
         with self.assertRaises(launcher.SessionError):
             launcher.trusted_file(self.cookie)
+
+    def test_privileged_environment_does_not_use_user_gtk_configuration(self):
+        checked = []
+        session = dict(self.validate(), USER='test', LOGNAME='test',
+                       GTK_MODULES='/evil/module', XDG_CONFIG_HOME='/evil/config',
+                       XDG_CACHE_HOME='/evil/cache', XDG_DATA_HOME='/evil/data',
+                       SUDO_UID='1000', SUDO_USER='test', SUDO_GID='1000')
+        clean = launcher.privileged_environment(session, checked.append)
+        self.assertEqual(clean['HOME'], '/root')
+        self.assertEqual(clean['USER'], 'root')
+        self.assertEqual(clean['XDG_CONFIG_HOME'], '/root/.config')
+        self.assertEqual(clean['XDG_DATA_HOME'], '/root/.local/share')
+        self.assertEqual(clean['XDG_CACHE_HOME'], '/root/.cache')
+        self.assertEqual(clean['XDG_CONFIG_DIRS'], '/etc/xdg')
+        self.assertEqual(clean['XAUTHORITY'], str(self.cookie))
+        self.assertNotIn('GTK_MODULES', clean)
+        self.assertEqual(session['HOME'], str(self.home))
+        self.assertIn('/root', checked)
+
+    def test_privileged_directory_failure_prevents_execution(self):
+        def reject(path):
+            raise launcher.SessionError('unsafe root directory')
+        with self.assertRaises(launcher.SessionError):
+            launcher.privileged_environment(self.validate(), reject)
+
+    def test_privileged_config_symlink_permissions_or_owner_are_rejected(self):
+        for mode, owner in ((stat.S_IFLNK | 0o777, 0),
+                            (stat.S_IFDIR | 0o777, 0),
+                            (stat.S_IFDIR | 0o700, 1000)):
+            with self.subTest(mode=mode, owner=owner), \
+                 patch.object(launcher.Path, 'exists', return_value=True), \
+                 patch.object(launcher.Path, 'lstat', return_value=Mock(st_mode=mode, st_uid=owner)):
+                with self.assertRaises(launcher.SessionError):
+                    launcher.privileged_environment({})
+
+    def test_user_owned_symlink_to_root_binary_is_not_a_trusted_entrypoint(self):
+        if self.uid == 0:
+            self.skipTest('run tests as an unprivileged user')
+        link = self.home / 'fake-system-entrypoint'
+        link.symlink_to('/usr/bin/python3')
+        with self.assertRaises(launcher.SessionError):
+            launcher.trusted_file(link, executable=True)
+
+    def test_successful_root_dispatch_uses_original_wrapper_with_root_home(self):
+        import pwd
+        user = pwd.getpwuid(self.uid)
+        env = dict(self.env, SUDO_UID=str(self.uid), SUDO_USER=user.pw_name,
+                   SUDO_GID=str(user.pw_gid))
+        # Tests execute as an unprivileged Linux user, never real root.
+        validated = self.validate()
+        privileged = launcher.privileged_environment
+        with patch.object(launcher.os, 'getuid', return_value=0), \
+             patch.object(launcher.os, 'geteuid', return_value=0), \
+             patch.object(launcher.sys, 'argv', [launcher.ROOT_LAUNCHER]), \
+             patch.object(launcher.pwd, 'getpwuid', return_value=user), \
+             patch.object(launcher, 'trusted_file'), \
+             patch.object(launcher, 'session_environment', return_value=validated), \
+             patch.object(launcher, 'privileged_environment', side_effect=lambda v: privileged(v, lambda p: None)), \
+             patch.object(launcher, 'authority_file'), \
+             patch.object(launcher.os, 'chdir'), \
+             patch.object(launcher.subprocess, 'run', return_value=Mock(returncode=0)), \
+             patch.object(launcher.os, 'execve') as execute:
+            launcher.launch_root(env)
+            self.assertEqual(execute.call_args.args[:2], ('/usr/bin/ubiquity', ['/usr/bin/ubiquity', 'gtk_ui']))
+            self.assertEqual(execute.call_args.args[2]['HOME'], '/root')
+            self.assertEqual(execute.call_args.args[2]['SUDO_UID'], str(user.pw_uid))
+
+
+class LiveGuardTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.cmdline = Path(self.tmp.name) / 'cmdline'
+        self.mountinfo = Path(self.tmp.name) / 'mountinfo'
+        self.cmdline.write_text('boot=casper username=caram')
+        self.mountinfo.write_text('1 0 0:1 / / rw - overlay overlay rw\n'
+                                  '2 1 7:0 / /rofs ro - squashfs /dev/loop0 ro\n'
+                                  '3 1 8:1 / /cdrom ro - vfat /dev/sda1 ro\n')
+
+    def check(self):
+        launcher.require_live_session(self.cmdline, self.mountinfo)
+
+    def test_valid_live_overlay_with_extracted_usb_is_allowed(self):
+        self.check()
+
+    def test_installed_root_rejected_even_with_casper_token(self):
+        self.mountinfo.write_text('1 0 8:1 / / rw - ext4 /dev/vda1 rw\n')
+        with self.assertRaises(launcher.SessionError):
+            self.check()
+
+    def test_boot_token_must_match_exactly(self):
+        self.cmdline.write_text('notboot=casper quiet')
+        with self.assertRaises(launcher.SessionError):
+            self.check()
+
+    def test_writable_or_non_squashfs_lower_root_rejected(self):
+        for lower in ('2 1 7:0 / /rofs rw - squashfs /dev/loop0 rw\n',
+                      '2 1 8:1 / /rofs ro - ext4 /dev/vda1 ro\n'):
+            self.mountinfo.write_text('1 0 0:1 / / rw - overlay overlay rw\n' + lower)
+            with self.assertRaises(launcher.SessionError):
+                self.check()
+
+    def test_malformed_or_missing_kernel_evidence_rejected(self):
+        self.mountinfo.write_text('malformed\n')
+        with self.assertRaises(launcher.SessionError):
+            self.check()
+        self.cmdline.unlink()
+        with self.assertRaises(launcher.SessionError):
+            self.check()
+
+    def test_nonlive_user_never_invokes_sudo(self):
+        runner, validator = Mock(), Mock()
+        with patch.object(launcher, 'require_live_session', side_effect=launcher.SessionError('not live')):
+            with self.assertRaises(launcher.SessionError):
+                launcher.launch_user({}, 1000, '/home/test', runner, validator)
+        runner.assert_not_called()
+        validator.assert_not_called()
+
+    def test_nonlive_root_never_probes_or_executes(self):
+        with patch.object(launcher.os, 'getuid', return_value=0), \
+             patch.object(launcher.os, 'geteuid', return_value=0), \
+             patch.object(launcher.sys, 'argv', [launcher.ROOT_LAUNCHER]), \
+             patch.object(launcher, 'require_live_session', side_effect=launcher.SessionError('not live')), \
+             patch.object(launcher.subprocess, 'run') as probe, \
+             patch.object(launcher.os, 'execve') as execute:
+            with self.assertRaises(launcher.SessionError):
+                launcher.launch_root({})
+        probe.assert_not_called()
+        execute.assert_not_called()
 
 
 if __name__ == '__main__':

@@ -25,6 +25,25 @@ class SessionError(Exception):
     pass
 
 
+def require_live_session(cmdline_path='/proc/cmdline', mountinfo_path='/proc/self/mountinfo'):
+    """Require kernel-provided casper boot identity and a read-only live lower root."""
+    try:
+        if 'boot=casper' not in Path(cmdline_path).read_text().split():
+            raise SessionError('Trình cài đặt chỉ dùng trong phiên Live USB của hệ thống.')
+        mounts = {}
+        for line in Path(mountinfo_path).read_text().splitlines():
+            before, after = line.split(' - ', 1)
+            fields, filesystem = before.split(), after.split()
+            mounts[fields[4]] = (filesystem[0], set(fields[5].split(',')))
+        if mounts.get('/', ('', set()))[0] != 'overlay':
+            raise SessionError('Không xác minh được filesystem của phiên Live.')
+        lower = mounts.get('/rofs', ('', set()))
+        if lower[0] != 'squashfs' or 'ro' not in lower[1]:
+            raise SessionError('Không xác minh được lớp hệ thống Live chỉ đọc.')
+    except (OSError, ValueError, IndexError) as exc:
+        raise SessionError('Không xác minh được môi trường Live; trình cài đặt chưa được mở.') from exc
+
+
 def authority_file(path, uid):
     path = Path(path)
     if not path.is_absolute():
@@ -77,6 +96,7 @@ def session_environment(env, uid, home, runtime_base='/run/user'):
         'XDG_DATA_DIRS': '/usr/local/share:/usr/share',
         'PYTHONNOUSERSITE': '1', 'PYTHONSAFEPATH': '1',
         'WEBKIT_DISABLE_COMPOSITING_MODE': '1',
+        'GDK_BACKEND': 'x11',
     }
     for key in ('LANG', 'LANGUAGE', 'LC_CTYPE', 'LC_MESSAGES'):
         value = env.get(key, '')
@@ -105,6 +125,28 @@ def trusted_file(path, executable=False):
         raise SessionError('Thiếu trình cài đặt hệ thống.') from exc
 
 
+def privileged_environment(session, directory_check=None):
+    """Keep user GTK configuration out of the privileged installer process."""
+    allowed = {'PATH', 'DISPLAY', 'XAUTHORITY', 'XDG_RUNTIME_DIR', 'DBUS_SESSION_BUS_ADDRESS',
+               'XDG_DATA_DIRS', 'PYTHONNOUSERSITE', 'PYTHONSAFEPATH',
+               'WEBKIT_DISABLE_COMPOSITING_MODE', 'GDK_BACKEND', 'LANG', 'LANGUAGE',
+               'LC_CTYPE', 'LC_MESSAGES', 'SUDO_UID', 'SUDO_GID', 'SUDO_USER'}
+    clean = {key: value for key, value in session.items() if key in allowed}
+    clean.update({'HOME': '/root', 'USER': 'root', 'LOGNAME': 'root',
+                  'XDG_CONFIG_HOME': '/root/.config', 'XDG_CONFIG_DIRS': '/etc/xdg',
+                  'XDG_CACHE_HOME': '/root/.cache', 'XDG_DATA_HOME': '/root/.local/share'})
+    for directory in ('/', '/root', '/root/.config', '/root/.cache', '/root/.local', '/root/.local/share'):
+        if directory_check:
+            directory_check(directory)
+            continue
+        entry = Path(directory)
+        if entry.exists() or entry.is_symlink():
+            info = entry.lstat()
+            if not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+                raise SessionError('Thư mục cấu hình privileged không an toàn.')
+    return clean
+
+
 def show_error(message):
     print('CustomOS Installer: ' + message, file=sys.stderr)
     try:
@@ -126,10 +168,11 @@ def show_error(message):
 def launch_user(env, uid, home, runner=subprocess.run, validator=session_environment):
     if uid <= 0:
         raise SessionError('Hãy mở trình cài đặt bằng người dùng đang đăng nhập, không chạy bằng root.')
+    require_live_session()
     clean = validator(env, uid, home)
     trusted_file(ROOT_LAUNCHER, executable=True)
     # sudoers preserves only the listed session fields for this one fixed command.
-    completed = runner(['/usr/bin/sudo', '--', ROOT_LAUNCHER], env=clean, check=False)
+    completed = runner(['/usr/bin/sudo', '--non-interactive', '--', ROOT_LAUNCHER], env=clean, check=False)
     if completed.returncode:
         raise SessionError('Không thể xác minh phiên đồ họa hoặc quyền cài đặt. Hãy mở lại từ Cinnamon. Không có cài đặt nào được xác nhận thành công.')
 
@@ -139,9 +182,7 @@ def launch_root(env):
         raise SessionError('Thiếu quyền cho trình cài đặt hệ thống.')
     if sys.argv != [ROOT_LAUNCHER]:
         raise SessionError('Lệnh cài đặt không hợp lệ.')
-    # This bridge must never grant an installed user a passwordless installer.
-    if 'boot=casper' not in Path('/proc/cmdline').read_text().split():
-        raise SessionError('Trình cài đặt chỉ dùng trong phiên Live USB của hệ thống.')
+    require_live_session()
     try:
         uid_text = env['SUDO_UID']
         if not re.fullmatch(r'[1-9][0-9]*', uid_text):
@@ -175,14 +216,7 @@ def launch_root(env):
     # Recheck the user-controlled cookie path immediately before original Ubiquity.
     authority_file(clean['XAUTHORITY'], user.pw_uid)
     # The unprivileged probe may use user configuration; the privileged installer may not.
-    clean.update({'HOME': '/root', 'XDG_CONFIG_HOME': '/root/.config',
-                  'XDG_CACHE_HOME': '/root/.cache', 'XDG_DATA_HOME': '/root/.local/share'})
-    for directory in ('/root', '/root/.config', '/root/.cache', '/root/.local', '/root/.local/share'):
-        entry = Path(directory)
-        if entry.exists() or entry.is_symlink():
-            info = entry.lstat()
-            if not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
-                raise SessionError('Thư mục cấu hình privileged không an toàn.')
+    clean = privileged_environment(clean)
     # Respect the original wrapper's own interpreter/shebang.
     os.execve('/usr/bin/ubiquity', ['/usr/bin/ubiquity', 'gtk_ui'], clean)
 

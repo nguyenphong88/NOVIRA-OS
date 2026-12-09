@@ -6,7 +6,11 @@ Why: the inherited Mint GTK frontend catches an early GDK cursor-construction ex
 
 The user entry validates a local X11 display, existing XAUTHORITY or LightDM `~/.Xauthority`, current-user ownership, regular/non-symlink/readable cookie with no world access or group write, and the current user's private runtime directory/D-Bus socket. Invalid sessions show a Vietnamese GTK error when possible, otherwise stderr. No root action is taken when session validation fails. No `xhost` relaxation is used.
 
-Only `%sudo` users may invoke one fixed, no-argument root bridge using command-scoped sudoers. The bridge runs Python isolated (`-I`), verifies root-owned non-group/world-writable launcher/installer code and ancestors, validates SUDO identity against passwd, constructs a fresh environment rather than trusting Python/loader/GTK module paths, preserves the verified graphical session and sets HOME to the invoking user. It runs a GDK initialization/cursor probe as that unprivileged user before starting original Ubiquity; failure/timeout aborts. It does not store or log cookie contents or passwords. Original Ubiquity can still reboot through its own code; passing a probe is not a guarantee against a later session failure/race. No security sandbox is claimed.
+Both entry points require the exact kernel `boot=casper` token, an overlay root and read-only squashfs at `/rofs`. Installed ext4 roots fail even with a casper token. Extracted USB media is supported without requiring ISO9660 at `/cdrom`.
+
+The package adds no sudo authorization or NOPASSWD grant. Its command-scoped sudoers fragment only preserves selected session fields. The existing Live user policy must authorize the fixed no-argument root bridge; noninteractive sudo fails closed otherwise. It never asks for a password in a hidden terminal.
+
+The bridge runs Python isolated (`-I`), checks root-owned/non-writable literal and resolved code paths/ancestors, validates SUDO identity, and constructs allowlisted environments. The GDK/cursor probe runs as the unprivileged user with cleared supplementary groups. The privileged original installer receives root HOME/config/cache/data directories and fixed X11 backend, retaining the validated cookie/runtime fields rather than caller loader/Python/GTK module variables. Existing root config paths must be real root-owned directories without group/world write. The original `/usr/bin/ubiquity` wrapper uses its own interpreter. No cookie contents/passwords are stored or logged. Cookie/session paths remain user-controlled and can race; original Ubiquity can still reboot after a later failure. X11/privileged GUI interaction and this wrapper are not security sandboxes.
 
 ## Build and test on Linux
 
@@ -15,6 +19,7 @@ From this directory, with existing Debian build tools:
 ```bash
 python3 -m unittest discover -s tests -v
 chmod +x debian/rules
+sudo visudo -cf data/customos-installer.sudoers
 dpkg-buildpackage -us -uc -b
 ```
 
@@ -31,5 +36,5 @@ Use a native Linux checkout to retain symlinks/executable metadata. `debian/rule
 No runtime PASS is asserted by this source package. Headless tests are validation/security regression checks; actual VM wizard, sudoers and installation tests are required before integration acceptance.
 # DRAFT integration status
 
-Not integrated or release-ready. Security review blocked the initial revision. Master added live-only/root-config/path hardening and removed the package NOPASSWD rule, but only syntax checks cover that final revision. Re-run and extend Linux tests, validate sudoers and perform independent review/VM tests before enabling or packaging. The original 12-test result is historical, not final-code acceptance. Preserve the original installer artifact and see VALIDATION.md.
+Not integrated or release-ready. Security review blocked the initial revision. Live mount corroboration, separated root configuration, path hardening, original wrapper exec and no authorization grant now have24 Linux headless tests PASS. Native package validation is recorded in VALIDATION.md. Independent final review and actual Live VM/package/removal tests remain required; do not infer installer/distribution acceptance. The original12-test result is historical.
 
