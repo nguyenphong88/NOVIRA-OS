@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+package=customos-branding-ubiquity
+entry=/usr/share/ubiquity-slideshow/slides/index.html
+case "$1" in
+    remove|purge|abort-install)
+        if [ "$(dpkg-divert --listpackage "$entry")" = "$package" ]; then
+            dpkg-divert --package "$package" --remove --rename --divert "$entry.customos-upstream" "$entry"
+        fi
+        ;;
+esac

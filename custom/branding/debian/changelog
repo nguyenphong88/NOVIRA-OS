@@ -1,0 +1,5 @@
+customos-branding (0.1.0~dev1) unstable; urgency=medium
+
+  * Add data-only centralized branding and separate reversible slideshow adapter.
+
+ -- CustomOS Project <customos@localhost>  Wed, 09 Dec 2026 00:00:00 +0700

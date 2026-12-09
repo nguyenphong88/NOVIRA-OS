@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "product_name": "CustomOS",
+  "display_version": "0.1 Preview",
+  "tagline": "Quen thuộc, rõ ràng, trên máy của bạn",
+  "copyright_owner": "{product_name} Contributors",
+  "palette": {
+    "primary": "#0067c0",
+    "accent": "#23a6bc",
+    "ink": "#19364b",
+    "paper": "#f3f8fc"
+  }
+}

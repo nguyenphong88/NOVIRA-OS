@@ -1,0 +1,21 @@
+Source: customos-branding
+Section: x11
+Priority: optional
+Maintainer: CustomOS Project <customos@localhost>
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: customos-branding
+Architecture: all
+Depends: ${misc:Depends}
+Description: Centralized original CustomOS branding and offline installer content
+ Data-only branding, original vector assets, factual Vietnamese slideshow and
+ upstream attribution. Does not alter OS identification or user preferences.
+
+Package: customos-branding-ubiquity
+Architecture: all
+Depends: ${misc:Depends}, customos-branding (= ${binary:Version}), ubiquity-slideshow-mint
+Description: Reversible Ubiquity slideshow integration for CustomOS branding
+ Diverts only the inherited slideshow entry point, preserving upstream content
+ and restoring it when this integration package is removed.

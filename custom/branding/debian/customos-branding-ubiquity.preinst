@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+package=customos-branding-ubiquity
+entry=/usr/share/ubiquity-slideshow/slides/index.html
+case "$1" in
+    install|upgrade)
+        owner=$(dpkg-divert --listpackage "$entry")
+        case "$owner" in
+            '') dpkg-divert --package "$package" --add --rename --divert "$entry.customos-upstream" "$entry" ;;
+            "$package") : ;;
+            *) echo "Another package already diverts $entry: $owner" >&2; exit 1 ;;
+        esac
+        ;;
+esac
