@@ -1,5 +1,9 @@
 # CustomOS installer session bridge
 
+## 0.1.1 persistent Live-integrity policy
+
+The same source builds a separate `customos-live-integrity-policy` binary package containing a systemd drop-in for the inherited `casper-md5check.service`: `ConditionKernelCommandLine=boot=casper`. Keep this small policy installed on the disk target even when the Live-only `customos-installer` package is removed. It does not replace the original checksum command, mask the unit, or add an existence condition that could silently skip a genuine Live integrity failure. Configure/remove/purge only reload systemd unit definitions; no service is started/restarted/enabled. Actual Live and installed service behavior still requires master VM validation. See the 0.1.1 entry in VALIDATION.md.
+
 Standalone `customos-installer` Debian package, added only after the original CaramOS baseline build. It reuses `/usr/bin/ubiquity gtk_ui`; it does not fork Ubiquity, implement partitioning or contain reboot commands.
 
 Why: the inherited Mint GTK frontend catches an early GDK cursor-construction exception and immediately calls a privileged reboot. Actual live probes confirmed that serial-session launch with DISPLAY but missing XAUTHORITY failed under sudo (`HOME=/root`, default display None, cursor TypeError); explicit live user's Xauthority allowed the original wizard to open. The actual Cinnamon session already carried XAUTHORITY. The earlier GUI launch's exact cause remains uncertain. This bridge is a bounded preflight improvement, not proof that every original launch was broken or that installer acceptance is complete.

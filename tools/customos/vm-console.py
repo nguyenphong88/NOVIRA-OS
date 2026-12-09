@@ -11,16 +11,18 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, choices=[58224, 58225], default=58224)
 parser.add_argument('--send')
 parser.add_argument('--send-file')
+parser.add_argument('--send-stdin', action='store_true', help='Read payload from stdin; redact it from returned text')
 parser.add_argument('--upload', help='Upload a small public diagnostic file into /tmp/customos-qa/')
 parser.add_argument('--enter', action='store_true')
 parser.add_argument('--wait', type=float, default=3)
 parser.add_argument('--expect')
 args = parser.parse_args()
-if sum([args.send is not None, bool(args.send_file), bool(args.upload)]) > 1:
+if sum([args.send is not None, bool(args.send_file), bool(args.upload), args.send_stdin]) > 1:
     parser.error('Choose send, send-file, or upload')
 if not 0 < args.wait <= 55:
     parser.error('wait must be >0 and <=55 seconds')
-payload = Path(args.send_file).read_text(encoding='utf-8') if args.send_file else (args.send or '')
+payload = sys.stdin.read() if args.send_stdin else (Path(args.send_file).read_text(encoding='utf-8') if args.send_file else (args.send or ''))
+redact = payload.encode() if args.send_stdin and payload else None
 if args.upload:
     source = Path(args.upload)
     content = source.read_bytes()
@@ -46,6 +48,6 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=5) as sock:
         data.extend(chunk)
         if args.expect and args.expect.encode() in data:
             break
-sys.stdout.buffer.write(data)
+sys.stdout.buffer.write(data.replace(redact, b'<redacted>') if redact else data)
 if args.expect and args.expect.encode() not in data:
     raise SystemExit(3)

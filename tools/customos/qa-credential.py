@@ -7,7 +7,7 @@ import sys
 
 root = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
-parser.add_argument('action', choices=['create', 'type'])
+parser.add_argument('action', choices=['create', 'type', 'serial'])
 parser.add_argument('--port', type=int, choices=[58242, 58243], default=58242)
 args = parser.parse_args()
 sealed_file = root / 'artifacts/qa/baseline-qa-password.dpapi'
@@ -26,5 +26,11 @@ if args.action == 'create':
     print('Created random QA credential; only current-user DPAPI ciphertext persisted.')
 else:
     password = powershell("[void][Reflection.Assembly]::LoadWithPartialName('System.Security'); $d=[Convert]::FromBase64String([Console]::In.ReadToEnd()); [Console]::Write([Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect($d,$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)))", sealed_file.read_text(encoding='ascii'))
-    subprocess.run([sys.executable, str(root / 'tools/customos/qmp.py'), '--port', str(args.port), 'text-stdin'], input=password, text=True, check=True)
-    print('Typed QA credential without printing it or placing it in a process command line.')
+    if args.action == 'serial':
+        # Invoke only after observing the guest's password prompt (TTY echo off).
+        console_port = '58224' if args.port == 58242 else '58225'
+        command = [sys.executable, str(root / 'tools/customos/vm-console.py'), '--port', console_port, '--send-stdin', '--enter', '--wait', '3']
+    else:
+        command = [sys.executable, str(root / 'tools/customos/qmp.py'), '--port', str(args.port), 'text-stdin']
+    subprocess.run(command, input=password, text=True, check=True)
+    print('Sent QA credential without printing it or placing it in a process command line.')

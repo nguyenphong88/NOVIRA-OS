@@ -12,3 +12,11 @@ Depends: ${misc:Depends}, python3, python3-gi, gir1.2-gtk-3.0, sudo, ubiquity, u
 Description: Validated graphical session launcher for the inherited Ubiquity installer
  Preserves verified X11 session authentication and checks GDK before invoking
  the unmodified system installer. It does not implement partitioning or reboot.
+
+Package: customos-live-integrity-policy
+Architecture: all
+Depends: ${misc:Depends}, systemd
+Description: Restrict the inherited Live media checksum service to casper boots
+ Adds a kernel-command-line condition to casper-md5check.service without
+ replacing or disabling its checksum command. This persistent policy is
+ independent of the removable Live installer launcher.

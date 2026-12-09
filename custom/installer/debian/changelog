@@ -1,3 +1,10 @@
+customos-installer (0.1.1) unstable; urgency=medium
+
+  * Add a separate persistent Live integrity policy package; condition the
+    inherited casper checksum service on boot=casper without changing checks.
+
+ -- CustomOS Project <customos@localhost>  Thu, 10 Dec 2026 00:15:00 +0700
+
 customos-installer (0.1.0) unstable; urgency=medium
 
   * Add a session validation bridge to the inherited Ubiquity installer.

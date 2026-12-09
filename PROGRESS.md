@@ -1,80 +1,68 @@
-# CustomOS progress — 2026-12-09
+# CustomOS progress — 2026-12-10
 
-## Current state
+## Current milestone
 
-CaramOS unchanged-source baseline build completed at 18:01:41+07:00 with exit0 and cleanup0. ISO 3,986,829,312 bytes; independently verified Windows SHA256 dfd426c80c6e35aece37e168a04be6626c2af26ba94c1dcf54c78dac96342e91 matches guest checksum. BIOS Live Cinnamon smoke PASS. Installer wizard reached language/keyboard pages after explicit Xauthority; disk installation/reboot, UEFI and benchmarks pending. No CustomOS ISO yet. See docs/compatibility/baseline-validation.md.
+Unchanged-source CaramOS ISO build, BIOS/UEFI Live smoke and BIOS virtual-disk installation completed. Installed BIOS cold boot reached LightDM, QA login and full Cinnamon desktop on the second attempt. First attempt panicked with IO-APIC timer failure; stability remains OPEN. No CustomOS ISO yet; v0.1 acceptance is incomplete. See docs/compatibility/baseline-validation.md.
 
-Completed: full-history upstream clone with pinned App Center submodule; customos/develop branch; upstream remote push disabled; static core/apps/security/localization audits; signed Ubuntu cloud image verification; portable QEMU extracted inside ignored project artifacts. Ubuntu 24.04.5 builder booted under WHPX and SSH verified against serial host key. Linux ext4 root has 75 GiB available initially. Builder is 4 vCPUs/8 GiB; its memory readings are not desktop benchmarks.
+Baseline source pin: 0da43babd28467a667dfd05e55ad8fff3ac862c6; App Center submodule 2ff73bb661424c253ba75f758a4896db6b18abd5. Local full-history clone/fork on customos/develop; upstream fetch is https://github.com/VN-Linux-Family/CaramOS.git, push DISABLED. No GitHub-account fork/public repo/push/publication.
 
-Host: Windows NT 10.0.26300, Ryzen 7 5700X, 8 cores/16 threads, physical RAM 34,284,838,912 bytes; initial E free 200,480,305,152 bytes. Hypervisor present and firmware virtualization true; CIM SLAT field false conflicts with actual successful guest boot, so do not use that field alone to reject acceleration. WSL absent; Docker/QEMU absent from PATH. No host software installed or Windows features changed.
+## Build evidence
 
-## Running work and next commands
+ISO artifacts/baseline/CaramOS-1.5.4.5-cinnamon-amd64.iso, 3,986,829,312 bytes. SHA256 dfd426c80c6e35aece37e168a04be6626c2af26ba94c1dcf54c78dac96342e91 independently matched on Windows. Build finished 2026-12-09 18:01:41+07, exit0/cleanup0. Logs/pins/download audit/SHA256SUMS under artifacts/baseline/evidence/. Original staged upstream modes; reviewed temporary download guard and APT retry config removed before repack. Signed Mint/Ubuntu inputs verified; source/submodule clean in native Linux clone. Mutable package/download inputs mean this is not reproducibility certification.
 
-### Latest quota checkpoint supersedes running descriptions below
+## Running VMs and recovery
 
-QA installation is INCOMPLETE. Snapshot **quota-1796817552** was saved at18:59:12+07:00 and verified in `info snapshots` (3.77GiB RAM state). Metadata: artifacts/qa/checkpoint-58242.json. QA was paused/QMP-quit; builder gracefully powered off. No project QEMU process remained. This is a lab QEMU checkpoint; restore/load is NOT RUN and is not a Timeshift recovery PASS.
+- Builder: artifacts/vm/build.qcow2, QMP58241, SSH58222. Ubuntu24.04 TCG, native ext4 checkout /home/builder/src/CaramOS. Do not modify its baseline rootfs until a separate custom staging plan/checkpoint exists. Earlier WHPX builder PID1/panic remains unexplained; artifacts/vm/build-pre-recovery.qcow2 and panic logs retained. Structural QCOW2 check alone is not filesystem certification.
+- QA: artifacts/qa/baseline-bios-install.qcow2 only, 64GiB; q35 TCG, qemu64,2vCPU,4096MiB,std VGA,USB tablet, no NIC/shares/physical disks. Current boot is INSTALLED, no ISO, normal BIOS/GRUB (not direct kernel). QMP58242, serial58224. Start helper records actual PID/config. Serial shell logged in as qa; do not assume this remains true after restart.
+- First installed cold boot timer-panic screenshot baseline-installed-boot-02.png. Identical retry reached desktop: baseline-installed-desktop-03.png, baseline-idle-warmup.png. No noapic/no_timer_check workaround used. Root=/dev/vda3 EXT4, kernel6.14.0-37-generic, normal installed root UUID cmdline. Installed dpkg --audit empty; timezone Asia/Ho_Chi_Minh. Resolver symlink resolves to existing systemd-resolved stub, service active; offline DNS resolution NOT TESTED.
+- Completed pristine install checkpoint quota-1796835748 (3.83GiB RAM) verified in info snapshots. Save took several minutes and client timed out before actual completion; latest metadata corrected artifacts/qa/checkpoint-58242.json. Original mid-copy snapshot quota-1796817552 retained. Do not load either casually: loading replaces QA disk/RAM state. Snapshot restore PASS applies only to earlier lab checkpoint, not Timeshift. After pristine checkpoint, enabled serial-getty@ttyS0 on installed target solely for QA. No ISO/source change.
+- Current desktop first-run driver/App Center windows closed around guest00:16:29 on fresh boot. Idle warm-up/benchmark pending. Installed clock now matches host; old restored Live clock was behind. Screenshot can lag during TCG startup; observe settled UI before clicking again.
 
-Resume only the named artifacts/qa/baseline-bios-install.qcow2 disk, using the same QEMU/config/media. Loading replaces this QA VM's saved disk/RAM state. Verify target and snapshot first:
+Start stopped installed QA (only after confirming no existing QMP listener):
 
 ```powershell
-./tools/customos/start-baseline-qa.ps1 -Firmware bios -Accelerator tcg -DebugConsole -Paused
-python tools/customos/qmp.py --port 58242 checkpoints
-python tools/customos/qmp.py --port 58242 load-checkpoint quota-1796817552
-python tools/customos/qmp.py --port 58242 resume
+./tools/customos/start-baseline-qa.ps1 -Firmware bios -Boot installed -Accelerator tcg -SerialSocket
+python tools/customos/qmp.py --port 58242 screenshot installed-current.png
+python tools/customos/vm-console.py --enter --wait 3
 ```
 
-`-Paused` prevents a fresh boot from writing disk before restore. Do not boot the partial installed system or regenerate media. Snapshot is during file copy (~8.1GiB target), not installation success. QA account/password details are below; password only persists as DPAPI ciphertext.
+Do not use DebugConsole for installed boot. For pristine Live checkpoint restore, use BIOS Live DebugConsole Paused configuration matching the saved snapshot, verify snapshots, load exact name, then resume. qmp.py now supports --timeout 600 for slow saves (tool execution must yield/poll); timeout means unknown outcome until actual snapshot list verifies it, never reissue save blindly.
 
-All sub-agents completed. custom/installer/** remains DRAFT / NOT INTEGRATED. Initial12 headless tests passed an earlier revision. Security review blocked missing live-only guard and privileged GTK user-config exposure. Master added boot=casper guard, root-owned privileged config, literal-path checks, original wrapper exec and removed package NOPASSWD grant. Final revision syntax-checked only. Re-run/extend Linux tests, independently review, build/validate DEB/sudoers and test VM before integration.
+## Credentials and tools
 
-Latest quota before final checkpoint:5h6%, weekly33% (historical). Read the actual tool again before work. Stop threshold: either5h<5% or weekly<2%. No long work near this boundary; preserve state first.
+QA password persists only as current-Windows-user DPAPI ciphertext artifacts/qa/baseline-qa-password.dpapi. qa-credential.py type sends via QMP into an observed password field; serial sends via stdin only after an observed Password prompt with echo off. Never log plaintext/put it in argv. vm-console.py supports stdin redaction. Tools/keys/media/disks ignored; do not publish them. Public marker probe verified serial echo-off behavior before credential use.
 
-Guest project-only QEMU uses artifacts/vm/build.qcow2, SSH 127.0.0.1:58222, loopback QMP 58241. The original WHPX guest later suffered systemd PID1 segmentation faults (error44/46) and kernel panic. Panic logs preserved under artifacts/logs/builder-panic-*.log. QMP quit closed the crashed VM; artifacts/vm/build-pre-recovery.qcow2 preserves its disk, and qemu-img check found no QCOW2 structural errors. No filesystem certification/root cause claimed. The same build disk now boots with TCG, PID initially13392; SSH works and guest dpkg --audit is empty. tools/customos/start-build-vm.ps1 -Accelerator tcg resumes this recovery environment. No host changes.
+Builder SSH: ssh -i artifacts/vm/build_ed25519 -p 58222 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=artifacts/vm/known_hosts builder@127.0.0.1. Project guest sudo only; no host administrator changes. Start builder using tools/customos/start-build-vm.ps1 -Accelerator tcg.
 
-Guest preparation script tools/customos/guest-baseline-prepare.sh completed: tools installed and exact baseline cloned into /home/builder/src/CaramOS with native symlinks and clean Git status. Inspect /home/builder/prepare-launch.log and /home/builder/evidence/prepare.log.
+## Prepared modules (not integrated)
 
-Mint manifest signature authenticated; downloaded guest Cinnamon ISO SHA256 matched a081ab202cfda17f6924128dbd2de8b63518ac0531bcfe3f1a1b88097c459bd4. See docs/upstream/customos-mint-verification.md and guest evidence/mint-SHA256SUMS. Download took approximately 5m29s, then independent harness checksum check passed.
+- 8c761b2 custom/installer: guarded original Ubiquity launcher,24 Linux tests, DEB build and visudo validation PASS; independent bounded review found no confirmed remaining privilege-escalation blocker. Actual Live positive/negative/auth/install-remove tests NOT RUN. DEB under artifacts/packages/. See module VALIDATION.md; tests do not certify security.
+- 9e6e3f1 custom/branding: centralized brand.json, original SVGs, offline Vietnamese slideshow, optional reversible index diversion. Eight Linux tests PASS incl temp-root diversion lifecycle; actual package/GTK rendering tests pending. Replaces promotional presentation while retaining attribution; App Center/boot/login/OS-ID are not implemented by this module.
+- b72362d custom/update-isolation: reversible CLI diversions, narrowly scoped systemd conditions and exact OTA/AppCenter package APT pins. Eight Linux temp-root DPKG/APT tests PASS. No real installation/online acceptance. Existing CaramOS OTA Cinnamon/Nemo DPKG triggers still write on desktop upgrades: release blocker. Keep Mint/Ubuntu security updates and Lotus eligible. No own server/key/channel published.
+- All assigned agents finished; no concurrent file edits currently required. Root owns shared docs/tools and integration. Do not copy Windows checkout as Linux rootfs (CRLF/symlink placeholders); use native source or explicitly preserve LF/modes.
 
-Baseline used original --prepare/--boot-only/--customize-only/--repack-only modes, CI=1 and Cinnamon. First customize attempt failed exit100 due an Ubuntu security mirror metadata/size mismatch; retry with a temporary APT no-cache/retry config completed. Both temporary download guard and APT config were removed before repack. Actual chroot audit VERIFIED both Tela hashes; source/submodule stayed clean. Build remains dependency-mutable and is not a reproducibility claim. Evidence copied to artifacts/baseline/evidence/ (build.log, result.txt, SHA256SUMS, empty source-status-after.txt, download-audit.txt). Historic failed/interrupted waiting results remain separately named. No build process is currently running.
+## Known issues and next work
 
-Current work: offline BIOS QA. First ISO firmware boot reached Cinnamon. A later debug VM uses ISO-extracted kernel/initrd plus serial console (not additional firmware evidence), PID initially17320, QMP58242, serial58224. Serial login caram, empty live password; socket helper tools/customos/vm-console.py. Named target only artifacts/qa/baseline-bios-install.qcow2 (64GiB). Disk inventory verified only this disk, read-only CDROMs, loop and ZRAM; GUI confirmed vda ESP/ext4 before formatting. Actual vda2=513MiB FAT /target/boot/efi, vda3≈63.5GiB EXT4 /target. Installer now COPYING files (~7.5GiB in target at18:57), NOT FINISHED/NO installed reboot acceptance. Account qa, hostname customos-qa, timezone Ho Chi Minh, keyboard US, password required, no home encryption. Random password only persisted as current-Windows-user DPAPI ciphertext artifacts/qa/baseline-qa-password.dpapi; tools/customos/qa-credential.py type uses stdin to QMP, never prints plaintext or puts it in argv. Do not publish/copy credential ciphertext as release material. Work through wizard by observed screenshots/QMP tablet; do not infer click success before UI settles (TCG is slow). No real disks attached or touched.
+1. Complete measured 4GB baseline with explicit workload/warm-up/CPU/MemAvailable/swap/ZRAM; no current idle result. qa-benchmark.py staged /tmp/customos-qa/qa-benchmark.py in QA, read-only10 one-second samples. TCG measurements are not physical performance acceptance.
+2. Repeat installed boot to assess timer failure; investigate QEMU/guest clocks without hiding kernel checks. Do not call VM stable from one successful retry.
+3. Installed casper-md5check.service fails because /cdrom/md5sum.txt absent. Unit lacks Live-only condition. Preserve real Live integrity checking; implement/test scoped installed-vs-Live gating. Other journal warnings include missing pam_lastlog.so on lab serial login/keyring; investigate separately. No blanket service suppression.
+4. Regenerate stale full ISO manifest from actual DPKG while preserving removal policy. Original packed DPKG has zero LibreOffice despite stale manifest LO entries. See upstream audit.
+5. Validate/integrate installer/branding/isolation packages offline in disposable clone/Live VM, resolve OTA desktop triggers, then test updates/privacy before enabling network. Baseline rootfs/ISO remains unmodified.
+6. Implement Windows-like taskbar/shortcuts/settings, separate signed minimal catalog and verified official ArtCraft lifecycle; Vietnamese GTK/Qt/browser/Craft matrix; Lite/Standard/ZRAM; Timeshift VM update/restore; full license inventory. All remain NOT RUN or incomplete. No Office compatibility claim.
+7. Build CustomOS ISO only after integration gates, then complete VM install/reboot/checksums/docs. Physical hardware remains NOT RUN. Do not publish/push without owner authorization.
 
-Quota-safe VM preservation helper: qmp.py --port58242 checkpoint pauses VM and saves a uniquely named internal QCOW2 snapshot including RAM, recording artifacts/qa/checkpoint-58242.json. Confirm returned result plus `checkpoints` listing before claiming success. `resume` continues an already paused process. If process was stopped, start exact same BIOS DebugConsole configuration, then verify target and use `load-checkpoint <recorded-name>` before `resume`; loading replaces that QA VM's state, never use on other targets. Do not discard installation RAM by powering off mid-copy without a verified checkpoint. Builder currently idle, can shut down gracefully with SSH sudo poweroff. Addendum update/catalog/Timeshift tests remain NOT RUN.
+## Quota and safe stop
 
-Installer launch diagnosis: inherited Mint GTK cursor-exception handler requests reboot; missing-Xauthority sudo probe reproduced GDK NULL constructor; explicit file passed and opened wizard. First GUI-run failure's full environment remains unproven because Cinnamon itself has Xauthority. Core agent exclusively implements guarded launcher DEB in custom/installer/**, no upstream source edits. Review before integration. Manifest audit found stale Mint inventory despite final DPKG containing no LibreOffice. Preserve removal policy and regenerate inventory for custom build. Detailed evidence in docs/compatibility/baseline-validation.md and two upstream audits.
-
-SSH from root: `ssh -i artifacts/vm/build_ed25519 -p 58222 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=artifacts/vm/known_hosts builder@127.0.0.1`. Read operations may need scoped sandbox escalation. Graceful shutdown: guest `sudo poweroff`. tools/customos/start-build-vm.ps1 resumes existing media. Do not regenerate/delete virtual disks or reinitialize keys casually.
-
-## Open technical issues
-
-- Source ISO authentication absent upstream; handled externally for baseline.
-- Mutable download hooks and APT packages prevent reproducibility solely from root commit; record artifacts and harden after baseline.
-- CaramOS daily OTA and independent App Center replacement can overwrite customizations. Isolation is not implemented; security updates must remain.
-- Autologin keyring is unencrypted by upstream policy; explicit CustomOS decision pending.
-- Full third-party license/asset inventory pending; root GPL is insufficient for all payloads.
-- ArtCraft defaults to close-to-tray; lifecycle integration/update ownership still open. Linux runtime/Office compatibility untested.
-- Windows checkout CRLF/symlink placeholders must never be copied as build rootfs; native guest clone required.
+Use actual mcp__codex_app__get_usage_limits at milestones/before long work. Latest observation:5h19% remaining, weekly20% (historical, re-read). Stop if EITHER5h<5% OR weekly<2%. Never estimate missing data. Checkpoint docs/Git, finish/stop agents, gracefully poweroff installed QA via normal guest controls and builder via sudo poweroff; verify QEMU exits. If mid-transaction, verified RAM checkpoint before quit. Long snapshot writes must finish, not be killed on timeout. No continuous/background monitoring claim.
 
 ## Acceptance
 
-| Criterion | State |
-|---|---|
-| Ubuntu builder image signature/hash | PASS, recorded verification only |
-| Ubuntu builder boot + SSH | PASS, build environment only |
-| Mint checksum manifest signature + downloaded ISO bytes | PASS, actual guest sha256sum checks |
-| CaramOS baseline build | PASS build only, exit0/cleanup0, 18:01:41 |
-| Baseline ISO / SHA256SUMS | PASS independent host verification, artifact only |
-| CustomOS bootable ISO | BLOCKED pending baseline and implementation |
-| BIOS Live boot + Cinnamon | PASS smoke, offline VM only; extended stability pending |
-| UEFI Live boot | NOT RUN |
-| Installer, virtual-disk installation, reboot | Wizard opened; full installation/reboot pending |
-| Windows-like desktop/shortcuts | NOT RUN |
-| Vietnamese input fresh install/toolkit matrix | NOT RUN |
-| App Center + Launcher install/open/update/uninstall | NOT RUN |
-| Craft formats/PDF/print/associations | NOT RUN |
-| OTA cannot overwrite CustomOS | NOT IMPLEMENTED / release blocker |
-| 4 GiB reference RAM/CPU benchmarks | NOT RUN |
-| Build log, installation guide, known issues, release checksums | NOT PRODUCED |
-| Physical hardware | NOT RUN |
+Build/hash, BIOS Live, UEFI Live, BIOS installation and one installed desktop smoke PASS within VM scope. Timer reliability issue and residual failed service remain OPEN. CustomOS ISO, Windows-like desktop, full Vietnamese input, App Center/ArtCraft lifecycle, OTA isolation in VM, Timeshift restore and physical hardware NOT ACCEPTED. Addendum ledger: docs/architecture/update-backup-recovery-requirements.md. PROJECT.md remains scope; preserve upstream notices and owner's no-host-change/no-publication constraints.
 
-Quota tool mcp__codex_app__get_usage_limits is now available. Latest observation when discovered: 5h remaining85%, weekly remaining45%; these are a historical observation, not current guaranteed values. Check at milestones/before long operations; if either remaining5h <5% or weekly <2%, save evidence/status, checkpoint Git, stop agents and safely stop/checkpoint VMs/jobs, then end work. No percentage estimates when null/unavailable, no claim of continuous background monitoring. See AGENTS.md for owner's latest rule.
+## Measured baseline and safe stop (2026-12-10)
+
+After first-run windows closed at00:16:29, read-only10x1s measurements started00:21:36 (over5min warm-up), no application windows except desktop, QA offline2vCPU/4GiB TCG. MemTotal4,010,464KiB, MemAvailable3,075,380–3,075,384KiB; Total-Available913.16–913.17MiB. Report this definition, not summed process RSS or physical-machine acceptance. Guest CPU busy averaged0.0%, iowait0.101%; short guest-counter sample under software emulation, not a hardware performance guarantee. Swap used0. ZRAM2,053,111,808bytes, zstd, priority100; /swapfile3,991,548KiB priority-2. zramctl --json unsupported; raw sysfs supplement preserved. Raw data: artifacts/qa/baseline-idle.json, baseline-idle-serial.txt, baseline-zram-shutdown.txt. Browser/office workload NOT RUN.
+
+Quota reached5% remaining five-hour /18% weekly at closing observation. No new implementation started; finishing records and safe shutdown before exhaustion. QA systemctl poweroff authenticated at observed password prompt; builder guest sudo poweroff requested. Verify both QEMU processes are absent before next boot. Installed disk can be cold-booted using commands above; do not restore old pristine snapshot unless intentionally reverting QA instrumentation/state. No Timeshift restore claim.
+
+Installer0.1.1 source now includes independent persistent customos-live-integrity-policy binary package, only ConditionKernelCommandLine=boot=casper; no missing-file bypass/mask/ExecStart change.24 tests/build PASS; real non-Live condition evaluation passed rejection; actual Live/installed service runtime and lifecycle NOT RUN. Both DEBs/hashes under artifacts/packages/ and custom/installer/VALIDATION.md. Root reviewed narrow package/scripts; not integrated. Agent finished/stopped. Next session: verify current quota; start builder/installed QA, assess repeat boot reliability, validate policy runtime and complete Vietnamese/input/module integration gates.

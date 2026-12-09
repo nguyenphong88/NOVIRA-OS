@@ -12,6 +12,7 @@ override_dh_auto_install:
 	ln -s ../lib/customos-installer/launcher.py debian/customos-installer/usr/bin/customos-installer
 	install -D -m 0644 data/customos-installer.desktop debian/customos-installer/usr/share/applications/customos-installer.desktop
 	install -D -m 0440 data/customos-installer.sudoers debian/customos-installer/etc/sudoers.d/customos-installer
+	install -D -m 0644 data/casper-md5check-live-only.conf debian/customos-live-integrity-policy/usr/lib/systemd/system/casper-md5check.service.d/10-customos-live-only.conf
 
 override_dh_fixperms:
 	dh_fixperms

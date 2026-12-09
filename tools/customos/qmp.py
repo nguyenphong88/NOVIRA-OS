@@ -13,8 +13,12 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, choices=[58241, 58242, 58243], required=True)
 parser.add_argument('action', choices=['status', 'screenshot', 'key', 'text', 'text-file', 'text-stdin', 'click', 'double-click', 'checkpoint', 'checkpoints', 'load-checkpoint', 'resume', 'powerdown', 'quit'])
 parser.add_argument('value', nargs='?')
+parser.add_argument('--timeout', type=int, default=55, help='QMP reply timeout in seconds (10..600); long saves may continue after client timeout')
 args = parser.parse_args()
+if not 10 <= args.timeout <= 600:
+    parser.error('--timeout must be 10..600 seconds')
 with socket.create_connection(('127.0.0.1', args.port), timeout=10) as sock:
+    sock.settimeout(args.timeout)
     stream = sock.makefile('rwb')
     greeting = json.loads(stream.readline())
     if 'QMP' not in greeting:
@@ -49,13 +53,13 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=10) as sock:
         if not args.value or not re.fullmatch(r'quota-[0-9]+', args.value):
             parser.error('load-checkpoint requires the exact recorded quota snapshot name; verify target VM first')
         request('stop')
-        sock.settimeout(55)
+        sock.settimeout(args.timeout)
         print(request('human-monitor-command', {'command-line': 'loadvm ' + args.value}))
         print(json.dumps(request('query-status')))
     elif args.action == 'checkpoint':
         name = 'quota-' + str(int(time.time()))
         request('stop')
-        sock.settimeout(55)
+        sock.settimeout(args.timeout)
         result = request('human-monitor-command', {'command-line': 'savevm ' + name})
         record = {'name': name, 'port': args.port, 'result': result, 'status': request('query-status')}
         destination = ROOT / ('artifacts/qa/checkpoint-' + str(args.port) + '.json')

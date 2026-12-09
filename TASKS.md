@@ -10,14 +10,14 @@
 | P0-06 | Dedicated Ubuntu 24.04 VM / master | DONE: signed image, WHPX guest boot + SSH, native ext4 source checkout and tools; no host installation |
 | P0-07 | Authenticate source Mint ISO and review downloaded installers | DONE for initial build inputs: signed manifest + actual ISO hash matched; Tela reviewed; guard acceptance/rejection tests PASS |
 | P1-01 | Build unchanged-source CaramOS in guest ext4 | PASS build only: completed 18:01:41+07:00, exit0/cleanup0; recovered evidence after later VM panic; ISO copying to host for independent checksum/QA |
-| P1-02 | Baseline BIOS/UEFI boot/live/install/reboot | BIOS Live Cinnamon PASS smoke; installation currently COPYING to named64GiB QA disk after ESP/ext4 format; reboot/UEFI pending |
-| P1-03 | Consistent 4 GiB RAM/CPU baseline | NOT RUN |
-| P2-01 | Branding/desktop overlay packages | WAITING baseline |
+| P1-02 | Baseline BIOS/UEFI boot/live/install/reboot | BIOS/UEFI Live and BIOS install PASS; identical second cold boot reached installed Cinnamon, first timer panic remains OPEN stability issue; installed casper-md5check residual failure requires scoped fix |
+| P1-03 | Consistent 4 GiB RAM/CPU baseline | Measured idle10x1s after5min warm-up: Total-Available913.17MiB, guest CPU0.0%; TCG only, raw JSON/sysfs under artifacts/qa; browser/office workload pending |
+| P2-01 | Branding/desktop overlay packages | Branding data/offline slideshow and reversible adapter committed9e6e3f1; eight Linux tests PASS; VM lifecycle/rendering/integration and desktop defaults pending |
 | P3-01 | Minimal catalog + ArtCraft lifecycle | WAITING baseline |
 | P4-01 | Performance profiles and input matrix | WAITING baseline |
-| P5-01 | Isolate CaramOS OTA/App Center channel; preserve Mint/Ubuntu security updates | REQUIRED before custom RC, not implemented |
+| P5-01 | Isolate CaramOS OTA/App Center channel; preserve Mint/Ubuntu security updates | b72362d source +8 Linux temp-root DPKG/APT tests PASS; not integrated/runtime validated; OTA Cinnamon/Nemo triggers still BLOCK release |
 | P5-02 | ISO license/source/asset inventory | OPEN; root GPL does not cover all assets |
-| P1-04 | Guard installer graphical launch / master integration | DRAFT NOT INTEGRATED: prior revision12 tests PASS; review blocks led to master live-only/root-config/path hardening and NOPASSWD removal; final revision syntax-only, Linux tests/security review/package/VM checks pending |
+| P1-04 | Guard installer graphical launch / master integration | Source committed8c761b2; final24 Linux tests and DEB/sudoers validation PASS; independent bounded review done; actual Live launch/auth/package lifecycle NOT RUN; not integrated |
 | P1-05 | Regenerate ISO full package inventory, preserve removal policy / master | Source audit DONE; implementation pending; current original baseline inventory stale |
 | UBR-00 | Record owner's addendum + traceable requirements/test IDs / core documentation agent | DONE documentation only: docs/architecture/update-backup-recovery-addendum.md and update-backup-recovery-requirements.md; no implementation/test claim |
 | UBR-01 | Audit actual OTA identity/endpoints/timers/package names/keys/telemetry; preserve Mint/Ubuntu security / master assigns named component scope | OPEN v0.1; UBR-U01–U04,U06; no default telemetry |
