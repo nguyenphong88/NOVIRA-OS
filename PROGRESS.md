@@ -2,7 +2,7 @@
 
 ## Current state
 
-CaramOS unchanged-source baseline build completed at 18:01:41+07:00 with exit0 and cleanup0. ISO 3,986,829,312 bytes; guest-generated SHA256 dfd426c80c6e35aece37e168a04be6626c2af26ba94c1dcf54c78dac96342e91. Host copy and independent hash verification are in progress. No CustomOS ISO yet; live boot, installer and desktop acceptance NOT RUN. Deep customization has not started.
+CaramOS unchanged-source baseline build completed at 18:01:41+07:00 with exit0 and cleanup0. ISO 3,986,829,312 bytes; independently verified Windows SHA256 dfd426c80c6e35aece37e168a04be6626c2af26ba94c1dcf54c78dac96342e91 matches guest checksum. BIOS Live Cinnamon smoke PASS. Installer wizard reached language/keyboard pages after explicit Xauthority; disk installation/reboot, UEFI and benchmarks pending. No CustomOS ISO yet. See docs/compatibility/baseline-validation.md.
 
 Completed: full-history upstream clone with pinned App Center submodule; customos/develop branch; upstream remote push disabled; static core/apps/security/localization audits; signed Ubuntu cloud image verification; portable QEMU extracted inside ignored project artifacts. Ubuntu 24.04.5 builder booted under WHPX and SSH verified against serial host key. Linux ext4 root has 75 GiB available initially. Builder is 4 vCPUs/8 GiB; its memory readings are not desktop benchmarks.
 
@@ -18,7 +18,11 @@ Mint manifest signature authenticated; downloaded guest Cinnamon ISO SHA256 matc
 
 Baseline used original --prepare/--boot-only/--customize-only/--repack-only modes, CI=1 and Cinnamon. First customize attempt failed exit100 due an Ubuntu security mirror metadata/size mismatch; retry with a temporary APT no-cache/retry config completed. Both temporary download guard and APT config were removed before repack. Actual chroot audit VERIFIED both Tela hashes; source/submodule stayed clean. Build remains dependency-mutable and is not a reproducibility claim. Evidence copied to artifacts/baseline/evidence/ (build.log, result.txt, SHA256SUMS, empty source-status-after.txt, download-audit.txt). Historic failed/interrupted waiting results remain separately named. No build process is currently running.
 
-Current work: copying ISO through SSH to artifacts/baseline/CaramOS-1.5.4.5-cinnamon-amd64.iso; independently hash when transfer exits0. Then inspect BIOS/EFI boot records, prove temporary guard/config absent from payload, complete downloaded runtime review, and boot offline VM reference before installer/reboot and RAM/CPU baseline. Do not mistake a partial host copy for an ISO. Addendum source audits are in docs/architecture/independent-app-catalog-audit.md and update-recovery-source-audit.md; the exact owner addendum and requirement ledger are also recorded there. New update/catalog/Timeshift acceptance tests are NOT RUN.
+Current work: offline BIOS QA. First ISO firmware boot reached Cinnamon. A later debug VM uses ISO-extracted kernel/initrd plus serial console (not additional firmware evidence), PID initially17320, QMP58242, serial58224. Serial login caram, empty live password; socket helper tools/customos/vm-console.py. Named target only artifacts/qa/baseline-bios-install.qcow2 (64GiB). Disk inventory verified only this disk, read-only CDROMs, loop and ZRAM; GUI confirmed vda ESP/ext4 before formatting. Actual vda2=513MiB FAT /target/boot/efi, vda3≈63.5GiB EXT4 /target. Installer now COPYING files (~7.5GiB in target at18:57), NOT FINISHED/NO installed reboot acceptance. Account qa, hostname customos-qa, timezone Ho Chi Minh, keyboard US, password required, no home encryption. Random password only persisted as current-Windows-user DPAPI ciphertext artifacts/qa/baseline-qa-password.dpapi; tools/customos/qa-credential.py type uses stdin to QMP, never prints plaintext or puts it in argv. Do not publish/copy credential ciphertext as release material. Work through wizard by observed screenshots/QMP tablet; do not infer click success before UI settles (TCG is slow). No real disks attached or touched.
+
+Quota-safe VM preservation helper: qmp.py --port58242 checkpoint pauses VM and saves a uniquely named internal QCOW2 snapshot including RAM, recording artifacts/qa/checkpoint-58242.json. Confirm returned result plus `checkpoints` listing before claiming success. `resume` continues an already paused process. If process was stopped, start exact same BIOS DebugConsole configuration, then verify target and use `load-checkpoint <recorded-name>` before `resume`; loading replaces that QA VM's state, never use on other targets. Do not discard installation RAM by powering off mid-copy without a verified checkpoint. Builder currently idle, can shut down gracefully with SSH sudo poweroff. Addendum update/catalog/Timeshift tests remain NOT RUN.
+
+Installer launch diagnosis: inherited Mint GTK cursor-exception handler requests reboot; missing-Xauthority sudo probe reproduced GDK NULL constructor; explicit file passed and opened wizard. First GUI-run failure's full environment remains unproven because Cinnamon itself has Xauthority. Core agent exclusively implements guarded launcher DEB in custom/installer/**, no upstream source edits. Review before integration. Manifest audit found stale Mint inventory despite final DPKG containing no LibreOffice. Preserve removal policy and regenerate inventory for custom build. Detailed evidence in docs/compatibility/baseline-validation.md and two upstream audits.
 
 SSH from root: `ssh -i artifacts/vm/build_ed25519 -p 58222 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=artifacts/vm/known_hosts builder@127.0.0.1`. Read operations may need scoped sandbox escalation. Graceful shutdown: guest `sudo poweroff`. tools/customos/start-build-vm.ps1 resumes existing media. Do not regenerate/delete virtual disks or reinitialize keys casually.
 
@@ -40,10 +44,11 @@ SSH from root: `ssh -i artifacts/vm/build_ed25519 -p 58222 -o BatchMode=yes -o S
 | Ubuntu builder boot + SSH | PASS, build environment only |
 | Mint checksum manifest signature + downloaded ISO bytes | PASS, actual guest sha256sum checks |
 | CaramOS baseline build | PASS build only, exit0/cleanup0, 18:01:41 |
-| Baseline ISO / SHA256SUMS | PRODUCED in guest; independent host verification pending |
+| Baseline ISO / SHA256SUMS | PASS independent host verification, artifact only |
 | CustomOS bootable ISO | BLOCKED pending baseline and implementation |
-| BIOS/UEFI live boot, Cinnamon stability | NOT RUN |
-| Installer, virtual-disk installation, reboot | NOT RUN |
+| BIOS Live boot + Cinnamon | PASS smoke, offline VM only; extended stability pending |
+| UEFI Live boot | NOT RUN |
+| Installer, virtual-disk installation, reboot | Wizard opened; full installation/reboot pending |
 | Windows-like desktop/shortcuts | NOT RUN |
 | Vietnamese input fresh install/toolkit matrix | NOT RUN |
 | App Center + Launcher install/open/update/uninstall | NOT RUN |

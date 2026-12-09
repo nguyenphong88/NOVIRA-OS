@@ -1,0 +1,1 @@
+sudo sh -c '(echo QA_BEGIN; date -Is; uname -a; free -m; systemctl --no-pager status lightdm; pgrep -a cinnamon; journalctl -b -p err --no-pager -n 20; echo QA_END) >/dev/ttyS0 2>&1'

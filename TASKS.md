@@ -10,13 +10,15 @@
 | P0-06 | Dedicated Ubuntu 24.04 VM / master | DONE: signed image, WHPX guest boot + SSH, native ext4 source checkout and tools; no host installation |
 | P0-07 | Authenticate source Mint ISO and review downloaded installers | DONE for initial build inputs: signed manifest + actual ISO hash matched; Tela reviewed; guard acceptance/rejection tests PASS |
 | P1-01 | Build unchanged-source CaramOS in guest ext4 | PASS build only: completed 18:01:41+07:00, exit0/cleanup0; recovered evidence after later VM panic; ISO copying to host for independent checksum/QA |
-| P1-02 | Baseline BIOS/UEFI boot/live/install/reboot | NOT RUN |
+| P1-02 | Baseline BIOS/UEFI boot/live/install/reboot | BIOS Live Cinnamon PASS smoke; installation currently COPYING to named64GiB QA disk after ESP/ext4 format; reboot/UEFI pending |
 | P1-03 | Consistent 4 GiB RAM/CPU baseline | NOT RUN |
 | P2-01 | Branding/desktop overlay packages | WAITING baseline |
 | P3-01 | Minimal catalog + ArtCraft lifecycle | WAITING baseline |
 | P4-01 | Performance profiles and input matrix | WAITING baseline |
 | P5-01 | Isolate CaramOS OTA/App Center channel; preserve Mint/Ubuntu security updates | REQUIRED before custom RC, not implemented |
 | P5-02 | ISO license/source/asset inventory | OPEN; root GPL does not cover all assets |
+| P1-04 | Guard installer graphical launch / core agent owns custom/installer/** | Initial standalone source12 headless tests PASS; security review found missing live-only code guard and root GTK user-config exposure; fixes in progress, NOT INTEGRATED/NOT ACCEPTED |
+| P1-05 | Regenerate ISO full package inventory, preserve removal policy / master | Source audit DONE; implementation pending; current original baseline inventory stale |
 | UBR-00 | Record owner's addendum + traceable requirements/test IDs / core documentation agent | DONE documentation only: docs/architecture/update-backup-recovery-addendum.md and update-backup-recovery-requirements.md; no implementation/test claim |
 | UBR-01 | Audit actual OTA identity/endpoints/timers/package names/keys/telemetry; preserve Mint/Ubuntu security / master assigns named component scope | OPEN v0.1; UBR-U01–U04,U06; no default telemetry |
 | UBR-02 | Package/repository architecture, transaction ledger/locks/logs/dry-run/resume, high-risk verified snapshot and health gates / master assigns | WAITING baseline + source audit; v0.1 UBR-U05–U09; tests T01–T11 NOT RUN |

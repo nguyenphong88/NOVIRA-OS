@@ -3,11 +3,15 @@ import argparse
 import json
 from pathlib import Path
 import socket
+import time
+import struct
+import sys
+import re
 
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, choices=[58241, 58242, 58243], required=True)
-parser.add_argument('action', choices=['status', 'screenshot', 'key', 'powerdown', 'quit'])
+parser.add_argument('action', choices=['status', 'screenshot', 'key', 'text', 'text-file', 'text-stdin', 'click', 'double-click', 'checkpoint', 'checkpoints', 'load-checkpoint', 'resume', 'powerdown', 'quit'])
 parser.add_argument('value', nargs='?')
 args = parser.parse_args()
 with socket.create_connection(('127.0.0.1', args.port), timeout=10) as sock:
@@ -37,11 +41,65 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=10) as sock:
         print(json.dumps(request('system_powerdown')))
     elif args.action == 'quit':
         print(json.dumps(request('quit')))
+    elif args.action == 'resume':
+        print(json.dumps(request('cont')))
+    elif args.action == 'checkpoints':
+        print(request('human-monitor-command', {'command-line': 'info snapshots'}))
+    elif args.action == 'load-checkpoint':
+        if not args.value or not re.fullmatch(r'quota-[0-9]+', args.value):
+            parser.error('load-checkpoint requires the exact recorded quota snapshot name; verify target VM first')
+        request('stop')
+        sock.settimeout(55)
+        print(request('human-monitor-command', {'command-line': 'loadvm ' + args.value}))
+        print(json.dumps(request('query-status')))
+    elif args.action == 'checkpoint':
+        name = 'quota-' + str(int(time.time()))
+        request('stop')
+        sock.settimeout(55)
+        result = request('human-monitor-command', {'command-line': 'savevm ' + name})
+        record = {'name': name, 'port': args.port, 'result': result, 'status': request('query-status')}
+        destination = ROOT / ('artifacts/qa/checkpoint-' + str(args.port) + '.json')
+        destination.write_text(json.dumps(record, indent=2), encoding='utf-8')
+        print(json.dumps(record))
     elif args.action == 'key':
         if not args.value:
             parser.error('key requires QEMU qcode combination, e.g. ctrl-alt-t')
         keys = [{'type': 'qcode', 'data': item} for item in args.value.split('-')]
         print(json.dumps(request('send-key', {'keys': keys, 'hold-time': 80})))
+    elif args.action in ('click', 'double-click'):
+        if not args.value:
+            parser.error('click requires x,y coordinates from an observed screenshot')
+        x, y = map(int, args.value.split(','))
+        screenshot = ROOT / 'artifacts/qa/last-before-click.png'
+        request('screendump', {'filename': str(screenshot), 'format': 'png'})
+        width, height = struct.unpack('>II', screenshot.read_bytes()[16:24])
+        if not (0 <= x < width and 0 <= y < height):
+            parser.error('Click outside observed display')
+        request('input-send-event', {'events': [{'type': 'abs', 'data': {'axis': 'x', 'value': round(x * 32767 / (width - 1))}}, {'type': 'abs', 'data': {'axis': 'y', 'value': round(y * 32767 / (height - 1))}}]})
+        for _ in range(2 if args.action == 'double-click' else 1):
+            request('input-send-event', {'events': [{'type': 'btn', 'data': {'button': 'left', 'down': True}}]})
+            time.sleep(0.08)
+            request('input-send-event', {'events': [{'type': 'btn', 'data': {'button': 'left', 'down': False}}]})
+            time.sleep(0.1)
+        print(json.dumps({'clicked': [x, y], 'display': [width, height]}))
+    elif args.action in ('text', 'text-file', 'text-stdin'):
+        if args.value is None and args.action != 'text-stdin':
+            parser.error('text requires text; text-file requires a UTF-8 file path')
+        value = sys.stdin.read() if args.action == 'text-stdin' else (Path(args.value).read_text(encoding='utf-8') if args.action == 'text-file' else args.value)
+        plain = {' ': 'spc', '\n': 'ret', '\t': 'tab', '-': 'minus', '=': 'equal', '[': 'bracket_left', ']': 'bracket_right', ';': 'semicolon', "'": 'apostrophe', '`': 'grave_accent', '\\': 'backslash', ',': 'comma', '.': 'dot', '/': 'slash'}
+        shifted = dict(zip('!@#$%^&*()_+{}:"~|<>?', ['1','2','3','4','5','6','7','8','9','0','minus','equal','bracket_left','bracket_right','semicolon','apostrophe','grave_accent','backslash','comma','dot','slash']))
+        sequences = []
+        for char in value.replace('\r\n', '\n'):
+            if 'a' <= char <= 'z' or '0' <= char <= '9': codes = [char]
+            elif 'A' <= char <= 'Z': codes = ['shift', char.lower()]
+            elif char in plain: codes = [plain[char]]
+            elif char in shifted: codes = ['shift', shifted[char]]
+            else: parser.error('Only ASCII US keyboard text supported; no partial text sent')
+            sequences.append(codes)
+        for codes in sequences:
+            request('send-key', {'keys': [{'type': 'qcode', 'data': code} for code in codes], 'hold-time': 20})
+            time.sleep(0.07)
+        print(json.dumps({'characters_sent': len(sequences)}))
     else:
         if not args.value:
             parser.error('screenshot requires a relative PNG evidence filename')

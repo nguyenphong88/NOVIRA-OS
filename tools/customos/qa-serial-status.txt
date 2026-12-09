@@ -1,0 +1,4 @@
+echo SERIAL_STATUS_BEGIN
+date -Is; uptime; pgrep -af 'ubiquity|cinnamon|shutdown'; cat /usr/share/applications/ubiquity.desktop
+sudo tail -n 25 /var/log/installer/debug; sudo journalctl -b -p err -n 15 --no-pager
+echo SERIAL_STATUS_END

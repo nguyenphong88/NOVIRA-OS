@@ -1,0 +1,1 @@
+echo TRACE_INSTALLER_BEGIN; sudo -n sh -c 'nohup journalctl -f -n 0 -o short-precise --no-pager > /dev/ttyS0 2>&1 < /dev/null &'; sleep 2; DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus gtk-launch ubiquity </dev/null >/tmp/qa-installer-launch.log 2>&1; echo TRACE_LAUNCH_EXIT=$?

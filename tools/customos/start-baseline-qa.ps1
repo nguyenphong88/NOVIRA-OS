@@ -1,7 +1,8 @@
 param(
     [ValidateSet('bios','uefi')][string]$Firmware = 'bios',
     [ValidateSet('live','installed')][string]$Boot = 'live',
-    [ValidateSet('tcg','whpx')][string]$Accelerator = 'tcg'
+    [ValidateSet('tcg','whpx')][string]$Accelerator = 'tcg',
+    [switch]$DebugConsole
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
@@ -14,6 +15,11 @@ if ((Get-FileHash -Algorithm SHA256 -LiteralPath $isoPath).Hash.ToLowerInvariant
     throw 'Baseline ISO digest mismatch or incomplete transfer'
 }
 New-Item -ItemType Directory -Force $qaPath | Out-Null
+foreach ($previous in @("baseline-$Firmware-serial.log", "baseline-$Firmware-stderr.log", "baseline-$Firmware-config.json")) {
+    $previousPath = Join-Path $qaPath $previous
+    if (Test-Path -LiteralPath $previousPath) { Copy-Item -LiteralPath $previousPath -Destination "$previousPath.$(Get-Date -Format yyyyMMddTHHmmss).prior" }
+}
+if ($DebugConsole -and ($Firmware -ne 'bios' -or $Boot -ne 'live')) { throw 'Debug direct-kernel mode is only for BIOS live diagnostics; it does not validate firmware boot' }
 $diskName = "baseline-$Firmware-install.qcow2"
 $diskPath = Join-Path $qaPath $diskName
 if (!(Test-Path -LiteralPath $diskPath)) {
@@ -25,10 +31,21 @@ $accelOption = if ($Accelerator -eq 'tcg') { 'tcg,thread=multi' } else { 'whpx' 
 $qemuArgs = @('-name',"customos-baseline-$Firmware",'-machine','q35','-accel',$accelOption,
     '-cpu','qemu64','-m','4096','-smp','2','-vga','std','-display','none','-monitor','none',
     '-serial',"file:baseline-$Firmware-serial.log",'-qmp',"tcp:127.0.0.1:$port,server=on,wait=off",
-    '-drive',"file=$diskName,if=virtio,format=qcow2",'-nic','none')
+    '-drive',"file=$diskName,if=virtio,format=qcow2",'-nic','none',
+    '-device','qemu-xhci','-device','usb-tablet')
 if ($Boot -eq 'live') {
     $qemuArgs += @('-drive','file=../baseline/CaramOS-1.5.4.5-cinnamon-amd64.iso,media=cdrom,readonly=on','-boot','order=d')
 } else { $qemuArgs += @('-boot','order=c') }
+if ($DebugConsole) {
+    foreach ($inputName in @('vmlinuz','initrd.lz')) {
+        if (!(Test-Path -LiteralPath (Join-Path $qaPath "boot-inputs/$inputName"))) { throw "Missing ISO-extracted $inputName" }
+    }
+    $serialIndex = [array]::IndexOf($qemuArgs, '-serial')
+    $qemuArgs[$serialIndex + 1] = 'chardev:con'
+    $qemuArgs += @('-chardev','socket,id=con,host=127.0.0.1,port=58224,server=on,wait=off,logfile=baseline-bios-serial.log',
+        '-kernel','boot-inputs/vmlinuz','-initrd','boot-inputs/initrd.lz',
+        '-append','"boot=casper debian-installer/locale?=vi_VN.UTF-8 uuid=6e72f523-dc09-4880-8910-93ffa64401c5 username=caram hostname=caram console=tty0 console=ttyS0,115200n8"')
+}
 if ($Firmware -eq 'uefi') {
     $varsName = 'baseline-uefi-vars.fd'
     if (!(Test-Path -LiteralPath (Join-Path $qaPath $varsName))) {
@@ -39,5 +56,5 @@ if ($Firmware -eq 'uefi') {
 }
 $vmProcess = Start-Process -FilePath (Join-Path $qemuDirectory 'qemu-system-x86_64.exe') -ArgumentList $qemuArgs -WorkingDirectory $qaPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $qaPath "baseline-$Firmware-stderr.log") -RedirectStandardOutput (Join-Path $qaPath "baseline-$Firmware-stdout.log")
 $vmProcess.Id | Set-Content (Join-Path $qaPath "baseline-$Firmware.pid")
-@{ firmware=$Firmware; boot=$Boot; accelerator=$Accelerator; cpu='qemu64'; vcpus=2; memoryMiB=4096; network='none'; disk=$diskName; qmpPort=$port; pid=$vmProcess.Id; isoSha256='dfd426c80c6e35aece37e168a04be6626c2af26ba94c1dcf54c78dac96342e91' } | ConvertTo-Json | Set-Content (Join-Path $qaPath "baseline-$Firmware-config.json")
+@{ firmware=$Firmware; boot=$Boot; directKernelDebug=[bool]$DebugConsole; accelerator=$Accelerator; cpu='qemu64'; vcpus=2; memoryMiB=4096; network='none'; input='USB tablet + keyboard'; disk=$diskName; qmpPort=$port; pid=$vmProcess.Id; isoSha256='dfd426c80c6e35aece37e168a04be6626c2af26ba94c1dcf54c78dac96342e91' } | ConvertTo-Json | Set-Content (Join-Path $qaPath "baseline-$Firmware-config.json")
 Write-Output "Started offline $Firmware baseline QA PID $($vmProcess.Id), QMP $port, named 64 GiB virtual disk $diskName"

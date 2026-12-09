@@ -1,0 +1,51 @@
+"""Exchange text with the project QA guest's serial console; no guest networking."""
+import argparse
+from pathlib import Path
+import socket
+import time
+import sys
+import base64
+import shlex
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--port', type=int, choices=[58224, 58225], default=58224)
+parser.add_argument('--send')
+parser.add_argument('--send-file')
+parser.add_argument('--upload', help='Upload a small public diagnostic file into /tmp/customos-qa/')
+parser.add_argument('--enter', action='store_true')
+parser.add_argument('--wait', type=float, default=3)
+parser.add_argument('--expect')
+args = parser.parse_args()
+if sum([args.send is not None, bool(args.send_file), bool(args.upload)]) > 1:
+    parser.error('Choose send, send-file, or upload')
+if not 0 < args.wait <= 55:
+    parser.error('wait must be >0 and <=55 seconds')
+payload = Path(args.send_file).read_text(encoding='utf-8') if args.send_file else (args.send or '')
+if args.upload:
+    source = Path(args.upload)
+    content = source.read_bytes()
+    if len(content) > 2400:
+        parser.error('Upload limit 2400 bytes to avoid terminal line truncation')
+    target = '/tmp/customos-qa/' + source.name
+    payload = 'mkdir -p /tmp/customos-qa; printf %s ' + shlex.quote(base64.b64encode(content).decode()) + ' | base64 -d > ' + shlex.quote(target) + '\n'
+if args.enter:
+    payload += '\n'
+payload = payload.replace('\r\n', '\n')
+data = bytearray()
+with socket.create_connection(('127.0.0.1', args.port), timeout=5) as sock:
+    sock.settimeout(0.25)
+    sock.sendall(payload.encode())
+    deadline = time.monotonic() + args.wait
+    while time.monotonic() < deadline:
+        try:
+            chunk = sock.recv(65536)
+        except socket.timeout:
+            continue
+        if not chunk:
+            break
+        data.extend(chunk)
+        if args.expect and args.expect.encode() in data:
+            break
+sys.stdout.buffer.write(data)
+if args.expect and args.expect.encode() not in data:
+    raise SystemExit(3)

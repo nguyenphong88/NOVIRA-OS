@@ -1,0 +1,30 @@
+"""Generate a dummy QA VM password, stored only as current-user Windows DPAPI ciphertext."""
+import argparse
+from pathlib import Path
+import secrets
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[2]
+parser = argparse.ArgumentParser()
+parser.add_argument('action', choices=['create', 'type'])
+parser.add_argument('--port', type=int, choices=[58242, 58243], default=58242)
+args = parser.parse_args()
+sealed_file = root / 'artifacts/qa/baseline-qa-password.dpapi'
+shell = r'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+def powershell(code, value):
+    result = subprocess.run([shell, '-NoProfile', '-NonInteractive', '-Command', code], input=value, text=True, capture_output=True)
+    if result.returncode:
+        raise SystemExit('DPAPI helper failed: ' + result.stderr.replace(value, '<redacted>'))
+    return result.stdout.strip()
+if args.action == 'create':
+    if sealed_file.exists():
+        raise SystemExit('Existing QA credential preserved')
+    password = secrets.token_urlsafe(18)
+    sealed = powershell("[void][Reflection.Assembly]::LoadWithPartialName('System.Security'); $d=[Text.Encoding]::UTF8.GetBytes([Console]::In.ReadToEnd()); [Console]::Write([Convert]::ToBase64String([Security.Cryptography.ProtectedData]::Protect($d,$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)))", password)
+    sealed_file.write_text(sealed, encoding='ascii')
+    print('Created random QA credential; only current-user DPAPI ciphertext persisted.')
+else:
+    password = powershell("[void][Reflection.Assembly]::LoadWithPartialName('System.Security'); $d=[Convert]::FromBase64String([Console]::In.ReadToEnd()); [Console]::Write([Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect($d,$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)))", sealed_file.read_text(encoding='ascii'))
+    subprocess.run([sys.executable, str(root / 'tools/customos/qmp.py'), '--port', str(args.port), 'text-stdin'], input=password, text=True, check=True)
+    print('Typed QA credential without printing it or placing it in a process command line.')
