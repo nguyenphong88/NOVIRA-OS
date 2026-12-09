@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_build:
+	:
+
+override_dh_auto_install:
+	install -D -m 0755 src/launcher.py debian/customos-installer/usr/lib/customos-installer/launcher.py
+	ln -s launcher.py debian/customos-installer/usr/lib/customos-installer/launch-root
+	install -d debian/customos-installer/usr/bin
+	ln -s ../lib/customos-installer/launcher.py debian/customos-installer/usr/bin/customos-installer
+	install -D -m 0644 data/customos-installer.desktop debian/customos-installer/usr/share/applications/customos-installer.desktop
+	install -D -m 0440 data/customos-installer.sudoers debian/customos-installer/etc/sudoers.d/customos-installer
+
+override_dh_fixperms:
+	dh_fixperms
+	chmod 0440 debian/customos-installer/etc/sudoers.d/customos-installer
+
+override_dh_auto_test:
+	python3 -m unittest discover -s tests -v

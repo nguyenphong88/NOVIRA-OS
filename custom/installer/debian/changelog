@@ -1,0 +1,5 @@
+customos-installer (0.1.0) unstable; urgency=medium
+
+  * Add a session validation bridge to the inherited Ubiquity installer.
+
+ -- CustomOS Project <customos@localhost>  Wed, 09 Dec 2026 21:00:00 +0700

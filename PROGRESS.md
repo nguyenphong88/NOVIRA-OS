@@ -10,6 +10,25 @@ Host: Windows NT 10.0.26300, Ryzen 7 5700X, 8 cores/16 threads, physical RAM 34,
 
 ## Running work and next commands
 
+### Latest quota checkpoint supersedes running descriptions below
+
+QA installation is INCOMPLETE. Snapshot **quota-1796817552** was saved at18:59:12+07:00 and verified in `info snapshots` (3.77GiB RAM state). Metadata: artifacts/qa/checkpoint-58242.json. QA was paused/QMP-quit; builder gracefully powered off. No project QEMU process remained. This is a lab QEMU checkpoint; restore/load is NOT RUN and is not a Timeshift recovery PASS.
+
+Resume only the named artifacts/qa/baseline-bios-install.qcow2 disk, using the same QEMU/config/media. Loading replaces this QA VM's saved disk/RAM state. Verify target and snapshot first:
+
+```powershell
+./tools/customos/start-baseline-qa.ps1 -Firmware bios -Accelerator tcg -DebugConsole -Paused
+python tools/customos/qmp.py --port 58242 checkpoints
+python tools/customos/qmp.py --port 58242 load-checkpoint quota-1796817552
+python tools/customos/qmp.py --port 58242 resume
+```
+
+`-Paused` prevents a fresh boot from writing disk before restore. Do not boot the partial installed system or regenerate media. Snapshot is during file copy (~8.1GiB target), not installation success. QA account/password details are below; password only persists as DPAPI ciphertext.
+
+All sub-agents completed. custom/installer/** remains DRAFT / NOT INTEGRATED. Initial12 headless tests passed an earlier revision. Security review blocked missing live-only guard and privileged GTK user-config exposure. Master added boot=casper guard, root-owned privileged config, literal-path checks, original wrapper exec and removed package NOPASSWD grant. Final revision syntax-checked only. Re-run/extend Linux tests, independently review, build/validate DEB/sudoers and test VM before integration.
+
+Latest quota before final checkpoint:5h6%, weekly33% (historical). Read the actual tool again before work. Stop threshold: either5h<5% or weekly<2%. No long work near this boundary; preserve state first.
+
 Guest project-only QEMU uses artifacts/vm/build.qcow2, SSH 127.0.0.1:58222, loopback QMP 58241. The original WHPX guest later suffered systemd PID1 segmentation faults (error44/46) and kernel panic. Panic logs preserved under artifacts/logs/builder-panic-*.log. QMP quit closed the crashed VM; artifacts/vm/build-pre-recovery.qcow2 preserves its disk, and qemu-img check found no QCOW2 structural errors. No filesystem certification/root cause claimed. The same build disk now boots with TCG, PID initially13392; SSH works and guest dpkg --audit is empty. tools/customos/start-build-vm.ps1 -Accelerator tcg resumes this recovery environment. No host changes.
 
 Guest preparation script tools/customos/guest-baseline-prepare.sh completed: tools installed and exact baseline cloned into /home/builder/src/CaramOS with native symlinks and clean Git status. Inspect /home/builder/prepare-launch.log and /home/builder/evidence/prepare.log.

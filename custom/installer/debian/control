@@ -1,0 +1,14 @@
+Source: customos-installer
+Section: admin
+Priority: optional
+Maintainer: CustomOS Project <customos@localhost>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: customos-installer
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-gi, gir1.2-gtk-3.0, sudo, ubiquity, ubiquity-frontend-gtk, udisks2
+Description: Validated graphical session launcher for the inherited Ubiquity installer
+ Preserves verified X11 session authentication and checks GDK before invoking
+ the unmodified system installer. It does not implement partitioning or reboot.

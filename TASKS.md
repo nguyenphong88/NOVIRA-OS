@@ -17,7 +17,7 @@
 | P4-01 | Performance profiles and input matrix | WAITING baseline |
 | P5-01 | Isolate CaramOS OTA/App Center channel; preserve Mint/Ubuntu security updates | REQUIRED before custom RC, not implemented |
 | P5-02 | ISO license/source/asset inventory | OPEN; root GPL does not cover all assets |
-| P1-04 | Guard installer graphical launch / core agent owns custom/installer/** | Initial standalone source12 headless tests PASS; security review found missing live-only code guard and root GTK user-config exposure; fixes in progress, NOT INTEGRATED/NOT ACCEPTED |
+| P1-04 | Guard installer graphical launch / master integration | DRAFT NOT INTEGRATED: prior revision12 tests PASS; review blocks led to master live-only/root-config/path hardening and NOPASSWD removal; final revision syntax-only, Linux tests/security review/package/VM checks pending |
 | P1-05 | Regenerate ISO full package inventory, preserve removal policy / master | Source audit DONE; implementation pending; current original baseline inventory stale |
 | UBR-00 | Record owner's addendum + traceable requirements/test IDs / core documentation agent | DONE documentation only: docs/architecture/update-backup-recovery-addendum.md and update-backup-recovery-requirements.md; no implementation/test claim |
 | UBR-01 | Audit actual OTA identity/endpoints/timers/package names/keys/telemetry; preserve Mint/Ubuntu security / master assigns named component scope | OPEN v0.1; UBR-U01–U04,U06; no default telemetry |

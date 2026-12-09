@@ -2,7 +2,8 @@ param(
     [ValidateSet('bios','uefi')][string]$Firmware = 'bios',
     [ValidateSet('live','installed')][string]$Boot = 'live',
     [ValidateSet('tcg','whpx')][string]$Accelerator = 'tcg',
-    [switch]$DebugConsole
+    [switch]$DebugConsole,
+    [switch]$Paused
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
@@ -54,6 +55,7 @@ if ($Firmware -eq 'uefi') {
     $qemuArgs += @('-drive','if=pflash,format=raw,unit=0,file=../toolchain/qemu/share/edk2-x86_64-code.fd,readonly=on',
         '-drive',"if=pflash,format=raw,unit=1,file=$varsName")
 }
+if ($Paused) { $qemuArgs += '-S' }
 $vmProcess = Start-Process -FilePath (Join-Path $qemuDirectory 'qemu-system-x86_64.exe') -ArgumentList $qemuArgs -WorkingDirectory $qaPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $qaPath "baseline-$Firmware-stderr.log") -RedirectStandardOutput (Join-Path $qaPath "baseline-$Firmware-stdout.log")
 $vmProcess.Id | Set-Content (Join-Path $qaPath "baseline-$Firmware.pid")
 @{ firmware=$Firmware; boot=$Boot; directKernelDebug=[bool]$DebugConsole; accelerator=$Accelerator; cpu='qemu64'; vcpus=2; memoryMiB=4096; network='none'; input='USB tablet + keyboard'; disk=$diskName; qmpPort=$port; pid=$vmProcess.Id; isoSha256='dfd426c80c6e35aece37e168a04be6626c2af26ba94c1dcf54c78dac96342e91' } | ConvertTo-Json | Set-Content (Join-Path $qaPath "baseline-$Firmware-config.json")

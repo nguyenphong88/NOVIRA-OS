@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install CustomOS
+Name[vi]=Cài đặt CustomOS
+Comment=Open the system installer from the current graphical session
+Comment[vi]=Mở trình cài đặt từ phiên đồ họa hiện tại
+Exec=/usr/bin/customos-installer
+Icon=system-software-install
+Terminal=false
+Categories=GTK;System;Settings;
+StartupNotify=true
