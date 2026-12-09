@@ -4,6 +4,22 @@
 
 ## Tổng quan dự án
 
+### Quota stop rule — owner's latest instruction
+
+Use the live `mcp__codex_app__get_usage_limits` tool at work milestones, before long operations/new agent batches, and periodically during sustained work. Prefer `rateLimitsByLimitId`; remaining = 100 - usedPercent for the 300-minute and 10080-minute windows. These quotas are shared account-wide. If either 5-hour remaining is below 5% or weekly remaining is below 2%, save evidence and project status, create a local checkpoint, stop agents and safely stop/checkpoint project VMs/jobs, then end work. This replaces the original 10% five-hour threshold. Missing/null data is unavailable, never an estimated percentage; checkpoint conservatively and report the missing observation. Do not claim continuous background monitoring. No scheduled automation is needed for this active task.
+
+### CustomOS update, backup and recovery rules (2026-12-09 addendum)
+
+Read [the exact owner addendum](docs/architecture/update-backup-recovery-addendum.md) and [its requirement/test ledger](docs/architecture/update-backup-recovery-requirements.md). These extend the original brief; they do not replace Cinnamon, dual-core x86-64 / 4 GB, Windows-like desktop, Vietnamese input, minimal App Center or the unchanged-source baseline gate.
+
+- Audit actual upstream OTA/App Center/installer source before choosing mechanisms. Reuse working modules and independent CustomOS packages; retain APT/DPKG and a migration ledger. Separate Mint/Ubuntu security packages, CustomOS system packages and application/App Center updates. Isolate OTA identity, endpoints, timers, package names, release channels and signing keys; remove unnecessary upstream telemetry and collect no user data by default.
+- Update order: preflight → verify packages → verified system snapshot → install → migration → health validation → reboot if required. Preflight covers free space, laptop AC/battery, package state/dependencies, repository trust, snapshot availability and version compatibility. High-risk updates must stop if a verified restore point cannot be created. Use locks, transaction logs, dry-run and resumable, idempotent/guarded migrations. Never call APT repair a full rollback, mark success before health checks, overwrite personal state silently, or automatically retry a rolled-back failing release.
+- Keep catalog data separate from the App Center executable, signed and schema/version validated with an offline last-known-good cache. Allowlist existing installation backends; remote catalog metadata must never contain arbitrary executable commands/scripts. Hiding/removing an entry must not uninstall an installed application. v0.1 adds ArtCraft only; no bulk expansion or catalog administration server.
+- v0.1: finish ISO, isolate upstream updates, prepare packages/signed repository architecture, separate catalog, integrate ArtCraft and audit/integrate Timeshift with VM update/restore tests. Prefer EXT4 + Timeshift RSYNC only if actual installer support is verified. No personal documents in system snapshots by default; same-disk snapshots are not disk-failure backups.
+- v0.2: complete Update Center, Development/Beta/Stable channels and release pipeline, personal encrypted backups (Restic preferred) and Recovery USB. v0.3+: full Recovery Center, Reset This PC, full images, optional recovery partition and Btrfs rollback research. Design future interfaces now without delaying baseline.
+- Destructive restore requires explicit source, target, capacity, overwrite scope and confirmation. Only named disposable virtual disks may be used for destructive automated tests. Do not format/repartition/write real disks automatically. Do not save unnecessary plaintext passwords, PINs, tokens or secrets, or send backups to cloud without the user's selection. Accounting/database backups need application consistency; Wine-prefix backup applies only when that module exists.
+- All new acceptance tests start NOT RUN. Preserve original release criteria and record failures/blockers with evidence. Static audit, VM testing and physical hardware testing are different claims.
+
 CaramOS là bản phân phối Linux dựa trên Linux Mint 22 (Ubuntu 24.04 LTS), thiết kế cho người dùng Việt Nam. Phương pháp build: ISO Remaster — giải nén ISO gốc → tùy biến (packages, overlay, hooks) → đóng gói lại (squashfs + xorriso).
 
 ## Cấu trúc dự án

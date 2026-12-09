@@ -15,8 +15,10 @@ if [ ! -d "$HOME/src/CaramOS/.git" ]; then
 fi
 cd "$HOME/src/CaramOS"
 git config core.autocrlf false
+git remote set-url --push origin DISABLED
 git checkout --detach 0da43babd28467a667dfd05e55ad8fff3ac862c6
 git submodule update --init --recursive
+git -C packages/caramos-app-center remote set-url --push origin DISABLED
 test "$(git -C packages/caramos-app-center rev-parse HEAD)" = 2ff73bb661424c253ba75f758a4896db6b18abd5
 test -z "$(git status --porcelain)"
 test -L config/includes.chroot/etc/localtime

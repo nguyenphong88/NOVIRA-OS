@@ -13,17 +13,27 @@ fi
 exec > >(tee -a "$evidence/build.log") 2>&1
 phase=waiting-for-mint
 guard_installed=0
+apt_override_installed=0
 finish() {
     result=$?
     trap - EXIT
-    printf 'phase=%s\nexit=%s\nfinished=%s\n' "$phase" "$result" "$(date --iso-8601=seconds)" > "$evidence/result.txt"
+    set +e
+    cleanup_status=0
     if sudo test -f "$rootfs/var/log/customos-build-download-audit.txt"; then
-        sudo cat "$rootfs/var/log/customos-build-download-audit.txt" > "$evidence/download-audit.txt"
+        sudo cat "$rootfs/var/log/customos-build-download-audit.txt" > "$evidence/download-audit.txt" || cleanup_status=1
+    fi
+    if sudo test -f "$rootfs/var/log/customos-download-rejected"; then
+        sudo cat "$rootfs/var/log/customos-download-rejected" > "$evidence/download-rejected.txt" || cleanup_status=1
     fi
     # These exact temporary build-tool paths are owned by this script, never distribution payload.
     if [ "$guard_installed" -eq 1 ]; then
-        sudo rm -f -- "$rootfs/usr/local/bin/wget" "$rootfs/var/log/customos-build-download-audit.txt" "$rootfs/var/log/customos-download-rejected" "$rootfs/tmp/customos-download-audit.txt" "$rootfs/tmp/customos-download-rejected"
+        sudo rm -f -- "$rootfs/usr/local/bin/wget" "$rootfs/var/log/customos-build-download-audit.txt" "$rootfs/var/log/customos-download-rejected" "$rootfs/tmp/customos-download-audit.txt" "$rootfs/tmp/customos-download-rejected" || cleanup_status=1
     fi
+    if [ "$apt_override_installed" -eq 1 ]; then
+        sudo rm -f -- "$rootfs/etc/apt/apt.conf.d/99customos-build-retries" || cleanup_status=1
+    fi
+    if [ "$cleanup_status" -ne 0 ]; then result=1; fi
+    printf 'phase=%s\nexit=%s\ncleanup_exit=%s\nfinished=%s\n' "$phase" "$result" "$cleanup_status" "$(date --iso-8601=seconds)" > "$evidence/result.txt"
     echo "Baseline ended: phase=$phase exit=$result"
     exit "$result"
 }
@@ -39,14 +49,28 @@ test "$(git rev-parse HEAD)" = 0da43babd28467a667dfd05e55ad8fff3ac862c6
 test "$(git -C packages/caramos-app-center rev-parse HEAD)" = 2ff73bb661424c253ba75f758a4896db6b18abd5
 test -z "$(git status --porcelain)"
 test -f "$HOME/guest-wget-guard.sh"
+test "$(sha256sum "$HOME/guest-wget-guard.sh" | cut -d' ' -f1)" = 9095759f9c98e9c67ebb04238d9e3b338dbba727c12c824bfb8ace49d71b20f5
 git rev-parse HEAD > "$evidence/source-commit.txt"
 git submodule status --recursive > "$evidence/submodules.txt"
 df -h / > "$evidence/disk-before.txt"
-phase=prepare
-sudo env CI=1 MINT_EDITION=cinnamon ./build.sh --prepare "$iso"
-phase=boot-config
-sudo env CI=1 MINT_EDITION=cinnamon ./build.sh --boot-only "$iso"
+case "${1:-}" in
+    '')
+        phase=prepare
+        sudo env CI=1 MINT_EDITION=cinnamon ./build.sh --prepare "$iso"
+        phase=boot-config
+        sudo env CI=1 MINT_EDITION=cinnamon ./build.sh --boot-only "$iso"
+        ;;
+    --resume-customize)
+        sudo test -d "$rootfs/etc/apt/apt.conf.d"
+        test -d "$source_dir/build/custom/boot"
+        echo 'Resuming existing unchanged-source rootfs after failed customization; preserving prior logs.'
+        ;;
+    *) echo 'Unsupported resume mode' >&2; exit 2 ;;
+esac
 phase=customize
+sudo test ! -e "$rootfs/etc/apt/apt.conf.d/99customos-build-retries"
+printf 'Acquire::Retries "3";\nAcquire::http::No-Cache "true";\nAcquire::https::No-Cache "true";\nAcquire::http::Max-Age "0";\n' | sudo tee "$rootfs/etc/apt/apt.conf.d/99customos-build-retries" > /dev/null
+apt_override_installed=1
 sudo test ! -e "$rootfs/usr/local/bin/wget"
 sudo install -m 0755 "$HOME/guest-wget-guard.sh" "$rootfs/usr/local/bin/wget"
 guard_installed=1
@@ -57,6 +81,8 @@ sudo grep -Fxq 'VERIFIED Tela install.sh 9ccdd4c0b7141574dc894d6f7f060ddb9d446b2
 sudo cat "$rootfs/var/log/customos-build-download-audit.txt" > "$evidence/download-audit.txt"
 sudo rm -f -- "$rootfs/usr/local/bin/wget" "$rootfs/var/log/customos-build-download-audit.txt" "$rootfs/var/log/customos-download-rejected" "$rootfs/tmp/customos-download-audit.txt" "$rootfs/tmp/customos-download-rejected"
 guard_installed=0
+sudo rm -f -- "$rootfs/etc/apt/apt.conf.d/99customos-build-retries"
+apt_override_installed=0
 test -z "$(git status --porcelain)"
 phase=repack
 sudo env CI=1 MINT_EDITION=cinnamon ./build.sh --repack-only "$iso"

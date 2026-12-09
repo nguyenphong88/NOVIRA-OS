@@ -2,7 +2,7 @@
 
 ## Current state
 
-Phase 0 in progress. No CustomOS ISO and no successful CaramOS baseline build yet. Deep customization has not started.
+CaramOS unchanged-source baseline build completed at 18:01:41+07:00 with exit0 and cleanup0. ISO 3,986,829,312 bytes; guest-generated SHA256 dfd426c80c6e35aece37e168a04be6626c2af26ba94c1dcf54c78dac96342e91. Host copy and independent hash verification are in progress. No CustomOS ISO yet; live boot, installer and desktop acceptance NOT RUN. Deep customization has not started.
 
 Completed: full-history upstream clone with pinned App Center submodule; customos/develop branch; upstream remote push disabled; static core/apps/security/localization audits; signed Ubuntu cloud image verification; portable QEMU extracted inside ignored project artifacts. Ubuntu 24.04.5 builder booted under WHPX and SSH verified against serial host key. Linux ext4 root has 75 GiB available initially. Builder is 4 vCPUs/8 GiB; its memory readings are not desktop benchmarks.
 
@@ -10,15 +10,15 @@ Host: Windows NT 10.0.26300, Ryzen 7 5700X, 8 cores/16 threads, physical RAM 34,
 
 ## Running work and next commands
 
-Guest project-only QEMU uses artifacts/vm/build.qcow2, SSH 127.0.0.1:58222, loopback QMP 58241. Check PID from artifacts/vm/qemu.pid and inspect serial.log/qemu-stderr.log. Sandbox cannot enumerate this process or initialize WHPX reliably; scoped unsandboxed commands worked. One MSI injection warning appeared but guest reached login and SSH; hardware acceleration stability is still to be tested under build load.
+Guest project-only QEMU uses artifacts/vm/build.qcow2, SSH 127.0.0.1:58222, loopback QMP 58241. The original WHPX guest later suffered systemd PID1 segmentation faults (error44/46) and kernel panic. Panic logs preserved under artifacts/logs/builder-panic-*.log. QMP quit closed the crashed VM; artifacts/vm/build-pre-recovery.qcow2 preserves its disk, and qemu-img check found no QCOW2 structural errors. No filesystem certification/root cause claimed. The same build disk now boots with TCG, PID initially13392; SSH works and guest dpkg --audit is empty. tools/customos/start-build-vm.ps1 -Accelerator tcg resumes this recovery environment. No host changes.
 
 Guest preparation script tools/customos/guest-baseline-prepare.sh completed: tools installed and exact baseline cloned into /home/builder/src/CaramOS with native symlinks and clean Git status. Inspect /home/builder/prepare-launch.log and /home/builder/evidence/prepare.log.
 
-Mint manifest signature authenticated; expected Cinnamon ISO digest a081ab202cfda17f6924128dbd2de8b63518ac0531bcfe3f1a1b88097c459bd4. See docs/upstream/customos-mint-verification.md. Download script tools/customos/guest-fetch-mint.sh separately downloads and checks the ISO, without starting build.
+Mint manifest signature authenticated; downloaded guest Cinnamon ISO SHA256 matched a081ab202cfda17f6924128dbd2de8b63518ac0531bcfe3f1a1b88097c459bd4. See docs/upstream/customos-mint-verification.md and guest evidence/mint-SHA256SUMS. Download took approximately 5m29s, then independent harness checksum check passed.
 
-Current guest job: bash /home/builder/guest-run-baseline.sh, initially PID 9208. It waits for the independently checksum-verified Mint download, then invokes original --prepare/--boot-only/--customize-only/--repack-only modes with CI=1, Cinnamon only. Source stays unchanged. A temporary guest-rootfs wget guard requires the exact reviewed Tela ZIP/installer; both guard and audit files are removed before repack. This disclosed build-tool environment does not make other mutable dependencies reproducible. Review: docs/upstream/customos-baseline-download-review.md. The harness was syntax checked; guard guest acceptance/rejection checks are in progress. /home/builder/evidence/baseline/build.log and result.txt record actual phase/exit. A previously stopped waiting job's result is retained as interrupted-wait-result.txt and is not a build failure.
+Baseline used original --prepare/--boot-only/--customize-only/--repack-only modes, CI=1 and Cinnamon. First customize attempt failed exit100 due an Ubuntu security mirror metadata/size mismatch; retry with a temporary APT no-cache/retry config completed. Both temporary download guard and APT config were removed before repack. Actual chroot audit VERIFIED both Tela hashes; source/submodule stayed clean. Build remains dependency-mutable and is not a reproducibility claim. Evidence copied to artifacts/baseline/evidence/ (build.log, result.txt, SHA256SUMS, empty source-status-after.txt, download-audit.txt). Historic failed/interrupted waiting results remain separately named. No build process is currently running.
 
-Next: monitor download and actual build; preserve build.log externally, record actual exit, compute SHA256 only for produced ISO. Stop on failure and diagnose; no phase 2 shortcut. VM boot/installer/benchmarks follow build. Latest host script may contain result-history handling added after the current waiting job was started; do not overwrite running scripts. Use saved source pin/evidence to resume.
+Current work: copying ISO through SSH to artifacts/baseline/CaramOS-1.5.4.5-cinnamon-amd64.iso; independently hash when transfer exits0. Then inspect BIOS/EFI boot records, prove temporary guard/config absent from payload, complete downloaded runtime review, and boot offline VM reference before installer/reboot and RAM/CPU baseline. Do not mistake a partial host copy for an ISO. Addendum source audits are in docs/architecture/independent-app-catalog-audit.md and update-recovery-source-audit.md; the exact owner addendum and requirement ledger are also recorded there. New update/catalog/Timeshift acceptance tests are NOT RUN.
 
 SSH from root: `ssh -i artifacts/vm/build_ed25519 -p 58222 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=artifacts/vm/known_hosts builder@127.0.0.1`. Read operations may need scoped sandbox escalation. Graceful shutdown: guest `sudo poweroff`. tools/customos/start-build-vm.ps1 resumes existing media. Do not regenerate/delete virtual disks or reinitialize keys casually.
 
@@ -38,8 +38,9 @@ SSH from root: `ssh -i artifacts/vm/build_ed25519 -p 58222 -o BatchMode=yes -o S
 |---|---|
 | Ubuntu builder image signature/hash | PASS, recorded verification only |
 | Ubuntu builder boot + SSH | PASS, build environment only |
-| Mint checksum manifest signature | PASS, ISO bytes pending |
-| CaramOS baseline build / ISO / SHA256SUMS | NOT RUN |
+| Mint checksum manifest signature + downloaded ISO bytes | PASS, actual guest sha256sum checks |
+| CaramOS baseline build | PASS build only, exit0/cleanup0, 18:01:41 |
+| Baseline ISO / SHA256SUMS | PRODUCED in guest; independent host verification pending |
 | CustomOS bootable ISO | BLOCKED pending baseline and implementation |
 | BIOS/UEFI live boot, Cinnamon stability | NOT RUN |
 | Installer, virtual-disk installation, reboot | NOT RUN |
@@ -52,4 +53,4 @@ SSH from root: `ssh -i artifacts/vm/build_ed25519 -p 58222 -o BatchMode=yes -o S
 | Build log, installation guide, known issues, release checksums | NOT PRODUCED |
 | Physical hardware | NOT RUN |
 
-No reliable quota API is available; no quota monitoring claimed. Checkpoint at milestones. See Git log for saved checkpoint rather than assuming a hash from this document.
+Quota tool mcp__codex_app__get_usage_limits is now available. Latest observation when discovered: 5h remaining85%, weekly remaining45%; these are a historical observation, not current guaranteed values. Check at milestones/before long operations; if either remaining5h <5% or weekly <2%, save evidence/status, checkpoint Git, stop agents and safely stop/checkpoint VMs/jobs, then end work. No percentage estimates when null/unavailable, no claim of continuous background monitoring. See AGENTS.md for owner's latest rule.

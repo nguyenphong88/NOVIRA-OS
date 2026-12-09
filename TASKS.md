@@ -8,8 +8,8 @@
 | P0-04 | Apps/ArtCraft audit / apps agent | DONE static: docs/upstream/customos-apps-audit.md |
 | P0-05 | OTA/localization/security / security agent | DONE static: docs/security/customos-initial-audit.md |
 | P0-06 | Dedicated Ubuntu 24.04 VM / master | DONE: signed image, WHPX guest boot + SSH, native ext4 source checkout and tools; no host installation |
-| P0-07 | Authenticate source Mint ISO and review downloaded installers | Signed Mint manifest verified; ISO download running. Tela installer reviewed and checksum guard prepared |
-| P1-01 | Build unchanged-source CaramOS in guest ext4 | QUEUED waiting verified ISO; staged original build modes with temporary download guard |
+| P0-07 | Authenticate source Mint ISO and review downloaded installers | DONE for initial build inputs: signed manifest + actual ISO hash matched; Tela reviewed; guard acceptance/rejection tests PASS |
+| P1-01 | Build unchanged-source CaramOS in guest ext4 | PASS build only: completed 18:01:41+07:00, exit0/cleanup0; recovered evidence after later VM panic; ISO copying to host for independent checksum/QA |
 | P1-02 | Baseline BIOS/UEFI boot/live/install/reboot | NOT RUN |
 | P1-03 | Consistent 4 GiB RAM/CPU baseline | NOT RUN |
 | P2-01 | Branding/desktop overlay packages | WAITING baseline |
@@ -17,7 +17,18 @@
 | P4-01 | Performance profiles and input matrix | WAITING baseline |
 | P5-01 | Isolate CaramOS OTA/App Center channel; preserve Mint/Ubuntu security updates | REQUIRED before custom RC, not implemented |
 | P5-02 | ISO license/source/asset inventory | OPEN; root GPL does not cover all assets |
+| UBR-00 | Record owner's addendum + traceable requirements/test IDs / core documentation agent | DONE documentation only: docs/architecture/update-backup-recovery-addendum.md and update-backup-recovery-requirements.md; no implementation/test claim |
+| UBR-01 | Audit actual OTA identity/endpoints/timers/package names/keys/telemetry; preserve Mint/Ubuntu security / master assigns named component scope | OPEN v0.1; UBR-U01–U04,U06; no default telemetry |
+| UBR-02 | Package/repository architecture, transaction ledger/locks/logs/dry-run/resume, high-risk verified snapshot and health gates / master assigns | WAITING baseline + source audit; v0.1 UBR-U05–U09; tests T01–T11 NOT RUN |
+| UBR-03 | Separate signed catalog/schema/cache/backends and ArtCraft-only integration / master assigns | WAITING baseline + source audit; v0.1 UBR-C01–C05; tests T12–T15 NOT RUN |
+| UBR-04 | Audit installer/Live Timeshift; EXT4 + RSYNC if compatible; snapshot controls/retention/space/restore / master assigns | WAITING baseline + source audit; v0.1 UBR-S01–S03; tests T16–T18 NOT RUN |
+| UBR-05 | Complete Update Center and Development/Beta/Stable release pipeline / master assigns | PLANNED v0.2; UBR-U03,U05,U09; T22 NOT RUN |
+| UBR-06 | Restic personal encrypted backups, targets/schedule/integrity/file/config/list restore and database consistency / master assigns | PLANNED v0.2; UBR-B01–B04; T19–T21 NOT RUN; Wine-prefix backup conditional future |
+| UBR-07 | Recovery USB; distinguish repair/rollback/startup/kernel/files; destructive target confirmation / master assigns | v0.1 design/Live restore validation, v0.2 USB; UBR-R01–R03; T18,T23 NOT RUN |
+| UBR-08 | Full Recovery Center/Reset/full images, Clonezilla research, optional partition/Btrfs / master assigns | DEFERRED v0.3+; UBR-R01–R03; T24 NOT RUN |
 
-Additional audit: docs/architecture/customos-desktop-performance-audit.md identifies existing taskbar, shortcut and ZRAM configuration; runtime checks remain NOT RUN. Initial local checkpoint dc3564b. No quota API or automatic quota estimate is used.
+Additional audit: docs/architecture/customos-desktop-performance-audit.md identifies existing taskbar, shortcut and ZRAM configuration; runtime checks remain NOT RUN. Quota API now discovered and read: mcp__codex_app__get_usage_limits. Check at milestones/before long operations; stop safely if either 5h remaining <5% or weekly <2%, as owner most recently requested. Do not infer unavailable percentages.
 
 Master owns project documents and tools/customos. Agents own only their named audit reports. No concurrent edits to upstream components. New assignments must name files explicitly.
+
+Documentation exception for this assignment: core documentation agent owns AGENTS.md, PROJECT.md, ROADMAP.md, TASKS.md, DECISIONS.md, CHANGELOG.md and the two named addendum/requirement files; master retains PROGRESS.md and guest recovery. Requirements recorded do not authorize publication, real-disk restore or new host installations.

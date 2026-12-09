@@ -1,3 +1,4 @@
+param([ValidateSet('whpx','tcg')][string]$Accelerator = 'whpx')
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $qemuPath = Join-Path $projectRoot 'artifacts/toolchain/qemu/qemu-system-x86_64.exe'
@@ -8,7 +9,8 @@ if (Get-Process qemu-system-x86_64 -ErrorAction SilentlyContinue | Where-Object 
 foreach ($media in @('build.qcow2','seed.iso')) {
     if (!(Test-Path -LiteralPath (Join-Path $vmPath $media))) { throw "Missing $media" }
 }
-$qemuArgs = @('-name','customos-builder','-machine','q35','-accel','whpx','-cpu','qemu64',
+$accelOption = if ($Accelerator -eq 'tcg') { 'tcg,thread=multi' } else { 'whpx' }
+$qemuArgs = @('-name','customos-builder','-machine','q35','-accel',$accelOption,'-cpu','qemu64',
     '-m','8192','-smp','4','-display','none','-monitor','none',
     '-serial','file:serial.log','-qmp','tcp:127.0.0.1:58241,server=on,wait=off',
     '-drive','file=build.qcow2,if=virtio,format=qcow2',

@@ -6,6 +6,6 @@
   "base": "Linux Mint 22.3 Cinnamon / Ubuntu 24.04 LTS / amd64",
   "submodules": {"packages/caramos-app-center": "2ff73bb661424c253ba75f758a4896db6b18abd5"},
   "commit_signature_verified": false,
-  "baseline_build": "NOT RUN",
+  "baseline_build": "PASS_BUILD_ONLY",
   "runtime_validation": "NOT RUN"
 }
