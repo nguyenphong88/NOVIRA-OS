@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-09",
+  "repository": "https://github.com/VN-Linux-Family/CaramOS.git",
+  "commit": "0da43babd28467a667dfd05e55ad8fff3ac862c6",
+  "observed_tag": "ota-1.5.4.5",
+  "base": "Linux Mint 22.3 Cinnamon / Ubuntu 24.04 LTS / amd64",
+  "submodules": {"packages/caramos-app-center": "2ff73bb661424c253ba75f758a4896db6b18abd5"},
+  "commit_signature_verified": false,
+  "baseline_build": "NOT RUN",
+  "runtime_validation": "NOT RUN"
+}

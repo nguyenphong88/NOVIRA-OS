@@ -1,5 +1,7 @@
 # CaramOS - Bản phân phối Linux (ISO Remaster)
 
+> CustomOS rules (2026-12-09): owner brief and PROJECT.md take precedence over inherited publishing/migration conventions. Read PROGRESS.md, TASKS.md and DECISIONS.md before continuing. Baseline source pin is in docs/upstream/customos-pin.json. No deep customization before an unchanged baseline builds successfully. Do not push, publish, send upstream messages, install host components, change host partitions/bootloader/BIOS, or attach physical disks. Root belongs only in the isolated Linux build/test guest. Never mark an unexecuted check PASS. Preserve upstream notices/history and log every divergence. Artifacts/VM disks/keys stay ignored. Agents need exclusive named file scope; master owns integration and shared records. Checkpoint at milestones; quota cannot be monitored unless an actual API supplies it.
+
 ## Tổng quan dự án
 
 CaramOS là bản phân phối Linux dựa trên Linux Mint 22 (Ubuntu 24.04 LTS), thiết kế cho người dùng Việt Nam. Phương pháp build: ISO Remaster — giải nén ISO gốc → tùy biến (packages, overlay, hooks) → đóng gói lại (squashfs + xorriso).
