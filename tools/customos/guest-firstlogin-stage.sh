@@ -16,12 +16,6 @@ flock -n 9
 temporary=$root/tmp/customos-firstlogin-runtime.deb
 [[ ! -e $temporary ]]
 cp -- "$deb" "$temporary"
-chroot "$root" dpkg -i /tmp/customos-firstlogin-runtime.deb
-[[ -z $(chroot "$root" dpkg --audit) ]]
-! grep -q 'gsettings set org.cinnamon.desktop.background' "$root/usr/bin/caramos-theme-apply"
-! grep -q 'gsettings set org.gnome.desktop.background' "$root/usr/bin/caramos-theme-apply"
-rm -- "$temporary"
-# Artwork is unchanged semantically; regenerate initrd to keep copied bytes coherent.
 mounts=()
 cleanup() {
     local index
@@ -31,6 +25,12 @@ trap cleanup EXIT
 mount --bind /dev "$root/dev"; mounts+=("$root/dev")
 mount -t proc proc "$root/proc"; mounts+=("$root/proc")
 mount -t sysfs -o ro sysfs "$root/sys"; mounts+=("$root/sys")
+chroot "$root" dpkg -i /tmp/customos-firstlogin-runtime.deb
+[[ -z $(chroot "$root" dpkg --audit) ]]
+! grep -q 'gsettings set org.cinnamon.desktop.background' "$root/usr/bin/caramos-theme-apply"
+! grep -q 'gsettings set org.gnome.desktop.background' "$root/usr/bin/caramos-theme-apply"
+rm -- "$temporary"
+# DPKG triggers may generate initramfs too; all generation has guest mounts ready.
 chroot "$root" update-initramfs -u -k all
 latest=$(ls -1t "$root"/boot/initrd.img-* | head -1)
 lsinitramfs "$latest" > "$stage/branding-initramfs-files.txt"
