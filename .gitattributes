@@ -1,3 +1,4 @@
 # CustomOS helpers must retain Unix line endings for guest execution.
 /tools/customos/*.sh text eol=lf
 /tools/customos/*.py text eol=lf
+/scripts/repack.sh text eol=lf
