@@ -34,3 +34,10 @@ Additional audit: docs/architecture/customos-desktop-performance-audit.md identi
 Master owns project documents and tools/customos. Agents own only their named audit reports. No concurrent edits to upstream components. New assignments must name files explicitly.
 
 Documentation exception for this assignment: core documentation agent owns AGENTS.md, PROJECT.md, ROADMAP.md, TASKS.md, DECISIONS.md, CHANGELOG.md and the two named addendum/requirement files; master retains PROGRESS.md and guest recovery. Requirements recorded do not authorize publication, real-disk restore or new host installations.
+
+### 2026-12-11 dev2 validation
+
+- Dev2 build, independent SHA256 and ISO metadata checks: PASS; normal UEFI Live smoke: PASS.
+- Named64GiB virtual-disk installation: RUNNING; installed reboot: NOT RUN.
+- Wallpaper first-login writer: FAILED in dev2; runtime0.1.3 source fix prepared, Linux validation pending. Cinnamenu logo instance config verified CustomOS.
+- See docs/compatibility/customos-dev2-vm-validation.md; these results do not close v0.1 release criteria.

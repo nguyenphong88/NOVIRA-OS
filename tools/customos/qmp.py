@@ -83,6 +83,7 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=10) as sock:
             parser.error('key requires QEMU qcode combination, e.g. ctrl-alt-t')
         keys = [{'type': 'qcode', 'data': item} for item in args.value.split('-')]
         print(json.dumps(request('send-key', {'keys': keys, 'hold-time': 80})))
+        time.sleep(0.12)  # Let QEMU release keys before the next short-lived client call.
     elif args.action in ('click', 'double-click'):
         if not args.value:
             parser.error('click requires x,y coordinates from an observed screenshot')

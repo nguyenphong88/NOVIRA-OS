@@ -42,6 +42,12 @@ class RuntimeTests(unittest.TestCase):
             data=json.loads((self.root/m.MENU/version/'settings-schema.json').read_text())
             self.assertEqual(data['menu-icon']['default'],'/usr/share/customos/branding/runtime/logo.png')
         self.assertNotIn('Theme=',(self.root/m.PLYMOUTH).read_text())
+        first_login=self.root/'usr/bin/caramos-theme-apply'
+        self.assertNotIn('gsettings set org.cinnamon.desktop.background',first_login.read_text())
+        self.assertNotIn('gsettings set org.gnome.desktop.background',first_login.read_text())
+        self.assertIn('caramos-theme-applied',first_login.read_text())
+        self.assertTrue(first_login.stat().st_mode & 0o111)
+        subprocess.run(['bash','-n',str(first_login)],check=True)
         self.assertIn('GRUB_DISTRIBUTOR=CustomOS',(self.root/'etc/default/grub.d/90-customos-branding.cfg').read_text())
         subprocess.run(['sh','-n',str(self.root/'etc/default/grub.d/90-customos-branding.cfg')],check=True)
         old=(SOURCE/'usr/lib/os-release').read_text().splitlines()

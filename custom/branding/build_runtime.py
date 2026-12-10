@@ -11,7 +11,7 @@ from generate import read_brand
 from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
-VERSION='0.1.2~dev1'
+VERSION='0.1.3~dev1'
 LIVE_VERSION='0.1.0~dev1'
 DRIVER='usr/share/caramos-ota/driver-check/caramos_driver_check'
 MENU='usr/share/cinnamon/applets/Cinnamenu@json'
@@ -59,6 +59,11 @@ def stage(root,source):
     greeter=original(GREETER)
     greeter=once(greeter,'background=/usr/share/backgrounds/caramos/default.png','background=/usr/share/customos/branding/runtime/wallpaper.png')
     write(root,GREETER,greeter)
+    first_login='usr/bin/caramos-theme-apply'
+    text=original(first_login)
+    text=once(text,"WALLPAPER_URI='file:///usr/share/backgrounds/caramos/default.png'\ngsettings set org.cinnamon.desktop.background picture-uri \"$WALLPAPER_URI\" 2>/dev/null || true\ngsettings set org.gnome.desktop.background picture-uri \"$WALLPAPER_URI\" 2>/dev/null || true",
+              '# CustomOS: background defaults belong to the system dconf profile.\n# Preserve explicit user preferences; do not create first-login overrides.')
+    write(root,first_login,text,0o755)
     plymouth=original(PLYMOUTH,optional=True)
     if (source/'usr/share/plymouth/plymouthd.defaults').exists():
         raise ValueError('Plymouth daemon defaults require integration review before relying on its default-theme link')
