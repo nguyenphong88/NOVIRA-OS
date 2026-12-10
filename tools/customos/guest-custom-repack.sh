@@ -1,0 +1,31 @@
+#!/bin/bash
+# Development ISO only; release acceptance is intentionally a separate QA gate.
+set -eo pipefail
+if [[ ${1:-} == --help ]]; then
+    echo 'sudo bash guest-custom-repack.sh (project builder only)'
+    exit 0
+fi
+[[ $EUID == 0 ]]
+SCRIPT_DIR=/home/builder/src/CustomOS
+cd "$SCRIPT_DIR"
+export GITHUB_ACTIONS=false
+source scripts/config.sh
+source scripts/utils.sh
+source scripts/repack.sh
+WORK_DIR=$SCRIPT_DIR/build/customos
+[[ $(realpath -e "$WORK_DIR") == /home/builder/src/CustomOS/build/customos ]]
+[[ -f $WORK_DIR/INTEGRATED ]]
+if grep -F " $WORK_DIR/squashfs/" /proc/self/mountinfo; then
+    echo 'Active rootfs mounts: refusing repack' >&2
+    exit 1
+fi
+OUTPUT_ISO=CustomOS-0.1-dev-cinnamon-amd64.iso
+[[ ! -e $OUTPUT_ISO ]] || { echo 'Existing ISO preserved; choose a reviewed new output version' >&2; exit 1; }
+ISO_VOLUME_LABEL='CustomOS 0.1 Development'
+SQUASHFS_COMP=lz4
+SQUASHFS_OPTS='-noappend -processors 2 -mem 1G'
+python3 custom/build-metadata/manifest.py --rootfs "$WORK_DIR/squashfs" --casper "$WORK_DIR/custom/casper"
+step_repack
+sha256sum "$OUTPUT_ISO" > "$OUTPUT_ISO.sha256"
+xorriso -indev "$OUTPUT_ISO" -report_el_torito plain > "$WORK_DIR/boot-records.txt" 2>&1
+printf '%s\n' 'DEVELOPMENT_ISO_BUILD_COMPLETE (not release accepted)'

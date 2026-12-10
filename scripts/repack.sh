@@ -86,7 +86,7 @@ step_repack_iso() {
         -r -J -joliet-long
         -iso-level 3
         -full-iso9660-filenames
-        -volid "CaramOS ${CARAMOS_VERSION} ${MINT_EDITION^}"
+        -volid "${ISO_VOLUME_LABEL:-CaramOS ${CARAMOS_VERSION} ${MINT_EDITION^}}"
     )
 
     # BIOS boot: isolinux (Mint) hoặc GRUB
