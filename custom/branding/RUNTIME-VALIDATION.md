@@ -82,3 +82,31 @@ users can retain explicit old wallpaper/icon values; no automatic user-config
 rewrite is performed. Required initramfs and update-grub generation belong to
 root's controlled integration, not these package scripts. No ISO installation,
 physical-device, licensing-completeness or security-certification PASS claimed.
+
+## Runtime0.1.3 first-login wallpaper correction — 2026-12-11
+
+Dev2 Live exposed another writer: /usr/bin/caramos-theme-apply explicitly sets both
+Cinnamon and GNOME background picture-uri after defaults load. Runtime0.1.3 adds
+that exact source-checked executable to its existing reversible dpkg-divert policy,
+removes only its wallpaper assignment/write block and leaves first-login marker,
+theme and other setup unchanged. Existing personal configuration is never reset.
+
+Actual Linux18 tests PASS in13.942s against untouched baseline rootfs
+/home/builder/src/CaramOS/build/squashfs and ISO tree build/custom. Tests run in
+/home/builder/branding-first-login; dependency Pillow10.2.0 and two libraries were
+extracted from official Ubuntu APT packages into /home/builder/pillow-local,
+without disrupting the builder's active unattended-upgrades DPKG transaction.
+Earlier missing dependencies and wrong rootfs test invocation failed and were
+corrected before this passing run. Log: custom/branding/build/runtime-013/tests.log.
+
+Artifact custom/branding/build/runtime-013/customos-branding-runtime_0.1.3~dev1_all.deb
+SHA256893c55092f20223f9b2bfa2f3041b63566530734e9e85acba82e88fdb2d8d4c7,
+independently matched on Windows.
+
+Actual Live GSettings/dconf check PASS using tools/customos/qa-firstlogin-test.sh:
+separate temporary HOME/XDG_CONFIG_HOME and D-Bus session, both background schemas
+inherit CustomOS default before and after adapted script; explicit test-personal
+URI stays unchanged after removing only the temporary user's marker and rerunning.
+Marker FIRSTLOGIN_DEFAULT_AND_PERSONAL_PREFERENCE_PASS in VM serial evidence.
+The real logged-in user's config and the installing target were not modified.
+Fresh ISO visual check and package integration/installed upgrade remain NOT RUN.
