@@ -1,4 +1,4 @@
-param([ValidateSet('whpx','tcg')][string]$Accelerator = 'whpx')
+param([ValidateSet('whpx','tcg')][string]$Accelerator = 'whpx', [switch]$DisableHpet)
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $qemuPath = Join-Path $projectRoot 'artifacts/toolchain/qemu/qemu-system-x86_64.exe'
@@ -11,7 +11,8 @@ foreach ($media in @('build.qcow2','seed.iso')) {
     if (!(Test-Path -LiteralPath (Join-Path $vmPath $media))) { throw "Missing $media" }
 }
 $accelOption = if ($Accelerator -eq 'tcg') { 'tcg,thread=multi' } else { 'whpx' }
-$qemuArgs = @('-name','customos-builder','-machine','q35','-accel',$accelOption,'-cpu','qemu64',
+$machineOption = if ($DisableHpet) { 'q35,hpet=off' } else { 'q35' }
+$qemuArgs = @('-name','customos-builder','-machine',$machineOption,'-accel',$accelOption,'-cpu','qemu64',
     '-m','8192','-smp','4','-display','none','-monitor','none',
     '-serial','file:serial.log','-qmp','tcp:127.0.0.1:58241,server=on,wait=off',
     '-drive','file=build.qcow2,if=virtio,format=qcow2',
@@ -20,4 +21,5 @@ $qemuArgs = @('-name','customos-builder','-machine','q35','-accel',$accelOption,
     '-device','virtio-net-pci,netdev=net0')
 $vmProcess = Start-Process -FilePath $qemuPath -ArgumentList $qemuArgs -WorkingDirectory $vmPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $vmPath 'qemu-stderr.log') -RedirectStandardOutput (Join-Path $vmPath 'qemu-stdout.log')
 $vmProcess.Id | Set-Content (Join-Path $vmPath 'qemu.pid')
+@{pid=$vmProcess.Id;accelerator=$Accelerator;machine=$machineOption;disk='build.qcow2';qmpPort=58241;sshPort=58222} | ConvertTo-Json | Set-Content (Join-Path $vmPath 'build-vm-config.json')
 Write-Output "Project build VM PID $($vmProcess.Id); SSH 127.0.0.1:58222; serial artifacts/vm/serial.log"

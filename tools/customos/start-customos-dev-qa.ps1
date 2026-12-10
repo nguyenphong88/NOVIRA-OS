@@ -1,30 +1,61 @@
-param([ValidateSet('bios','uefi')][string]$Firmware='bios')
+param(
+    [ValidateSet('bios','uefi')][string]$Firmware='bios',
+    [ValidateSet('live','installed')][string]$Boot='live',
+    [string]$IsoName='CustomOS-0.1-dev-cinnamon-amd64.iso',
+    [switch]$DebugConsole,
+    [switch]$SerialSocket,
+    [switch]$Paused
+)
 $ErrorActionPreference='Stop'
 $projectRoot=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $qaPath=Join-Path $projectRoot 'artifacts/qa'
-$isoPath=Join-Path $projectRoot 'artifacts/customos/CustomOS-0.1-dev-cinnamon-amd64.iso'
+if ([IO.Path]::GetFileName($IsoName) -ne $IsoName -or $IsoName -notlike 'CustomOS-*.iso') { throw 'Require a CustomOS ISO basename' }
+$isoPath=Join-Path $projectRoot "artifacts/customos/$IsoName"
 $sumPath=Join-Path $projectRoot 'artifacts/customos/SHA256SUMS'
 if (Get-NetTCPConnection -LocalPort 58243 -ErrorAction SilentlyContinue) { throw 'QA QMP58243 occupied' }
-$checksumLine=(Get-Content -LiteralPath $sumPath | Where-Object { $_ -match '^[a-f0-9]{64}  CustomOS-0\.1-dev-cinnamon-amd64\.iso$' })
+$checksumPattern='^[a-f0-9]{64}  '+[regex]::Escape($IsoName)+'$'
+$checksumLine=(Get-Content -LiteralPath $sumPath | Where-Object { $_ -match $checksumPattern })
 if (@($checksumLine).Count -ne 1) { throw 'Expected exactly one development ISO hash' }
 if ((Get-FileHash -LiteralPath $isoPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $checksumLine.Substring(0,64)) { throw 'Development ISO hash mismatch' }
 $toolPath=Join-Path $projectRoot 'artifacts/toolchain/qemu'
 $disk=Join-Path $qaPath 'customos-dev-install.qcow2'
 if (!(Test-Path -LiteralPath $disk)) {
+    if ($Boot -eq 'installed') { throw 'No installed QA disk exists' }
     & (Join-Path $toolPath 'qemu-img.exe') create -f qcow2 $disk 64G
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create named QA virtual disk' }
 }
 $vmArgs=@('-name','customos-development-qa','-machine','q35','-accel','tcg,thread=multi','-cpu','qemu64','-m','4096','-smp','2',
     '-display','none','-vga','std','-monitor','none','-nic','none','-qmp','tcp:127.0.0.1:58243,server=on,wait=off',
     '-serial','file:customos-dev-serial.log','-device','qemu-xhci','-device','usb-tablet',
-    '-drive','file=customos-dev-install.qcow2,if=virtio,format=qcow2',
-    '-drive','file=../customos/CustomOS-0.1-dev-cinnamon-amd64.iso,media=cdrom,readonly=on','-boot','order=d')
+    '-drive','file=customos-dev-install.qcow2,if=virtio,format=qcow2')
+if ($Boot -eq 'live') {
+    $vmArgs+=@('-drive',"file=../customos/$IsoName,media=cdrom,readonly=on",'-boot','order=d')
+} else { $vmArgs+=@('-boot','order=c') }
+if ($DebugConsole -and ($Firmware -ne 'bios' -or $Boot -ne 'live')) { throw 'Direct-kernel diagnostics require BIOS Live; not firmware boot evidence' }
+if ($SerialSocket -or $DebugConsole) {
+    $serialIndex=[array]::IndexOf($vmArgs,'-serial')
+    $vmArgs[$serialIndex+1]='chardev:con'
+    $vmArgs+=@('-chardev','socket,id=con,host=127.0.0.1,port=58225,server=on,wait=off,logfile=customos-dev-serial.log')
+}
+if ($DebugConsole) {
+    $inputDir=Join-Path $qaPath ('customos-boot-inputs/'+$checksumLine.Substring(0,16))
+    foreach ($inputName in @('vmlinuz','initrd.lz','casper-uuid-generic')) { if (!(Test-Path -LiteralPath (Join-Path $inputDir $inputName))) { throw 'Run prepare-customos-boot.py first' } }
+    $inputRelative=[IO.Path]::GetRelativePath($qaPath,$inputDir)
+    $uuid=(Get-Content -LiteralPath (Join-Path $inputDir 'casper-uuid-generic') -Raw).Trim()
+    if ($uuid -notmatch '^[a-f0-9-]{36}$') { throw 'Unexpected casper UUID' }
+    $vmArgs+=@('-kernel',"$inputRelative/vmlinuz",'-initrd',"$inputRelative/initrd.lz",'-append',"`"boot=casper username=caram hostname=caram uuid=$uuid console=tty0 console=ttyS0,115200n8`"")
+}
 if ($Firmware -eq 'uefi') {
     $vars=Join-Path $qaPath 'customos-dev-uefi-vars.fd'
     if (!(Test-Path -LiteralPath $vars)) { Copy-Item -LiteralPath (Join-Path $toolPath 'share/edk2-i386-vars.fd') -Destination $vars }
     $vmArgs+=@('-drive','if=pflash,format=raw,unit=0,file=../toolchain/qemu/share/edk2-x86_64-code.fd,readonly=on',
         '-drive','if=pflash,format=raw,unit=1,file=customos-dev-uefi-vars.fd')
 }
+if ($Paused) { $vmArgs+='-S' }
+foreach ($logName in @('customos-dev-serial.log','customos-dev-stderr.log','customos-dev-config.json')) {
+    $logPath=Join-Path $qaPath $logName
+    if (Test-Path -LiteralPath $logPath) { Copy-Item -LiteralPath $logPath -Destination "$logPath.$(Get-Date -Format yyyyMMddTHHmmss).prior" }
+}
 $vmProcess=Start-Process -FilePath (Join-Path $toolPath 'qemu-system-x86_64.exe') -ArgumentList $vmArgs -WorkingDirectory $qaPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $qaPath 'customos-dev-stderr.log')
-@{pid=$vmProcess.Id;firmware=$Firmware;disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=58243;network='none';memoryMiB=4096;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath 'customos-dev-config.json')
+@{pid=$vmProcess.Id;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=58243;network='none';memoryMiB=4096;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath 'customos-dev-config.json')
 Write-Output "Development QA started PID $($vmProcess.Id), QMP58243, $Firmware; no release acceptance implied"
