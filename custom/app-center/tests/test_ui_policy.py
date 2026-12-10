@@ -67,6 +67,34 @@ class UIPolicy(unittest.TestCase):
             finally:
                 provider.pool.shutdown(wait=True)
 
+    def test_actual_live_warning_uses_renamed_product_in_both_languages_only_in_live(self):
+        original = (UPSTREAM / build_ui.BASE / 'ui/wizard.py').read_text()
+        text = build_ui.patched('ui/wizard.py', original)
+        self.assertNotIn('CaramOS', text)
+        tree = ast.parse(text)
+        cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == 'WizardView')
+        intro = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == '_intro')
+        live = next(node for node in intro.body if isinstance(node, ast.If))
+        module = ast.Module(body=[live], type_ignores=[])
+        ast.fix_missing_locations(module)
+        with patch.object(policy, 'product_name', return_value='Renamed OS'):
+            for vietnamese in (False, True):
+                with patch.object(policy, 'prefers_vietnamese', return_value=vietnamese):
+                    for is_live in (False, True):
+                        texts = []
+                        namespace = {'texts': texts, 'firstrun': types.SimpleNamespace(is_live_session=lambda: is_live),
+                                     'live_session_notice': policy.live_session_notice,
+                                     'secondary': lambda value, _style: value, 'paragraph': lambda value: value}
+                        exec(compile(module, '<actual patched live warning>', 'exec'), namespace)
+                        if is_live:
+                            self.assertEqual(len(texts), 1)
+                            self.assertEqual(texts[0].count('Renamed OS'), 2)
+                            self.assertIn('USB', texts[0])
+                            self.assertIn('ứng dụng' if vietnamese else 'apps', texts[0])
+                            self.assertNotIn('CaramOS', texts[0])
+                        else:
+                            self.assertEqual(texts, [])
+
     def test_browse_filter_preserves_original_installed_metadata_and_hides_optional_links(self):
         browse = policy.browse_catalog(self.catalog)
         for name in policy.HIDDEN_BROWSE:

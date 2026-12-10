@@ -33,6 +33,14 @@ def app_name():
 def developer_credit():
     return f'{product_name()} contributors; based on CaramOS by Vietnam Linux Family'
 
+def live_session_notice():
+    name = product_name()
+    if prefers_vietnamese():
+        return (f'Bạn đang dùng thử {name} từ USB: ứng dụng cài lúc này sẽ mất khi tắt máy. '
+                f'Hãy cài {name} để giữ lại ứng dụng.')
+    return (f'You are trying {name} from the USB: apps installed now are lost when the computer turns off. '
+            f'Install {name} to keep them.')
+
 def browse_catalog(catalog):
     """Filter browsing only; the window's inventory/helper retain original metadata."""
     apps = {key: app for key, app in catalog.apps.items() if key not in HIDDEN_BROWSE}

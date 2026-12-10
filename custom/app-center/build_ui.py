@@ -8,7 +8,7 @@ import subprocess
 from build import write
 
 PACKAGE = 'customos-app-center-ui'
-VERSION = '0.1.0~dev1'
+VERSION = '0.1.1~dev1'
 BASE = 'usr/lib/python3/dist-packages/caramos_app_center'
 DESKTOP = 'usr/share/applications/caramos-app-center.desktop'
 # Only actual unprivileged UI modules and the launcher are diverted.
@@ -18,6 +18,7 @@ HASHES = {
     'ui/common.py': '06cea4eadf006260e78a8e5cb8b3d00e7de75b2a519e49b6a5263e23c29b2d1c',
     'ui/shell.py': 'bbeaaf61be06916430b492c78caabe762b8311773443fc6db4a8e7e033b8d9e7',
     'ui/window.py': 'ff14146ec9726850cbab803c6798ebe6450e44bc59077cfabcabb0aebeb6a264',
+    'ui/wizard.py': '45253afa51367ca35a67a26fb07fb0eac4436d46590f931f4d62a8126a3916e3',
     'desktop': '12ebd01cd5db59cd3efc551176865cc3d755ba0221a2faaa2d1a657991ee1708',
 }
 
@@ -27,6 +28,11 @@ def once(text, old, new):
     return text.replace(old, new, 1)
 
 def patched(name, text):
+    if name == 'ui/wizard.py':
+        text = once(text, 'from .. import firstrun\n',
+                    'from .. import firstrun\nfrom ..customos_policy import live_session_notice\n')
+        return once(text, '''_("You are trying CaramOS from the USB: apps installed now are lost when the "
+                                     "computer turns off. Install CaramOS to keep them.")''', 'live_session_notice()')
     if name == 'ui/app.py':
         text = once(text, 'from ..i18n import _\n', 'from ..i18n import _\nfrom ..customos_policy import app_name\n')
         return once(text, 'GLib.set_application_name(_("CaramOS App Center"))', 'GLib.set_application_name(app_name())')
