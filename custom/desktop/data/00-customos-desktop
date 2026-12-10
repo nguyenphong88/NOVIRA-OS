@@ -1,0 +1,60 @@
+# Native Cinnamon defaults; user DB has higher priority. No preference locks.
+[org/cinnamon]
+panels-enabled=['1:0:bottom']
+panels-autohide=['1:false']
+panels-height=['1:40']
+app-menu-icon-name='/usr/share/customos/branding/logo.svg'
+system-icon='/usr/share/customos/branding/logo.svg'
+enabled-applets=['panel1:left:0:Cinnamenu@json:0', 'panel1:left:1:grouped-window-list@cinnamon.org:1', 'panel1:right:0:systray@cinnamon.org:2', 'panel1:right:1:caramos-printers@caramos:10', 'panel1:right:2:notifications@cinnamon.org:5', 'panel1:right:3:calendar@cinnamon.org:7', 'panel1:right:4:caramos-control-center@caramos:0', 'panel1:right:5:caramos-help@caramos:8', 'panel1:right:6:cornerbar@cinnamon.org:9']
+next-applet-id=11
+
+[org/cinnamon/theme]
+name='Cinnamon-Delight'
+
+[org/cinnamon/desktop/interface]
+gtk-theme='Cinnamon-Delight'
+icon-theme='Tela-circle-light'
+cursor-theme='Bibata-Modern-Classic'
+font-name='Be Vietnam Pro 10'
+
+[org/cinnamon/desktop/wm/preferences]
+theme='Cinnamon-Delight'
+button-layout=':minimize,maximize,close'
+
+[org/cinnamon/desktop/background]
+picture-uri='file:///usr/share/customos/branding/wallpaper.svg'
+picture-options='zoom'
+
+[org/cinnamon/desktop/privacy]
+remember-recent-files=false
+
+[org/nemo/desktop]
+computer-icon-visible=true
+trash-icon-visible=true
+
+[org/cinnamon/desktop/keybindings/wm]
+panel-run-dialog=['<Super>r','<Alt>F2']
+show-desktop=['<Super>d']
+switch-windows=['<Alt>Tab']
+push-tile-left=['<Super>Left']
+push-tile-right=['<Super>Right']
+push-tile-up=['<Super>Up']
+push-tile-down=['<Super>Down']
+
+[org/cinnamon/desktop/keybindings/media-keys]
+home=['<Super>e','XF86Explorer']
+screensaver=['<Super>l','<Control><Alt>l','XF86ScreenSaver']
+
+[org/cinnamon/desktop/keybindings]
+looking-glass-keybinding=@as []
+custom-list=['custom0','custom1','custom2','customos-settings','customos-system-monitor']
+
+[org/cinnamon/desktop/keybindings/custom-keybindings/customos-settings]
+name='Settings'
+command='cinnamon-settings'
+binding=['<Super>i']
+
+[org/cinnamon/desktop/keybindings/custom-keybindings/customos-system-monitor]
+name='System Monitor'
+command='gnome-system-monitor'
+binding=['<Control><Shift>Escape']

@@ -1,0 +1,116 @@
+import configparser
+import importlib.util
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+import gi
+gi.require_version('Gio', '2.0')
+from gi.repository import Gio, GLib
+
+spec = importlib.util.spec_from_file_location('desktop', Path(__file__).parents[1] / 'build.py')
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+SOURCE = Path(__file__).parents[1]
+SCHEMAS = Path(os.environ['CUSTOMOS_TEST_SCHEMAS'])
+DCONF = Path(os.environ['CUSTOMOS_TEST_DCONF'])
+
+
+class DesktopTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.stage = self.base / 'stage'
+        m.stage(self.stage, DCONF)
+        self.root = self.base / 'root'
+        self.profile = self.root / 'etc/dconf/profile/user'
+        self.profile.parent.mkdir(parents=True)
+        self.profile.write_text('user-db:user\nsystem-db:local\n')
+        admin = self.root / 'var/lib/dpkg'
+        admin.mkdir(parents=True)
+        (admin / 'status').touch()
+        self.env = {**os.environ, 'DPKG_ROOT': str(self.root)}
+
+    def script(self, script, action, check=True):
+        return subprocess.run(['sh', str(self.stage / 'DEBIAN' / script), action],
+                              env=self.env, check=check, capture_output=True, text=True)
+
+    def test_all_keys_and_ranges_against_pinned_real_schemas(self):
+        source = Gio.SettingsSchemaSource.new_from_directory(str(SCHEMAS), None, False)
+        config = configparser.ConfigParser(interpolation=None)
+        config.read(SOURCE / 'data/00-customos-desktop')
+        for section in config.sections():
+            schema_id = section.replace('/', '.')
+            if '/custom-keybindings/' in section:
+                schema_id = 'org.cinnamon.desktop.keybindings.custom-keybinding'
+            schema = source.lookup(schema_id, False)
+            self.assertIsNotNone(schema, schema_id)
+            for name, text in config[section].items():
+                with self.subTest(schema=schema_id, key=name):
+                    self.assertTrue(schema.has_key(name))
+                    key = schema.get_key(name)
+                    value = GLib.Variant.parse(key.get_value_type(), text, None, None)
+                    self.assertTrue(key.range_check(value), text)
+
+    def test_profile_precedence_and_no_active_session_mutation(self):
+        self.assertEqual((self.stage / 'etc/dconf/profile/user').read_text(), m.PROFILE)
+        self.assertTrue((self.stage / 'etc/dconf/db/customos').stat().st_size > 0)
+        for name in ('preinst', 'postrm'):
+            script = (self.stage / 'DEBIAN' / name).read_text()
+            self.assertNotIn('dconf update', script)
+            self.assertNotIn('systemctl', script)
+        self.assertFalse(list(self.stage.rglob('locks')))
+        self.assertFalse((self.stage / 'etc/skel').exists())
+
+    def test_real_dpkg_lifecycle_restores_latest_original_profile(self):
+        deb = self.base / 'desktop.deb'
+        subprocess.run(['dpkg-deb', '--root-owner-group', '--build', str(self.stage), str(deb)],
+                       check=True, capture_output=True)
+        def dpkg(*args):
+            subprocess.run(['dpkg', '--root', str(self.root), '--force-not-root',
+                            '--force-script-chrootless', '--force-depends', *args],
+                           check=True, capture_output=True)
+        dpkg('--install', str(deb))
+        self.assertEqual(self.profile.read_text(), m.PROFILE)
+        retained = self.profile.with_name('user.customos-upstream')
+        self.assertEqual(retained.read_text(), 'user-db:user\nsystem-db:local\n')
+        dpkg('--install', str(deb))
+        # Simulate a subsequent upstream dpkg profile update at its diverted path.
+        retained.write_text('user-db:user\nsystem-db:local\n# upstream new version\n')
+        dpkg('--remove', m.PACKAGE)
+        self.assertIn('# upstream new version', self.profile.read_text())
+        dpkg('--purge', m.PACKAGE)
+        self.assertFalse((self.root / 'etc/dconf/db/customos').exists())
+
+    def test_custom_or_symlink_profile_refused_before_diversion(self):
+        self.profile.write_text('user-db:user\nsystem-db:company\nsystem-db:local\n')
+        self.assertNotEqual(self.script('preinst', 'install', False).returncode, 0)
+        self.assertFalse(self.profile.with_name('user.customos-upstream').exists())
+        self.profile.unlink()
+        self.profile.symlink_to(self.base / 'other')
+        self.assertNotEqual(self.script('preinst', 'install', False).returncode, 0)
+
+    def test_abort_install_restores_profile(self):
+        original = self.profile.read_bytes()
+        self.script('preinst', 'install')
+        self.script('postrm', 'abort-install')
+        self.assertEqual(self.profile.read_bytes(), original)
+
+    def test_foreign_diversion_or_database_refused(self):
+        database = self.root / 'etc/dconf/db/customos'
+        database.parent.mkdir(parents=True)
+        database.write_bytes(b'admin database')
+        self.assertNotEqual(self.script('preinst', 'install', False).returncode, 0)
+        self.assertEqual(database.read_bytes(), b'admin database')
+        database.unlink()
+        subprocess.run(['dpkg-divert', '--package', 'foreign', '--add', '--rename',
+                        '--divert', '/etc/dconf/profile/user.foreign', '/etc/dconf/profile/user'],
+                       env=self.env, check=True, capture_output=True)
+        self.assertNotEqual(self.script('preinst', 'install', False).returncode, 0)
+        self.assertFalse(self.profile.with_name('user.customos-upstream').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()
