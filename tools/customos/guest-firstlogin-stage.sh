@@ -22,6 +22,15 @@ chroot "$root" dpkg -i /tmp/customos-firstlogin-runtime.deb
 ! grep -q 'gsettings set org.gnome.desktop.background' "$root/usr/bin/caramos-theme-apply"
 rm -- "$temporary"
 # Artwork is unchanged semantically; regenerate initrd to keep copied bytes coherent.
+mounts=()
+cleanup() {
+    local index
+    for ((index=${#mounts[@]}-1;index>=0;index--)); do umount "${mounts[index]}"; done
+}
+trap cleanup EXIT
+mount --bind /dev "$root/dev"; mounts+=("$root/dev")
+mount -t proc proc "$root/proc"; mounts+=("$root/proc")
+mount -t sysfs -o ro sysfs "$root/sys"; mounts+=("$root/sys")
 chroot "$root" update-initramfs -u -k all
 latest=$(ls -1t "$root"/boot/initrd.img-* | head -1)
 lsinitramfs "$latest" > "$stage/branding-initramfs-files.txt"
