@@ -11,7 +11,8 @@ from generate import read_brand
 from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
-VERSION='0.1.0~dev1'
+VERSION='0.1.2~dev1'
+LIVE_VERSION='0.1.0~dev1'
 DRIVER='usr/share/caramos-ota/driver-check/caramos_driver_check'
 MENU='usr/share/cinnamon/applets/Cinnamenu@json'
 GREETER='etc/lightdm/slick-greeter.conf'
@@ -59,19 +60,38 @@ def stage(root,source):
     greeter=once(greeter,'background=/usr/share/backgrounds/caramos/default.png','background=/usr/share/customos/branding/runtime/wallpaper.png')
     write(root,GREETER,greeter)
     plymouth=original(PLYMOUTH,optional=True)
+    if (source/'usr/share/plymouth/plymouthd.defaults').exists():
+        raise ValueError('Plymouth daemon defaults require integration review before relying on its default-theme link')
     config=configparser.ConfigParser()
     config.optionxform=str
     if plymouth:
         config.read_string(plymouth)
     if not config.has_section('Daemon'):
         config.add_section('Daemon')
-    config.set('Daemon','Theme','customos')
+    # The selected alternative is authoritative for both initrd population and
+    # runtime. A forced Theme would silently override a foreign administrator choice.
+    if config.has_option('Daemon','Theme'):
+        raise ValueError('Explicit upstream Plymouth Theme needs integration review')
     from io import StringIO
     stream=StringIO(); config.write(stream,space_around_delimiters=False)
     write(root,PLYMOUTH,stream.getvalue())
     write(root,'etc/default/grub.d/90-customos-branding.cfg',
           '# Display identity only; distribution/package compatibility IDs stay upstream.\nGRUB_DISTRIBUTOR='+shlex.quote(brand['product_name'])+'\n')
     write(root,'DEBIAN/conffiles','/etc/default/grub.d/90-customos-branding.cfg\n')
+    write(root,'usr/lib/customos-branding-runtime/plymouth-alternative.py',
+          Path(__file__).with_name('plymouth_alternative.py').read_text())
+    write(root,'DEBIAN/postinst','''#!/bin/sh
+set -eu
+case "$1" in configure)
+ /usr/bin/python3 -I "${DPKG_ROOT:-}/usr/lib/customos-branding-runtime/plymouth-alternative.py" configure
+esac
+''',0o755)
+    write(root,'DEBIAN/prerm','''#!/bin/sh
+set -eu
+case "$1" in remove)
+ /usr/bin/python3 -I "${DPKG_ROOT:-}/usr/lib/customos-branding-runtime/plymouth-alternative.py" remove
+esac
+''',0o755)
     for path,key in [('usr/lib/os-release','PRETTY_NAME'),('etc/lsb-release','DISTRIB_DESCRIPTION')]:
         text=original(path)
         lines=text.splitlines()
@@ -157,7 +177,7 @@ def stage_live(root,source):
         lines.append(line)
     write(root,path,'\n'.join(lines)+'\n')
     write(root,'DEBIAN/control',f'''Package: {PACKAGE}
-Version: {VERSION}
+Version: {LIVE_VERSION}
 Architecture: all
 Maintainer: CustomOS Project <customos@localhost>
 Depends: customos-branding-runtime, customos-installer, ubiquity
@@ -213,12 +233,14 @@ def main():
     parser.add_argument('--output',required=True,type=Path)
     parser.add_argument('--live',action='store_true',help='Build only the removable Live installer-entry adapter')
     args=parser.parse_args()
-    if args.live: PACKAGE='customos-branding-live'
+    if args.live:
+        PACKAGE='customos-branding-live'
+        # The unchanged Live adapter remains the separately tested0.1.0 artifact.
     root=args.output/'package-root'
     if root.exists(): parser.error('Use a fresh output directory; existing files preserved')
     root.mkdir(parents=True)
     stage(root,args.rootfs)
-    output=args.output/f'{PACKAGE}_{VERSION}_all.deb'
+    output=args.output/f'{PACKAGE}_{LIVE_VERSION if args.live else VERSION}_all.deb'
     subprocess.run(['dpkg-deb','--root-owner-group','--build',str(root),str(output)],check=True)
     print(output)
 

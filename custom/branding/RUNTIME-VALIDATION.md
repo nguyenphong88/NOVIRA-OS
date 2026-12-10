@@ -7,6 +7,47 @@ Input template was actual pre-runtime CustomOS staged rootfs based on pinned
 CaramOS1.5.4.5. Source normalized to LF in a separate transfer archive. Parent
 controls Git and all integration/VM acceptance.
 
+## Runtime0.1.2 coherent alternatives selection (latest evidence)
+
+Final **18 Linux tests PASS,13.837s**, including actual temporary-root DPKG and
+alternatives auto/manual/foreign/admin-change lifecycles. Final template was the
+untouched pinned baseline. Actual rootfs has no original daemon config/defaults;
+actual daemon strings show default.plymouth fallback.0.1.2 removes the forced
+daemon Theme so administrator alternative choices are not overridden, and refuses
+source templates with a conflicting defaults file or explicit Theme.
+
+`custom/branding/build/completion-final/customos-branding-runtime_0.1.2~dev1_all.deb`
+
+SHA256 `1551fc3d3ba19234a5f10a340a30dc66900a7452391cfc1cc0527ff8dee9fa39`,
+independently matched on Windows. Native path:
+revision-2/custom/branding/build/runtime-012-final/. Log tests-runtime-012.log is
+beside the artifact. Runtime0.1.0/0.1.1 and their hashes below are historical;
+Live0.1.0 and desktop0.1.1 hashes remain current. Actual rebuilt-initrd/boot gate
+remains root-owned and NOT RUN by this agent. Code frozen after this artifact.
+
+## Runtime0.1.1 alternatives correction (superseded)
+
+Parent's actual initrd check found0.1.0's daemon Theme config insufficient: the
+Ubuntu initramfs hook reads the alternatives Value. Runtime0.1.1 now registers
+and conditionally selects its own theme and restores prior ownership on removal.
+Final source/build template switched to untouched pinned baseline rootfs after
+the parent had installed0.1.0 into its stage; no source guard was relaxed.
+
+**18 Linux tests PASS,13.643s**, including four real temporary alternatives-DB
+checks (auto/manual restoration, foreign auto/manual preservation, administrator
+choice after activation) plus the actual temporary-root package lifecycle and
+existing branding checks. Final package independently matched on Windows:
+
+`custom/branding/build/completion-final/customos-branding-runtime_0.1.1~dev1_all.deb`
+
+SHA256 `081a3f7772f4f1d1a9ee12c086be67919f14bafe79a393b83b4511056dbdd099`.
+
+Log: tests-alternatives-final.log beside the artifact. Native artifact is under
+revision-2/custom/branding/build/runtime-alternatives-final/. Live0.1.0 and
+desktop0.1.1 artifacts/hashes below remain unchanged. Runtime0.1.0 is superseded.
+No actual rootfs, initrd or global alternatives database changed by this agent.
+Root still must upgrade/runtime-check and regenerate/inspect the actual initrd.
+
 - Branding suite: **14 tests PASS**,11.156s. Includes actual source shape/compile,
   release compatibility field preservation, central raster palettes/dimensions,
   Driver Check help attribution, guarded Live entry routing, boot command

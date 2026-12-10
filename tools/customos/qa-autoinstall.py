@@ -1,0 +1,45 @@
+"""QA-only unattended install; run solely in the named disposable 64GiB Live VM.
+
+Password arrives through an echo-off prompt/environment, never argv or a seed file.
+The normal interactive launcher is tested separately. No debug password logging.
+"""
+import crypt
+import os
+from pathlib import Path
+import subprocess
+
+assert 'boot=casper' in Path('/proc/cmdline').read_text().split()
+assert subprocess.check_output(['findmnt', '-n', '-o', 'FSTYPE', '/'], text=True).strip() == 'overlay'
+assert subprocess.check_output(['findmnt', '-n', '-o', 'FSTYPE', '/rofs'], text=True).strip() == 'squashfs'
+assert Path('/sys/block/vda/size').read_text().strip() == '134217728'
+assert [p.name for p in Path('/sys/block').glob('vd*')] == ['vda']
+assert not list(Path('/sys/block/vda').glob('vda[0-9]*')), 'Refuse a partitioned disk; inspect its state first'
+assert 'QEMU' in Path('/proc/cpuinfo').read_text()
+password = os.environ.pop('QA_PASSWORD')
+hashed = crypt.crypt(password, crypt.mksalt(crypt.METHOD_SHA512))
+del password
+values = {
+ 'debian-installer/locale': ('string','vi_VN.UTF-8'),
+ 'keyboard-configuration/layoutcode': ('string','us'),
+ 'time/zone': ('string','Asia/Ho_Chi_Minh'), 'clock-setup/utc': ('boolean','true'),
+ 'clock-setup/ntp': ('boolean','false'),
+ 'netcfg/get_hostname': ('string','customos-qa'),
+ 'passwd/user-fullname': ('string','CustomOS QA'), 'passwd/username': ('string','qa'),
+ 'passwd/user-password-crypted': ('password',hashed), 'passwd/root-login': ('boolean','false'),
+ 'passwd/auto-login': ('boolean','false'), 'user-setup/encrypt-home': ('boolean','false'),
+ 'partman-auto/disk': ('string','/dev/vda'), 'partman-auto/method': ('string','regular'),
+ 'partman-auto/choose_recipe': ('select','atomic'),
+ 'partman-partitioning/confirm_write_new_label': ('boolean','true'),
+ 'partman/choose_partition': ('select','finish'), 'partman/confirm': ('boolean','true'),
+ 'partman/confirm_nooverwrite': ('boolean','true'),
+ 'grub-installer/only_debian': ('boolean','true'), 'grub-installer/bootdev': ('string','/dev/vda'),
+}
+seed = ''.join(f'd-i {name} {kind} {value}\n' for name,(kind,value) in values.items())
+seed += 'ubiquity ubiquity/reboot boolean false\nubiquity ubiquity/download_updates boolean false\n'
+subprocess.run(['sudo','-n','debconf-set-selections'], input=seed, text=True, check=True)
+del seed, hashed, values
+log = Path('/tmp/customos-qa/autoinstall.log').open('w')
+process = subprocess.Popen(['sudo','-n','env','DISPLAY=:0','XAUTHORITY=/home/caram/.Xauthority',
+ 'LANG=vi_VN.UTF-8','LANGUAGE=vi:en','WEBKIT_DISABLE_COMPOSITING_MODE=1',
+ '/usr/bin/ubiquity','--automatic','gtk_ui'], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+print('QA_AUTOINSTALL_STARTED', process.pid, 'ONLY /dev/vda 64GiB; hashed credential; no debug mode')

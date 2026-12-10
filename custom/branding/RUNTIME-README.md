@@ -1,5 +1,24 @@
 # Branding activation and boot-media adapter
 
+**Latest runtime0.1.2**: no forced daemon Theme is written. The pinned rootfs has
+neither original plymouthd.conf nor plymouthd.defaults; the actual plymouthd binary
+contains the `/usr/share/plymouth/themes/default.plymouth` fallback, which points
+through the alternatives link. Both initrd population and runtime therefore use
+the selected alternative. Build refuses a future source template containing a
+daemon defaults file or explicit Theme until reviewed.0.1.0/0.1.1 are superseded;
+Live0.1.0 and desktop0.1.1 remain unchanged. Root must verify the actual rebuilt
+initrd and boot; the package tests do not establish splash runtime success.
+
+Runtime0.1.1 fixes an actual initrd gate: Ubuntu's Plymouth initramfs hook selects
+`update-alternatives --query default.plymouth` Value rather than only the daemon
+Theme setting. A small isolated-Python postinst registers the CustomOS alternative
+below existing priorities, records prior auto/manual choice in root-owned state,
+and selects it only from the reviewed CaramOS selection. Foreign choices remain.
+Prerm removes only our registration, restoring prior auto/manual ownership only
+when the current choice is still ours. Admin changes after activation stay intact.
+No maintainer script regenerates initramfs or restarts anything. Actual initrd/boot
+validation remains required after root integrates0.1.1 and reruns update-initramfs.
+
 This supplements the existing data/slideshow packages. Source prepared and Linux
 package tests executed; actual ISO/installed runtime acceptance belongs to root.
 
@@ -21,8 +40,9 @@ The persistent runtime package:
   control Cinnamenu. Existing personal icon JSON files are untouched.
 - Diverts the exact slick-greeter config and changes only its known wallpaper.
 - Adds original central-palette raster assets, a native two-step Plymouth theme
-  and a checked `/etc/plymouth/plymouthd.conf` Theme selection. Original theme and
-  alternatives database remain intact. **Regenerate initramfs after integration**;
+  and checked daemon config without a forced Theme. Original theme and
+  alternative registration remain available. Runtime0.1.1 adds the reversible
+  alternatives policy above. **Regenerate initramfs after integration**;
   this package performs no hidden initramfs update, reboot or session restart.
 - Adapts only Driver Check presentation modules. Hardware analysis, installation
   helper, Polkit and technical app IDs remain. Presentation strings use the

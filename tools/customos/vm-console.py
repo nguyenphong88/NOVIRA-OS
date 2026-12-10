@@ -6,6 +6,7 @@ import time
 import sys
 import base64
 import shlex
+import gzip
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, choices=[58224, 58225], default=58224)
@@ -26,10 +27,13 @@ redact = payload.encode() if args.send_stdin and payload else None
 if args.upload:
     source = Path(args.upload)
     content = source.read_bytes()
-    if len(content) > 2400:
-        parser.error('Upload limit 2400 bytes to avoid terminal line truncation')
+    compressed = len(content) > 2400
+    transfer = gzip.compress(content) if compressed else content
+    if len(transfer) > 2400:
+        parser.error('Upload wire limit2400 bytes to avoid terminal line truncation')
     target = '/tmp/customos-qa/' + source.name
-    payload = 'mkdir -p /tmp/customos-qa; printf %s ' + shlex.quote(base64.b64encode(content).decode()) + ' | base64 -d > ' + shlex.quote(target) + '\n'
+    decoder = ' | base64 -d | gzip -d > ' if compressed else ' | base64 -d > '
+    payload = 'mkdir -p /tmp/customos-qa; printf %s ' + shlex.quote(base64.b64encode(transfer).decode()) + decoder + shlex.quote(target) + '\n'
 if args.enter:
     payload += '\n'
 payload = payload.replace('\r\n', '\n')

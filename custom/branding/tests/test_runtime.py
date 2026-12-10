@@ -41,7 +41,7 @@ class RuntimeTests(unittest.TestCase):
         for version in ('4.0','5.8'):
             data=json.loads((self.root/m.MENU/version/'settings-schema.json').read_text())
             self.assertEqual(data['menu-icon']['default'],'/usr/share/customos/branding/runtime/logo.png')
-        self.assertIn('Theme=customos',(self.root/m.PLYMOUTH).read_text())
+        self.assertNotIn('Theme=',(self.root/m.PLYMOUTH).read_text())
         self.assertIn('GRUB_DISTRIBUTOR=CustomOS',(self.root/'etc/default/grub.d/90-customos-branding.cfg').read_text())
         subprocess.run(['sh','-n',str(self.root/'etc/default/grub.d/90-customos-branding.cfg')],check=True)
         old=(SOURCE/'usr/lib/os-release').read_text().splitlines()
@@ -88,6 +88,9 @@ class RuntimeTests(unittest.TestCase):
             source=SOURCE/name; dest=target/name
             dest.parent.mkdir(parents=True,exist_ok=True)
             if source.exists(): shutil.copyfile(source,dest)
+        from plymouth_alternative import LINK, GROUP, REVIEWED
+        reviewed=target/REVIEWED.lstrip('/'); reviewed.parent.mkdir(parents=True,exist_ok=True); reviewed.write_text('reviewed theme')
+        subprocess.run(['update-alternatives','--root',str(target),'--install',LINK,GROUP,REVIEWED,'300'],check=True,capture_output=True)
         env=dict(os.environ,DPKG_ROOT=str(target),DPKG_ADMINDIR=str(target/'var/lib/dpkg'),DPKG_FORCE='not-root,script-chrootless,depends')
         def dpkg(*args,ok=True):
             result=subprocess.run(['dpkg','--root='+str(target),'--force-not-root','--force-script-chrootless','--force-depends',*args],env=env,capture_output=True,text=True)
