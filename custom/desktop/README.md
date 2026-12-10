@@ -1,5 +1,10 @@
 # Native desktop defaults
 
+Version0.1.1 adds GNOME background/dark-URI defaults alongside Cinnamon after an
+actual Live test identified the effective renderer preference. See branding's
+RUNTIME-VALIDATION.md for the new build/hash and actual schema/lifecycle tests;
+the older validation below describes0.1.0 history. No user DB is rewritten.
+
 Prepared source, not integrated or accepted in a CustomOS ISO. Uses existing
 Cinnamon/Muffin/Nemo and inherited applets; no new desktop shell, daemon or theme.
 Original artwork comes from the central customos-branding package. Existing

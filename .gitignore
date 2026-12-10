@@ -43,3 +43,4 @@ landing
 # CustomOS local tools, downloads, VM disks, keys and evidence
 /artifacts/
 /CustomOS-*.iso
+/CustomOS-*.iso.sha256

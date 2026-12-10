@@ -1,5 +1,9 @@
 # CustomOS branding data and Ubiquity adapter
 
+2026-12-10 extension: persistent runtime/Live/boot activation is documented in
+RUNTIME-README.md and RUNTIME-VALIDATION.md. The original data/slideshow package
+description below remains its narrower scope; runtime integration is separate.
+
 Status: source prepared; not integrated into the baseline or CustomOS ISO. See VALIDATION.md for executed checks. This module does not implement App Center UI branding, boot splash, login screen or OS identification.
 
 `brand.json` is the single display-name/version/tagline/palette source. Stable technical package names and `/usr/share/customos` paths are intentionally not changed when the displayed product name changes. Debian package version remains in debian/changelog. Original vector artwork is generated in code; no Microsoft or ArtCraft assets/fonts are copied. Slideshow fonts use existing Noto/DejaVu/sans-serif fallback, not bundled fonts.

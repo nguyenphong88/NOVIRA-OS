@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Build a source-checked native branding activation package, without installing it."""
+import argparse
+import configparser
+import hashlib
+import json
+from pathlib import Path
+import shlex
+import subprocess
+from generate import read_brand
+from runtime_assets import render
+
+PACKAGE='customos-branding-runtime'
+VERSION='0.1.0~dev1'
+DRIVER='usr/share/caramos-ota/driver-check/caramos_driver_check'
+MENU='usr/share/cinnamon/applets/Cinnamenu@json'
+GREETER='etc/lightdm/slick-greeter.conf'
+PLYMOUTH='etc/plymouth/plymouthd.conf'
+
+def write(root,name,text,mode=0o644):
+    path=root/name
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(text,encoding='utf-8',newline='\n')
+    path.chmod(mode)
+
+def once(text,old,new):
+    if text.count(old)!=1:
+        raise ValueError('Source context drift: '+old[:75])
+    return text.replace(old,new,1)
+
+def stage(root,source):
+    root,source=Path(root),Path(source)
+    if PACKAGE=='customos-branding-live':
+        return stage_live(root,source)
+    brand=read_brand(Path(__file__).with_name('brand.json'))
+    originals={}
+    def original(name,optional=False):
+        path=source/name
+        if path.is_symlink():
+            raise ValueError('Refusing input symlink: '+name)
+        if optional and not path.exists():
+            originals[name]=None
+            return ''
+        data=path.read_bytes()
+        originals[name]=hashlib.sha256(data).hexdigest()
+        return data.decode('utf-8')
+    schemas=list((source/MENU).glob('*/settings-schema.json'))
+    if {path.parent.name for path in schemas}!={'4.0','5.8'}:
+        raise ValueError('Unknown Cinnamenu schema versions')
+    for path in schemas:
+        name=path.relative_to(source).as_posix()
+        menu=json.loads(original(name))
+        if menu['menu-icon']['default']!='/usr/share/pixmaps/caramos-logo.png' or menu['menu-icon-custom']['default'] is not True:
+            raise ValueError('Unknown Cinnamenu defaults; review before adapting')
+        menu['menu-icon']['default']='/usr/share/customos/branding/runtime/logo.png'
+        menu['menu-icon']['default_icon']='/usr/share/customos/branding/runtime/logo.png'
+        write(root,name,json.dumps(menu,ensure_ascii=False,indent=2)+'\n')
+    greeter=original(GREETER)
+    greeter=once(greeter,'background=/usr/share/backgrounds/caramos/default.png','background=/usr/share/customos/branding/runtime/wallpaper.png')
+    write(root,GREETER,greeter)
+    plymouth=original(PLYMOUTH,optional=True)
+    config=configparser.ConfigParser()
+    config.optionxform=str
+    if plymouth:
+        config.read_string(plymouth)
+    if not config.has_section('Daemon'):
+        config.add_section('Daemon')
+    config.set('Daemon','Theme','customos')
+    from io import StringIO
+    stream=StringIO(); config.write(stream,space_around_delimiters=False)
+    write(root,PLYMOUTH,stream.getvalue())
+    write(root,'etc/default/grub.d/90-customos-branding.cfg',
+          '# Display identity only; distribution/package compatibility IDs stay upstream.\nGRUB_DISTRIBUTOR='+shlex.quote(brand['product_name'])+'\n')
+    write(root,'DEBIAN/conffiles','/etc/default/grub.d/90-customos-branding.cfg\n')
+    for path,key in [('usr/lib/os-release','PRETTY_NAME'),('etc/lsb-release','DISTRIB_DESCRIPTION')]:
+        text=original(path)
+        lines=text.splitlines()
+        if not any(line.startswith(key+'=') for line in lines): raise ValueError('Unknown release metadata: '+path)
+        values={key:brand['product_name']+' '+brand['display_version']}
+        if path.endswith('/os-release'):
+            values['NAME']=brand['product_name']
+        updated=[line.split('=',1)[0]+'='+json.dumps(values[line.split('=',1)[0]],ensure_ascii=False) if line.split('=',1)[0] in values else line for line in lines]
+        if path.endswith('/os-release'): updated.append('CUSTOMOS_VERSION='+json.dumps(brand['display_version'],ensure_ascii=False))
+        write(root,path,'\n'.join(updated)+'\n')
+    for name in ('results.py','scan.py','install.py'):
+        path=f'{DRIVER}/ui/{name}'
+        text=original(path)
+        text=once(text,'from caramos_ota.i18n import _, ngettext','from caramos_ota.i18n import ngettext\nfrom ..customos_brand import _')
+        compile(text,path,'exec'); write(root,path,text)
+    path=f'{DRIVER}/ui/common.py'
+    text=original(path)
+    text=once(text,'from caramos_ota.i18n import _  # noqa: E402','from caramos_ota.i18n import _  # noqa: E402\nfrom ..customos_brand import visible  # noqa: E402')
+    text=once(text,'APP_ICON = "caramos-driver-check"','APP_ICON = "customos-driver-check"')
+    text=once(text,'APP_ICON_FILE = APP_DIR.parents[1] / "icons/hicolor/scalable/apps" / f"{APP_ICON}.svg"','APP_ICON_FILE = Path("/usr/share/customos/branding/runtime/logo.png")')
+    text=once(text,'widget = Gtk.Label(label=text, xalign=xalign)','widget = Gtk.Label(label=visible(text), xalign=xalign)')
+    compile(text,path,'exec'); write(root,path,text)
+    write(root,f'{DRIVER}/customos_brand.py',Path(__file__).with_name('driver_brand.py').read_text())
+    render(brand,root/'usr/share/customos/branding/runtime')
+    theme='usr/share/plymouth/themes/customos'
+    logo=root/theme/'animation-0001.png'
+    logo.parent.mkdir(parents=True,exist_ok=True)
+    logo.write_bytes((root/'usr/share/customos/branding/runtime/logo.png').read_bytes())
+    write(root,f'{theme}/customos.plymouth',f'''[Plymouth Theme]
+Name={brand['product_name']}
+Description=Original CustomOS boot logo
+ModuleName=two-step
+
+[two-step]
+Font=Sans 12
+ImageDir=/usr/share/plymouth/themes/customos
+HorizontalAlignment=.5
+VerticalAlignment=.5
+WatermarkVerticalAlignment=-1
+Transition=none
+BackgroundStartColor=0x0e1a2b
+BackgroundEndColor=0x0e1a2b
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+
+[shutdown]
+UseEndAnimation=false
+
+[reboot]
+UseEndAnimation=false
+''')
+    icon=root/'usr/share/icons/hicolor/scalable/apps/customos-driver-check.svg'
+    icon.parent.mkdir(parents=True,exist_ok=True)
+    icon.symlink_to('../../../../customos/branding/logo.svg')
+    write(root,'DEBIAN/control',f'''Package: {PACKAGE}
+Version: {VERSION}
+Architecture: all
+Maintainer: CustomOS Project <customos@localhost>
+Depends: customos-branding, customos-desktop-defaults (>= 0.1.1~dev1), dpkg (>= 1.19.0), plymouth, python3
+Section: x11
+Priority: optional
+Description: Checked CustomOS desktop login splash and driver presentation
+ Preserves upstream backend behavior and identities with reversible UI adaptations.
+''')
+    finish_package(root,originals)
+    return originals
+
+def stage_live(root,source):
+    brand=read_brand(Path(__file__).with_name('brand.json'))
+    path='usr/share/applications/ubiquity.desktop'
+    original=(source/path).read_bytes()
+    text=original.decode('utf-8')
+    if 'Name=Install CaramOS\n' not in text or 'Exec=sudo --preserve-env=' not in text: raise ValueError('Unknown vendor installer entry')
+    lines=[]
+    for line in text.splitlines():
+        if line.startswith('Exec='): line='Exec=/usr/bin/customos-installer'
+        elif line.startswith('Name='): line='Name=Install '+brand['product_name']
+        elif line.startswith('Name[vi]='): line='Name[vi]=Cài đặt '+brand['product_name']
+        elif line.startswith('Icon='): line='Icon=/usr/share/customos/branding/runtime/logo.png'
+        elif line.startswith('Comment'): line=line.replace('CaramOS',brand['product_name'])
+        lines.append(line)
+    write(root,path,'\n'.join(lines)+'\n')
+    write(root,'DEBIAN/control',f'''Package: {PACKAGE}
+Version: {VERSION}
+Architecture: all
+Maintainer: CustomOS Project <customos@localhost>
+Depends: customos-branding-runtime, customos-installer, ubiquity
+Section: admin
+Priority: optional
+Description: Live-only CustomOS branding and guarded installer desktop routing
+ Preserves the vendor desktop entry and restores it on removal.
+''')
+    originals={path:hashlib.sha256(original).hexdigest()}
+    finish_package(root,originals)
+    return originals
+
+def finish_package(root,originals):
+    paths=' '.join('/'+name for name in originals)
+    checks=[]
+    for name,digest in originals.items():
+        path='/'+name
+        condition='[ ! -e "$check" ] && [ ! -L "$check" ]' if digest is None else '[ -f "$check" ] && [ ! -L "$check" ] && [ "$(sha256sum < "$check" | cut -d " " -f1)" = '+digest+' ]'
+        checks.append(f'''  path={shlex.quote(path)}
+  owner=$(dpkg-divert --listpackage "$path")
+  check="${{DPKG_ROOT:-}}$path"
+  if [ "$owner" = {PACKAGE} ]; then check="$check.customos-upstream"; fi
+  if ! {{ {condition}; }}; then echo "Unknown source/custom setting: $path" >&2; exit 1; fi''')
+    write(root,'DEBIAN/preinst',f'''#!/bin/sh
+set -eu
+case "$1" in install|upgrade)
+ for path in {paths}; do
+  owner=$(dpkg-divert --listpackage "$path")
+  if [ -n "$owner" ] && [ "$owner" != {PACKAGE} ]; then echo "Foreign diversion: $path" >&2; exit 1; fi
+  if [ -z "$owner" ] && {{ [ -e "${{DPKG_ROOT:-}}$path.customos-upstream" ] || [ -L "${{DPKG_ROOT:-}}$path.customos-upstream" ]; }}; then echo "Occupied backup: $path" >&2; exit 1; fi
+ done
+{chr(10).join(checks)}
+ for path in {paths}; do dpkg-divert --package {PACKAGE} --add --rename --divert "$path.customos-upstream" "$path"; done
+esac
+''',0o755)
+    write(root,'DEBIAN/postrm',f'''#!/bin/sh
+set -eu
+case "$1" in remove|purge|abort-install)
+ for path in {paths}; do
+  if [ "$(dpkg-divert --listpackage "$path")" = {PACKAGE} ]; then dpkg-divert --package {PACKAGE} --remove --rename --divert "$path.customos-upstream" "$path"; fi
+ done
+esac
+''',0o755)
+    # Initramfs belongs to the image build/update transaction, never a hidden package postinst reboot.
+    write(root,f'usr/share/doc/{PACKAGE}/inputs.json',json.dumps(originals,indent=2)+'\n')
+    write(root,f'usr/share/doc/{PACKAGE}/copyright','CustomOS additions copyright2026 CustomOS contributors; GPL-3.0-or-later.\nAdapted UI/defaults copyright their CaramOS/Cinnamenu authors; original source/notices retained.\nGPL text: /usr/share/common-licenses/GPL-3\n')
+    for directory in [root]+[path for path in root.rglob('*') if path.is_dir()]: directory.chmod(0o755)
+
+def main():
+    global PACKAGE
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--rootfs',required=True,type=Path)
+    parser.add_argument('--output',required=True,type=Path)
+    parser.add_argument('--live',action='store_true',help='Build only the removable Live installer-entry adapter')
+    args=parser.parse_args()
+    if args.live: PACKAGE='customos-branding-live'
+    root=args.output/'package-root'
+    if root.exists(): parser.error('Use a fresh output directory; existing files preserved')
+    root.mkdir(parents=True)
+    stage(root,args.rootfs)
+    output=args.output/f'{PACKAGE}_{VERSION}_all.deb'
+    subprocess.run(['dpkg-deb','--root-owner-group','--build',str(root),str(output)],check=True)
+    print(output)
+
+if __name__=='__main__': main()

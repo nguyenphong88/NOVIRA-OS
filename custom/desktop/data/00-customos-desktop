@@ -25,6 +25,11 @@ button-layout=':minimize,maximize,close'
 picture-uri='file:///usr/share/customos/branding/wallpaper.svg'
 picture-options='zoom'
 
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/customos/branding/wallpaper.svg'
+picture-uri-dark='file:///usr/share/customos/branding/wallpaper.svg'
+picture-options='zoom'
+
 [org/cinnamon/desktop/privacy]
 remember-recent-files=false
 

@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference='Stop'
 $projectRoot=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $qaPath=Join-Path $projectRoot 'artifacts/qa'
-if ([IO.Path]::GetFileName($IsoName) -ne $IsoName -or $IsoName -notlike 'CustomOS-*.iso') { throw 'Require a CustomOS ISO basename' }
+if ([IO.Path]::GetFileName($IsoName) -ne $IsoName -or $IsoName -notmatch '^CustomOS-[A-Za-z0-9._-]+\.iso$') { throw 'Require a CustomOS ISO basename' }
 $isoPath=Join-Path $projectRoot "artifacts/customos/$IsoName"
 $sumPath=Join-Path $projectRoot 'artifacts/customos/SHA256SUMS'
 if (Get-NetTCPConnection -LocalPort 58243 -ErrorAction SilentlyContinue) { throw 'QA QMP58243 occupied' }

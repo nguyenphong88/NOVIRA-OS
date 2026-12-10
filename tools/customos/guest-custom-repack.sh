@@ -2,7 +2,7 @@
 # Development ISO only; release acceptance is intentionally a separate QA gate.
 set -eo pipefail
 if [[ ${1:-} == --help ]]; then
-    echo 'sudo bash guest-custom-repack.sh (project builder only)'
+    echo 'sudo bash guest-custom-repack.sh [CustomOS-REV-cinnamon-amd64.iso] (project builder only)'
     exit 0
 fi
 [[ $EUID == 0 ]]
@@ -19,9 +19,11 @@ if grep -F " $WORK_DIR/squashfs/" /proc/self/mountinfo; then
     echo 'Active rootfs mounts: refusing repack' >&2
     exit 1
 fi
-OUTPUT_ISO=CustomOS-0.1-dev-cinnamon-amd64.iso
+OUTPUT_ISO=${1:-CustomOS-0.1-dev-cinnamon-amd64.iso}
+[[ $OUTPUT_ISO =~ ^CustomOS-[A-Za-z0-9._-]+\.iso$ ]] || { echo 'Invalid CustomOS output basename' >&2; exit 1; }
 [[ ! -e $OUTPUT_ISO ]] || { echo 'Existing ISO preserved; choose a reviewed new output version' >&2; exit 1; }
-ISO_VOLUME_LABEL='CustomOS 0.1 Development'
+ISO_VOLUME_LABEL=$(python3 -c 'import json,unicodedata; b=json.load(open("custom/branding/brand.json")); s=b["product_name"]+" "+b["display_version"]; print(unicodedata.normalize("NFKD",s).encode("ascii","ignore").decode()[:32])')
+[[ -n $ISO_VOLUME_LABEL ]]
 SQUASHFS_COMP=lz4
 SQUASHFS_OPTS='-noappend -processors 2 -mem 1G'
 python3 custom/build-metadata/manifest.py --rootfs "$WORK_DIR/squashfs" --casper "$WORK_DIR/custom/casper"

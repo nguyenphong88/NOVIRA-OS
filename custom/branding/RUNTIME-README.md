@@ -1,0 +1,60 @@
+# Branding activation and boot-media adapter
+
+This supplements the existing data/slideshow packages. Source prepared and Linux
+package tests executed; actual ISO/installed runtime acceptance belongs to root.
+
+`customos-desktop-defaults`0.1.1 now sets both Cinnamon and GNOME background keys,
+including the GNOME dark URI. Root's actual Live experiment proved that this
+Cinnamon build renders the GNOME background preference: setting the Cinnamon
+key alone left the old wallpaper. SVG works; no user migration/reset is needed.
+User values retain their normal priority. No personal history or settings erased.
+
+`build_runtime.py --rootfs VERIFIED_ROOTFS --output NEW_DIRECTORY` creates
+`customos-branding-runtime`. Python Pillow is a build dependency only; the tested
+builder reused the verified rootfs's Python3.12/Pillow and native libraries
+read-only, with bytecode writes disabled. No build dependency was installed.
+
+The persistent runtime package:
+
+- Diverts actual Cinnamenu4.0/5.8 schemas, changing the separate menu-icon defaults
+  to the central original raster logo. Global Cinnamon icon keys alone do not
+  control Cinnamenu. Existing personal icon JSON files are untouched.
+- Diverts the exact slick-greeter config and changes only its known wallpaper.
+- Adds original central-palette raster assets, a native two-step Plymouth theme
+  and a checked `/etc/plymouth/plymouthd.conf` Theme selection. Original theme and
+  alternatives database remain intact. **Regenerate initramfs after integration**;
+  this package performs no hidden initramfs update, reboot or session restart.
+- Adapts only Driver Check presentation modules. Hardware analysis, installation
+  helper, Polkit and technical app IDs remain. Presentation strings use the
+  central product name; explicit VNLF help/provider attribution remains upstream.
+- Changes human NAME/PRETTY_NAME/DISTRIB_DESCRIPTION and adds CUSTOMOS_VERSION.
+  ID, ID_LIKE, VERSION_ID, codenames, CARAMOS_BASE and upstream URLs stay intact.
+- Adds `/etc/default/grub.d/90-customos-branding.cfg` with shell-quoted central
+  GRUB_DISTRIBUTOR. Actual grub-mkconfig sources this after the inherited hardcoded
+  CaramOS value. Run update-grub as part of the controlled build/install workflow.
+  This is a normal conffile: remove can retain it; purge removes it. Admin edits
+  receive normal DPKG conffile handling. Do not call remove a complete rollback.
+
+`build_runtime.py --live ...` builds separate `customos-branding-live`, which
+diverts the vendor `/usr/share/applications/ubiquity.desktop`: names/icon derive
+from the central brand and Exec uses `/usr/bin/customos-installer`, not the old
+sudo shell command. Casper normally copies that vendor entry to the Live desktop.
+Root must include this package in the Live-only removal policy alongside the
+guarded installer and slideshow adapter; keep the persistent runtime package.
+
+All adapted source bytes are recorded in package inputs.json. Preinst verifies
+their exact current/retained hashes before any diversion, refuses foreign
+diversions or occupied backups, and retains the originals. Remove/purge restores
+retained files; arbitrary root writers are outside this package boundary. No
+baseline/staged rootfs or host was modified by this agent's package build/tests.
+
+`apply_boot.py --iso-tree STAGED_ISO_TREE --assets RUNTIME_ASSET_DIRECTORY
+--backup NEW_OUTSIDE_DIRECTORY` changes display labels/countdown and original
+PNG artwork in actual BIOS/UEFI configs. It checks that every linux/initrd/append/
+kernel command is byte-identical before writing, keeps `.disk/info` and technical
+boot arguments, records before/after hashes and saves originals outside the ISO.
+Apply **only to a project-local copy**, before md5sum/xorriso. It was tested against
+the actual staged file layout but not applied by this agent. Keep existing fonts
+and source/license notices; no Microsoft assets/fonts are used.
+
+Final artifacts/tests/hashes and runtime gates: RUNTIME-VALIDATION.md.

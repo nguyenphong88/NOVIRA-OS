@@ -1,0 +1,109 @@
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from PIL import Image
+
+BASE=Path(__file__).parents[1]
+sys.path.insert(0,str(BASE))
+import build_runtime as m
+import apply_boot
+from runtime_assets import render
+from generate import read_brand
+
+SOURCE=Path(os.environ['CUSTOMOS_BRANDING_ROOTFS'])
+
+class RuntimeTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.base=Path(self.temp.name)
+        self.root=self.base/'package'
+        m.PACKAGE='customos-branding-runtime'
+    def stage(self):
+        return m.stage(self.root,SOURCE)
+    def test_raster_geometry_palette_and_rebrand(self):
+        brand=read_brand(BASE/'brand.json')
+        render(brand,self.base/'assets')
+        with Image.open(self.base/'assets/wallpaper.png') as image:
+            self.assertEqual(image.size,(1920,1080)); self.assertEqual(image.getpixel((0,0)),(243,248,252))
+        with Image.open(self.base/'assets/boot-bios.png') as image: self.assertEqual(image.size,(640,480))
+        changed=json.loads(json.dumps(brand)); changed['palette']['primary']='#ff0033'
+        render(changed,self.base/'other')
+        self.assertNotEqual((self.base/'assets/logo.png').read_bytes(),(self.base/'other/logo.png').read_bytes())
+    def test_checked_actual_source_payload_and_compatibility(self):
+        original=self.stage()
+        for version in ('4.0','5.8'):
+            data=json.loads((self.root/m.MENU/version/'settings-schema.json').read_text())
+            self.assertEqual(data['menu-icon']['default'],'/usr/share/customos/branding/runtime/logo.png')
+        self.assertIn('Theme=customos',(self.root/m.PLYMOUTH).read_text())
+        self.assertIn('GRUB_DISTRIBUTOR=CustomOS',(self.root/'etc/default/grub.d/90-customos-branding.cfg').read_text())
+        subprocess.run(['sh','-n',str(self.root/'etc/default/grub.d/90-customos-branding.cfg')],check=True)
+        old=(SOURCE/'usr/lib/os-release').read_text().splitlines()
+        new=(self.root/'usr/lib/os-release').read_text().splitlines()
+        for key in ('ID=','ID_LIKE=','VERSION_ID=','VERSION_CODENAME=','UBUNTU_CODENAME=','CARAMOS_BASE='):
+            self.assertEqual([line for line in old if line.startswith(key)],[line for line in new if line.startswith(key)])
+        self.assertIn('PRETTY_NAME="CustomOS 0.1 Preview"',new)
+        for path in self.root.rglob('*.py'): compile(path.read_text(),str(path),'exec')
+        self.assertFalse(any('helper.py' in path for path in original))
+    def test_live_entry_routes_guard_and_is_independent_package(self):
+        m.PACKAGE='customos-branding-live'
+        original=m.stage(self.root,SOURCE)
+        self.assertEqual(set(original),{'usr/share/applications/ubiquity.desktop'})
+        text=(self.root/'usr/share/applications/ubiquity.desktop').read_text()
+        self.assertIn('Exec=/usr/bin/customos-installer\n',text)
+        self.assertNotIn('Exec=sudo ',text)
+        self.assertIn('Name[vi]=Cài đặt CustomOS',text)
+        self.assertFalse((self.root/'usr/share/doc/customos-branding-runtime').exists())
+    def test_boot_branding_preserves_all_boot_commands(self):
+        self.stage()
+        tree=Path(os.environ['CUSTOMOS_BRANDING_ISOTREE'])
+        brand=read_brand(BASE/'brand.json')
+        changes=apply_boot.plan(tree,self.root/'usr/share/customos/branding/runtime',brand)
+        self.assertIn('boot/grub/live-theme/background.png',changes)
+        self.assertIn('isolinux/splash.png',changes)
+        self.assertNotIn('.disk/info',changes)
+        for name,payload in changes.items():
+            if name.endswith(('.cfg','.txt')):
+                self.assertEqual(apply_boot.boot_commands((tree/name).read_text()),apply_boot.boot_commands(payload.decode()))
+                self.assertNotIn('CaramOS',payload.decode())
+    def test_driver_presentation_keeps_upstream_help_attribution(self):
+        import driver_brand
+        data={'schema_version':1,'product_name':'TestOS'}
+        with patch.object(driver_brand.Path,'read_text',return_value=json.dumps(data)):
+            self.assertEqual(driver_brand.visible('CaramOS found no Wi-Fi card'),'TestOS found no Wi-Fi card')
+            self.assertEqual(driver_brand.visible('CaramOS team and VNLF'),'CaramOS team and VNLF')
+    def test_real_temporary_dpkg_lifecycle_and_preflight_preservation(self):
+        inputs=self.stage()
+        deb=self.base/'runtime.deb'
+        subprocess.run(['dpkg-deb','--root-owner-group','--build',str(self.root),str(deb)],check=True,capture_output=True)
+        target=self.base/'system'; (target/'var/lib/dpkg').mkdir(parents=True)
+        (target/'var/lib/dpkg/status').write_text('')
+        for name in inputs:
+            source=SOURCE/name; dest=target/name
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            if source.exists(): shutil.copyfile(source,dest)
+        env=dict(os.environ,DPKG_ROOT=str(target),DPKG_ADMINDIR=str(target/'var/lib/dpkg'),DPKG_FORCE='not-root,script-chrootless,depends')
+        def dpkg(*args,ok=True):
+            result=subprocess.run(['dpkg','--root='+str(target),'--force-not-root','--force-script-chrootless','--force-depends',*args],env=env,capture_output=True,text=True)
+            if ok: self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            else: self.assertNotEqual(result.returncode,0)
+            return result
+        dpkg('-i',str(deb)); dpkg('-i',str(deb))
+        for name in inputs: self.assertTrue((target/name).exists())
+        dpkg('--remove',m.PACKAGE); dpkg('--purge',m.PACKAGE)
+        for name,digest in inputs.items():
+            dest=target/name
+            if digest is None: self.assertFalse(dest.exists())
+            else: self.assertEqual(dest.read_bytes(),(SOURCE/name).read_bytes())
+        name=m.GREETER; (target/name).write_text('[Greeter]\nbackground=/home/user/personal.png\n')
+        dpkg('-i',str(deb),ok=False)
+        self.assertIn('personal.png',(target/name).read_text())
+        self.assertFalse((target/(name+'.customos-upstream')).exists())
+
+if __name__=='__main__': unittest.main()

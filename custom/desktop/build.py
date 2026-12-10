@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 
 PACKAGE = 'customos-desktop-defaults'
-VERSION = '0.1.0~dev1'
+VERSION = '0.1.1~dev1'
 PROFILE = 'user-db:user\nsystem-db:customos\nsystem-db:local\n'
 
 
