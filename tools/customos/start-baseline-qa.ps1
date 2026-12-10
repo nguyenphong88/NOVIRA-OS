@@ -4,6 +4,8 @@ param(
     [ValidateSet('tcg','whpx')][string]$Accelerator = 'tcg',
     [switch]$DebugConsole,
     [switch]$SerialSocket,
+    [switch]$Integration,
+    [string]$PackageMedia,
     [switch]$Paused
 )
 $ErrorActionPreference = 'Stop'
@@ -23,8 +25,10 @@ foreach ($previous in @("baseline-$Firmware-serial.log", "baseline-$Firmware-std
 }
 if ($DebugConsole -and ($Firmware -ne 'bios' -or $Boot -ne 'live')) { throw 'Debug direct-kernel mode is only for BIOS live diagnostics; it does not validate firmware boot' }
 $diskName = "baseline-$Firmware-install.qcow2"
+if ($Integration) { $diskName = "customos-$Firmware-integration.qcow2" }
 $diskPath = Join-Path $qaPath $diskName
 if (!(Test-Path -LiteralPath $diskPath)) {
+    if ($Integration) { throw 'Create the disposable integration overlay explicitly before starting it' }
     if ($Boot -eq 'installed') { throw 'No existing installation disk' }
     & (Join-Path $qemuDirectory 'qemu-img.exe') create -f qcow2 $diskPath 64G
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create QA virtual disk' }
@@ -38,6 +42,13 @@ $qemuArgs = @('-name',"customos-baseline-$Firmware",'-machine','q35','-accel',$a
 if ($Boot -eq 'live') {
     $qemuArgs += @('-drive','file=../baseline/CaramOS-1.5.4.5-cinnamon-amd64.iso,media=cdrom,readonly=on','-boot','order=d')
 } else { $qemuArgs += @('-boot','order=c') }
+if ($PackageMedia) {
+    $mediaPath = (Resolve-Path -LiteralPath $PackageMedia).Path
+    $artifactRoot = (Join-Path $projectRoot 'artifacts') + [IO.Path]::DirectorySeparatorChar
+    if (!$mediaPath.StartsWith($artifactRoot, [StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetExtension($mediaPath) -ne '.iso' -or $mediaPath.Contains(',')) { throw 'Package medium must be a project artifact ISO' }
+    $mediaRelative = [IO.Path]::GetRelativePath($qaPath, $mediaPath)
+    $qemuArgs += @('-drive',"file=$mediaRelative,media=cdrom,readonly=on")
+}
 if ($DebugConsole -or $SerialSocket) {
     $consolePort = if ($Firmware -eq 'bios') { 58224 } else { 58225 }
     $serialIndex = [array]::IndexOf($qemuArgs, '-serial')
