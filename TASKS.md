@@ -12,13 +12,13 @@
 | P1-01 | Build unchanged-source CaramOS in guest ext4 | PASS build only: completed 18:01:41+07:00, exit0/cleanup0; recovered evidence after later VM panic; ISO copying to host for independent checksum/QA |
 | P1-02 | Baseline BIOS/UEFI boot/live/install/reboot | BIOS/UEFI Live and BIOS install PASS; identical second cold boot reached installed Cinnamon, first timer panic remains OPEN stability issue; installed casper-md5check residual failure requires scoped fix |
 | P1-03 | Consistent 4 GiB RAM/CPU baseline | Measured idle10x1s after5min warm-up: Total-Available913.17MiB, guest CPU0.0%; TCG only, raw JSON/sysfs under artifacts/qa; browser/office workload pending |
-| P2-01 | Branding/desktop overlay packages | Branding data/offline slideshow and reversible adapter committed9e6e3f1; eight Linux tests PASS; VM lifecycle/rendering/integration and desktop defaults pending |
-| P3-01 | Minimal catalog + ArtCraft lifecycle | WAITING baseline |
-| P4-01 | Performance profiles and input matrix | WAITING baseline |
+| P2-01 | Branding/desktop overlay packages | Data/adapter actual Live install + WebKit render smoke; desktop DEB6 Linux tests + actual fresh-profile values PASS; new-login layout/shortcuts NOT RUN |
+| P3-01 | Minimal catalog + ArtCraft lifecycle | Catalog/UI/official pinned recipe packaged; offline Live picker works with CustomOS logo; finalUI0.1.1 notice runtime NOT RUN; ArtCraft lifecycle/signedcatalog remain OPEN |
+| P4-01 | Performance profiles and input matrix | Actual GTK Telex produces Tiếng Việt; remaining input matrix and Lite/Standard controls OPEN |
 | P5-01 | Isolate CaramOS OTA/App Center channel; preserve Mint/Ubuntu security updates | b72362d source +8 Linux temp-root DPKG/APT tests PASS; not integrated/runtime validated; OTA Cinnamon/Nemo triggers still BLOCK release |
 | P5-02 | ISO license/source/asset inventory | OPEN; root GPL does not cover all assets |
 | P1-04 | Guard installer graphical launch / master integration | Source committed8c761b2; final24 Linux tests and DEB/sudoers validation PASS; independent bounded review done; actual Live launch/auth/package lifecycle NOT RUN; not integrated |
-| P1-05 | Regenerate ISO full package inventory, preserve removal policy / master | Source audit DONE; implementation pending; current original baseline inventory stale |
+| P1-05 | Regenerate ISO full package inventory, preserve removal policy / master | Standalone generator7 Linux tests PASS; separate native stage2074 inventory generated, explicit2 Live-only policy additions; packed ISO consistency/runtime install pending |
 | UBR-00 | Record owner's addendum + traceable requirements/test IDs / core documentation agent | DONE documentation only: docs/architecture/update-backup-recovery-addendum.md and update-backup-recovery-requirements.md; no implementation/test claim |
 | UBR-01 | Audit actual OTA identity/endpoints/timers/package names/keys/telemetry; preserve Mint/Ubuntu security / master assigns named component scope | OPEN v0.1; UBR-U01–U04,U06; no default telemetry |
 | UBR-02 | Package/repository architecture, transaction ledger/locks/logs/dry-run/resume, high-risk verified snapshot and health gates / master assigns | WAITING baseline + source audit; v0.1 UBR-U05–U09; tests T01–T11 NOT RUN |

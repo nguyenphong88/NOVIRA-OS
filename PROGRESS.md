@@ -2,6 +2,14 @@
 
 ## Current milestone
 
+### Resumed work (2026-12-10 afternoon; supersedes older running state below)
+
+Baseline repeated installed boot reached login; preserved original and created customos-bios-integration.qcow2 overlay. Actual installed policy/branding lifecycle, Live checksum scan, guarded welcome launch, WebKit slideshow rendering, offline CustomOS App Center picker, fresh-user desktop defaults and GTK Telex smoke executed. Detailed limits/evidence: docs/compatibility/customos-integration-2026-12-10.md. No full CustomOS acceptance.
+
+Native separate checkout /home/builder/src/CustomOS and build/customos stage now contain8 reviewed packages and2074-package regenerated manifest. Offline integration completed; baseline source/rootfs untouched. Development repack currently running; log /home/builder/custom-repack.log, intended output /home/builder/src/CustomOS/CustomOS-0.1-dev-cinnamon-amd64.iso. Check actual process/log/output before any next action; do not rerun while compression active. Initial CRLF transfer error fixed through explicit LF attribute and byte-verified archive. Guest Git checkout c8a1383 plus reviewed repack source from9bfc1a1 archive (not yet fast-forwarded to that commit).
+
+Current QA is original Live DebugConsole on integration disk, serial loggedcaram; packageCD02 remains (attempt03 refused locked medium). Installed UI0.1.0 works offline but Livewarning retains CaramOS; staged finalUI0.1.1 fixes text, runtime finalrevisionNOTRUN. Live process/AppCenter may cache oldvalues. Do not claim new desktop session/layout acceptance from defaults queries. All assigned agents finished. Actual quota must be re-read; last observed5h21%/week88% before repack/typing.
+
 Unchanged-source CaramOS ISO build, BIOS/UEFI Live smoke and BIOS virtual-disk installation completed. Installed BIOS cold boot reached LightDM, QA login and full Cinnamon desktop on the second attempt. First attempt panicked with IO-APIC timer failure; stability remains OPEN. No CustomOS ISO yet; v0.1 acceptance is incomplete. See docs/compatibility/baseline-validation.md.
 
 Baseline source pin: 0da43babd28467a667dfd05e55ad8fff3ac862c6; App Center submodule 2ff73bb661424c253ba75f758a4896db6b18abd5. Local full-history clone/fork on customos/develop; upstream fetch is https://github.com/VN-Linux-Family/CaramOS.git, push DISABLED. No GitHub-account fork/public repo/push/publication.
@@ -68,3 +76,7 @@ Quota reached5% remaining five-hour /18% weekly at closing observation. No new i
 Installer0.1.1 source now includes independent persistent customos-live-integrity-policy binary package, only ConditionKernelCommandLine=boot=casper; no missing-file bypass/mask/ExecStart change.24 tests/build PASS; real non-Live condition evaluation passed rejection; actual Live/installed service runtime and lifecycle NOT RUN. Both DEBs/hashes under artifacts/packages/ and custom/installer/VALIDATION.md. Root reviewed narrow package/scripts; not integrated. Agent finished/stopped. Next session: verify current quota; start builder/installed QA, assess repeat boot reliability, validate policy runtime and complete Vietnamese/input/module integration gates.
 
 Final stop verified: no project QEMU process remained after graceful shutdown of QA and builder. Git checkpoint e1f2088 records completed baseline smoke/measurement and prepared modules; no build/benchmark/agent job remains active.
+
+### Development ISO produced (supersedes earlier repack-running note)
+
+Host artifact artifacts/customos/CustomOS-0.1-dev-cinnamon-amd64.iso, SHA256 00618167376d530266e9a7cdd9d0356d4ea69d1641d3995c340c4b3f4351306a, 3,986,829,312bytes independently verified. Actual ISO manifest2074/policy/MD5 checks PASS; build logs copied artifacts/customos/. Native source stage preserved; build no longer running. NewISO UEFI QA running QMP58243 (start-customos-dev-qa.ps1); separate blank64GiB customos-dev-install.qcow2, no network. Old Live integration QA shut down via serial Enter after medium-removal prompt, no installation running. NewISO currently Plymouth, desktop outcome pending. This is a development artifact, not v0.1 acceptance. Remaining gates include fullbranding/ArtCraft/signedcatalog/Timeshift/performance/inputmatrix/ISOinstallation/reboot.
