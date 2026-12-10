@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Build a checked, version-specific UI adapter without changing helper/backend source."""
+import argparse
+import hashlib
+from pathlib import Path
+import subprocess
+
+from build import write
+
+PACKAGE = 'customos-app-center-ui'
+VERSION = '0.1.0~dev1'
+BASE = 'usr/lib/python3/dist-packages/caramos_app_center'
+DESKTOP = 'usr/share/applications/caramos-app-center.desktop'
+# Only actual unprivileged UI modules and the launcher are diverted.
+# Populated from the pinned source, never from an untrusted downloaded catalog.
+HASHES = {
+    'ui/app.py': '71c68b40c39fe02c9d1294ed19b98aa836959b5ed7269a5b3e74b270bd1de20e',
+    'ui/common.py': '06cea4eadf006260e78a8e5cb8b3d00e7de75b2a519e49b6a5263e23c29b2d1c',
+    'ui/shell.py': 'bbeaaf61be06916430b492c78caabe762b8311773443fc6db4a8e7e033b8d9e7',
+    'ui/window.py': 'ff14146ec9726850cbab803c6798ebe6450e44bc59077cfabcabb0aebeb6a264',
+    'desktop': '12ebd01cd5db59cd3efc551176865cc3d755ba0221a2faaa2d1a657991ee1708',
+}
+
+def once(text, old, new):
+    if text.count(old) != 1:
+        raise ValueError('Upstream UI patch context changed: ' + old[:70])
+    return text.replace(old, new, 1)
+
+def patched(name, text):
+    if name == 'ui/app.py':
+        text = once(text, 'from ..i18n import _\n', 'from ..i18n import _\nfrom ..customos_policy import app_name\n')
+        return once(text, 'GLib.set_application_name(_("CaramOS App Center"))', 'GLib.set_application_name(app_name())')
+    if name == 'ui/common.py':
+        text = once(text, 'from ..plan import format_size  # noqa: E402',
+                    'from ..plan import format_size  # noqa: E402\nfrom ..customos_policy import LOGO_FILE  # noqa: E402')
+        return once(text, 'SYSTEM_LOGO = Path("/usr/share/pixmaps/caramos-logo.png")', 'SYSTEM_LOGO = LOGO_FILE')
+    if name == 'ui/shell.py':
+        text = once(text, 'from ..i18n import _\n', 'from ..i18n import _\nfrom ..customos_policy import app_name, developer_credit\n')
+        text = once(text, 'application_name=_("CaramOS App Center"), application_icon="caramos-logo",',
+                    'application_name=app_name(), application_icon="customos-app-center",')
+        return once(text, 'developer_name="Vietnam Linux Family",', 'developer_name=developer_credit(),')
+    if name == 'ui/window.py':
+        text = once(text, 'from ..catalog import App, Catalog, data_dir, flathub_app',
+                    'from ..catalog import App, Catalog, data_dir, flathub_app\nfrom ..customos_policy import app_name, browse_catalog, LocalCatalog')
+        text = once(text, 'title=_("CaramOS App Center")', 'title=app_name()')
+        text = once(text, 'SearchView(self.catalog, api,', 'SearchView(browse_catalog(self.catalog), api,')
+        old = '''        from .. import updates
+        from ..apps_api import ApiCache, AppsApi
+        from ..i18n import ui_language
+
+        # The version is asked (dpkg-query) by the first request, in the API's pool: this runs in the main loop.
+        return AppsApi(ApiCache(updates.cache_dir(Path.home(), os.environ) / "api"), lang=ui_language(),
+                       version=problem._version)'''
+        text = once(text, old, '        return LocalCatalog(self.catalog)')
+        text = once(text, '''        if not self._online():
+            self._show_offline()
+            return
+        if keep_choices''', '''        # Local packaged recommendations can be browsed without a network.
+        # Actual downloads retain the inherited installation error/retry behavior.
+        if keep_choices''')
+        text = once(text, 'self.wizard = WizardView(self.catalog, self.installed,',
+                    'self.wizard = WizardView(browse_catalog(self.catalog), self.installed,')
+        old = '''        if self._prefetched:
+            return
+        if self._online():
+            self._prefetched, self._prefetch_waiting = True, False
+            self.apps_api.prefetch()
+        else:
+            self._prefetch_waiting = True
+            self._watch_network()'''
+        text = once(text, old, '''        # No external catalog metadata is fetched by CustomOS browsing.
+        self._prefetched, self._prefetch_waiting = True, False''')
+        return text
+    raise ValueError('Unknown UI patch: ' + name)
+
+def stage(root, upstream):
+    contents = {}
+    for name, digest in HASHES.items():
+        source = upstream / (DESKTOP if name == 'desktop' else f'{BASE}/{name}')
+        data = source.read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError('Unknown upstream UI source bytes: ' + name)
+        text = data.decode('utf-8')
+        if name == 'desktop':
+            text = once(text, 'Name=CaramOS App Center', 'Name=App Center')
+            text = once(text, 'Name[vi]=App Center CaramOS', 'Name[vi]=Kho ứng dụng')
+            text = once(text, 'Icon=caramos-logo', 'Icon=customos-app-center')
+        else:
+            text = patched(name, text)
+            compile(text, name, 'exec')
+        contents[name] = text
+    write(root, 'DEBIAN/control', f'''Package: {PACKAGE}
+Version: {VERSION}
+Architecture: all
+Maintainer: CustomOS Project <customos@localhost>
+Depends: caramos-app-center (= 1.2.0), customos-app-catalog (= 0.1.0~dev1), customos-branding, python3
+Section: admin
+Priority: optional
+Description: Checked CustomOS branding and local catalog UI adapter
+ Keeps the inherited privileged helper, protected policy and installation backends.
+''')
+    for name, text in contents.items():
+        write(root, DESKTOP if name == 'desktop' else f'{BASE}/{name}', text)
+    write(root, f'{BASE}/customos_policy.py', Path(__file__).with_name('src').joinpath('customos_policy.py').read_text())
+    icon = root / 'usr/share/icons/hicolor/scalable/apps/customos-app-center.svg'
+    icon.parent.mkdir(parents=True, exist_ok=True)
+    icon.symlink_to('../../../../customos/branding/logo.svg')
+    paths = [('/' + DESKTOP) if name == 'desktop' else f'/{BASE}/{name}' for name in HASHES]
+    path_list = ' '.join(paths)
+    write(root, 'DEBIAN/preinst', f'''#!/bin/sh
+set -eu
+case "$1" in install|upgrade)
+ for path in {path_list}; do
+  owner=$(dpkg-divert --listpackage "$path")
+  if [ -n "$owner" ] && [ "$owner" != {PACKAGE} ]; then
+   echo "Refusing foreign UI diversion: $path" >&2; exit 1
+  fi
+  if [ -z "$owner" ] && {{ [ -e "$path.customos-upstream" ] || [ -L "$path.customos-upstream" ]; }}; then
+   echo "Refusing occupied UI backup: $path" >&2; exit 1
+  fi
+ done
+ for path in {path_list}; do
+  dpkg-divert --package {PACKAGE} --add --rename --divert "$path.customos-upstream" "$path"
+ done
+esac
+''', 0o755)
+    write(root, 'DEBIAN/postrm', f'''#!/bin/sh
+set -eu
+case "$1" in remove|purge|abort-install)
+ for path in {path_list}; do
+  if [ "$(dpkg-divert --listpackage "$path")" = {PACKAGE} ]; then
+   dpkg-divert --package {PACKAGE} --remove --rename --divert "$path.customos-upstream" "$path"
+  fi
+ done
+esac
+''', 0o755)
+    write(root, 'usr/share/doc/customos-app-center-ui/copyright', '''CustomOS UI policy/adapter, copyright 2026 CustomOS contributors
+Patched App Center UI copyright 2026 Vietnam Linux Family
+License: GPL-3.0-or-later
+Upstream source: https://github.com/VN-Linux-Family/CaramOS-app-center
+Full GPL text: /usr/share/common-licenses/GPL-3
+''')
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--upstream', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    root = args.output / 'package-root'
+    if root.exists():
+        parser.error('Use a fresh output directory; existing stage preserved')
+    # Validate complete inputs before touching the staging destination.
+    root.mkdir(parents=True)
+    stage(root, args.upstream)
+    target = args.output / f'{PACKAGE}_{VERSION}_all.deb'
+    subprocess.run(['dpkg-deb', '--root-owner-group', '--build', str(root), str(target)], check=True)
+    print(target)
+
+if __name__ == '__main__':
+    main()

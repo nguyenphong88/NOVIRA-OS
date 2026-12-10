@@ -1,0 +1,89 @@
+"""Unprivileged UI policy: centralized branding and a packaged catalog provider.
+
+No network requests, writable catalog trust, installation commands or privileged helper overrides.
+"""
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+import json
+from pathlib import Path
+
+from .apps_api import ApiError, SearchPage, SiteApp, SiteAppDetail, SiteCategory, catalog_matches
+from .catalog import localized
+from .i18n import prefers_vietnamese
+
+BRAND_FILE = Path('/usr/share/customos/branding/brand.json')
+LOGO_FILE = Path('/usr/share/customos/branding/logo.svg')
+HIDDEN_BROWSE = frozenset(('libreoffice', 'wps-office', 'caramos-business'))
+
+def product_name():
+    try:
+        data = json.loads(BRAND_FILE.read_text(encoding='utf-8'))
+        name = data.get('product_name')
+        if (data.get('schema_version') == 1 and isinstance(name, str) and 0 < len(name) <= 80
+                and all(ord(char) >= 32 for char in name)):
+            return name
+    except (OSError, ValueError, TypeError):
+        pass
+    return 'CustomOS'
+
+def app_name():
+    name = product_name()
+    return f'Kho ứng dụng {name}' if prefers_vietnamese() else f'{name} App Center'
+
+def developer_credit():
+    return f'{product_name()} contributors; based on CaramOS by Vietnam Linux Family'
+
+def browse_catalog(catalog):
+    """Filter browsing only; the window's inventory/helper retain original metadata."""
+    apps = {key: app for key, app in catalog.apps.items() if key not in HIDDEN_BROWSE}
+    steps = []
+    for step in catalog.steps:
+        ids = tuple(key for key in step.apps if key in apps)
+        if ids:
+            steps.append(replace(step, apps=ids, default=(), web_category='', link=None))
+    return replace(catalog, apps=apps, steps=tuple(steps))
+
+class LocalCatalog:
+    """Actual SearchView API shape, backed solely by the already loaded packaged catalog."""
+    def __init__(self, catalog):
+        self.catalog = browse_catalog(catalog)
+        self.pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix='customos-catalog')
+        self._categories = {category.id: localized(category.title) for category in catalog.categories}
+
+    def _site(self, app):
+        return SiteApp(slug=app.id, name=app.name, short_desc=app.summary_text(), description=app.summary_text(),
+                       icon_url='', flatpak_id=app.flatpak_id or app.flathub_alias, download_url='',
+                       website_url=app.website, source_code_url='', license='', developer='', rating=None,
+                       review_count=0, category_slug=app.category, category_name=self._categories.get(app.category, ''),
+                       featured=False, verified=False)
+
+    def categories(self, *, on_newer=None):
+        return [SiteCategory(category.id, localized(category.title),
+                             sum(app.category == category.id for app in self.catalog.apps.values()))
+                for category in self.catalog.categories]
+
+    def search(self, query, category='', page=1, *, on_newer=None):
+        apps = catalog_matches(self.catalog, query) if query else list(self.catalog.apps.values())
+        apps = [app for app in apps if not category or app.category == category]
+        return SearchPage([self._site(app) for app in apps] if page == 1 else [], page, 1, len(apps))
+
+    def featured_only(self, *, on_newer=None):
+        return []  # The existing local picker offers the catalog; no remote promotions.
+
+    def home_picks(self, *, on_newer=None):
+        return []
+
+    def detail(self, slug, *, on_newer=None):
+        app = self.catalog.apps.get(slug)
+        if app is None:
+            raise ApiError('bad-answer', 'Application is outside the packaged CustomOS catalog')
+        return SiteAppDetail(self._site(app), ())
+
+    def icon_file(self, *_args, **_kwargs):
+        return None  # Known catalog apps use their existing packaged/themed icons.
+
+    def screenshot(self, *_args, **_kwargs):
+        return None
+
+    def prefetch(self):
+        return None

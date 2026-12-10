@@ -1,0 +1,176 @@
+import ast
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import types
+import unittest
+from unittest.mock import Mock, patch
+
+HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE))
+import build
+import build_ui
+UPSTREAM = Path(os.environ.get('CUSTOMOS_UPSTREAM_APP_CENTER', HERE.parents[1] / 'packages/caramos-app-center'))
+sys.path.insert(0, str(UPSTREAM / 'usr/lib/python3/dist-packages'))
+from caramos_app_center.catalog import parse_catalog
+spec = importlib.util.spec_from_file_location('caramos_app_center.customos_policy', HERE / 'src/customos_policy.py')
+policy = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(policy)
+
+@unittest.skipUnless(os.name == 'posix', 'Linux exact source/path and DPKG semantics required')
+class UIPolicy(unittest.TestCase):
+    def setUp(self):
+        raw = json.loads((UPSTREAM / 'usr/share/caramos-app-center/catalog.json').read_text())
+        self.catalog = parse_catalog(build.catalog(raw), None)
+
+    def test_brand_name_is_central_and_invalid_data_falls_back(self):
+        with tempfile.TemporaryDirectory() as temp:
+            file = Path(temp) / 'brand.json'
+            with patch.object(policy, 'BRAND_FILE', file):
+                file.write_text(json.dumps({'schema_version': 1, 'product_name': 'Renamed OS'}))
+                self.assertEqual(policy.product_name(), 'Renamed OS')
+                self.assertIn('Renamed OS', policy.app_name())
+                self.assertIn('Vietnam Linux Family', policy.developer_credit())
+                file.write_text(json.dumps({'schema_version': 1, 'product_name': 'Unsafe\nTitle'}))
+                self.assertEqual(policy.product_name(), 'CustomOS')
+                file.write_text('invalid json')
+                self.assertEqual(policy.product_name(), 'CustomOS')
+
+    def test_local_provider_matches_actual_search_contract_without_any_connection(self):
+        with patch.object(socket.socket, 'connect', side_effect=AssertionError('network forbidden')), \
+                patch.object(socket, 'create_connection', side_effect=AssertionError('network forbidden')):
+            provider = policy.LocalCatalog(self.catalog)
+            try:
+                cats = provider.pool.submit(provider.categories).result(timeout=5)
+                self.assertTrue(any(cat.slug == 'office' for cat in cats))
+                page = provider.pool.submit(provider.search, 'ArtCraft').result(timeout=5)
+                self.assertEqual([app.slug for app in page.apps], ['artcraft-launcher'])
+                self.assertEqual((page.page, page.total_pages, page.total), (1, 1, 1))
+                office = provider.search('', 'office')
+                self.assertTrue(office.apps)
+                self.assertTrue(all(app.category_slug == 'office' for app in office.apps))
+                for site in office.apps:
+                    self.assertIsNotNone(provider.catalog.app_for_site(site.flatpak_id, site.slug))
+                self.assertEqual(provider.featured_only(), [])
+                self.assertEqual(provider.home_picks(), [])
+                self.assertIsNone(provider.icon_file('https://evil.invalid/icon'))
+                self.assertIsNone(provider.screenshot('https://evil.invalid/shot'))
+                provider.prefetch()
+                self.assertEqual(provider.detail('artcraft-launcher').screenshots, ())
+                self.assertEqual(provider.search('', page=2).apps, [])
+            finally:
+                provider.pool.shutdown(wait=True)
+
+    def test_browse_filter_preserves_original_installed_metadata_and_hides_optional_links(self):
+        browse = policy.browse_catalog(self.catalog)
+        for name in policy.HIDDEN_BROWSE:
+            self.assertIn(name, self.catalog.apps)
+            self.assertNotIn(name, browse.apps)
+        self.assertTrue(all(step.link is None and step.web_category == '' for step in browse.steps))
+        provider = policy.LocalCatalog(self.catalog)
+        try:
+            self.assertEqual(provider.search('libreoffice').apps, [])
+            self.assertEqual(provider.search('wps').apps, [])
+            self.assertEqual(provider.search('caramos-business').apps, [])
+        finally:
+            provider.pool.shutdown(wait=True)
+
+    def test_exact_hash_gate_and_ui_only_payload_compile(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / 'stage'
+            build_ui.stage(root, UPSTREAM)
+            names = [str(path.relative_to(root)) for path in root.rglob('*') if path.is_file()]
+            for name in ('helper.py', 'helper_actions.py', 'protected.py', 'protected.json', 'polkit'):
+                self.assertFalse(any(name in path for path in names))
+            for path in root.rglob('*.py'):
+                compile(path.read_text(), str(path), 'exec')
+            app = (root / build_ui.BASE / 'ui/app.py').read_text()
+            self.assertIn('APP_ID = "net.vietnamlinuxfamily.CaramOSAppCenter"', app)
+            desktop = (root / build_ui.DESKTOP).read_text()
+            self.assertIn('Exec=/usr/bin/caramos-app-center\n', desktop)
+            self.assertIn('StartupWMClass=caramos-app-center', desktop)
+            fake = Path(temp) / 'changed'
+            for name in build_ui.HASHES:
+                file = fake / (build_ui.DESKTOP if name == 'desktop' else f'{build_ui.BASE}/{name}')
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes((UPSTREAM / file.relative_to(fake)).read_bytes())
+            changed = fake / build_ui.BASE / 'ui/window.py'
+            changed.write_text(changed.read_text() + '\n# source drift\n')
+            with self.assertRaisesRegex(ValueError, 'Unknown upstream UI'):
+                build_ui.stage(Path(temp) / 'reject', fake)
+            self.assertFalse((Path(temp) / 'reject').exists())
+
+    def test_patched_actual_window_methods_use_local_provider_and_offline_picker(self):
+        original = (UPSTREAM / build_ui.BASE / 'ui/window.py').read_text()
+        text = build_ui.patched('ui/window.py', original)
+        tree = ast.parse(text)
+        cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == 'MainWindow')
+        keep = {'_apps_api', '_prefetch_when_online', 'show_wizard'}
+        methods = [node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name in keep]
+        module = ast.Module(body=[ast.ImportFrom(module='__future__', names=[ast.alias(name='annotations')], level=0), *methods], type_ignores=[])
+        ast.fix_missing_locations(module)
+        wizard = Mock(return_value=Mock())
+        namespace = {'LocalCatalog': policy.LocalCatalog, 'browse_catalog': policy.browse_catalog, 'WizardView': wizard}
+        exec(compile(module, '<actual patched UI methods>', 'exec'), namespace)
+        fake = types.SimpleNamespace(catalog=self.catalog, _online=Mock(return_value=False), wizard=None,
+                                     installed=set(), _install_from_wizard=Mock(), _remove_from_wizard=Mock(),
+                                     _finish_wizard=Mock(), close=Mock(), first_run=False, agreed=set(),
+                                     picker_memory=None, _find_apps=Mock(), _on_picker_map=Mock(), _set_page=Mock())
+        api = namespace['_apps_api'](fake)
+        try:
+            self.assertIsInstance(api, policy.LocalCatalog)
+        finally:
+            api.pool.shutdown(wait=True)
+        namespace['_prefetch_when_online'](fake)
+        self.assertFalse(fake._prefetch_waiting)
+        fake._online.assert_not_called()
+        namespace['show_wizard'](fake)
+        wizard.assert_called_once()
+        fake._online.assert_not_called()
+        fake._set_page.assert_called_once_with('wizard', fake.wizard)
+
+    def test_real_ui_package_remove_restores_originals_and_foreign_diversion_refused(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            stage = base / 'stage'
+            build_ui.stage(stage, UPSTREAM)
+            root = base / 'root'
+            (root / 'var/lib/dpkg').mkdir(parents=True)
+            (root / 'var/lib/dpkg/status').write_text('')
+            paths = [build_ui.DESKTOP if name == 'desktop' else f'{build_ui.BASE}/{name}' for name in build_ui.HASHES]
+            for path in paths:
+                file = root / path
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text('original:' + path)
+            deb = base / 'ui.deb'
+            subprocess.run(['dpkg-deb', '--root-owner-group', '--build', str(stage), str(deb)], check=True, capture_output=True)
+            def dpkg(*args, check=True):
+                return subprocess.run(['dpkg', '--root', str(root), '--force-not-root', '--force-script-chrootless',
+                                       '--force-depends', *args], check=check, capture_output=True, text=True)
+            dpkg('--install', str(deb))
+            self.assertIn('LocalCatalog', (root / build_ui.BASE / 'ui/window.py').read_text())
+            dpkg('--install', str(deb))
+            for path in paths:
+                Path(str(root / path) + '.customos-upstream').write_text('latest:' + path)
+            dpkg('--remove', build_ui.PACKAGE)
+            for path in paths:
+                self.assertEqual((root / path).read_text(), 'latest:' + path)
+            dpkg('--purge', build_ui.PACKAGE)
+            # Last path is foreign: complete preflight must prevent earlier diversions too.
+            path = '/' + paths[-1]
+            env = {**os.environ, 'DPKG_ROOT': str(root)}
+            subprocess.run(['dpkg-divert', '--package', 'foreign', '--add', '--rename', '--divert', path + '.foreign', path],
+                           env=env, check=True, capture_output=True)
+            failed = dpkg('--install', str(deb), check=False)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn('foreign UI diversion', failed.stderr)
+            self.assertFalse(Path(str(root / paths[0]) + '.customos-upstream').exists())
+
+if __name__ == '__main__':
+    unittest.main()
