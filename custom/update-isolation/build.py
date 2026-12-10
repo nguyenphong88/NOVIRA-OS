@@ -5,9 +5,11 @@ import pathlib
 import subprocess
 
 PACKAGE = "customos-update-isolation"
-VERSION = "0.1.0~dev1"
+VERSION = "0.1.1~dev1"
 COMMANDS = ("caramos-ota", "caramos-ota-update", "caramos-ota-notifier",
             "caramos-ota-notices", "caramos-daily-wallpaper")
+CINNAMON_MODULE = "/usr/lib/python3/dist-packages/caramos_ota_update/cinnamon_patches.py"
+DIVERSION_PATHS = tuple("/usr/bin/" + name for name in COMMANDS) + (CINNAMON_MODULE,)
 SYSTEM_UNITS = ("caramos-ota-check.timer", "caramos-ota-check.service",
                 "caramos-ota-auto-update.service", "caramos-ota-boot-update.service")
 USER_UNITS = ("caramos-ota-notices.timer", "caramos-ota-notices.service",
@@ -29,7 +31,7 @@ def stage(root):
 Version: {VERSION}
 Architecture: all
 Maintainer: CustomOS Project <customos@localhost>
-Depends: dpkg (>= 1.19.0)
+Depends: dpkg (>= 1.19.0), python3
 Section: admin
 Priority: optional
 Description: Local CustomOS distribution update isolation policy
@@ -55,23 +57,24 @@ Pin-Priority: -1
               + ("[ \"${1:-}\" != --autostart ] || exit 0\n" if passive else "")
               + "printf '%s\\n' 'CustomOS: upstream CaramOS distribution updates/notices are disabled. Use Mint/Ubuntu Update Manager for base/security packages.' >&2\n"
               + ("exit 0\n" if passive else "exit 78\n"), 0o755)
-    commands = " ".join(COMMANDS)
+    adapter = pathlib.Path(__file__).with_name("cinnamon_adapter.py").read_text(encoding="utf-8")
+    write(root, CINNAMON_MODULE.lstrip("/"), adapter)
+    paths = " ".join(DIVERSION_PATHS)
     # Preflight ALL diversions before changing any: do not adopt another package/local diversion.
     write(root, "DEBIAN/preinst", f"""#!/bin/sh
 set -eu
 case "$1" in install|upgrade)
- for name in {commands}; do
-  path=/usr/bin/$name
+ for path in {paths}; do
   owner=$(dpkg-divert --listpackage "$path")
   if [ -n "$owner" ] && [ "$owner" != {PACKAGE} ]; then
    echo "Refusing foreign diversion: $path ($owner)" >&2; exit 1
   fi
-  if [ -z "$owner" ] && [ -e "$path.customos-upstream" ]; then
+  if [ -z "$owner" ] && {{ [ -e "$path.customos-upstream" ] || [ -L "$path.customos-upstream" ]; }}; then
    echo "Refusing existing backup: $path.customos-upstream" >&2; exit 1
   fi
  done
- for name in {commands}; do
-  dpkg-divert --package {PACKAGE} --add --rename --divert /usr/bin/$name.customos-upstream /usr/bin/$name
+ for path in {paths}; do
+  dpkg-divert --package {PACKAGE} --add --rename --divert "$path.customos-upstream" "$path"
  done
 esac
 """, 0o755)
@@ -88,8 +91,7 @@ esac
     write(root, "DEBIAN/postrm", f"""#!/bin/sh
 set -eu
 case "$1" in remove|abort-install)
- for name in {commands}; do
-  path=/usr/bin/$name
+ for path in {paths}; do
   owner=$(dpkg-divert --listpackage "$path")
   if [ "$owner" = {PACKAGE} ]; then
    dpkg-divert --package {PACKAGE} --remove --rename --divert "$path.customos-upstream" "$path"

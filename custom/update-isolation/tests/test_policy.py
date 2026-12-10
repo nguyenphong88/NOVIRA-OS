@@ -21,8 +21,10 @@ class PolicyTests(unittest.TestCase):
         (self.root / "var/lib/dpkg").mkdir(parents=True)
         (self.root / "var/lib/dpkg/status").touch()
         (self.root / "usr/bin").mkdir(parents=True)
-        for name in policy.COMMANDS:
-            (self.root / "usr/bin" / name).write_text("original:" + name)
+        for path in policy.DIVERSION_PATHS:
+            target = self.root / path.lstrip("/")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("original:" + path)
         self.env = dict(os.environ, DPKG_ROOT=str(self.root))
 
     def run_script(self, name, action, check=True):
@@ -36,25 +38,25 @@ class PolicyTests(unittest.TestCase):
     def test_diversion_upgrade_remove_restores_bytes(self):
         self.run_script("preinst", "install")
         self.run_script("preinst", "upgrade")
-        for name in policy.COMMANDS:
-            backup = self.root / "usr/bin" / (name + ".customos-upstream")
-            self.assertEqual(backup.read_text(), "original:" + name)
-            self.assertFalse((self.root / "usr/bin" / name).exists())
+        for path in policy.DIVERSION_PATHS:
+            backup = self.root / (path.lstrip("/") + ".customos-upstream")
+            self.assertEqual(backup.read_text(), "original:" + path)
+            self.assertFalse((self.root / path.lstrip("/")).exists())
         self.run_script("postrm", "upgrade")
         self.assertTrue((self.root / "usr/bin/caramos-ota.customos-upstream").exists())
         self.run_script("postrm", "remove")
-        for name in policy.COMMANDS:
-            self.assertEqual((self.root / "usr/bin" / name).read_text(), "original:" + name)
+        for path in policy.DIVERSION_PATHS:
+            self.assertEqual((self.root / path.lstrip("/")).read_text(), "original:" + path)
         self.assertEqual(self.divert("--list").stdout, "")
 
     def test_foreign_diversion_aborts_before_any_mutation(self):
         # Conflict deliberately last, proving preflight covers every path first.
-        path = "/usr/bin/" + policy.COMMANDS[-1]
+        path = policy.DIVERSION_PATHS[-1]
         self.divert("--package", "other-policy", "--add", "--rename", path)
         before = self.divert("--list").stdout
         self.assertNotEqual(self.run_script("preinst", "install", False).returncode, 0)
         self.assertEqual(self.divert("--list").stdout, before)
-        self.assertEqual((self.root / "usr/bin/caramos-ota").read_text(), "original:caramos-ota")
+        self.assertEqual((self.root / "usr/bin/caramos-ota").read_text(), "original:/usr/bin/caramos-ota")
 
     def test_occupied_backup_is_never_overwritten(self):
         path = self.root / "usr/bin/caramos-ota.customos-upstream"
@@ -67,7 +69,7 @@ class PolicyTests(unittest.TestCase):
         self.divert("--package", policy.PACKAGE, "--add", "--rename", "--divert",
                     "/usr/bin/caramos-ota.customos-upstream", "/usr/bin/caramos-ota")
         self.run_script("postrm", "abort-install")
-        self.assertEqual((self.root / "usr/bin/caramos-ota").read_text(), "original:caramos-ota")
+        self.assertEqual((self.root / "usr/bin/caramos-ota").read_text(), "original:/usr/bin/caramos-ota")
 
     def test_wrapper_blocks_update_modes_without_importing_upstream(self):
         for name in policy.COMMANDS[:2]:
@@ -100,8 +102,8 @@ class PolicyTests(unittest.TestCase):
                                        capture_output=True).returncode, 78)
         dpkg("--install", str(deb))
         dpkg("--remove", policy.PACKAGE)
-        for name in policy.COMMANDS:
-            self.assertEqual((self.root / "usr/bin" / name).read_text(), "original:" + name)
+        for path in policy.DIVERSION_PATHS:
+            self.assertEqual((self.root / path.lstrip("/")).read_text(), "original:" + path)
         self.assertTrue((self.root / "etc/apt/preferences.d/customos-update-isolation").exists())
         dpkg("--purge", policy.PACKAGE)
         self.assertFalse((self.root / "etc/apt/preferences.d/customos-update-isolation").exists())

@@ -1,5 +1,56 @@
 # Update isolation validation — 2026-12-09–10 (Asia/Saigon)
 
+## Revision0.1.1 (2026-12-10; supersedes desktop-trigger blocker below)
+
+Source/build work remained exclusively in custom/update-isolation; no baseline,
+installed guest system or QA disk was changed. Linux directory:
+`/home/builder/customos-isolation-validation/revision-011`.
+
+`python3 -m unittest discover -s tests -v`: **13 tests PASS** in4.723s, no skips.
+The original eight lifecycle/APT tests now include the sixth Python-module
+diversion and its byte restoration. Five adapter tests verify CLI/API filtering,
+source drift rejection, symlink/writable-source refusal and the actual pinned
+upstream trigger `main()`/ledger dispatch with only filesystem-writing migration
+operations stubbed. That source integration verifies password/lunar/tray remain
+selected while taskbar/wallpaper cannot be selected, not actual desktop rendering.
+Initial fixture0664 permissions caused two failures under builder's umask; fixing
+fixture mode0644 made the ownership test meaningful. Production check unchanged.
+
+The retained upstream helper's actual native Linux hash matches the adapter pin:
+`c5d11b85e99ba4c58199ca54c331bea43d25edbabc4f4152d8f770eb393c4138`.
+It is executed from the bytes verified, bypassing old bytecode caches. Only the
+wrapper helper is hash pinned; allowed migration implementations remain in the
+pinned, APT-isolated CaramOS package and require review if it is manually changed.
+
+Unsigned DEB built without root or installation:
+`custom/update-isolation/build/customos-update-isolation_0.1.1~dev1_all.deb`.
+Host `Get-FileHash` independently matched Linux SHA256:
+`e12eb1f310c9e17150863171164ce4b3bf3d5cd273f1b8319b62c29bd99cd0d3`.
+Uncompressed fsys tar hash:
+`f56f180926d4c6444dcce516f03df0b924b506e2f0bda5d45d43bc02a37ddff4`.
+Packaged adapter is root/root0644; maintainer scripts pass `sh -n`.
+
+LF source hashes:
+
+| File | SHA256 |
+|---|---|
+| build.py | 525b049441539f5005076aa3e722192d36f13b1d38e4fcd56d0dc8e2358bab21 |
+| cinnamon_adapter.py | 3b973f77b7564e1e03921ebb674f05a254109620b47522a28686b6d889e3f56e |
+| README.md | 12f946e7fd7c1b01286793592b2969ca622c75051534694690fd0ddd002c701c |
+| tests/test_cinnamon_adapter.py | 891056be1cd053a6dddf01854d676fa73bb02523cd522bf2e02f04fbe6a55b12 |
+| tests/test_policy.py | 241fa6676fab5ead6e139d3cac2d98f8bf74554f3d9e622629685d1f12f3b869 |
+
+No installed VM upgrade, Python isolated-mode DPKG trigger execution, privacy
+capture, migration filesystem mutations, desktop/keyboard behavior or package
+rollback runtime acceptance. These remain release gates. Nemo refresh is
+deliberately retained after source review because it only generates guarded
+private resources from the installed library; its Xsession overlays must be
+validated after a real Nemo upgrade. Read README for precise retained writes
+and future overlay-ownership boundary. This is normal-updater policy, not a root
+security boundary or complete OTA isolation certification.
+
+## Historical0.1.0 evidence
+
 Scope: new standalone package only. No installed builder system packages, baseline
 rootfs or QA VM were modified. Linux validation ran as unprivileged `builder` in
 `/home/builder/customos-isolation-validation`, Ubuntu 24.04 / Linux

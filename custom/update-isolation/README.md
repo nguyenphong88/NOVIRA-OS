@@ -27,6 +27,39 @@ Audited CaramOS pin `0da43babd28467a667dfd05e55ad8fff3ac862c6`:
   reviewed CustomOS channel packages replace them. Other applications and
   Mint/Ubuntu security/base updates remain eligible. No apt holds are created.
 
+### Desktop trigger ownership (0.1.1)
+
+The upstream `postinst triggered` invokes `python3 -I -m
+caramos_ota_update.cinnamon_patches` and the Nemo overlay generator. No upstream
+configuration switch exists in these helpers. A sixth package-owned diversion
+retains `cinnamon_patches.py`; a small Python adapter verifies the retained
+helper's exact pinned SHA256 and root ownership/mode before executing its bytes.
+Both its CLI and imported `restore(context, applied)` API filter restoration to
+the already-ledger-gated lunar-calendar, password-field input privacy and tray
+ordering migrations. Taskbar and CaramOS wallpaper collection restoration are
+excluded, so normal Cinnamon updates cannot use this helper to restore those
+upstream layout/branding changes. A changed/missing/symlink/writable retained
+helper fails closed. Its upstream trigger caller logs/ignores failure rather
+than preventing Cinnamon security updates.
+
+This deliberately retains guarded writes to calendar, inputMethod and tray
+files. Disabling the helper wholesale would also discard the Lotus password
+privacy fix after Cinnamon replacement. The existing Cinnamon migration source
+and ledger remain owned by the pinned, APT-isolated `caramos-ota`; no rewritten
+migration copy or duplicate ledger is introduced. Changes to that package or its
+helpers require another source review and policy version. Administrator/root
+execution of migration modules directly remains outside this policy boundary.
+
+The Nemo generator was separately inspected: it derives XML/CSS from the
+currently installed Nemo library into `/var/lib/caramos-ota/nemo-menu`, with
+shape checks that omit unrecognized content. It changes no CustomOS branding,
+theme file or user configuration. Its existing Xsession GResource overlays and
+Windows-like New/Folder menu/desktop label support are retained. Its trigger is
+therefore intentionally allowed to refresh the overlays on Nemo upgrades;
+disabling only generation would leave stale library-derived resources active.
+Future CustomOS Nemo overlay ownership must replace both generation and session
+activation together. Actual Nemo upgrade/rendering checks remain required.
+
 Upstream notices/history remain in the source and retained original binaries.
 The new implementation is GPL-3.0-or-later, Copyright 2026 CustomOS contributors.
 See the repository LICENSE for the license text.
@@ -58,7 +91,8 @@ versions or administrator changes can bypass this policy. It is distribution
 policy, not protection against root. Raw OTA migration writes can bypass other
 packages' branding diversions; blocking its normal runner is necessary.
 APT triggers in already-installed `caramos-ota` still run Cinnamon/Nemo patch
-helpers on relevant package changes: desktop ownership needs separate review.
+helpers on relevant package changes: the adapter restricts Cinnamon restoration
+as described above, while the reviewed Nemo private-overlay refresh remains.
 App Center app lifecycle and trusted downloads remain a separate integration.
 Help/support applets and manual driver diagnostics are not removed or certified
 offline by this package. Full endpoint/network audit remains required.
