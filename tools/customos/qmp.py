@@ -11,7 +11,7 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, choices=[58241, 58242, 58243], required=True)
-parser.add_argument('action', choices=['status', 'screenshot', 'key', 'text', 'text-file', 'text-stdin', 'click', 'double-click', 'checkpoint', 'checkpoints', 'load-checkpoint', 'resume', 'powerdown', 'quit'])
+parser.add_argument('action', choices=['status', 'screenshot', 'key', 'text', 'text-file', 'text-stdin', 'click', 'double-click', 'checkpoint', 'checkpoints', 'load-checkpoint', 'resume', 'powerdown', 'quit', 'package-media'])
 parser.add_argument('value', nargs='?')
 parser.add_argument('--timeout', type=int, default=55, help='QMP reply timeout in seconds (10..600); long saves may continue after client timeout')
 args = parser.parse_args()
@@ -41,6 +41,19 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=10) as sock:
     request('qmp_capabilities')
     if args.action == 'status':
         print(json.dumps(request('query-status')))
+    elif args.action == 'package-media':
+        media = (ROOT / (args.value or '')).resolve(strict=True)
+        if not media.is_relative_to(ROOT / 'artifacts/qa') or not media.name.startswith('customos-packages-') or media.suffix != '.iso':
+            parser.error('Only project QA package ISO media may be changed')
+        blocks = request('query-block')
+        matches = [b for b in blocks if b.get('removable') and 'customos-packages-' in b.get('inserted', {}).get('file', '')]
+        if len(matches) != 1:
+            raise SystemExit('Expected exactly one existing package CD; original boot media is never changed')
+        device = matches[0]['device']
+        request('blockdev-open-tray', {'device': device})
+        request('blockdev-change-medium', {'device': device, 'filename': str(media), 'format': 'raw'})
+        request('blockdev-close-tray', {'device': device})
+        print(json.dumps({'package_medium': str(media), 'device': device}))
     elif args.action == 'powerdown':
         print(json.dumps(request('system_powerdown')))
     elif args.action == 'quit':

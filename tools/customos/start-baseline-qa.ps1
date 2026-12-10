@@ -34,7 +34,8 @@ if (!(Test-Path -LiteralPath $diskPath)) {
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create QA virtual disk' }
 }
 $accelOption = if ($Accelerator -eq 'tcg') { 'tcg,thread=multi' } else { 'whpx' }
-$qemuArgs = @('-name',"customos-baseline-$Firmware",'-machine','q35','-accel',$accelOption,
+$vmName = if ($Integration) { "customos-integration-$Firmware" } else { "customos-baseline-$Firmware" }
+$qemuArgs = @('-name',$vmName,'-machine','q35','-accel',$accelOption,
     '-cpu','qemu64','-m','4096','-smp','2','-vga','std','-display','none','-monitor','none',
     '-serial',"file:baseline-$Firmware-serial.log",'-qmp',"tcp:127.0.0.1:$port,server=on,wait=off",
     '-drive',"file=$diskName,if=virtio,format=qcow2",'-nic','none',
@@ -73,5 +74,5 @@ if ($Firmware -eq 'uefi') {
 if ($Paused) { $qemuArgs += '-S' }
 $vmProcess = Start-Process -FilePath (Join-Path $qemuDirectory 'qemu-system-x86_64.exe') -ArgumentList $qemuArgs -WorkingDirectory $qaPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $qaPath "baseline-$Firmware-stderr.log") -RedirectStandardOutput (Join-Path $qaPath "baseline-$Firmware-stdout.log")
 $vmProcess.Id | Set-Content (Join-Path $qaPath "baseline-$Firmware.pid")
-@{ firmware=$Firmware; boot=$Boot; directKernelDebug=[bool]$DebugConsole; serialSocket=([bool]$DebugConsole -or [bool]$SerialSocket); accelerator=$Accelerator; cpu='qemu64'; vcpus=2; memoryMiB=4096; network='none'; input='USB tablet + keyboard'; disk=$diskName; qmpPort=$port; pid=$vmProcess.Id; isoSha256='dfd426c80c6e35aece37e168a04be6626c2af26ba94c1dcf54c78dac96342e91' } | ConvertTo-Json | Set-Content (Join-Path $qaPath "baseline-$Firmware-config.json")
+@{ firmware=$Firmware; boot=$Boot; integration=[bool]$Integration; packageMedia=$PackageMedia; directKernelDebug=[bool]$DebugConsole; serialSocket=([bool]$DebugConsole -or [bool]$SerialSocket); accelerator=$Accelerator; cpu='qemu64'; vcpus=2; memoryMiB=4096; network='none'; input='USB tablet + keyboard'; disk=$diskName; qmpPort=$port; pid=$vmProcess.Id; isoSha256='dfd426c80c6e35aece37e168a04be6626c2af26ba94c1dcf54c78dac96342e91' } | ConvertTo-Json | Set-Content (Join-Path $qaPath "baseline-$Firmware-config.json")
 Write-Output "Started offline $Firmware baseline QA PID $($vmProcess.Id), QMP $port, named 64 GiB virtual disk $diskName"

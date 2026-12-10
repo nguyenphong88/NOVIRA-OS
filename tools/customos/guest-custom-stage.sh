@@ -9,8 +9,8 @@ fi
 source_root=/home/builder/src/CaramOS
 checkout=$(realpath -e "${1:?CustomOS native checkout required}")
 [[ $checkout == /home/builder/src/CustomOS ]] || { echo 'Unexpected custom checkout' >&2; exit 1; }
-[[ $(git -C "$source_root" rev-parse HEAD) == 0da43babd28467a667dfd05e55ad8fff3ac862c6 ]]
-[[ -z $(git -C "$source_root" status --porcelain --untracked-files=no) ]]
+[[ $(git -c safe.directory="$source_root" -C "$source_root" rev-parse HEAD) == 0da43babd28467a667dfd05e55ad8fff3ac862c6 ]]
+[[ -z $(git -c safe.directory="$source_root" -C "$source_root" status --porcelain --untracked-files=no --ignore-submodules=all) ]]
 [[ -d $source_root/build/squashfs/var/lib/dpkg && -d $source_root/build/custom/casper ]]
 target=$checkout/build/customos
 [[ ! -e $target ]] || { echo 'Existing stage preserved; inspect before reusing' >&2; exit 1; }
