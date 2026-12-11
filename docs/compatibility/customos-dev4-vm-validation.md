@@ -19,3 +19,11 @@ PASS smoke: independent blank64GiB artifacts/qa/customos-dev4-install.qcow2 and 
 ## Installer and installed reboot
 
 Normal desktop entry launcher: RUNNING pre-partition GUI check. Full install/backend exit, installed labels/GRUB, boot from virtual disk without ISO and installed desktop: NOT RUN until executed and recorded below. Original dev2 evidence disk remains untouched by this test.
+
+## Installer run in progress
+
+Normal gio launch of adapted ubiquity.desktop exercised customos-installer -> fixed root bridge -> original Ubiquity. Populated Vietnamese language page observed; Quit + confirmation executed. Backend/bridge processes absent and disk still blank before the next run.
+
+Full run uses original Ubiquity --automatic with manual confirmation of selected Vietnamese language (locale preseed vi_VN.UTF-8 was rejected by localechooser, which selected vi_VN) and unchecked codec page in offline VM. It is a mixed automated/manual backend test. Public QA helper SHA25623408c3fb31a11bf798cb03a012940ea33c700cdb7a0860e65e2793d5d389356 matched host/guest; detached unprivileged waiter records actual exit status. Password passed via echo-off prompt/ephemeral environment, hashed preseed via stdin, no debug/password argv/plaintext seed file.
+
+Created vda1 EFI512MiB and vda2 EXT4 root63.5GiB, rootUUID84aaf76d-018d-4951-9d33-8ef905a4a612. Copy began around13:24 guest local time. CustomOS slideshow/logo/version/Vietnamese content visually verified (dev4-install-copy02.png). No claim of completed install or reboot yet.
