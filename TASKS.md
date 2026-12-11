@@ -84,3 +84,10 @@ Actual NOVIRA desktop/Plymouth VM validation and ISO integration remain NOT RUN.
 Do not install old runtime0.1.5; use0.1.6 candidate for reviewed integration.
 Dev5 is configuring hardware, labels observed CustomOS/CustomOS; full exit0,
 coldboot and cleanup checks still open. See latest PROGRESS and NOVIRA validation.
+
+## 2026-12-12 approval and integration checkpoint
+
+Owner-approvedcleanedrevision4 replacesrejectedtraceidentity. Productionmodule,
+centralpalette,exporters andanimated/staticPlymouthsourceintegrated. Newpackage
+versions/sourcepresent butLinuxbuild/VMacceptanceNOTRUN. ISOstillblockedbybootQA
+investigation andnewnativepackagechecks. Exactnextcommands/stateinPROGRESS.md.

@@ -36,3 +36,9 @@
 
 - 2026-12-11: QA virtual disks use explicit restricted project basenames and independent UEFI vars. A reused persisted HD boot entry can override a CD boot preference; verify actual firmware and /proc/cmdline, not the launch request alone. Preserve the installed dev2 evidence disk for subsequent read-only audit.
 - 2026-12-11: Preserve compatibility OS IDs and the existing dev2 EFI/caramos evidence disk. Actual fresh dev4 installation selected EFI/customos with a CustomOS firmware entry and booted successfully. No migration/update/restore across these EFI names was tested. Trace actual GRUB generation before changing core scripts; dev4 visual title/theme passed, while its GPT-name regression requires the separate Live0.1.2/dev5 retest.
+
+- 2026-12-12: Owner approves cleanedrevision4. Use productioncanonicalmodule and
+  exactpreviewgeometry/colors. KeepPlymouthassetsinindependentdata-onlypackage,
+  stablecustomosalternativealiastonewtheme; validateactualinitrdcopybeforeISO.
+  VMvisualapprovaldoesnotfollowfromownerdesignapproval. Preserveoriginaldev5
+  disk, useoverlayforbootdiagnostics; nofalseRAMsnapshotclaimafterpflashfailure.

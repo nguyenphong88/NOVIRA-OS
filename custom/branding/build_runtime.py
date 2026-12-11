@@ -11,7 +11,7 @@ from generate import read_brand
 from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
-VERSION='0.1.6~dev1'
+VERSION='0.1.7~dev1'
 LIVE_VERSION='0.1.3~dev1'
 DRIVER='usr/share/caramos-ota/driver-check/caramos_driver_check'
 MENU='usr/share/cinnamon/applets/Cinnamenu@json'
@@ -187,6 +187,10 @@ UseEndAnimation=false
 [reboot]
 UseEndAnimation=false
 ''')
+    # Stable alternative identity; initramfs hook follows ImageDir=novira and
+    # copies both directories. Heavy assets are built once in a data-only DEB.
+    (root/theme/'customos.plymouth').unlink()
+    (root/theme/'customos.plymouth').symlink_to('../novira/novira.plymouth')
     icon=root/'usr/share/icons/hicolor/scalable/apps/customos-driver-check.svg'
     icon.parent.mkdir(parents=True,exist_ok=True)
     icon.symlink_to('../../../../customos/branding/logo.svg')
@@ -194,7 +198,7 @@ UseEndAnimation=false
 Version: {VERSION}
 Architecture: all
 Maintainer: CustomOS Project <customos@localhost>
-Depends: customos-branding, customos-desktop-defaults (>= 0.1.3~dev1), dpkg (>= 1.19.0), plymouth, python3
+Depends: customos-branding (>= 0.1.2~dev1), customos-branding-plymouth (>= 0.1.0~dev1), customos-desktop-defaults (>= 0.1.4~dev1), dpkg (>= 1.19.0), plymouth, python3
 Section: x11
 Priority: optional
 Description: Checked CustomOS desktop login splash and driver presentation

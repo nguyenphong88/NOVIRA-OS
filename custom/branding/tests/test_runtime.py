@@ -32,7 +32,7 @@ class RuntimeTests(unittest.TestCase):
         brand=read_brand(BASE/'brand.json')
         render(brand,self.base/'assets')
         with Image.open(self.base/'assets/wallpaper.png') as image:
-            self.assertEqual(image.size,(1920,1080)); self.assertEqual(image.getpixel((0,0)),(243,248,252))
+            self.assertEqual(image.size,(1920,1080)); self.assertEqual(image.getpixel((0,0)),tuple(bytes.fromhex(brand['palette']['paper'][1:])))
         with Image.open(self.base/'assets/boot-bios.png') as image: self.assertEqual(image.size,(640,480))
         changed=json.loads(json.dumps(brand)); changed['palette']['bronze']='#ff0033'
         render(changed,self.base/'other')

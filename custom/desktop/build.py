@@ -7,7 +7,7 @@ import re
 import subprocess
 
 PACKAGE = 'customos-desktop-defaults'
-VERSION = '0.1.3~dev1'
+VERSION = '0.1.4~dev1'
 PROFILE = 'user-db:user\nsystem-db:customos\nsystem-db:local\n'
 
 

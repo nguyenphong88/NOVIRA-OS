@@ -13,7 +13,7 @@ p = argparse.ArgumentParser()
 p.add_argument('--iso-name', default='CustomOS-0.1-dev-cinnamon-amd64.iso')
 p.add_argument('--expected-meta', type=Path)
 a = p.parse_args()
-if Path(a.iso_name).name != a.iso_name or not a.iso_name.startswith('CustomOS-') or not a.iso_name.endswith('.iso'):
+if Path(a.iso_name).name != a.iso_name or not a.iso_name.startswith(('CustomOS-', 'NOVIRA-')) or not a.iso_name.endswith('.iso'):
     p.error('Require a CustomOS ISO basename')
 path = root / 'artifacts/customos' / a.iso_name
 entries = [line.split()[0] for line in (path.parent / 'SHA256SUMS').read_text().splitlines() if line.endswith('  ' + a.iso_name)]

@@ -29,7 +29,7 @@ def read_brand(path):
 
 
 def logo(brand):
-    from novira_mark import logo_svg
+    from approved_mark import logo_svg
     return logo_svg(brand, simplified=True)
 
 
@@ -77,7 +77,7 @@ def render(brand, output):
 Copyright {owner}.
 
 Original NOVIRA geometry and installer text are licensed GPL-3.0-or-later.
-The detailed drum derives from the public-domain NgocLu.gif engraving reference, Paris 16 edit (2008), Wikimedia Commons; preserve the source record in NOVIRA-ASSETS.md. No exclusive copyright over ancient motifs is claimed.
+The approved current mark is original geometric reduction (fourteen-ray sun, rings and dotted motifs), not the rejected full engraving trace. Historical NgocLu.gif/Paris16 reference and provenance are preserved separately in source; no exclusive rights over ancient motifs are claimed.
 The distribution is derived from CaramOS (Vietnam Linux Family), Linux Mint and Ubuntu; Cinnamon, Nemo and Muffin retain their upstream copyrights and licenses.
 No Microsoft artwork, logo or font is included by this package. No ArtCraft logo is included. ArtCraft and individual applications retain their own licenses and trademarks.
 Preserve each installed package's notices under /usr/share/doc. This notice is attribution, not a complete distribution license inventory or compatibility certification.

@@ -4,8 +4,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 """
 import copy
 from pathlib import Path
-from novira_mark import (logo_svg, drum_svg, halo_svg, wordmark_svg, credit_svg,
-                         complete_mark_svg, render_png)
+from approved_mark import (logo_svg, drum_svg, halo_svg, wordmark_svg, credit_svg,
+                         complete_mark_svg, render_png, rim_svg, background_svg,
+                         render_scene_png)
 
 
 def svg_to_png(svg, output, width, height):
@@ -28,8 +29,11 @@ def export_marks(destination, brand):
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
     layers = {'drum': drum_svg(brand), 'halo': halo_svg(brand),
+              'rim-1': rim_svg(brand,0), 'rim-2': rim_svg(brand,1),
               'wordmark': wordmark_svg(brand), 'brand-credit': credit_svg(brand),
               'logo-complete': complete_mark_svg(brand),
+              'silk-background': background_svg(brand),
+              'boot-scene': complete_mark_svg(brand,background=True),
               'start-menu': logo_svg(brand, simplified=True),
               'system-icon': logo_svg(brand)}
     for name, svg in layers.items():
@@ -37,6 +41,8 @@ def export_marks(destination, brand):
     for size in (16, 24, 32, 48, 64, 256, 512, 1024):
         render_png(brand, size).save(destination / f'logo-{size}.png')
     render_png(brand, 64).save(destination / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+    render_scene_png(brand,background=False).save(destination/'logo-complete.png')
+    render_scene_png(brand).save(destination/'boot-scene.png')
     for variant in ('light', 'dark', 'monochrome'):
         changed = copy.deepcopy(brand)
         if variant == 'light':
@@ -49,3 +55,4 @@ def export_marks(destination, brand):
         (destination / f'logo-{variant}.svg').write_text(logo_svg(changed), encoding='utf-8', newline='\n')
         (destination / f'logo-complete-{variant}.svg').write_text(complete_mark_svg(changed), encoding='utf-8', newline='\n')
         render_png(changed, 512).save(destination / f'logo-{variant}.png')
+        render_scene_png(changed,background=False).save(destination/f'logo-complete-{variant}.png')

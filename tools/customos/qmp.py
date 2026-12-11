@@ -78,6 +78,8 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=10) as sock:
         destination = ROOT / ('artifacts/qa/checkpoint-' + str(args.port) + '.json')
         destination.write_text(json.dumps(record, indent=2), encoding='utf-8')
         print(json.dumps(record))
+        if result and str(result).strip():
+            raise SystemExit('Snapshot not verified; VM remains paused. Do not treat the checkpoint as successful.')
     elif args.action == 'key':
         if not args.value:
             parser.error('key requires QEMU qcode combination, e.g. ctrl-alt-t')

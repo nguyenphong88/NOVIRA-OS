@@ -323,3 +323,58 @@ preview. Actualpixelcomparison: text/credit/lowersilk andprotecteddrumregion
 identicalatphase0; bothmarkedexteriorpatchesplainnavy; rotorhash/timingmetadata
 unchanged; decoded180frames40ms. Shippingpackages/VM/ISOunchanged. Awaitfinalvisual
 reviewofcleanup; restofrevision4consideredacceptedbyowner'slatestfeedback.
+
+## 2026-12-12 approved identity production integration — safe checkpoint
+
+Owner accepted cleanedrevision4(b129e0d) and authorizedprojectintegration/earlylocal
+trialISO. Newapproved_mark.py is productioncanonical, no previewimports. Central
+palette matchesapprovednavy/cyan/gold/silver. ExactRGBproduction scene matches
+approvedpreview phases0/60/150/180. generate/export/runtimeassets nowuseapproved
+module; allhistoricalengraving sourcesretained butnotactiveidentity.
+
+Plymouth sourceupdated for7.2s/25Hz/180callbackCWdrum+2CCWrims, sharedwordcolor,
+detachedAmiddle,nopointglint andlower-silkcolorflow. All365mainPNGs preloadbefore
+refresh (Caspercan ejectmediaatshutdown). Separateactualtwo-stepstaticfallback.
+Estimatedrawraster82,457,568bytes~78.6MiB, NOTmeasuredVMRAM. Agenthost5legacy+3new
+PlymouthchecksPASS; realparser/LinuxSVG/VM/timingNOTRUN. Newdata-onlybuilder
+build_plymouth.py isolatesheavyassetexportfromactivationruntime. Runtime0.1.7
+stablecustomos.plymouthalias=>../novira/novira.plymouth, existingalternativeIDkept.
+Requiresnewthemepackage0.1.0, data0.1.2, desktop0.1.4. TheseversionsNOTBUILTyet.
+NativefullruntimeDPKGlifecyclefixturemustseed/installnewthemeassetdependency;
+doNOTforcepassdanglingalternatives. Actualinitrdmustcontainbothaliasandnoviradir,
+all365mainPNGs; safe2stepthemeexistsseparately.
+
+Hostroot5approvedmarktestsPASS3.875s; export2PASS1nativeRsvgSKIP3.454s. Monochrome
+resamplinghueissuefoundandfixedbysolidinkwithpreservedalpha. Agent5generator+
+8PlymouthchecksreportedPASS; noVM/Plymouthacceptanceclaimed. ISOnameguardsallow
+NOVIRAandhistoricalCustomOS; nonewISOhasbeenbuilt. Nativecheckoutstill981428e;
+latesthostsourceNOTsyncedtonativeyet. Sourcebundle/ffmustpreservedirtystate(stage
+ignored; nativegitstatuswasclean). Reuseexistingbaseline/copy, notfreshbaselinebuild.
+
+Environmentblocker: builderTCGq35hpetoff4CPU twicepanickedIO-APICtimerat1.1s before
+rootmount; logs artifacts/logs/builder-20261212-early-timer-panic*.log. Sameguest2CPU
+profilebooted/SSHworked; rootcausenotproven, no kernelargsbypassorhostchanges.
+Dev5newnormalcoldboot stalledoldGRUBframe; HMPshowsCPUinkernel, rootcauseunproven.
+Priorinstallerexit0/greeterremainvalidhistory, newGUI/18check/rebootNOTaccepted.
+
+QMPsavevmFAILED: writablepflash1rawdoesnotsupportsnapshots. Helpernowerrorsinstead
+ofsilentcheckpointsuccess, leavingpaused. FilemigrationFAILED(nonblockingFDWindows).
+LoopbackTCPmigrationreportedcompleted, butreceiverdidnotconfirmEOFcompletion; do
+NOTtreatdev5-earlyboot-diagnostic-tcp.vmstateasverifiedrestore. Retrywhilepostmigrate
+wasrejected; recordunverifiedstate, notPASS. Originaldev5disk+NVRAMpreserved; diagnostic
+NVRAMcopydev5-diagnostic-vars.fd. Createddev6qcow2overlaybackingdev5plusseparatevars;
+HPET-offbootalsostalled. Noinstallerwasrunning. Stopped/quitonlydiagnosticboot
+onoverlay; originaldev5VDremainsunchanged/read-onlybacking. Buildercleanpoweroff.
+FinalelevatedinventoryshowednoQEMU. Allagentscompleted; noactivebuild/installerjob.
+
+Casper1.498sourceauditcomplete: serviceafterumount; ejectBEFOREEnter; hook25 masks
+cdrom.mount; doNOTreorderunitblindly. Exactdev5initrdhookpresence andLiveunitmask
+stillNOTRUN. See docs/compatibility/dev5-live-shutdown-investigation.md.
+
+Next: nativebundleFFlatestcheckpoint; runcompleteLinuxsuite/updatefixtures; build
+sevenDEBs inclthemedata. DiagnoseVMbootviaserialGRUBdiagnosticconsoleonDEV6overlay
+withactualkernellogs beforecallingnormalbootPASS. Preserveoriginaldev5VD. Once
+baseline18checks/rebootpass, validateNOVIRApackagesonnewclone, parser/prompts/
+LightDark/fonts/animationresourceimpact; thenstage+repackNOVIRApreviewandfullVM
+install/reboot. DoNOTpublishISOorofferhardwareinstallationasvalidatedbeforegates.
+Quotaobserved5h5%/week9%: endaftercheckpoint/safestop; liveAPIremainsauthoritative.

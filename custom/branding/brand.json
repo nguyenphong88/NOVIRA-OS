@@ -6,10 +6,10 @@
   "tagline": "Quen thuộc, rõ ràng, trên máy của bạn",
   "copyright_owner": "{product_name} Contributors",
   "palette": {
-    "primary": "#102b4e",
-    "accent": "#35c4d8",
+    "primary": "#010e39",
+    "accent": "#00baff",
     "ink": "#0b1c32",
-    "paper": "#f3f8fc",
-    "bronze": "#c99b52"
+    "paper": "#edf3fb",
+    "bronze": "#ffc34c"
   }
 }

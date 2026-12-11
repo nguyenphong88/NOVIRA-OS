@@ -5,12 +5,13 @@ param(
     [ValidatePattern('^customos-dev(?:[0-9]+)?-install\.qcow2$')][string]$DiskName='customos-dev-install.qcow2',
     [switch]$DebugConsole,
     [switch]$SerialSocket,
-    [switch]$Paused
+    [switch]$Paused,
+    [switch]$DisableHpet
 )
 $ErrorActionPreference='Stop'
 $projectRoot=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $qaPath=Join-Path $projectRoot 'artifacts/qa'
-if ([IO.Path]::GetFileName($IsoName) -ne $IsoName -or $IsoName -notmatch '^CustomOS-[A-Za-z0-9._-]+\.iso$') { throw 'Require a CustomOS ISO basename' }
+if ([IO.Path]::GetFileName($IsoName) -ne $IsoName -or $IsoName -notmatch '^(CustomOS|NOVIRA)-[A-Za-z0-9._-]+\.iso$') { throw 'Require a project ISO basename' }
 $isoPath=Join-Path $projectRoot "artifacts/customos/$IsoName"
 $sumPath=Join-Path $projectRoot 'artifacts/customos/SHA256SUMS'
 if (Get-NetTCPConnection -LocalPort 58243 -ErrorAction SilentlyContinue) { throw 'QA QMP58243 occupied' }
@@ -28,7 +29,8 @@ if (!(Test-Path -LiteralPath $disk)) {
     & (Join-Path $toolPath 'qemu-img.exe') create -f qcow2 $disk 64G
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create named QA virtual disk' }
 }
-$vmArgs=@('-name','customos-development-qa','-machine','q35','-accel','tcg,thread=multi','-cpu','qemu64','-m','4096','-smp','2',
+$machineOption=if ($DisableHpet) { 'q35,hpet=off' } else { 'q35' }
+$vmArgs=@('-name','customos-development-qa','-machine',$machineOption,'-accel','tcg,thread=multi','-cpu','qemu64','-m','4096','-smp','2',
     '-display','none','-vga','std','-monitor','none','-nic','none','-qmp','tcp:127.0.0.1:58243,server=on,wait=off',
     '-serial','file:customos-dev-serial.log','-device','qemu-xhci','-device','usb-tablet',
     '-drive',"file=$DiskName,if=virtio,format=qcow2")

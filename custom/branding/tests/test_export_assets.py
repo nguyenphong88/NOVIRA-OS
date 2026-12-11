@@ -64,17 +64,18 @@ class ExportAssetsTests(unittest.TestCase):
                 self.assertEqual(image.size, (size, size))
 
     def test_svg_icon_contract_matches_png_and_full_mark_keeps_credit_source(self):
-        source = ET.parse(BASE / "sources/ngoc-lu-trace.svg").getroot()
-        expected_path = source.find("s:path", NS).attrib["d"]
+        import approved_mark
+        source = ET.fromstring(approved_mark.drum_svg(self.brand))
+        expected_paths = [node.get("d") for node in source.findall(".//s:path", NS)]
         for variant in ("light", "dark", "monochrome"):
             icon = ET.parse(self.output / f"logo-{variant}.svg").getroot()
             full = ET.parse(self.output / f"logo-complete-{variant}.svg").getroot()
-            self.assertEqual(icon.attrib["viewBox"], "0 0 128 128")
-            self.assertEqual(full.attrib["viewBox"], "0 0 640 552")
+            self.assertEqual(icon.attrib["viewBox"], "0 0 512 512")
+            self.assertEqual(full.attrib["viewBox"], "0 0 768 768")
             for root in (icon, full):
                 rotor = next(node for node in root.iter() if node.get("id") == "drum-rotor")
-                self.assertEqual(rotor.get("transform"), "rotate(0 64 64)")
-                self.assertIn(expected_path, [path.get("d") for path in rotor.findall(".//s:path", NS)])
+                self.assertEqual(rotor.get("transform"), "rotate(0 256 256)")
+                self.assertTrue(set(expected_paths).issubset({path.get("d") for path in rotor.findall(".//s:path", NS)}))
                 self.assertEqual(len([node for node in root.iter() if node.get("id") == "technology-halo"]), 1)
             credits = [node for node in full.iter() if node.get("id") == "brand-credit"]
             self.assertEqual(len(credits), 1)
@@ -92,16 +93,16 @@ class ExportAssetsTests(unittest.TestCase):
             self.skipTest(f"Native librsvg/PyGObject-Cairo unavailable: {error}")
         source = (self.output / "logo-complete-dark.svg").read_text(encoding="utf-8")
         output = self.output / "native-full-mark.png"
-        exporter.svg_to_png(source, output, 640, 552)
+        exporter.svg_to_png(source, output, 768, 768)
         with Image.open(output) as image:
             image.load()
-            self.assertEqual(image.size, (640, 552))
+            self.assertEqual(image.size, (768, 768))
             self.assertEqual(image.mode, "RGBA")
             self.assertEqual(image.getpixel((0, 0))[3], 0)
             self.assertIsNotNone(image.getbbox())
             # Separately test visible content in the rotor, wordmark and credit
             # regions: a successful PNG write alone could hide a layer failure.
-            for box in ((154, 8, 486, 340), (80, 365, 560, 465), (80, 488, 560, 522)):
+            for box in ((128, 24, 640, 536), (76, 548, 694, 630), (0, 636, 768, 686)):
                 self.assertIsNotNone(image.crop(box).getchannel("A").getbbox(), box)
 
 

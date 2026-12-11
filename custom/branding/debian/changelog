@@ -1,3 +1,9 @@
+customos-branding (0.1.2~dev1) unstable; urgency=medium
+
+  * Integrate owner-approved geometric identity and exact central palette.
+
+ -- NOVIRA Build Agent <novira-agent@localhost>  Sat, 12 Dec 2026 00:00:00 +0700
+
 customos-branding (0.1.1~dev1) unstable; urgency=medium
 
   * Central NOVIRA identity, credit and original offline wallpaper collection.

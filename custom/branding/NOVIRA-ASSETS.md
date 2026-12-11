@@ -1,3 +1,50 @@
+# Approved NOVIRA production identity
+
+The owner approved the cleaned revision4 composition: geometric drum clockwise,
+two cyan rims counter-clockwise, wide silver wordmark with a detached A middle,
+a shared traveling cyan highlight, and only the lower navy/cobalt/cyan silk sheets.
+The rejected diagonal ribbon tips and artificial A point-light are absent.
+The full engraving trace below is historical research, not the shipping logo.
+
+Production source is `approved_mark.py`, self-contained without preview-module or
+raster-concept imports. `generate.py`, `export_assets.py` and `runtime_assets.py`
+now use it. Stable package namespace `/usr/share/customos/branding` is retained.
+Palette/name/credit are read from `brand.json`; relative shade offsets preserve the
+approved default while allowing central recoloring. Default colors are navy
+#010e39, cyan#00baff, gold#ffc34c, silver#edf3fb; readable light-mode ink is#0b1c32.
+
+## Layer API
+
+- `drum_svg(brand, frame=0, simplified=False)`:512square canonical drum, clockwise.
+- `rim_svg(brand, index=0, frame=0)`:512square moving arc (index0/1), counter-clockwise.
+- `tracks_svg(brand)`:512square stationary faint circles, independent of raster rotation.
+- `halo_svg(brand, frame=0)`:combined tracks/rims; `logo_svg` combines halo/drum.
+- `wordmark_svg(brand, frame=0)`:351x46 outlined NOVIRA lettering and shared sweep.
+- `credit_svg(brand)`:768x50 editable credit text with free-font family fallback.
+- `background_svg(brand, frame=0)`:768square navy with only lower silk sheets.
+- `complete_mark_svg(brand, frame=0, background=False)`:768square transparent lockup;
+  backgroundTrue produces the approved complete scene.
+- `render_png(brand,size=256,frame=0)`:transparent square icon; `render_scene_png`
+  produces the768square scene or transparent lockup via backgroundFalse.
+- `background_png(brand,frame=0)`:static/dynamic lower-silk background for boot assets.
+
+Constants:180frames,25fps,7.2seconds. Static assets do not add a boot-completion
+wait. Plymouth integration must use supported native layers and actual VM tests;
+source/PNG export is not proof of smooth playback, input prompts or boot-time cost.
+
+Executed:5 production tests PASS4.159s, including actual RGB pixel identity with
+approved cleaned preview at phases0/60/150/180, unchanged contour geometry,
+independent directions/layers, escaped central rebranding and transparent native
+PNG sizes16..1024. Existing5generator tests PASS7.327s. Linux/Cairo/font and VM
+rendering remain separate gates. Pixel identity compares both recipes under the
+same Pillow backend/version; SVG font fallback can affect credit typography.
+
+New original code/geometry is GPL-3.0-or-later; no commercial font/logo or AI-generated
+independent frames are included. The ancient motif vocabulary is a geometric
+reduction, not a measured archaeological reconstruction.
+
+# Historical research and rejected trace implementation
+
 # NOVIRA identity sources and asset contract
 
 The official product name is **NOVIRA** and brand credit is **A project by Dong Duong Tech**. Navy, cyan and bronze follow the supplied material direction. This module supplies source-backed artwork to the existing central branding system; integration, package migration, Plymouth and VM acceptance are separate work.
