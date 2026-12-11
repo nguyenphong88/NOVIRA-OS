@@ -274,3 +274,15 @@ no installer/build/test job or activechildagent remains. Latestlivequota5h4%/wee
 requiresstop. Disk/NVRAMpersisted aftercleanpoweroff; noRAMsnapshotneeded because
 installerfinishedexit0 and guest shut down cleanly. Source/statuscheckpointonly
 remains tocommit/push; no further development or testing inthiswindow.
+
+## Branding visual rejection and revision2 review hold
+
+Owner rejected previous drum complexity, tall/wrong lettering, palette and absent
+motion demonstration. Earlier source/DEB tests do not establish visual acceptance.
+Do not integrate that artwork. Work switched to a separate review proposal under
+custom/branding/previews; shipping brand/generators/packages/VM/ISO unchanged.
+Revision2 staticSVG/PNG plus actual120frame25fps4.8s GIF/APNG and linearanimatedSVG
+exported locally artifacts/qa/novira-v2. Canonical geometric rotor only rotates;
+text/credit/halo/background stationary. Unidentifiedconceptfont not claimedfound:
+wordmark is original wide vectorlettering. Pixel/frame/XML preview checks passed.
+Next step is owner visual feedback, not distribution/ISO integration.
