@@ -12,12 +12,12 @@ from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
 VERSION='0.1.4~dev1'
-LIVE_VERSION='0.1.1~dev1'
+LIVE_VERSION='0.1.2~dev1'
 DRIVER='usr/share/caramos-ota/driver-check/caramos_driver_check'
 MENU='usr/share/cinnamon/applets/Cinnamenu@json'
 GREETER='etc/lightdm/slick-greeter.conf'
 PLYMOUTH='etc/plymouth/plymouthd.conf'
-LABEL_HOOK='usr/lib/ubiquity/target-config/49customos_root_label'
+LABEL_HOOK='usr/lib/ubiquity/target-config/50caramos_root_label'
 LABEL_SOURCE_SHA256='4a1f8b00c8afbc4a0d7af7a114bbff2f70c30a82f394ef07598d8e8b9322d194'
 
 def label_hook(brand,source):
@@ -28,7 +28,7 @@ def label_hook(brand,source):
     if len(brand['product_name'].encode('utf-8'))>16: raise ValueError('Filesystem label requires product name <=16 UTF-8 bytes')
     text=once(data.decode('utf-8'),'NAME=CaramOS','NAME='+shlex.quote(brand['product_name']))
     text=once(text,'rm -f "$TARGET/usr/lib/ubiquity/target-config/50caramos_root_label"',
-              'rm -f "$TARGET/'+LABEL_HOOK+'"')
+              'rm -f "$TARGET/'+LABEL_HOOK+'" "$TARGET/'+LABEL_HOOK+'.customos-upstream"')
     return text.replace('echo "CaramOS:','echo "CustomOS:')
 
 def write(root,name,text,mode=0o644):
@@ -224,7 +224,7 @@ Priority: optional
 Description: Live-only CustomOS branding and guarded installer desktop routing
  Preserves the vendor desktop entry and restores it on removal.
 ''')
-    originals={path:hashlib.sha256(original).hexdigest()}
+    originals={path:hashlib.sha256(original).hexdigest(), LABEL_HOOK:LABEL_SOURCE_SHA256}
     finish_package(root,originals)
     return originals
 

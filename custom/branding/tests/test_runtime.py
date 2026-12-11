@@ -71,7 +71,7 @@ class RuntimeTests(unittest.TestCase):
     def test_live_entry_routes_guard_and_is_independent_package(self):
         m.PACKAGE='customos-branding-live'
         original=m.stage(self.root,SOURCE)
-        self.assertEqual(set(original),{'usr/share/applications/ubiquity.desktop'})
+        self.assertEqual(set(original),{'usr/share/applications/ubiquity.desktop',m.LABEL_HOOK})
         text=(self.root/'usr/share/applications/ubiquity.desktop').read_text()
         self.assertIn('Exec=/usr/bin/customos-installer\n',text)
         self.assertNotIn('Exec=sudo ',text)
@@ -80,7 +80,7 @@ class RuntimeTests(unittest.TestCase):
         hook=self.root/m.LABEL_HOOK
         self.assertTrue(hook.stat().st_mode & 0o111)
         self.assertNotIn('.',hook.name)
-        self.assertFalse((self.root/'usr/lib/ubiquity/target-config/50caramos_root_label').exists())
+        self.assertFalse((self.root/'usr/lib/ubiquity/target-config/49customos_root_label').exists())
     def test_boot_branding_preserves_all_boot_commands(self):
         self.stage()
         tree=Path(os.environ['CUSTOMOS_BRANDING_ISOTREE'])
@@ -93,6 +93,30 @@ class RuntimeTests(unittest.TestCase):
             if name.endswith(('.cfg','.txt')):
                 self.assertEqual(apply_boot.boot_commands((tree/name).read_text()),apply_boot.boot_commands(payload.decode()))
                 self.assertNotIn('CaramOS',payload.decode())
+    def test_live_diversion_restore_and_installer_consumed_backup_cleanup(self):
+        m.PACKAGE='customos-branding-live'
+        inputs=m.stage(self.root,SOURCE)
+        deb=self.base/'live.deb'
+        subprocess.run(['dpkg-deb','--root-owner-group','--build',str(self.root),str(deb)],check=True,capture_output=True)
+        target=self.base/'live-system'; (target/'var/lib/dpkg').mkdir(parents=True)
+        (target/'var/lib/dpkg/status').write_text('')
+        for name in inputs:
+            dest=target/name; dest.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(SOURCE/name,dest)
+        env=dict(os.environ,DPKG_ROOT=str(target),DPKG_ADMINDIR=str(target/'var/lib/dpkg'),DPKG_FORCE='not-root,script-chrootless,depends')
+        def dpkg(*args):
+            result=subprocess.run(['dpkg','--root='+str(target),'--force-not-root','--force-script-chrootless','--force-depends',*args],env=env,capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        dpkg('-i',str(deb)); dpkg('--remove',m.PACKAGE)
+        for name in inputs: self.assertEqual((target/name).read_bytes(),(SOURCE/name).read_bytes())
+        dpkg('-i',str(deb))
+        # The executed adapter removes these copies only inside the installer
+        # target, while its original backup remains available in the Live root.
+        (target/m.LABEL_HOOK).unlink()
+        (target/(m.LABEL_HOOK+'.customos-upstream')).unlink()
+        dpkg('--remove',m.PACKAGE); dpkg('--purge',m.PACKAGE)
+        self.assertFalse((target/m.LABEL_HOOK).exists())
+        self.assertFalse((target/(m.LABEL_HOOK+'.customos-upstream')).exists())
     def test_driver_presentation_keeps_upstream_help_attribution(self):
         import driver_brand
         data={'schema_version':1,'product_name':'TestOS'}

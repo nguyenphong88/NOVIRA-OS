@@ -22,26 +22,34 @@ class CustomLabelTests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
         self.work=Path(self.temp.name); self.bin=self.work/'bin'; self.bin.mkdir()
         self.state=self.work/'state'; self.state.mkdir()
-        self.hook=self.work/'49customos_root_label'
+        self.hook=self.work/'50caramos_root_label'
         self.hook.write_text(m.label_hook(read_brand(BASE/'brand.json'),SOURCE))
         stubs=dict(upstream.STUBS)
         stubs['blkid']='case "$*" in\n  *"-s TYPE"*) echo "${T_FSTYPE:-}" ;;\n  *"-s LABEL"*) cat "$T_STATE/fslabel" 2>/dev/null || echo "${T_LABEL:-}" ;;\nesac\n'
-        stubs['lsblk']=stubs['lsblk'].replace('echo "${T_PARTLABEL:-}"','cat "$T_STATE/partlabel" 2>/dev/null || echo "${T_PARTLABEL:-}"')
+        # Match actual sfdisk --no-tell-kernel behavior: lsblk can keep the old
+        # GPT name throughout installer hooks even after the disk label changed.
         stubs['e2label']='printf %s "$2" > "$T_STATE/fslabel"\necho "e2label $*" >> "$T_LOG"\n'
         stubs['sfdisk']='for last; do :; done\nprintf %s "$last" > "$T_STATE/partlabel"\necho "sfdisk $*" >> "$T_LOG"\n'
         for name,body in stubs.items():
             path=self.bin/name; path.write_text('#!/bin/sh\n'+body); path.chmod(0o755)
     def run_hooks(self,**scenario):
         target=self.work/'target'; hooks=target/'usr/lib/ubiquity/target-config'; hooks.mkdir(parents=True)
-        for name in ('49customos_root_label','50caramos_root_label'): (hooks/name).write_text('copied hook')
+        for name in ('50caramos_root_label','50caramos_root_label.customos-upstream'): (hooks/name).write_text('copied hook')
         log=self.work/'commands.log'; log.write_text('')
         env={'PATH':str(self.bin)+':/usr/bin:/bin','CARAMOS_TARGET':str(target),'T_LOG':str(log),'T_STATE':str(self.state),**{'T_'+key.upper():value for key,value in scenario.items()}}
-        for hook in (self.hook,SOURCE/'usr/lib/ubiquity/target-config/50caramos_root_label'):
+        # DPKG diversion leaves exactly one executable hook with no dot in its
+        # name. The preserved .customos-upstream file is not an Ubiquity hook.
+        shadow=self.work/'50caramos_root_label.customos-upstream'
+        shadow.write_bytes((SOURCE/'usr/lib/ubiquity/target-config/50caramos_root_label').read_bytes())
+        self.hook.chmod(0o755); shadow.chmod(0o755)
+        active=[p for p in self.work.glob('*root_label*') if p.is_file() and '.' not in p.name]
+        self.assertEqual(active,[self.hook])
+        for hook in active:
             result=subprocess.run(['sh',str(hook)],env=env,capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stderr)
-        self.assertFalse((hooks/'49customos_root_label').exists()); self.assertFalse((hooks/'50caramos_root_label').exists())
+        self.assertFalse((hooks/'50caramos_root_label').exists()); self.assertFalse((hooks/'50caramos_root_label.customos-upstream').exists())
         return log.read_text().splitlines()
-    def test_gpt_branding_runs_before_original_and_original_does_not_overwrite(self):
+    def test_single_active_adapter_preserves_brand_with_stale_kernel_gpt_cache(self):
         self.assertEqual(self.run_hooks(src='/dev/vda2',fstype='ext4',type='part',pttype='gpt',pkname='vda',partn='2'),
                          ['e2label /dev/vda2 CustomOS',upstream.SFDISK+' /dev/vda 2 CustomOS'])
     def test_user_labels_preserved(self):
