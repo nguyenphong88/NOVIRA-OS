@@ -11,12 +11,25 @@ from generate import read_brand
 from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
-VERSION='0.1.3~dev1'
-LIVE_VERSION='0.1.0~dev1'
+VERSION='0.1.4~dev1'
+LIVE_VERSION='0.1.1~dev1'
 DRIVER='usr/share/caramos-ota/driver-check/caramos_driver_check'
 MENU='usr/share/cinnamon/applets/Cinnamenu@json'
 GREETER='etc/lightdm/slick-greeter.conf'
 PLYMOUTH='etc/plymouth/plymouthd.conf'
+LABEL_HOOK='usr/lib/ubiquity/target-config/49customos_root_label'
+LABEL_SOURCE_SHA256='4a1f8b00c8afbc4a0d7af7a114bbff2f70c30a82f394ef07598d8e8b9322d194'
+
+def label_hook(brand,source):
+    path=Path(source)/'usr/lib/ubiquity/target-config/50caramos_root_label'
+    if path.is_symlink() or not path.is_file(): raise ValueError('Unknown inherited target label hook')
+    data=path.read_bytes()
+    if hashlib.sha256(data).hexdigest()!=LABEL_SOURCE_SHA256: raise ValueError('Target label hook source drift')
+    if len(brand['product_name'].encode('utf-8'))>16: raise ValueError('Filesystem label requires product name <=16 UTF-8 bytes')
+    text=once(data.decode('utf-8'),'NAME=CaramOS','NAME='+shlex.quote(brand['product_name']))
+    text=once(text,'rm -f "$TARGET/usr/lib/ubiquity/target-config/50caramos_root_label"',
+              'rm -f "$TARGET/'+LABEL_HOOK+'"')
+    return text.replace('echo "CaramOS:','echo "CustomOS:')
 
 def write(root,name,text,mode=0o644):
     path=root/name
@@ -81,7 +94,10 @@ def stage(root,source):
     stream=StringIO(); config.write(stream,space_around_delimiters=False)
     write(root,PLYMOUTH,stream.getvalue())
     write(root,'etc/default/grub.d/90-customos-branding.cfg',
-          '# Display identity only; distribution/package compatibility IDs stay upstream.\nGRUB_DISTRIBUTOR='+shlex.quote(brand['product_name'])+'\n')
+          '# Display identity only; distribution/package compatibility IDs stay upstream.\nGRUB_DISTRIBUTOR='+shlex.quote(brand['product_name'])+'\n'
+          '# Replace only the inherited CaramOS theme; explicit foreign/empty choices stay.\n'
+          'if [ "${GRUB_THEME:-}" = /boot/grub/themes/caramos/theme.txt ]; then\n'
+          ' GRUB_THEME=/boot/grub/themes/customos/theme.txt\nfi\n')
     write(root,'DEBIAN/conffiles','/etc/default/grub.d/90-customos-branding.cfg\n')
     write(root,'usr/lib/customos-branding-runtime/plymouth-alternative.py',
           Path(__file__).with_name('plymouth_alternative.py').read_text())
@@ -107,6 +123,16 @@ esac
         updated=[line.split('=',1)[0]+'='+json.dumps(values[line.split('=',1)[0]],ensure_ascii=False) if line.split('=',1)[0] in values else line for line in lines]
         if path.endswith('/os-release'): updated.append('CUSTOMOS_VERSION='+json.dumps(brand['display_version'],ensure_ascii=False))
         write(root,path,'\n'.join(updated)+'\n')
+    info='etc/linuxmint/info'
+    lines=original(info).splitlines()
+    for key in ('DESCRIPTION','GRUB_TITLE'):
+        if sum(line.startswith(key+'=') for line in lines)!=1: raise ValueError('Unknown Mint display metadata: '+key)
+    title=brand['product_name']+' '+brand['display_version']+' Cinnamon'
+    lines=[('DESCRIPTION='+json.dumps(title,ensure_ascii=False)) if line.startswith('DESCRIPTION=') else
+           ('GRUB_TITLE='+title) if line.startswith('GRUB_TITLE=') else line for line in lines]
+    write(root,info,'\n'.join(lines)+'\n')
+    issue='etc/issue'
+    write(root,issue,once(original(issue),'CaramOS 1.5.4.5',brand['product_name']+' '+brand['display_version']))
     for name in ('results.py','scan.py','install.py'):
         path=f'{DRIVER}/ui/{name}'
         text=original(path)
@@ -121,6 +147,11 @@ esac
     compile(text,path,'exec'); write(root,path,text)
     write(root,f'{DRIVER}/customos_brand.py',Path(__file__).with_name('driver_brand.py').read_text())
     render(brand,root/'usr/share/customos/branding/runtime')
+    grub_theme=(source/'boot/grub/themes/caramos/theme.txt').read_text(encoding='utf-8')
+    if 'desktop-image: "background.png"' not in grub_theme or grub_theme.count('"#f6a623"')!=2:
+        raise ValueError('Unknown inherited installed GRUB theme')
+    write(root,'boot/grub/themes/customos/theme.txt',grub_theme.replace('"#f6a623"',json.dumps(brand['palette']['accent'])))
+    (root/'boot/grub/themes/customos/background.png').write_bytes((root/'usr/share/customos/branding/runtime/boot-background.png').read_bytes())
     theme='usr/share/plymouth/themes/customos'
     logo=root/theme/'animation-0001.png'
     logo.parent.mkdir(parents=True,exist_ok=True)
@@ -181,6 +212,8 @@ def stage_live(root,source):
         elif line.startswith('Comment'): line=line.replace('CaramOS',brand['product_name'])
         lines.append(line)
     write(root,path,'\n'.join(lines)+'\n')
+    write(root,LABEL_HOOK,label_hook(brand,source),0o755)
+    write(root,'usr/share/doc/customos-branding-live/root-label-source.sha256',LABEL_SOURCE_SHA256+'  50caramos_root_label\n')
     write(root,'DEBIAN/control',f'''Package: {PACKAGE}
 Version: {LIVE_VERSION}
 Architecture: all

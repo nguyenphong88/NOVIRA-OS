@@ -55,6 +55,17 @@ class RuntimeTests(unittest.TestCase):
         for key in ('ID=','ID_LIKE=','VERSION_ID=','VERSION_CODENAME=','UBUNTU_CODENAME=','CARAMOS_BASE='):
             self.assertEqual([line for line in old if line.startswith(key)],[line for line in new if line.startswith(key)])
         self.assertIn('PRETTY_NAME="CustomOS 0.1 Preview"',new)
+        original_info=(SOURCE/'etc/linuxmint/info').read_text().splitlines()
+        updated_info=(self.root/'etc/linuxmint/info').read_text().splitlines()
+        for key in ('RELEASE=','CODENAME=','EDITION=','DESKTOP=','TOOLKIT=','NEW_FEATURES_URL=','RELEASE_NOTES_URL=','USER_GUIDE_URL='):
+            self.assertEqual([line for line in original_info if line.startswith(key)],[line for line in updated_info if line.startswith(key)])
+        self.assertIn('GRUB_TITLE=CustomOS 0.1 Preview Cinnamon',updated_info)
+        self.assertTrue((self.root/'etc/issue').read_text().startswith('CustomOS 0.1 Preview'))
+        self.assertTrue((self.root/'boot/grub/themes/customos/background.png').is_file())
+        dropin=self.root/'etc/default/grub.d/90-customos-branding.cfg'
+        for initial,expected in [('/boot/grub/themes/caramos/theme.txt','/boot/grub/themes/customos/theme.txt'),('/admin/theme.txt','/admin/theme.txt'),('','')]:
+            script='GRUB_THEME='+__import__('shlex').quote(initial)+'; . '+__import__('shlex').quote(str(dropin))+'; printf %s "$GRUB_THEME"'
+            self.assertEqual(subprocess.check_output(['sh','-c',script],text=True),expected)
         for path in self.root.rglob('*.py'): compile(path.read_text(),str(path),'exec')
         self.assertFalse(any('helper.py' in path for path in original))
     def test_live_entry_routes_guard_and_is_independent_package(self):
@@ -66,6 +77,10 @@ class RuntimeTests(unittest.TestCase):
         self.assertNotIn('Exec=sudo ',text)
         self.assertIn('Name[vi]=Cài đặt CustomOS',text)
         self.assertFalse((self.root/'usr/share/doc/customos-branding-runtime').exists())
+        hook=self.root/m.LABEL_HOOK
+        self.assertTrue(hook.stat().st_mode & 0o111)
+        self.assertNotIn('.',hook.name)
+        self.assertFalse((self.root/'usr/lib/ubiquity/target-config/50caramos_root_label').exists())
     def test_boot_branding_preserves_all_boot_commands(self):
         self.stage()
         tree=Path(os.environ['CUSTOMOS_BRANDING_ISOTREE'])

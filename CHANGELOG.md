@@ -11,3 +11,10 @@
 - Added v0.1 obligations for isolated update sources, safe package/migration transactions, signed independent catalog and Timeshift/VM update/restore validation; planned v0.2 Update Center/channels/personal backup/Recovery USB and v0.3+ full recovery/image/reset work.
 - Recovered builder with TCG after WHPX-session PID1/kernel panic. Logs prove baseline ISO build completed successfully before panic; runtime acceptance remains open.
 - Added owner's quota stop thresholds and actual usage-limit tool polling policy.
+
+## 2026-12-11 — development validation
+
+- Built and independently verified CustomOS dev2/dev3 ISOs; local artifacts/checksums/logs retained.
+- Executed dev2 UEFI virtual-disk installation and installed Cinnamon/Start/Nemo/SuperE/GTK Telex smoke; no physical-device acceptance.
+- Fixed first-login wallpaper override in runtime0.1.3 and verified actual dev3 normal UEFI Live after first-login.
+- Prepared runtime0.1.4/live0.1.1 boot/installer display adapters with24 Linux tests; not integrated or accepted in an ISO. GRUB title remains an open runtime gate.

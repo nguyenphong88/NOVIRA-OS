@@ -2,6 +2,7 @@ param(
     [ValidateSet('bios','uefi')][string]$Firmware='bios',
     [ValidateSet('live','installed')][string]$Boot='live',
     [string]$IsoName='CustomOS-0.1-dev-cinnamon-amd64.iso',
+    [ValidatePattern('^customos-dev(?:[0-9]+)?-install\.qcow2$')][string]$DiskName='customos-dev-install.qcow2',
     [switch]$DebugConsole,
     [switch]$SerialSocket,
     [switch]$Paused
@@ -18,16 +19,19 @@ $checksumLine=(Get-Content -LiteralPath $sumPath | Where-Object { $_ -match $che
 if (@($checksumLine).Count -ne 1) { throw 'Expected exactly one development ISO hash' }
 if ((Get-FileHash -LiteralPath $isoPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $checksumLine.Substring(0,64)) { throw 'Development ISO hash mismatch' }
 $toolPath=Join-Path $projectRoot 'artifacts/toolchain/qemu'
-$disk=Join-Path $qaPath 'customos-dev-install.qcow2'
+$disk=Join-Path $qaPath $DiskName
+if ((Test-Path -LiteralPath $disk) -and ((Get-Item -LiteralPath $disk -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'QA disk must be a regular project file' }
 if (!(Test-Path -LiteralPath $disk)) {
     if ($Boot -eq 'installed') { throw 'No installed QA disk exists' }
+    $qaDrive=[IO.DriveInfo]::new([IO.Path]::GetPathRoot($disk))
+    if ($qaDrive.AvailableFreeSpace -lt 20GB) { throw 'Require20GiB host free space before creating a new disposable QA disk' }
     & (Join-Path $toolPath 'qemu-img.exe') create -f qcow2 $disk 64G
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create named QA virtual disk' }
 }
 $vmArgs=@('-name','customos-development-qa','-machine','q35','-accel','tcg,thread=multi','-cpu','qemu64','-m','4096','-smp','2',
     '-display','none','-vga','std','-monitor','none','-nic','none','-qmp','tcp:127.0.0.1:58243,server=on,wait=off',
     '-serial','file:customos-dev-serial.log','-device','qemu-xhci','-device','usb-tablet',
-    '-drive','file=customos-dev-install.qcow2,if=virtio,format=qcow2')
+    '-drive',"file=$DiskName,if=virtio,format=qcow2")
 if ($Boot -eq 'live') {
     $vmArgs+=@('-drive',"file=../customos/$IsoName,media=cdrom,readonly=on",'-boot','order=d')
 } else { $vmArgs+=@('-boot','order=c') }
@@ -46,10 +50,11 @@ if ($DebugConsole) {
     $vmArgs+=@('-kernel',"$inputRelative/vmlinuz",'-initrd',"$inputRelative/initrd.lz",'-append',"`"boot=casper username=caram hostname=caram uuid=$uuid console=tty0 console=ttyS0,115200n8`"")
 }
 if ($Firmware -eq 'uefi') {
-    $vars=Join-Path $qaPath 'customos-dev-uefi-vars.fd'
+    $varsName=$DiskName.Replace('-install.qcow2','-uefi-vars.fd')
+    $vars=Join-Path $qaPath $varsName
     if (!(Test-Path -LiteralPath $vars)) { Copy-Item -LiteralPath (Join-Path $toolPath 'share/edk2-i386-vars.fd') -Destination $vars }
     $vmArgs+=@('-drive','if=pflash,format=raw,unit=0,file=../toolchain/qemu/share/edk2-x86_64-code.fd,readonly=on',
-        '-drive','if=pflash,format=raw,unit=1,file=customos-dev-uefi-vars.fd')
+        '-drive',"if=pflash,format=raw,unit=1,file=$varsName")
 }
 if ($Paused) { $vmArgs+='-S' }
 foreach ($logName in @('customos-dev-serial.log','customos-dev-stderr.log','customos-dev-config.json')) {
