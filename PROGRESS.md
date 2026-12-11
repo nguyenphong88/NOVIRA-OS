@@ -299,3 +299,16 @@ locally artifacts/qa/novira-v3. All4previewtestsPASS1.008s, includingactualRGBlo
 anddecodedframes/creditinvariance. FirstRGBA-difference test hidRGBchanges through
 zeroalpha; correctedtestexplicitlycomparesRGB, thenpassed (productionunchanged).
 Ownerreview ofeffects pending; noVM/ISO/package changes andnoPlymouthclaim.
+
+## Owner refinement: NOVIRA revision4
+
+Requested slower logo/rims, interruptedAbar, synchronizedAcolor insteadofpermanent
+blue, removalofartificiallightpoint, concept-likesilkbackgroundwithmovingcolors.
+Inspected enlargedactual03wordmarkAdetail: middlepiece detachedfrombothlegs,
+not twoattachedsegments. Implementedthatgeometrywithvisiblegaps. Allletters now
+sharesilvermaterialandsamecyansweep; noAstar/pointglint. Acceptedv2drumpixelsunchanged.
+Speedproposal7.2s/180frames/25fps (50deg/s vs75), rotationsretaindirections. Original
+cubicribbonsformnavy/cobalt/cyanbackground; geometryfixed,colorflowsonly. Review
+outputs artifacts/qa/novira-v4 (GIF/APNG/SVG/staticPNGs) visuallyinspected. All6tests
+PASS0.730s inclAcolor/gaps, exactmaster, movement/directions, pixelwrapanddecodedtiming.
+Shippinggenerators/packages/VM/ISOunchanged; nextactionownerreviewofrevision4.

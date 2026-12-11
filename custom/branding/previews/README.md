@@ -49,3 +49,26 @@ actualRGB frame0/frame120 equality at loop boundary. No Plymouth/VM claim.
 
 Revision3 effects await owner visual review. Shipping generators/packages/ISO
 are unchanged; all effects must be ported/measured before backend acceptance.
+
+## Revision 4 — slower rotation, detached A middle and silk background
+
+Latest owner feedback supersedes revision3's continuous A bar, permanent blue
+right-hand lettering and artificial point glint. The actual concept A detail has
+one central piece detached from both legs, implemented here with visible gaps.
+All six letters share the same silver vertical material and traveling cyan sweep;
+A returns to silver when the sweep passes. There is no point/star light sprite.
+
+Rotation is reduced by one third:7.2seconds/180frames/25fps,2degrees perframe.
+Drum remains clockwise and rims counter-clockwise. The accepted canonical drum
+pixels are unchanged. Original cubic ribbon sheets form a navy/cobalt/cyan silk
+background inspired by the supplied concept; only their color flows. No raster
+concept is embedded. Endpoints taper and the credit/letter positions stay fixed.
+
+Generate: `python custom/branding/previews/revision4.py --output artifacts/qa/novira-v4`.
+Checks: `python -m unittest discover -s custom/branding/previews -p test_revision4.py -v`.
+All6 tests PASS0.730s: unchanged master, slower timing, detached A gaps, neutral A
+and shared sweep, moving silk colors, full loop pixel equality, no SVG point flash,
+counter-rotation directions and decoded180frame timing. This is not VM playback.
+
+Outputs: animated GIF/APNG/SVG, static SVG and three PNG phases, review manifest.
+Still **OWNER_REVIEW_ONLY**; no shipping package/ISO changes or backend acceptance.
