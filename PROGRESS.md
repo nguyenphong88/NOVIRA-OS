@@ -222,3 +222,27 @@ LICENSES.md and source-specific Commons drum attribution, disables inherited job
 for NOVIRA identity and excludes unresolved concept materials. No root/VM keys,
 credentials or ISO are to be staged. Final source commit/push is next after checks.
 Dev5 installer remains copying on vda2 (~9.2GiB), no real backend exit status yet.
+
+## Public source and package checkpoint
+
+Public fork https://github.com/nguyenphong88/NOVIRA-OS now defaults to
+codex/novira-desktop; source6216d5e pushed successfully. Actual metadata verified
+public/isFork/CaramOS parent, Actions=false. Only this branch was pushed, no tags,
+other local refs, unresolved raster materials or artifacts. Initial commit command
+lacked local author config; committed with per-command NOVIRA Build Agent identity
+without changing global host Git settings, then pushed actual checkpoint.
+
+All six current candidate DEBs built and copied to artifacts/novira-packages;
+each independently matches builderSHA256. Latestruntime0.1.6 removes inherited
+first-login shell/Computer overrides; regressiontestPASS10.760s. Corrected export
+variants/nativeRsvg3testsPASS28.751s. Full Linux mark PNG visually inspected.
+See docs/compatibility/novira-desktop-branding-validation.md for exact test scopes.
+No NOVIRA package installed into the dev5 QA target and no NOVIRA ISO build yet.
+Builder clean shutdown requested after all jobs completed; process inventory then
+showed only QA QEMU. All new package artifacts/logs and Plymouth candidate preserved.
+
+Dev5 now configuring hardware after copying; live lsblk observed both filesystem
+and GPT partition labels CustomOS (previous dev4GPT failure corrected in current
+running installer), but backend exit0/coldboot/fullchecker remain pending. Original
+sfdisk/cache failure fixture dev4 unchanged. Latest quota observation5h18%/week26%.
+Resume/stop according to liveAPI, not this historical observation.

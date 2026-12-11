@@ -11,7 +11,7 @@ from generate import read_brand
 from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
-VERSION='0.1.5~dev1'
+VERSION='0.1.6~dev1'
 LIVE_VERSION='0.1.3~dev1'
 DRIVER='usr/share/caramos-ota/driver-check/caramos_driver_check'
 MENU='usr/share/cinnamon/applets/Cinnamenu@json'
@@ -78,6 +78,10 @@ def stage(root,source):
     text=original(first_login)
     text=once(text,"WALLPAPER_URI='file:///usr/share/backgrounds/caramos/default.png'\ngsettings set org.cinnamon.desktop.background picture-uri \"$WALLPAPER_URI\" 2>/dev/null || true\ngsettings set org.gnome.desktop.background picture-uri \"$WALLPAPER_URI\" 2>/dev/null || true",
               '# CustomOS: background defaults belong to the system dconf profile.\n# Preserve explicit user preferences; do not create first-login overrides.')
+    text=once(text,"gsettings set org.cinnamon.theme name 'Cinnamon-Delight' 2>/dev/null || true",
+              '# NOVIRA: shell theme comes from desktop defaults; preserve personal choices.')
+    text=once(text,'gsettings set org.nemo.desktop computer-icon-visible false 2>/dev/null || true',
+              '# NOVIRA: Computer visibility comes from desktop defaults, not a first-login override.')
     write(root,first_login,text,0o755)
     plymouth=original(PLYMOUTH,optional=True)
     if (source/'usr/share/plymouth/plymouthd.defaults').exists():

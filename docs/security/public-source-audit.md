@@ -52,3 +52,15 @@ Private-key match paths (public upstream test/documentation content):
 4. Scan final tracked/staged/history content and large blobs again after integration, confirm ignored artifacts remain outside the public ref, then publish only the authorized source.
 
 Status: audit executed for the snapshot above; final-ref publication preflight, workflow guards and unresolved material licensing remain **OPEN**. No public repository creation/push was performed by this audit agent.
+
+## Publication verification after source checkpoint
+
+Public fork nguyenphong88/NOVIRA-OS created and verified isFork=true with parent
+VN-Linux-Family/CaramOS; Actions disabled before NOVIRA source push. Default branch
+codex/novira-desktop, source6216d5e. No tags/allrefs/mirror pushed. Root README,
+LICENSES, original README copy, preserved GPL text and source-specific Commons
+provenance are present. Staged preflight scanned57paths: no private-key/token
+markers or files over10MB. artifacts and novira_materials were absent from index;
+unresolved concepts remain local/ignored. These checks establish scoped source
+publication, not full downloaded ISO/license compliance or absence of all possible
+secret forms. Later source checkpoints must keep the same publication boundaries.

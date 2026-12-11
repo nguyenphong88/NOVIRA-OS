@@ -46,6 +46,8 @@ class RuntimeTests(unittest.TestCase):
         first_login=self.root/'usr/bin/caramos-theme-apply'
         self.assertNotIn('gsettings set org.cinnamon.desktop.background',first_login.read_text())
         self.assertNotIn('gsettings set org.gnome.desktop.background',first_login.read_text())
+        self.assertNotIn('gsettings set org.cinnamon.theme name',first_login.read_text())
+        self.assertNotIn('gsettings set org.nemo.desktop computer-icon-visible false',first_login.read_text())
         self.assertIn('caramos-theme-applied',first_login.read_text())
         self.assertTrue(first_login.stat().st_mode & 0o111)
         subprocess.run(['bash','-n',str(first_login)],check=True)

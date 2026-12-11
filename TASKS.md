@@ -73,3 +73,14 @@ Documentation exception for this assignment: core documentation agent owns AGENT
 - Live0.1.2 GPT-cache fix:25Linux tests PASS, DEB+stage+dev5ISO built/hash/metadata PASS; exact dev5normalUEFI Live PASS.
 - Exact dev5 fullinstallation/installedboot/GPTlabelregression andliveadaptercleanup: NOT RUN. New64GiBdev5disk blank, preinstallcredentialpromptcanceledwithoutinstallerstart atlowquota.
 - No physicalhardware/SecureBoot/EFI migration or v0.1releaseacceptance. Resume details in PROGRESS.md and docs/compatibility/customos-dev5-vm-validation.md.
+
+## NOVIRA package milestone
+
+Source/publication: checkpoint6216d5e is public on the owner fork; no ISO release.
+Desktop0.1.3 and six candidate DEBs built with matching guest/host hashes. Linux
+schema/DPKG/style tests8PASS; branding49discovered43PASS6NodeSKIPPED then7Node
+adaptertestsPASS; AppCenter21PASS; nativeexport3PASS; finalfirstloginregression1PASS.
+Actual NOVIRA desktop/Plymouth VM validation and ISO integration remain NOT RUN.
+Do not install old runtime0.1.5; use0.1.6 candidate for reviewed integration.
+Dev5 is configuring hardware, labels observed CustomOS/CustomOS; full exit0,
+coldboot and cleanup checks still open. See latest PROGRESS and NOVIRA validation.
