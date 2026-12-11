@@ -312,3 +312,14 @@ cubicribbonsformnavy/cobalt/cyanbackground; geometryfixed,colorflowsonly. Review
 outputs artifacts/qa/novira-v4 (GIF/APNG/SVG/staticPNGs) visuallyinspected. All6tests
 PASS0.730s inclAcolor/gaps, exactmaster, movement/directions, pixelwrapanddecodedtiming.
 Shippinggenerators/packages/VM/ISOunchanged; nextactionownerreviewofrevision4.
+
+## Annotated visual cleanup — two rear ribbon tips
+
+Owner says revision4compositionisokayexcepttwo red-marked disconnectedshapes.
+Inspectedactualattachment: upperright/lowerleft tips belongtorear diagonal silk
+sheet. Removedonlythatcurvefromsilk_strips; retainedbothlowercurvesandallother
+geometry/effects/timing. Newreviewexport artifacts/qa/novira-v4-clean preservesold
+preview. Actualpixelcomparison: text/credit/lowersilk andprotecteddrumregion
+identicalatphase0; bothmarkedexteriorpatchesplainnavy; rotorhash/timingmetadata
+unchanged; decoded180frames40ms. Shippingpackages/VM/ISOunchanged. Awaitfinalvisual
+reviewofcleanup; restofrevision4consideredacceptedbyowner'slatestfeedback.

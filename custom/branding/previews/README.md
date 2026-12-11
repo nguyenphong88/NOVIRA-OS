@@ -72,3 +72,14 @@ counter-rotation directions and decoded180frame timing. This is not VM playback.
 
 Outputs: animated GIF/APNG/SVG, static SVG and three PNG phases, review manifest.
 Still **OWNER_REVIEW_ONLY**; no shipping package/ISO changes or backend acceptance.
+
+### Revision 4 cleanup — annotated owner feedback
+
+Owner approved the rest of the composition and rejected two exposed ribbon tips
+behind the drum (upper right/lower left). Removed only that diagonal silk sheet.
+Both lower silk sheets, logo geometry, lettering, credit, colors and timing are
+retained. Export to `artifacts/qa/novira-v4-clean` to preserve the previous preview.
+Pixel comparison confirmed protected drum/text/credit/lower ribbon regions match
+the prior phase0 image; the two marked exterior patches are now plain navy.
+Canonical rotor hash, all timing/effect metadata and180frames/40ms are unchanged.
+This records visual refinement, not ISO/backend integration acceptance.

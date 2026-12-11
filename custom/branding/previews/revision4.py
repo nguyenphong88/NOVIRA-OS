@@ -53,11 +53,11 @@ def bezier(control,t):
 
 
 def silk_strips():
-    # Original curved sheets, inspired by the concept's lower silk sweep and
-    # diagonal ribbon behind the drum. No reconstructed raster is embedded.
+    # Keep only the accepted lower silk sweep. The owner rejected the two
+    # exposed tips of the diagonal sheet behind the drum; remove that sheet.
+    # No reconstructed raster is embedded.
     curves=[(((-85,579),(175,770),(520,834),(852,592)),35,.85),
-            (((-80,625),(188,795),(570,829),(858,652)),21,.5),
-            (((168,463),(-30,315),(824,253),(597,95)),24,.52)]
+            (((-80,625),(188,795),(570,829),(858,652)),21,.5)]
     strips=[]
     for control,width,opacity in curves:
         for j in range(18):
@@ -174,7 +174,7 @@ def export(output):
           'drum':'unchanged canonical revision2, clockwise','rims':'counter-clockwise',
           'drum_sha256':hashlib.sha256(parts[0].tobytes()).hexdigest(),
           'a_crossbar':'detached middle piece, separated from both legs like concept','a_color':'same silver material and moving cyan sweep as other letters',
-          'point_light':False,'background':'original curved silk geometry, animated navy/cobalt/cyan color only'}
+          'point_light':False,'background':'lower silk sweep only; rear diagonal ribbon removed; animated navy/cobalt/cyan color'}
     (output/'manifest.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
 
 
