@@ -41,3 +41,7 @@ Documentation exception for this assignment: core documentation agent owns AGENT
 - Named64GiB virtual-disk installation: RUNNING; installed reboot: NOT RUN.
 - Wallpaper first-login writer: FAILED in dev2; runtime0.1.3 source fix prepared, Linux validation pending. Cinnamenu logo instance config verified CustomOS.
 - See docs/compatibility/customos-dev2-vm-validation.md; these results do not close v0.1 release criteria.
+
+- 2026-12-11 dev2 installation to named64GiB virtual disk, UEFI boot from disk without ISO, graphical login/Cinnamon/Start/Nemo/SuperE: PASS smoke with disclosed diagnostic console args. GTK Telex sample: PASS. Installed integrity/OTA guard smoke: PASS scoped. Full stability/performance/input/update/recovery acceptance remains open; see docs/compatibility/customos-dev2-vm-validation.md.
+- Dev3 build/hash/metadata: PASS; exact ISO boot/install/reboot NOT RUN until separately executed.
+- Branding completion agent owns only named branding files; remaining GRUB title/root-label/TTY and final wallpaper visual checks OPEN.
