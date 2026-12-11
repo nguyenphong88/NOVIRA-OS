@@ -286,3 +286,16 @@ exported locally artifacts/qa/novira-v2. Canonical geometric rotor only rotates;
 text/credit/halo/background stationary. Unidentifiedconceptfont not claimedfound:
 wordmark is original wide vectorlettering. Pixel/frame/XML preview checks passed.
 Next step is owner visual feedback, not distribution/ISO integration.
+
+## Owner refinement: NOVIRA revision3
+
+Owner accepted revision2 rotatingdrum/details. Requestedtwo bluecounter-clockwise
+rims, travelinglettercolor, softblueAglint andAcrossbar. Latestinstructionoverrides
+stationary-halo wording; NV-B02 updated andNV-B05 added. New separate revision3
+preview reuses identicalcanonicalv2rotor (hashrecorded); first5lettersunchanged,
+Aonlygainscrossbar. Preview120frames/25fps/4.8s, geometriccounterrotations,
+fixedletterpositions/credit/background. StaticSVG/PNG, animatedSVG/GIF/APNG exported
+locally artifacts/qa/novira-v3. All4previewtestsPASS1.008s, includingactualRGBloopwrap
+anddecodedframes/creditinvariance. FirstRGBA-difference test hidRGBchanges through
+zeroalpha; correctedtestexplicitlycomparesRGB, thenpassed (productionunchanged).
+Ownerreview ofeffects pending; noVM/ISO/package changes andnoPlymouthclaim.

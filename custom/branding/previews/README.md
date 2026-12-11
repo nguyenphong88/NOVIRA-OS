@@ -1,4 +1,4 @@
-# Branding review — revision 2
+# Branding review previews
 
 Owner rejected the earlier traced drum, tall/condensed lettering and colors.
 That identity is not visually accepted; do not integrate its candidate DEBs into
@@ -29,3 +29,23 @@ structure; they are not owner visual acceptance or actual Plymouth/VM playback.
 
 Status: **AWAITING OWNER VISUAL REVIEW**. No ISO/VM integration authorized by
 approval of previous package tests. Preserve earlier sources for comparison.
+
+## Revision 3 — owner refinement
+
+Owner accepted revision2 rotating drum/detail and requested two blue rims moving
+counter-clockwise, a traveling wordmark color effect, blue glint on A and its
+missing crossbar. This explicitly supersedes the earlier stationary-halo rule.
+`revision3.py` reuses the exact revision2 canonical drum without alteration.
+The first five letters are unchanged; A gains a crossbar. Letter positions,
+credit and background remain fixed. One soft A glint occurs per4.8second loop.
+
+Generate: `python custom/branding/previews/revision3.py --output artifacts/qa/novira-v3`.
+Review assets: GIF, lossless APNG, static PNGs at phases0/22, static/animated SVG,
+manifest with accepted rotor hash. No raster concept is embedded or published.
+Source/preview tests: `python -m unittest discover -s custom/branding/previews -p test_revision3.py -v`.
+All4 tests PASS: unchanged accepted geometry, A crossbar, three independent SVG
+rotation directions, decoded120frames/40ms, fixed credit, visible A glint and
+actualRGB frame0/frame120 equality at loop boundary. No Plymouth/VM claim.
+
+Revision3 effects await owner visual review. Shipping generators/packages/ISO
+are unchanged; all effects must be ported/measured before backend acceptance.
