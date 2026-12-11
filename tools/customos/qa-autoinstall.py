@@ -39,7 +39,15 @@ seed += 'ubiquity ubiquity/reboot boolean false\nubiquity ubiquity/download_upda
 subprocess.run(['sudo','-n','debconf-set-selections'], input=seed, text=True, check=True)
 del seed, hashed, values
 log = Path('/tmp/customos-qa/autoinstall.log').open('w')
-process = subprocess.Popen(['sudo','-n','env','DISPLAY=:0','XAUTHORITY=/home/caram/.Xauthority',
+status = Path('/tmp/customos-qa/installer-exit-code')
+assert not status.exists(), 'Preserve the previous installer result'
+command = ['sudo','-n','env','DISPLAY=:0','XAUTHORITY=/home/caram/.Xauthority',
  'LANG=vi_VN.UTF-8','LANGUAGE=vi:en','WEBKIT_DISABLE_COMPOSITING_MODE=1',
- '/usr/bin/ubiquity','--automatic','gtk_ui'], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+ '/usr/bin/ubiquity','--automatic','gtk_ui']
+# A detached, unprivileged waiter records the real backend exit code. No shell,
+# password, debug flag, automatic retry or reboot is introduced.
+runner = ('import subprocess; from pathlib import Path; '
+          'code=subprocess.run(' + repr(command) + ').returncode; '
+          'Path(' + repr(str(status)) + ').write_text(str(code)+"\\n")')
+process = subprocess.Popen(['/usr/bin/python3','-c',runner], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
 print('QA_AUTOINSTALL_STARTED', process.pid, 'ONLY /dev/vda 64GiB; hashed credential; no debug mode')
