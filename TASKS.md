@@ -47,3 +47,10 @@ Documentation exception for this assignment: core documentation agent owns AGENT
 - Branding completion agent owns only named branding files; remaining GRUB title/root-label/TTY and final wallpaper visual checks OPEN.
 
 - Exact dev3 normal UEFI DVD Live boot on separate blank64GiB disk/NVRAM: PASS smoke. Wallpaper persists CustomOS after first-login; zero failedunits. Dev3 installation/reboot remains NOT RUN. Nameddev2 installed disk preserved.
+
+## 2026-12-11 latest acceptance override
+
+- Dev4 exact ISO build/Live/install exit0/UEFI diskboot/defaultreboot/GRUB visual: PASS scopedVM. GPTpartitionname: FAILED, preserved unchanged. No fullbranding/releasePASS.
+- Live0.1.2 GPT-cache fix:25Linux tests PASS, DEB+stage+dev5ISO built/hash/metadata PASS; exact dev5normalUEFI Live PASS.
+- Exact dev5 fullinstallation/installedboot/GPTlabelregression andliveadaptercleanup: NOT RUN. New64GiBdev5disk blank, preinstallcredentialpromptcanceledwithoutinstallerstart atlowquota.
+- No physicalhardware/SecureBoot/EFI migration or v0.1releaseacceptance. Resume details in PROGRESS.md and docs/compatibility/customos-dev5-vm-validation.md.

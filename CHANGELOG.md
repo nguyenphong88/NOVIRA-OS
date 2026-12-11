@@ -18,3 +18,9 @@
 - Executed dev2 UEFI virtual-disk installation and installed Cinnamon/Start/Nemo/SuperE/GTK Telex smoke; no physical-device acceptance.
 - Fixed first-login wallpaper override in runtime0.1.3 and verified actual dev3 normal UEFI Live after first-login.
 - Prepared runtime0.1.4/live0.1.1 boot/installer display adapters with24 Linux tests; not integrated or accepted in an ISO. GRUB title remains an open runtime gate.
+
+## 2026-12-11 — installed branding regression and correction
+
+- Built/tested dev4: installer exit0, UEFI installed boot and default reboot, CustomOS GRUB theme/title/logo and desktop. Preserved GPT label failure caused by stale kernel metadata and duplicate writers.
+- Fixed installer label handling with a checked single-hook diversion and target-backup cleanup;25 Linux tests passed. Built dev5, independently hashed/verified and booted normal UEFI Live.
+- Exact dev5 full install/reboot regression remains NOT RUN; quota closure occurred before any new partition write.

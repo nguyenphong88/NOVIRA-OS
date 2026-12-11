@@ -74,7 +74,7 @@ output before changing core scripts. Keep all unexecuted gates NOT RUN.
 
 Files frozen after the hashes above; no push, commit, VM or host changes.
 
-## Live0.1.2 GPT cache fix — Linux validation
+## Live0.1.2 GPT cache fix â€” Linux validation
 
 Actual25 Linux tests PASS in15.878s, including stale lsblk partition metadata, personal-label preservation and real temporary-root DPKG restore/purge after the installer consumed its copied hook/backup. Live0.1.2DEB SHA25613d3a2f0cf0b9cb41b89ff7751ce740136e0b70f3343dda3fa99a91a20496087 matchedWindows/guest. Artifact/log custom/branding/build/label-cache-fix/.
 
