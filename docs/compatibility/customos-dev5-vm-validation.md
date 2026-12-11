@@ -17,3 +17,29 @@ NOT RUN for exact dev5 ISO. Public QA helper transferred and hash matched8256e45
 Next: after live quota allows, boot this exactISO on the same still-blankdev5disk; verify blank target again; run full guarded QA install and wait for actual installer-exit-code0. Check root and GPT labels after coldboot, removal/diversion cleanup, normal kernel arguments, all qa-installed-branding.py checks and GUI. Do not reuse dev4PASS as dev5acceptance. Existing dev2/dev4 installed disks remain preserved. Physical hardware, SecureBoot, EFI-path migration/update/restore, full v0.1 acceptance remain separate NOTRUN/open gates.
 
 Shutdown observation: after the Casper remove-medium prompt, the console showed sr0/loop0/SQUASHFS read errors while the CD was being removed. Screenshot artifacts/qa/dev5-remove-medium.png preserves this. Earlier Live MD5 service and host/guest SHA256 passed; the relationship to media ejection versus an image/runtime fault is NOT yet diagnosed. Do not suppress or label this benign/corruption without a fresh test and logs. Investigate this on resume before full dev5 acceptance.
+
+## Exact dev5 installation completed
+
+Guarded original Ubiquity backend returned exit0. Codec page was manually continued
+unchecked; vi_VN seed accepted. Offline2vCPU/4GiB TCG installation to named64GiB
+customos-dev5-install.qcow2 completed without installing any new NOVIRA candidate.
+Live lsblk and direct blkid both confirmed filesystem labelCustomOS and GPT
+PARTLABELCustomOS. EXT4 rootUUID4d7fb3b0-ad08-4136-9c04-d828a7a66fd2;
+PARTUUID5d29c3a8-a5c6-4d09-a323-bd63516d5e11. This confirms label during installation,
+not the full post-coldboot acceptance matrix.
+
+Live systemctl poweroff reached Casper's observed remove-medium/Enter prompt.
+Repeat screenshot dev5-shutdown-repeat.png shows failed cdrom.mount unmount and
+successful rofs/target unmount. Enter acknowledged and QEMU process/port absence
+verified. Original SQUASHFS read-error cause remainsOPEN; absence in one screenshot
+is not proof of resolution. Evidence dev5-install-and-shutdown-serial.log and
+screenshots in local artifacts/qa, not public binaries/logs.
+
+Installed-mode VM started on same named disk/NVRAM with no ISO attached. Coldboot,
+GUI login, read-only18check regression and normal reboot are still NOT RUN until
+observed. No NOVIRA desktop/Plymouth visual or finalISO acceptance implied.
+
+Coldboot withoutISO reached normalgreeter, screenshotdev5-installed-boot-progress.png.
+Credential submitted, but desktop not visiblyready beforequota safetystop at5%.
+No18check or subsequentdefaultreboot acceptance. ACPIpowerdown requested; verify
+finalprocessabsence before nextlaunch. Preserveexactdev5disk/NVRAM asbaselinefixture.

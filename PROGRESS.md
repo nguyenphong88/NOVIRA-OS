@@ -246,3 +246,31 @@ and GPT partition labels CustomOS (previous dev4GPT failure corrected in current
 running installer), but backend exit0/coldboot/fullchecker remain pending. Original
 sfdisk/cache failure fixture dev4 unchanged. Latest quota observation5h18%/week26%.
 Resume/stop according to liveAPI, not this historical observation.
+
+## dev5 installer exit0 and coldboot attempt
+
+Exact dev5 originalinstaller completed exit0; directblkid+lsblk show rootLABEL and
+GPTPARTLABELCustomOS. RootUUID4d7fb3b0-ad08-4136-9c04-d828a7a66fd2. Livecleanpoweroff
+acknowledged CasperEnter; QEMUabsenceverified. Repeatshutdown had cdromunmountFAIL,
+so media-ejection issueOPEN. Fullpostboot18checks/defaultreboot not acceptedyet.
+Installed-mode QA launched PID6824, QMP58243, same dev5disk/NVRAM, noISO attached.
+Builderoff. Latestquota7%5h/24%week; save/stop ifliveAPI belowownerthreshold.
+All NOVIRA packages remain separate candidates, sourcepublic9b69a19.
+
+## Safe-stop at quota boundary
+
+Live quota observed5h5%/weekly24%; begin conservative safe-stop before falling
+below owner's threshold. Exact dev5 coldboot withoutISO reached normalgreeter
+(dev5-installed-boot-progress.png). QAcredential submitted viaDPAPI; desktop/TTY
+not yet visiblyready (blackdisplay), so no GUIlogin/18check/defaultrebootPASS.
+ACPIcleanpowerdown requested. No activeinstaller remains (realexit0alreadyrecorded).
+Next: verifyVMoff, coldbootdev5samevirtualdisk, finishGUI+18read-onlychecks and
+normalreboot; diagnoseLivecdromunmount/ejection. Then clonepreserveddev5fixture
+before installing six NOVIRA DEB candidates foractualWindows-like/PlymouthVMQA.
+Latestsourcepublic9b69a19; pendingthisstatuscheckpointwillbe pushedonlytosamebranch.
+
+Final safe-stop verified: PROJECT_QEMU_ABSENT after ACPIpowerdown; builder andQA off,
+no installer/build/test job or activechildagent remains. Latestlivequota5h4%/week24%
+requiresstop. Disk/NVRAMpersisted aftercleanpoweroff; noRAMsnapshotneeded because
+installerfinishedexit0 and guest shut down cleanly. Source/statuscheckpointonly
+remains tocommit/push; no further development or testing inthiswindow.
