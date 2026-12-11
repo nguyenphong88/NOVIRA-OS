@@ -73,3 +73,11 @@ title discrepancy, capture actual guest `grub-mkconfig` tracing into a temporary
 output before changing core scripts. Keep all unexecuted gates NOT RUN.
 
 Files frozen after the hashes above; no push, commit, VM or host changes.
+
+## Live0.1.2 GPT cache fix — Linux validation
+
+Actual25 Linux tests PASS in15.878s, including stale lsblk partition metadata, personal-label preservation and real temporary-root DPKG restore/purge after the installer consumed its copied hook/backup. Live0.1.2DEB SHA25613d3a2f0cf0b9cb41b89ff7751ce740136e0b70f3343dda3fa99a91a20496087 matchedWindows/guest. Artifact/log custom/branding/build/label-cache-fix/.
+
+This supersedes the49+50 approach: only a source-checked/diverted50 is active; .customos-upstream preserved inLive is excluded by Ubiquity's no-dot executable hook rule. Adapter removes its copy plus copiedbackup only ininstallerTARGET; Livepackagepurge thencannotrestoreoldunownedhook. No installeddev4partition waschanged. Dev5 build/integration inprogress; freshVMresultNOTRUN. Runtime0.1.4 unchanged.
+
+Correction to earlier EFI claim: freshdev4UEFIentry/pathobservedCustomOS/EFI/customos/shimx64.efi, notcaramos. Existingdev2EFI/caramos wasnotmigrated. Keep OScompatibilityID/version asqueried; EFIupgrade/rollbackacrossnames remainsNOTRUN. RawGRUBtitleCustomOSGNU/Linux versusactualdisplayCustomOS0.1PreviewCinnamon bothobserved; do notassertanunverifiedsourceconsumer.

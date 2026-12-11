@@ -19,7 +19,8 @@ password = os.environ.pop('QA_PASSWORD')
 hashed = crypt.crypt(password, crypt.mksalt(crypt.METHOD_SHA512))
 del password
 values = {
- 'debian-installer/locale': ('string','vi_VN.UTF-8'),
+ # Actual Mint localechooser accepted vi_VN and rejected vi_VN.UTF-8.
+ 'debian-installer/locale': ('string','vi_VN'),
  'keyboard-configuration/layoutcode': ('string','us'),
  'time/zone': ('string','Asia/Ho_Chi_Minh'), 'clock-setup/utc': ('boolean','true'),
  'clock-setup/ntp': ('boolean','false'),
