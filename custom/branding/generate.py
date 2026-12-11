@@ -10,44 +10,36 @@ import re
 
 BASE = Path(__file__).resolve().parent
 PACKAGE_PATH = Path('usr/share/customos/branding')
-COLORS = ('primary', 'accent', 'ink', 'paper')
+COLORS = ('primary', 'accent', 'ink', 'paper', 'bronze')
 
 
 def read_brand(path):
     brand = json.loads(Path(path).read_text(encoding='utf-8'))
-    if set(brand) != {'schema_version', 'product_name', 'display_version', 'tagline', 'copyright_owner', 'palette'} or brand['schema_version'] != 1:
+    if set(brand) != {'schema_version', 'product_name', 'brand_credit', 'display_version', 'tagline', 'copyright_owner', 'palette'} or brand['schema_version'] != 2:
         raise ValueError('Unsupported branding schema or fields')
-    for key in ('product_name', 'display_version', 'tagline', 'copyright_owner'):
+    for key in ('product_name', 'brand_credit', 'display_version', 'tagline', 'copyright_owner'):
         value = brand[key]
         if not isinstance(value, str) or not value.strip() or len(value) > 120 or any(ord(c) < 32 for c in value):
             raise ValueError('Invalid branding text: ' + key)
     if set(brand['palette']) != set(COLORS) or any(not re.fullmatch(r'#[0-9a-fA-F]{6}', brand['palette'][key]) for key in COLORS):
-        raise ValueError('Palette requires four #RRGGBB colors')
+        raise ValueError('Palette requires five #RRGGBB colors')
     if '{' in brand['copyright_owner'].replace('{product_name}', '') or '}' in brand['copyright_owner'].replace('{product_name}', ''):
         raise ValueError('Only the product_name copyright placeholder is supported')
     return brand
 
 
 def logo(brand):
-    p = brand['palette']
-    title = html.escape(brand['product_name'])
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-<title id="title">{title}</title>
-<path fill="{p['primary']}" d="M64 4 116 34v60l-52 30L12 94V34Z"/>
-<path fill="{p['accent']}" d="m64 4 52 30-52 30L12 34Z"/>
-<path fill="white" d="M37 49h17v30h37v16H37Zm26-15h17v29H63Z"/>
-</svg>'''
+    from novira_mark import logo_svg
+    return logo_svg(brand, simplified=True)
+
+
 
 
 def wallpaper(brand):
-    p = brand['palette']
-    title = html.escape(brand['product_name'] + ' — ' + brand['tagline'])
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title">
-<title id="title">{title}</title><defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="{p['paper']}"/><stop offset="1" stop-color="#d9eafb"/></linearGradient><linearGradient id="ridge"><stop stop-color="{p['primary']}"/><stop offset="1" stop-color="{p['accent']}"/></linearGradient></defs>
-<path fill="url(#sky)" d="M0 0h1920v1080H0Z"/><circle cx="1460" cy="280" r="180" fill="white" opacity=".5"/>
-<path d="M0 800C400 530 700 950 1080 710s600-180 840-70v440H0Z" fill="url(#ridge)" opacity=".32"/>
-<path d="M0 940c420-190 630 130 1080-70s600-120 840-30v240H0Z" fill="{p['primary']}" opacity=".5"/>
-</svg>'''
+    from offline_wallpapers import render_svg
+    return render_svg(brand, 'light')
+
+
 
 
 SLIDES = (
@@ -74,7 +66,7 @@ def slideshow(brand):
     cards = []
     for number, (topic, title, body) in enumerate(SLIDES):
         cards.append(f'<article data-slide{ " hidden" if number else ""}><div class="eyebrow">{html.escape(topic)}</div><h1>{html.escape(title).replace("{name}", name)}</h1><p>{html.escape(body)}</p></article>')
-    return f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{html.escape(policy, quote=True)}"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name} — Cài đặt</title><style>{css}</style></head><body><header>{logo(brand)}<div><div class="brand">{name}</div><div class="version">{version} · {tagline}</div></div></header><main>{''.join(cards)}</main><footer><span>Dựa trên phần mềm nguồn mở · Xem thông tin giấy phép trong hệ thống</span><span id="position">1 / 6</span></footer><script>{SCRIPT}</script></body></html>'''
+    return f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{html.escape(policy, quote=True)}"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name} — Cài đặt</title><style>{css}</style></head><body><header>{logo(brand)}<div><div class="brand">{name}</div><div class="version">{version} · {tagline}</div></div></header><main>{''.join(cards)}</main><footer><span>{html.escape(brand['brand_credit'])} · Dựa trên phần mềm nguồn mở · Xem thông tin giấy phép trong hệ thống</span><span id="position">1 / 6</span></footer><script>{SCRIPT}</script></body></html>'''
 
 
 def render(brand, output):
@@ -84,7 +76,8 @@ def render(brand, output):
     notice = f'''{brand['product_name']} {brand['display_version']}
 Copyright {owner}.
 
-This branding package contains original vector artwork and installer text, licensed GPL-3.0-or-later.
+Original NOVIRA geometry and installer text are licensed GPL-3.0-or-later.
+The detailed drum derives from the public-domain NgocLu.gif engraving reference, Paris 16 edit (2008), Wikimedia Commons; preserve the source record in NOVIRA-ASSETS.md. No exclusive copyright over ancient motifs is claimed.
 The distribution is derived from CaramOS (Vietnam Linux Family), Linux Mint and Ubuntu; Cinnamon, Nemo and Muffin retain their upstream copyrights and licenses.
 No Microsoft artwork, logo or font is included by this package. No ArtCraft logo is included. ArtCraft and individual applications retain their own licenses and trademarks.
 Preserve each installed package's notices under /usr/share/doc. This notice is attribution, not a complete distribution license inventory or compatibility certification.
@@ -92,6 +85,10 @@ Preserve each installed package's notices under /usr/share/doc. This notice is a
     for name, content in {'logo.svg': logo(brand), 'wallpaper.svg': wallpaper(brand), 'NOTICE.txt': notice, 'slideshow/slides/index.html': slideshow(brand)}.items():
         (destination / name).write_text(content + '\n', encoding='utf-8')
     (destination / 'brand.json').write_text(json.dumps(brand, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    from offline_wallpapers import export
+    export(output, brand)
+    from export_assets import export_marks
+    export_marks(destination, brand)
     return destination
 
 

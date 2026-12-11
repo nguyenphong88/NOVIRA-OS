@@ -11,8 +11,8 @@ from generate import read_brand
 from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
-VERSION='0.1.4~dev1'
-LIVE_VERSION='0.1.2~dev1'
+VERSION='0.1.5~dev1'
+LIVE_VERSION='0.1.3~dev1'
 DRIVER='usr/share/caramos-ota/driver-check/caramos_driver_check'
 MENU='usr/share/cinnamon/applets/Cinnamenu@json'
 GREETER='etc/lightdm/slick-greeter.conf'
@@ -69,6 +69,8 @@ def stage(root,source):
         menu['menu-icon']['default']='/usr/share/customos/branding/runtime/logo.png'
         menu['menu-icon']['default_icon']='/usr/share/customos/branding/runtime/logo.png'
         write(root,name,json.dumps(menu,ensure_ascii=False,indent=2)+'\n')
+    from desktop_adapters import adapt
+    adapt(root, source, brand, original, write)
     greeter=original(GREETER)
     greeter=once(greeter,'background=/usr/share/backgrounds/caramos/default.png','background=/usr/share/customos/branding/runtime/wallpaper.png')
     write(root,GREETER,greeter)
@@ -168,8 +170,8 @@ HorizontalAlignment=.5
 VerticalAlignment=.5
 WatermarkVerticalAlignment=-1
 Transition=none
-BackgroundStartColor=0x0e1a2b
-BackgroundEndColor=0x0e1a2b
+BackgroundStartColor=0x{brand['palette']['primary'][1:]}
+BackgroundEndColor=0x{brand['palette']['primary'][1:]}
 MessageBelowAnimation=true
 
 [boot-up]
@@ -188,7 +190,7 @@ UseEndAnimation=false
 Version: {VERSION}
 Architecture: all
 Maintainer: CustomOS Project <customos@localhost>
-Depends: customos-branding, customos-desktop-defaults (>= 0.1.1~dev1), dpkg (>= 1.19.0), plymouth, python3
+Depends: customos-branding, customos-desktop-defaults (>= 0.1.3~dev1), dpkg (>= 1.19.0), plymouth, python3
 Section: x11
 Priority: optional
 Description: Checked CustomOS desktop login splash and driver presentation

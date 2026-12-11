@@ -44,3 +44,8 @@ landing
 /artifacts/
 /CustomOS-*.iso
 /CustomOS-*.iso.sha256
+
+# NOVIRA outputs and supplied concepts with unresolved redistribution provenance
+/NOVIRA-*.iso
+/NOVIRA-*.iso.sha256
+/novira_materials/

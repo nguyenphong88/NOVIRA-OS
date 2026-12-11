@@ -1,5 +1,20 @@
 # Decisions
 
+## 2026-12-11 NOVIRA owner additions and ordering
+
+- Later owner instruction authorizes uploading source to their own GitHub after this work, creating a public repository if absent. This is a narrow override of earlier no-push/no-public-repository rules, not permission to publish ISO/VM/artifacts/secrets or contact/push upstream. Root owns destination/auth/publication. Audit full reachable history and inherited release/scheduled/upload workflows; resolve/exclude unclear material rights from the actual published history. Preserve component licenses/attribution; free/open-source intent does not permit blanket relicensing of upstream or third-party assets. Audit: docs/security/public-source-audit.md.
+
+- Official product name is NOVIRA, credit `A project by Dong Duong Tech`, palette navy/cyan/bronze. Extend centralized branding and reversible package adapters; retain historical notices/CustomOS identifiers until compatibility, migration and rollback effects are assessed. Branding is not authorization for blanket OS-ID/package/EFI rename.
+- Windows-10-inspired Cinnamon usability is mandatory v0.1 scope: taskbar/Start/pinning/grouping/tray/Show Desktop, Nemo, native Settings, shortcuts, light/dark and Lite/Standard. Boot logo/wallpaper alone cannot satisfy the desktop gate. Windows7/11 remain future styles.
+- Follow owner-approved order: exact dev5 shutdown/install/reboot/GPT validation first, desktop + NOVIRA assets together, VM visual/function/performance tests, Plymouth/installer + distinct ISO install/reboot, remaining v0.1 gates, then staged Bridge validation/integration. Do not carry dev4 PASS forward to dev5 or NOVIRA.
+- Supplied `novira_materials` are source references to preserve, not verified historical vectors. Reconstruct separated drum/halo/wordmark/credit/background with documented usable Dong Son/Ngoc Lu references. Only drum rotates clockwise geometrically from one master, linear seamless; fixed text/halo/background. Static fallback/no boot wait; measure VM impact before official ISO integration.
+- Owner explicitly requests small offline packaged wallpapers. Audit upstream endpoints/timers/selectors before isolation, preserve personal wallpaper choices/files. Do not presume every bundled wallpaper is remote. Optional live wallpaper via App Center is future work, no default fetch/daemon/cloud dependency.
+- New App Center exception is ArtCraft plus Mister Download Manager after official source/license/release/integrity checks. This supersedes ArtCraft-only limits in older records without authorizing bulk catalog expansion.
+- New Windows Bridge brief supersedes research-only Wine restriction: real independent `novira-windows-bridge.deb`, native GTK, existing EXE/MSI mechanism audit first, explicit execution confirmation, per-app prefix/shared runner where appropriate, no root Wine/no prefix-as-sandbox claim. Signed versioned allowlisted profiles cannot run arbitrary remote shell; preserve user data on uninstall. Implement staged after base stabilizes; advanced Phase2/3 must not delay first stable ISO. USB Token restrictions unchanged.
+- Trace new requirements/tests in docs/architecture/novira-requirements.md, initially NOT RUN. Original update/backup/recovery and release criteria remain applicable. Quota/host/physical-disk/publishing constraints unchanged.
+
+## Earlier decisions and evidence
+
 - 2026-12-09: Retain original repository structure and Git history. Development branch `customos/develop`; official remote named `upstream`, push URL `DISABLED`. No origin/public fork created.
 - Pin the exact inspected upstream commit `0da43babd28467a667dfd05e55ad8fff3ac862c6` (tag `ota-1.5.4.5`), with bundled App Center `2ff73bb661424c253ba75f758a4896db6b18abd5` (`v1.2.0`). This is a source pin, not a verified ISO release or signature. Latest full ISO tag seen locally is v1.5.4 at bfb5e41f3d248dddd2974432d20e976fc5288421.
 - Build baseline from a fresh Linux filesystem checkout at that pin, not the Windows CRLF checkout. Windows Git has symlinks=false; symlink placeholders and executable metadata require native Linux checkout.

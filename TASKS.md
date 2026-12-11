@@ -1,5 +1,24 @@
 # Tasks
 
+## NOVIRA owner order — 2026-12-11
+
+This table supersedes older waiting/stale wording below. Historical records remain evidence for their named artifacts only. Detailed new checks: [NOVIRA requirements](docs/architecture/novira-requirements.md).
+
+| ID | Task / owner | State / evidence |
+|---|---|---|
+| NV-00 | Merge official name/credit, desktop/Bridge/wallpaper requirements / documentation | Recorded in PROJECT/ROADMAP/AGENTS/DECISIONS and NV requirement ledger; documentation is not implementation |
+| NV-01 | Exact dev5 shutdown diagnosis/install/reboot/GPT regression / master | OPEN: build/hash/metadata/UEFI Live PASS; install/reboot/GPT runtime NOT RUN; shutdown read errors unresolved. Preserve earlier disks/failures. |
+| NV-02 | Windows-like taskbar/Start/Nemo/shortcuts/Settings/light-dark and NOVIRA identity / scoped implementation | REQUIRED v0.1; existing CustomOS adapters/partial evidence reusable, new acceptance NOT RUN |
+| NV-03 | Layered SVG drum/halo/wordmark/credit/background and complete asset exports / scoped branding | NOT RUN: supplied materials not historically verified; source/rights comparison required, only drum geometric clockwise rotation |
+| NV-04 | Audit/detach upstream wallpaper servers/timers/default selectors; local packaged collection / scoped desktop | NOT RUN; preserve personal choices/files, no default downloads. Live wallpaper future optional App Center work |
+| NV-05 |2CPU/4GiB visual/function/performance tests at1024x768,1920x1080; Plymouth/static fallback / master QA | NOT RUN; no boot-delay requirement and no NOVIRA acceptance from older ISO |
+| NV-06 | Distinct NOVIRA ISO integration plus exact install/coldboot/reboot / master | NOT RUN after NV-01–05; no host/physical disk changes |
+| NV-07 | ArtCraft plus official Mister Download Manager audit/lifecycle; remaining v0.1 input/update/Timeshift gates / scoped owners | OPEN; only these two catalog additions authorized, no bulk expansion |
+| NV-08 | Windows Bridge Phase1 independent GTK DEB/backend/MIME/prefix/shortcuts / scoped compatibility | AUTHORIZED, NOT RUN; after stable base, validate before ISO integration. Existing EXE/MSI source audit first. |
+| NV-09 | Bridge Phase2 signed profiles/dependencies/manager/diagnostics; Phase3 backups/accounting/token research | PLANNED, NOT RUN; must not delay first stable ISO |
+
+## Existing task/evidence history
+
 | ID | Task / owner | State / evidence |
 |---|---|---|
 | P0-01 | Host inventory / master | DONE: Windows 10.0.26300, Ryzen 5700X 8C/16T, 34,284,838,912 RAM bytes, E free initially 200,480,305,152 bytes; WSL absent, Docker/QEMU absent from PATH |
@@ -9,7 +28,7 @@
 | P0-05 | OTA/localization/security / security agent | DONE static: docs/security/customos-initial-audit.md |
 | P0-06 | Dedicated Ubuntu 24.04 VM / master | DONE: signed image, WHPX guest boot + SSH, native ext4 source checkout and tools; no host installation |
 | P0-07 | Authenticate source Mint ISO and review downloaded installers | DONE for initial build inputs: signed manifest + actual ISO hash matched; Tela reviewed; guard acceptance/rejection tests PASS |
-| P1-01 | Build unchanged-source CaramOS in guest ext4 | PASS build only: completed 18:01:41+07:00, exit0/cleanup0; recovered evidence after later VM panic; ISO copying to host for independent checksum/QA |
+| P1-01 | Build unchanged-source CaramOS in guest ext4 | PASS: completed 18:01:41+07:00, exit0/cleanup0; recovered evidence after later VM panic; host ISO checksum matched. Runtime limits tracked separately in P1-02/03. |
 | P1-02 | Baseline BIOS/UEFI boot/live/install/reboot | BIOS/UEFI Live and BIOS install PASS; identical second cold boot reached installed Cinnamon, first timer panic remains OPEN stability issue; installed casper-md5check residual failure requires scoped fix |
 | P1-03 | Consistent 4 GiB RAM/CPU baseline | Measured idle10x1s after5min warm-up: Total-Available913.17MiB, guest CPU0.0%; TCG only, raw JSON/sysfs under artifacts/qa; browser/office workload pending |
 | P2-01 | Branding/desktop overlay packages | Data/adapter actual Live install + WebKit render smoke; desktop DEB6 Linux tests + actual fresh-profile values PASS; new-login layout/shortcuts NOT RUN |
@@ -17,8 +36,8 @@
 | P4-01 | Performance profiles and input matrix | Actual GTK Telex produces Tiếng Việt; remaining input matrix and Lite/Standard controls OPEN |
 | P5-01 | Isolate CaramOS OTA/App Center channel; preserve Mint/Ubuntu security updates | b72362d source +8 Linux temp-root DPKG/APT tests PASS; not integrated/runtime validated; OTA Cinnamon/Nemo triggers still BLOCK release |
 | P5-02 | ISO license/source/asset inventory | OPEN; root GPL does not cover all assets |
-| P1-04 | Guard installer graphical launch / master integration | Source committed8c761b2; final24 Linux tests and DEB/sudoers validation PASS; independent bounded review done; actual Live launch/auth/package lifecycle NOT RUN; not integrated |
-| P1-05 | Regenerate ISO full package inventory, preserve removal policy / master | Standalone generator7 Linux tests PASS; separate native stage2074 inventory generated, explicit2 Live-only policy additions; packed ISO consistency/runtime install pending |
+| P1-04 | Guard installer graphical launch / master integration | Integrated; actual dev4 normal GUI launch reached populated Vietnamese page and Quit confirmation before partitioning. Scoped PASS; exact dev5 install/cleanup remains a separate gate. |
+| P1-05 | Regenerate ISO full package inventory, preserve removal policy / master | Generator7 Linux tests PASS; dev5 exact2076 package metadata verified, removal policy unchanged; see exact-artifact dev5 report for hashes and pending installation. |
 | UBR-00 | Record owner's addendum + traceable requirements/test IDs / core documentation agent | DONE documentation only: docs/architecture/update-backup-recovery-addendum.md and update-backup-recovery-requirements.md; no implementation/test claim |
 | UBR-01 | Audit actual OTA identity/endpoints/timers/package names/keys/telemetry; preserve Mint/Ubuntu security / master assigns named component scope | OPEN v0.1; UBR-U01–U04,U06; no default telemetry |
 | UBR-02 | Package/repository architecture, transaction ledger/locks/logs/dry-run/resume, high-risk verified snapshot and health gates / master assigns | WAITING baseline + source audit; v0.1 UBR-U05–U09; tests T01–T11 NOT RUN |

@@ -1,5 +1,12 @@
 # CustomOS changelog
 
+## 2026-12-11 — NOVIRA scope and owner-approved ordering
+
+- Recorded official NOVIRA name/credit/palette and layered source/animation requirements; preserved historical identifiers/notices and unverified-material caveat.
+- Restored Windows-like desktop as an explicit v0.1 acceptance gate and reconciled roadmap with dev4/dev5 evidence; dev5 full install/reboot and shutdown diagnosis remain open.
+- Added local/offline default wallpaper policy with personal-choice preservation; future live wallpaper is optional App Center work.
+- Authorized staged independent Windows Bridge implementation and the explicit Mister Download Manager catalog exception alongside ArtCraft; added traceable NOT RUN requirement ledger. Documentation does not claim new runtime acceptance.
+
 ## Unreleased — 2026-12-09
 
 - Cloned CaramOS and pinned App Center submodule with complete available upstream history.

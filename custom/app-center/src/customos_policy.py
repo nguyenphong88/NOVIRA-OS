@@ -18,9 +18,14 @@ HIDDEN_BROWSE = frozenset(('libreoffice', 'wps-office', 'caramos-business'))
 def product_name():
     try:
         data = json.loads(BRAND_FILE.read_text(encoding='utf-8'))
+        if not isinstance(data, dict):
+            return 'CustomOS'
         name = data.get('product_name')
-        if (data.get('schema_version') == 1 and isinstance(name, str) and 0 < len(name) <= 80
-                and all(ord(char) >= 32 for char in name)):
+        version = data.get('schema_version')
+        # Both schemas carry the same plain-text product field. Do not coerce
+        # booleans/floats into a schema version or feed controls to GTK labels.
+        if (type(version) is int and version in (1, 2) and isinstance(name, str)
+                and name.strip() and len(name) <= 80 and name.isprintable()):
             return name
     except (OSError, ValueError, TypeError):
         pass

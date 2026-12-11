@@ -1,3 +1,4 @@
+# Inherited upstream automation: disabled for NOVIRA repositories until separately reviewed.
 name: Test SourceForge Upload
 
 on:
@@ -8,6 +9,7 @@ permissions:
 
 jobs:
   sourceforge-upload-test:
+    if: github.repository == 'VN-Linux-Family/CaramOS'
     name: Upload small test file to SourceForge
     runs-on: ubuntu-24.04
 

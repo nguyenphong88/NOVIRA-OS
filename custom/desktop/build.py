@@ -1,12 +1,104 @@
 #!/usr/bin/env python3
 """Build native desktop defaults without installing or changing a session."""
 import argparse
+import json
 from pathlib import Path
+import re
 import subprocess
 
 PACKAGE = 'customos-desktop-defaults'
-VERSION = '0.1.1~dev1'
+VERSION = '0.1.3~dev1'
 PROFILE = 'user-db:user\nsystem-db:customos\nsystem-db:local\n'
+
+
+def theme_css(palette, dark=False):
+    """Original overrides atop inspected upstream CSS; never copy its assets."""
+    for key in ('primary', 'accent', 'ink', 'paper'):
+        if not re.fullmatch(r'#[0-9a-fA-F]{6}', palette[key]):
+            raise ValueError('Invalid desktop theme palette: ' + key)
+    parent = 'Cinnamon-Delight-Dark' if dark else 'Cinnamon-Delight'
+    panel = palette['primary'] if dark else palette['paper']
+    text = palette['paper'] if dark else palette['ink']
+    accent = palette['accent']
+    primary_rgb = ','.join(str(int(palette['primary'][i:i+2], 16)) for i in (1, 3, 5))
+    hover = 'rgba(255,255,255,0.12)' if dark else f'rgba({primary_rgb},0.10)'
+    return f'''/* NOVIRA original shell overrides; upstream assets/notices remain in place. */
+@import url("../../{parent}/cinnamon/cinnamon.css");
+
+/* One joined rectangular bottom taskbar instead of three floating islands. */
+#panel {{
+  background-color: {panel};
+  background-image: none;
+  color: {text};
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid {accent};
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+}}
+#panel .panelLeft, #panel .panelCenter, #panel .panelRight,
+#panel .panelLeft .applet-box, #panel .grouped-window-list-box {{
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}}
+#panel .panelLeft, #panel .panelCenter, #panel .panelRight {{
+  padding-left: 0;
+  padding-right: 0;
+  spacing: 0;
+}}
+#panel .applet-box, #panel .applet-label, #panel .grouped-window-list-item-box {{
+  color: {text};
+  border-radius: 0;
+  transition-duration: 0;
+}}
+#panel .applet-box {{ padding-left: 8px; padding-right: 8px; }}
+#panel .grouped-window-list-item-box {{ margin-left: 0; }}
+#panel .applet-box:hover, #panel .applet-box:checked,
+#panel .panelRight > .applet-box:hover, #panel .panelRight > .applet-box:checked,
+#panel .panelRight > .systray .applet-box:hover, #panel .panelRight > .systray .applet-box:checked,
+#panel .grouped-window-list-item-box:hover, #panel .grouped-window-list-item-box:focus {{
+  color: {text};
+  background-color: {hover};
+  border-radius: 0;
+}}
+#panel .grouped-window-list-item-box.bottom:checked,
+#panel .grouped-window-list-item-box.bottom:active {{
+  border-bottom: 2px solid {accent};
+}}
+
+/* Keep native menu contents and keyboard behavior; use familiar square edges. */
+.menu, .menu.top, .menu.bottom, .menu.left, .menu.right,
+.menu.menu-background, .menu.menu-background.top, .menu.menu-background.bottom,
+.menu.menu-background.left, .menu.menu-background.right {{ border-radius: 0; }}
+.popup-menu-boxpointer {{ -arrow-border-radius: 0; }}
+.menu-background .menu-category-button, .menu-background .menu-category-button-selected,
+.menu-background .menu-category-button-hover, .menu-background .menu-category-button-greyed,
+.menu-background .menu-application-button, .menu-background .menu-application-button-selected,
+.menu-background .menu-favorites-button, .menu-background #menu-search-entry {{ border-radius: 2px; }}
+.popup-menu-item, .popup-menu .popup-menu-item {{ border-radius: 2px; }}
+.menu-background #menu-search-entry:focus {{ border-color: {accent}; }}
+'''
+
+
+def install_themes(root):
+    brand = json.loads((Path(__file__).parents[1] / 'branding/brand.json').read_text(encoding='utf-8'))
+    palette = brand['palette']
+    for dark, name in ((False, 'NOVIRA'), (True, 'NOVIRA-Dark')):
+        write(root, f'usr/share/themes/{name}/cinnamon/cinnamon.css', theme_css(palette, dark))
+    variants = {}
+    for dark, mode in ((False, 'light'), (True, 'dark')):
+        variants[mode] = [{'name': 'aqua', 'color': palette['accent'],
+            'gtk': 'Cinnamon-Delight-Dark' if dark else 'Cinnamon-Delight',
+            'icons': 'Tela-circle-dark' if dark else 'Tela-circle-light',
+            'cinnamon': 'NOVIRA-Dark' if dark else 'NOVIRA',
+            'cursor': 'Bibata-Modern-Classic', 'default': 'true'}]
+    styles = {'styles': [{'name': 'NOVIRA', 'default': 'light', **variants}]}
+    write(root, 'usr/share/cinnamon/styles.d/40_novira.styles', json.dumps(styles, indent=2)+'\n')
 
 
 def write(root, path, text, mode=0o644):
@@ -22,11 +114,11 @@ def stage(root, dconf):
     write(root, 'DEBIAN/control', f'''Package: {PACKAGE}
 Version: {VERSION}
 Architecture: all
-Maintainer: CustomOS Project <customos@localhost>
+Maintainer: Dong Duong Tech <novira@localhost>
 Depends: dpkg (>= 1.19.0), dconf-service, cinnamon, nemo, customos-branding, gnome-system-monitor
 Section: x11
 Priority: optional
-Description: Native CustomOS Cinnamon desktop defaults
+Description: NOVIRA Windows-inspired Cinnamon desktop defaults
  Bottom taskbar, original wallpaper, familiar shortcuts and recent-file privacy.
  User preferences retain priority; activation requires a new login.
 ''')
@@ -36,6 +128,7 @@ Description: Native CustomOS Cinnamon desktop defaults
     subprocess.run([str(dconf), 'compile', str(database), str(data)], check=True)
     database.chmod(0o644)
     write(root, 'usr/share/customos/desktop/00-customos-desktop', (data / '00-customos-desktop').read_text())
+    install_themes(root)
     write(root, 'DEBIAN/preinst', f'''#!/bin/sh
 set -eu
 case "$1" in install|upgrade)

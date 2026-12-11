@@ -168,3 +168,57 @@ Resume exactlatestartifactdev5on namedcustomos-dev5-install.qcow2; quota+gitstat
 Additional dev5 shutdown evidence: Casper media-removal prompt followed by sr0/loop0/SQUASHFS read errors after media ejection, screenshot dev5-remove-medium.png. Root acknowledged observed Enter prompt. Cause OPEN; do not call this ISO corruption or harmless without diagnosis. Earlier checksum service passed and GUI worked. Preserve evidence and verify repeat boot/shutdown before dev5 release acceptance.
 
 Final safe-stop verification: elevated process inventory returned PROJECT_QEMU_ABSENT; builder and QA are off, no installer/build/test/agent work remains active. Git working tree was clean after checkpoint2a34e94. Preserve both the successful dev4 boot evidence and its GPT failure; exact dev5 installation/reboot and post-ejection read-error diagnosis remain open. Resume by reading this final state and the live quota, not earlier running-state notes.
+
+## NOVIRA implementation resumed
+
+Owner approved the merged order: exact dev5 install/reboot and shutdown diagnosis,
+then Windows-like Cinnamon desktop plus NOVIRA branding, then remaining v0.1 gates.
+Public source publication to the owner's GitHub is now explicitly authorized;
+ISO/VM/keys/private evidence remain excluded. A public fork was created at
+https://github.com/nguyenphong88/NOVIRA-OS; isFork=true, parent VN-Linux-Family/CaramOS.
+Actions disabled by API before pushing NOVIRA source; inherited jobs additionally
+guarded to the upstream repository identity. No source push yet at this observation.
+
+Documentation reconciled with actual dev4/dev5 evidence. New requirements in
+architecture/novira-requirements.md include mandatory Windows-like desktop,
+offline default wallpapers, NOVIRA navy/cyan/bronze identity and staged Windows Bridge.
+Audit confirms bundled local CaramOS wallpapers coexist with server daily-photo
+fetching; do not claim all wallpapers are remote. Existing update isolation blocks
+that fetch service/timer/CLI; installed-session acceptance remains open.
+
+Desktop0.1.2 source removed vendor Help default, retains working control center,
+sets Start favourites and local wallpaper. Seven actual Linux tests PASS2.285s,
+including baseline schema/ranges and real temporary DPKG lifecycle. Later theme
+wrapper work requires fresh validation. Logs local artifacts/qa/novira-desktop-tests.log.
+Branding schema2 now NOVIRA with exact credit and bronze palette. Three original
+local light/dark/calm wallpapers plus XML collection implemented. Drum traced from
+preserved Commons NgocLu.gif with source/hash/provenance, separate rotor/halo/
+wordmark/credit, geometric clockwise animation candidate and static option.
+Raster concepts remain local and excluded from public source pending provenance.
+New animation/theme/desktop visual acceptance is NOT RUN. No new NOVIRA ISO built.
+
+Dev5 normal UEFI Live reboot and MD5 check passed again; sole64GiB vda was verified
+unpartitioned before guarded helper. Helper hash8256e45e...1859d matched; accepted
+vi_VN locale bypassed prior chooser issue. Codec page manually continued unchecked.
+Actual Ubiquity is installing to EFI512MiB+EXT4 root63.5GiB; 8.6GiB copied at latest
+sample, no exit-code file yet. Full installation/reboot/GPT cleanup not yet accepted.
+VM QA QMP58243 and builder58241 currently running; preserve installer state.
+
+## NOVIRA source validation milestone
+
+Latest desktop0.1.3 (NOVIRA/NOVIRA-Dark rectangular joined taskbar and native
+appearance-style entry) built as DEB after8 Linux tests PASS2.350s on actual pinned
+schemas/rootfs. Branding suite49tests completed138.958s with43PASS/6NodeSKIPPED;
+then all7desktop-adapter tests rerun under Linux Node: PASS11.266s, covering those
+six skips. AppCenter schema2/NOVIRA policy fix0.1.2: all21Linux tests PASS7.480s.
+Data branding0.1.1 DEBs built using Debian packaging; Light/Dark variant and central
+boot-palette corrections made afterward require final package rebuild. Native
+full-mark SVG renderer initially failed on missingGI Cairo converter; dependency
+python3-gi-cairo is being installed only in isolated builder, no host install.
+Plymouth candidate remains unselected and NOT VM accepted. No newNOVIRA ISO.
+
+Public source preparation preserves GPL text/upstream README/history, adds
+LICENSES.md and source-specific Commons drum attribution, disables inherited jobs
+for NOVIRA identity and excludes unresolved concept materials. No root/VM keys,
+credentials or ISO are to be staged. Final source commit/push is next after checks.
+Dev5 installer remains copying on vda2 (~9.2GiB), no real backend exit status yet.

@@ -1,3 +1,4 @@
+# Inherited upstream automation: disabled for NOVIRA repositories until separately reviewed.
 # Put a released CaramOS ISO on Cloudflare R2 (bucket caramos-iso, served at download.caramos.vietnamlinuxfamily.net),
 # where the landing page's download buttons point. SourceForge stays as the backup link. Downloading from SourceForge
 # in Vietnam ran at 10-60 KB/s (a day for one ISO); Cloudflare serves the same file at several MB/s.
@@ -37,6 +38,7 @@ env:
 
 jobs:
   upload:
+    if: github.repository == 'VN-Linux-Family/CaramOS'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:

@@ -7,9 +7,11 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import sys
 import xml.etree.ElementTree as ET
 
 BASE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BASE))
 spec = importlib.util.spec_from_file_location('branding_generator', BASE / 'generate.py')
 generator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(generator)
@@ -89,7 +91,7 @@ class BrandingTests(unittest.TestCase):
         self.assertEqual(generator.logo(self.brand), generator.logo(copy.deepcopy(self.brand)))
 
     def test_invalid_schema_palette_and_text_are_rejected(self):
-        changes = [{'schema_version': 2}, {'unknown': 'field'}, {'product_name': 'bad\nname'}, {'copyright_owner': '{unknown}'}, {'palette': dict(self.brand['palette'], primary='red;url(https://example.invalid)')}]
+        changes = [{'schema_version': 3}, {'unknown': 'field'}, {'product_name': 'bad\nname'}, {'copyright_owner': '{unknown}'}, {'palette': dict(self.brand['palette'], primary='red;url(https://example.invalid)')}]
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / 'brand.json'
             for change in changes:

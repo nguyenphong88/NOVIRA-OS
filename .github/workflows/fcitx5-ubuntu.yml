@@ -1,3 +1,4 @@
+# Inherited upstream automation: disabled for NOVIRA repositories until separately reviewed.
 # Every week: has Ubuntu published a newer fcitx5 for noble than the base of our patched build
 # (packages/fcitx5, UBUNTU_VERSION in its Makefile)? A newer Ubuntu fcitx5 would replace ours on every computer and the
 # tray would show the keyboard's "A" after a login again. A newer one opens an issue, or adds a comment to the open one
@@ -15,6 +16,7 @@ permissions:
 
 jobs:
   check:
+    if: github.repository == 'VN-Linux-Family/CaramOS'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

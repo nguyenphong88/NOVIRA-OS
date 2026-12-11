@@ -1,21 +1,58 @@
-# Native desktop defaults
+# NOVIRA native desktop defaults
+
+Version0.1.3 is prepared source, not yet accepted in an ISO. The existing package
+name and /usr/share/customos paths stay stable to preserve upgrade compatibility.
+The official product is NOVIRA, a project by Dong Duong Tech.
+
+0.1.3 adds original NOVIRA and NOVIRA-Dark Cinnamon shell wrappers importing the
+installed Cinnamon-Delight light/dark CSS. The panel becomes a joined rectangular
+taskbar; Start/menu/search edges are square or lightly rounded. Native GTK/window
+decorations, applet behavior and upstream assets remain in place. The package's
+40_novira.styles exposes both modes in existing Cinnamon Themes/Control Center.
+Colors are read at package build time from central custom/branding/brand.json.
+No network theme or Microsoft artwork is used. Import resolution and visual
+changes still need actual Cinnamon VM QA.
+
+The Windows-10-inspired desktop is a v0.1 release gate: a bottom taskbar with
+Start on the left, pinned/grouped applications, tray and input indicator,
+clock/calendar, sound/network/battery controls and Show Desktop. The existing
+Cinnamenu supplies search, app categories, favourites and session actions; Nemo
+supplies file management, Computer, Trash and mounted devices. These capabilities
+still require actual UI acceptance; package compilation is not that evidence.
+
+0.1.2 removes the vendor Feedback & Help applet from the default panel and adds
+Start favourites for the browser, Nemo, App Center and native Settings. It does
+not remove any installed applet, reset existing users' panels or delete their
+preferences. The retained CaramOS control-center applet exposes existing native
+network, volume and battery/power controls; its inspected source does not fetch
+vendor wallpaper or ads. Its explicit captive-portal action uses NetworkManager's
+existing connectivity endpoint. The separate help applet starts a vendor request
+refresh after login and periodically, which is why it is not a NOVIRA default.
+
+All wallpaper URIs in this database are local package paths. There is no network
+wallpaper downloader, live-wallpaper service or custom desktop daemon here.
+System-wide upstream wallpaper isolation and the local asset collection belong
+to the branding/update-isolation packages and require separate integration tests.
+Personal wallpaper overrides retain priority. Optional live wallpapers are
+future App Center work.
 
 Version0.1.1 adds GNOME background/dark-URI defaults alongside Cinnamon after an
 actual Live test identified the effective renderer preference. See branding's
 RUNTIME-VALIDATION.md for the new build/hash and actual schema/lifecycle tests;
 the older validation below describes0.1.0 history. No user DB is rewritten.
 
-Prepared source, not integrated or accepted in a CustomOS ISO. Uses existing
-Cinnamon/Muffin/Nemo and inherited applets; no new desktop shell, daemon or theme.
+Prepared source, not integrated or accepted in a NOVIRA ISO. Uses existing
+Cinnamon/Muffin/Nemo and inherited applets; no new desktop shell or daemon.
 Original artwork comes from the central customos-branding package. Existing
-Cinnamon-Delight light and Cinnamon-Delight-Dark remain selectable in Settings.
+Cinnamon-Delight light and Cinnamon-Delight-Dark remain selectable in Settings
+alongside the NOVIRA shell wrappers.
 
 The bottom40px panel places the existing Cinnamenu0 and grouped-window-list1 next
 to each other on the left, retaining all inherited instance IDs/right applets.
 Existing grouped-window-list defaults/backend retain pin/unpin/grouping behavior;
 this package does not invent dconf keys for its separate JSON settings. Tray,
-calendar, printer/control/help/cornerbar applets are preserved. Those upstream
-help/control surfaces still need branding/endpoint review by integration.
+calendar, printer/control/cornerbar applets are preserved. The vendor help applet
+is omitted in0.1.2; existing sessions are not forcibly migrated.
 
 Real pinned schemas provide SuperE/D/L, AltTab, Superarrows; SuperR adds Run with
 AltF2 retained, SuperI uses named customos-settings, CtrlShiftEscape uses named

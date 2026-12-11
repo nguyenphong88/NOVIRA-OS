@@ -1,7 +1,9 @@
 import configparser
 import importlib.util
+import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import unittest
@@ -63,6 +65,48 @@ class DesktopTests(unittest.TestCase):
             self.assertNotIn('systemctl', script)
         self.assertFalse(list(self.stage.rglob('locks')))
         self.assertFalse((self.stage / 'etc/skel').exists())
+
+    def test_launch_targets_and_applet_metadata_exist_in_reference_rootfs(self):
+        # A valid GVariant can still name an unavailable applet or application.
+        # Check the real pinned rootfs rather than asserting a copy of our list.
+        rootfs = SCHEMAS.parents[3]
+        config = configparser.ConfigParser(interpolation=None)
+        config.read(SOURCE / 'data/00-customos-desktop')
+        applets = GLib.Variant.parse(GLib.VariantType.new('as'),
+                                    config['org/cinnamon']['enabled-applets'], None, None).unpack()
+        for applet in applets:
+            uuid = applet.split(':')[3]
+            metadata = rootfs / 'usr/share/cinnamon/applets' / uuid / 'metadata.json'
+            with self.subTest(applet=uuid):
+                self.assertTrue(metadata.is_file(), str(metadata))
+                self.assertEqual(json.loads(metadata.read_text())['uuid'], uuid)
+        apps = GLib.Variant.parse(GLib.VariantType.new('as'),
+                                 config['org/cinnamon']['favorite-apps'], None, None).unpack()
+        for app in apps:
+            with self.subTest(application=app):
+                self.assertTrue((rootfs / 'usr/share/applications' / app).is_file(), app)
+
+    def test_shell_wrappers_import_real_available_upstream_themes(self):
+        rootfs = SCHEMAS.parents[3]
+        styles = json.loads((self.stage/'usr/share/cinnamon/styles.d/40_novira.styles').read_text())['styles'][0]
+        for mode in ('light', 'dark'):
+            variant = styles[mode][0]
+            wrapper = self.stage/'usr/share/themes'/variant['cinnamon']/'cinnamon/cinnamon.css'
+            text = wrapper.read_text()
+            match = re.search(r'@import url\("\.\./\.\./([^/]+)/cinnamon/cinnamon.css"\);', text)
+            self.assertIsNotNone(match, mode)
+            parent = rootfs/'usr/share/themes'/match.group(1)/'cinnamon/cinnamon.css'
+            self.assertTrue(parent.is_file(), str(parent))
+            upstream = parent.read_text()
+            for selector in ('#panel {', '.panelLeft .applet-box {', '.grouped-window-list-box {',
+                             '.panelRight {', '.menu-background #menu-search-entry {'):
+                self.assertIn(selector, upstream)
+            # Assets remain referenced from the imported upstream stylesheet;
+            # the package carries only original local CSS overrides.
+            self.assertEqual(text.count('@import'), 1)
+            self.assertNotIn('http', text)
+            self.assertEqual(variant['gtk'], match.group(1))
+            self.assertTrue((rootfs/'usr/share/themes'/variant['gtk']).is_dir())
 
     def test_real_dpkg_lifecycle_restores_latest_original_profile(self):
         deb = self.base / 'desktop.deb'

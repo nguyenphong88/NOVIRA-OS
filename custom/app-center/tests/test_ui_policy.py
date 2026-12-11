@@ -23,6 +23,76 @@ spec = importlib.util.spec_from_file_location('caramos_app_center.customos_polic
 policy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(policy)
 
+class BrandPolicy(unittest.TestCase):
+    """Plain-text branding has no GTK display or Linux package dependency."""
+    def test_current_schema2_novira_brand_and_legacy_schema1(self):
+        current = json.loads((HERE.parents[1] / 'custom/branding/brand.json').read_text(encoding='utf-8'))
+        self.assertEqual(current['schema_version'], 2)
+        self.assertEqual(current['product_name'], 'NOVIRA')
+        with tempfile.TemporaryDirectory() as temp:
+            file = Path(temp) / 'brand.json'
+            with patch.object(policy, 'BRAND_FILE', file):
+                for data in (current, {'schema_version': 1, 'product_name': 'Legacy OS'}):
+                    file.write_text(json.dumps(data), encoding='utf-8')
+                    name = data['product_name']
+                    self.assertEqual(policy.product_name(), name)
+                    for vietnamese in (False, True):
+                        with patch.object(policy, 'prefers_vietnamese', return_value=vietnamese):
+                            self.assertEqual(policy.app_name(), f'Kho ứng dụng {name}' if vietnamese else f'{name} App Center')
+                            self.assertEqual(policy.live_session_notice().count(name), 2)
+                    self.assertIn('Vietnam Linux Family', policy.developer_credit())
+
+    def test_invalid_brand_shapes_versions_and_text_fall_back(self):
+        invalid = [[], None, 'NOVIRA', 2, {}]
+        invalid.extend({'schema_version': value, 'product_name': 'NOVIRA'}
+                       for value in (None, True, False, 1.0, 2.0, '2', 0, 3))
+        invalid.extend({'schema_version': 2, 'product_name': value}
+                       for value in (None, [], {}, 123, '', '   ', 'X' * 81,
+                                     'Unsafe\nTitle', 'Unsafe\tTitle', 'Unsafe\x00Title',
+                                     'Unsafe\x7fTitle', 'Unsafe\u0085Title', 'Unsafe\u2028Title',
+                                     'Unsafe\ud800Title'))
+        with tempfile.TemporaryDirectory() as temp:
+            file = Path(temp) / 'brand.json'
+            with patch.object(policy, 'BRAND_FILE', file):
+                self.assertEqual(policy.product_name(), 'CustomOS')  # Missing file.
+                for data in invalid:
+                    with self.subTest(data=repr(data)):
+                        file.write_text(json.dumps(data), encoding='utf-8')
+                        self.assertEqual(policy.product_name(), 'CustomOS')
+                for malformed in ('invalid json', '{', '\ufeff{}'):
+                    file.write_text(malformed, encoding='utf-8')
+                    self.assertEqual(policy.product_name(), 'CustomOS')
+                file.write_bytes(b'\xff\xfe')
+                self.assertEqual(policy.product_name(), 'CustomOS')
+
+    def test_metacharacters_are_literal_in_plain_text_ui_not_double_escaped(self):
+        # The patched title, About fields and Live warning use plain-text GTK
+        # properties; escaping here would show visible &amp;/&lt; to the user.
+        name = '<NOVIRA> & "Tiếng Việt" {name}'
+        with tempfile.TemporaryDirectory() as temp:
+            file = Path(temp) / 'brand.json'
+            file.write_text(json.dumps({'schema_version': 2, 'product_name': name}), encoding='utf-8')
+            with patch.object(policy, 'BRAND_FILE', file), \
+                    patch.object(policy, 'prefers_vietnamese', return_value=False):
+                self.assertEqual(policy.product_name(), name)
+                self.assertEqual(policy.app_name(), name + ' App Center')
+                self.assertEqual(policy.live_session_notice().count(name), 2)
+                self.assertNotIn('&amp;', policy.live_session_notice())
+        common = (UPSTREAM / build_ui.BASE / 'ui/common.py').read_text(encoding='utf-8')
+        tree = ast.parse(common)
+        functions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+        for function in ('label', 'secondary', 'paragraph'):
+            self.assertFalse(any(isinstance(node, ast.Attribute) and node.attr == 'set_markup'
+                                 for node in ast.walk(functions[function])))
+        label_calls = [node for node in ast.walk(functions['label'])
+                       if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                       and isinstance(node.func.value, ast.Name) and node.func.value.id == 'Gtk'
+                       and node.func.attr == 'Label']
+        self.assertTrue(label_calls)
+        self.assertTrue(all(any(keyword.arg == 'label' and isinstance(keyword.value, ast.Name)
+                                and keyword.value.id == 'text' for keyword in call.keywords)
+                            for call in label_calls))
+
 @unittest.skipUnless(os.name == 'posix', 'Linux exact source/path and DPKG semantics required')
 class UIPolicy(unittest.TestCase):
     def setUp(self):

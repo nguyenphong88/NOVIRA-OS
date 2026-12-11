@@ -1,13 +1,15 @@
 {
-  "schema_version": 1,
-  "product_name": "CustomOS",
+  "schema_version": 2,
+  "product_name": "NOVIRA",
+  "brand_credit": "A project by Dong Duong Tech",
   "display_version": "0.1 Preview",
   "tagline": "Quen thuộc, rõ ràng, trên máy của bạn",
   "copyright_owner": "{product_name} Contributors",
   "palette": {
-    "primary": "#0067c0",
-    "accent": "#23a6bc",
-    "ink": "#19364b",
-    "paper": "#f3f8fc"
+    "primary": "#102b4e",
+    "accent": "#35c4d8",
+    "ink": "#0b1c32",
+    "paper": "#f3f8fc",
+    "bronze": "#c99b52"
   }
 }

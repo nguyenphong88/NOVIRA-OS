@@ -5,11 +5,12 @@ panels-autohide=['1:false']
 panels-height=['1:40']
 app-menu-icon-name='/usr/share/customos/branding/logo.svg'
 system-icon='/usr/share/customos/branding/logo.svg'
-enabled-applets=['panel1:left:0:Cinnamenu@json:0', 'panel1:left:1:grouped-window-list@cinnamon.org:1', 'panel1:right:0:systray@cinnamon.org:2', 'panel1:right:1:caramos-printers@caramos:10', 'panel1:right:2:notifications@cinnamon.org:5', 'panel1:right:3:calendar@cinnamon.org:7', 'panel1:right:4:caramos-control-center@caramos:0', 'panel1:right:5:caramos-help@caramos:8', 'panel1:right:6:cornerbar@cinnamon.org:9']
+enabled-applets=['panel1:left:0:Cinnamenu@json:0', 'panel1:left:1:grouped-window-list@cinnamon.org:1', 'panel1:right:0:systray@cinnamon.org:2', 'panel1:right:1:caramos-printers@caramos:10', 'panel1:right:2:notifications@cinnamon.org:5', 'panel1:right:3:calendar@cinnamon.org:7', 'panel1:right:4:caramos-control-center@caramos:0', 'panel1:right:5:cornerbar@cinnamon.org:9']
 next-applet-id=11
+favorite-apps=['firefox.desktop','nemo.desktop','caramos-app-center.desktop','cinnamon-settings.desktop']
 
 [org/cinnamon/theme]
-name='Cinnamon-Delight'
+name='NOVIRA'
 
 [org/cinnamon/desktop/interface]
 gtk-theme='Cinnamon-Delight'
@@ -22,12 +23,12 @@ theme='Cinnamon-Delight'
 button-layout=':minimize,maximize,close'
 
 [org/cinnamon/desktop/background]
-picture-uri='file:///usr/share/customos/branding/wallpaper.svg'
+picture-uri='file:///usr/share/customos/branding/wallpapers/light.svg'
 picture-options='zoom'
 
 [org/gnome/desktop/background]
-picture-uri='file:///usr/share/customos/branding/wallpaper.svg'
-picture-uri-dark='file:///usr/share/customos/branding/wallpaper.svg'
+picture-uri='file:///usr/share/customos/branding/wallpapers/light.svg'
+picture-uri-dark='file:///usr/share/customos/branding/wallpapers/dark.svg'
 picture-options='zoom'
 
 [org/cinnamon/desktop/privacy]

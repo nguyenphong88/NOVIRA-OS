@@ -1,11 +1,19 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: CustomOS branding
+Upstream-Name: NOVIRA branding
 
 Files: *
-Copyright: 2026 CustomOS Contributors
+Copyright: 2026 NOVIRA Contributors
 License: GPL-3+
  This program is free software: you can redistribute it and/or modify it under
  the terms of the GNU General Public License as published by the Free Software
  Foundation, either version 3 of the License, or (at your option) any later version.
  .
  On Debian systems the full text is in /usr/share/common-licenses/GPL-3.
+
+Files: sources/NgocLu.gif sources/ngoc-lu-trace.svg
+Copyright: Ancient Ngoc Lu drum motifs; Paris 16 reference edit, 2008
+License: public-domain
+ Commons records the reference as PD-Art / Public Domain Mark 1.0.
+ Source: https://commons.wikimedia.org/wiki/File:NgocLu.gif
+ See sources/ngoc-lu-provenance.json and NOVIRA-ASSETS.md for exact provenance,
+ trace method and limitations. No exclusive rights over ancient motifs claimed.

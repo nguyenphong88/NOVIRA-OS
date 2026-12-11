@@ -7,7 +7,7 @@ def product_name():
     try:
         data=json.loads(Path('/usr/share/customos/branding/brand.json').read_text(encoding='utf-8'))
         value=data.get('product_name')
-        if data.get('schema_version')==1 and isinstance(value,str) and 0<len(value)<=120 and all(ord(c)>=32 for c in value):
+        if data.get('schema_version') in (1,2) and isinstance(value,str) and 0<len(value)<=120 and all(ord(c)>=32 for c in value):
             return value
     except (OSError,ValueError,TypeError):
         pass

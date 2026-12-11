@@ -1,3 +1,4 @@
+# Inherited upstream automation: disabled for NOVIRA repositories until separately reviewed.
 # Every week: has upstream captdriver changed since the last review
 # (packages/printer-driver-captdriver/upstream-refs.txt)? A change opens an issue, or adds a comment to the
 # open one when the report is new. Nothing is updated by itself: the README of the package says what to do
@@ -15,6 +16,7 @@ permissions:
 
 jobs:
   check:
+    if: github.repository == 'VN-Linux-Family/CaramOS'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

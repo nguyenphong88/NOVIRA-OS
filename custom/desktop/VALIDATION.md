@@ -1,5 +1,51 @@
 # Desktop defaults validation — 2026-12-10
 
+## NOVIRA0.1.3 shell wrapper revision — 2026-12-11
+
+Added original NOVIRA/NOVIRA-Dark wrappers importing the actual installed
+Cinnamon-Delight/-Dark CSS, plus 40_novira.styles using the inspected upstream
+30_caramos.styles schema. Shell default becomes NOVIRA; GTK/window themes stay
+upstream. Dark URI is the local NOVIRA dark SVG. Palette is loaded centrally from
+branding/brand.json at package build. No upstream themes/assets are copied or
+rewritten. Default changes keep user database priority and no preference locks.
+
+Inspected actual baseline CSS copied by master to artifacts/upstream-audit/novira-themes:
+
+- light.css SHA256: 1d07381c9eb9bc69100265e21fed811e926050d99c49bf7430a09c39c9548a76
+- dark.css SHA256: b83a48e03043637d7870b5f6ad0cd29d04c03cac82b725fef40ab9af2868c8ac
+
+Both contain #panel, .panelLeft/.panelCenter/.panelRight, grouped-window-list
+island rules and round-menu/search overrides. The new wrappers use these actual
+selectors to remove floating margins/pill radii and join the bottom taskbar.
+Inherited CSS still resolves its own assets at the imported stylesheet location.
+Actual St import resolution and visual rendering remain NOT RUN for0.1.3.
+
+Windows py_compile and git diff --check: PASS. Linux eight-test suite, DEB build,
+theme selection/light-dark transitions, applet visuals and actual VM performance:
+NOT RUN for0.1.3. Master reported the preceding0.1.2 seven-test suite PASS2.285s;
+that result does not accept these later CSS changes.
+
+## NOVIRA0.1.2 source revision — 2026-12-11
+
+Source prepared: official NOVIRA package description/maintainer, stable package
+identity, native Start favourites and default-panel removal of the vendor help
+applet. Existing user overrides and local-only wallpaper URIs are retained.
+
+Read actual sources at config/includes.chroot/etc/dconf/db/local.d/01-caramos-task17-panel,
+config/includes.chroot/usr/share/cinnamon/applets/grouped-window-list@cinnamon.org/settings-schema.json,
+and artifacts/upstream-audit/runtime-review/{Cinnamenu@json/5.8,caramos-control-center@caramos,caramos-help@caramos}.
+Grouped-window-list already defaults to grouping/pinning and Super-number keys;
+its settings are applet JSON, not invented global GSettings. Cinnamenu applet
+schema/history/search defaults need separate reversible runtime adaptation if
+changed. The global remember-recent-files setting remains false.
+
+Windows Python syntax compilation: PASS. Linux seven-test suite (including new
+real-rootfs applet metadata and favourite Desktop Entry existence checks):
+NOT RUN for0.1.2. DEB build, actual package lifecycle/new-login/UI, user preference
+preservation, settings controls, input indicator, shortcuts, Light/Dark visual
+acceptance and 2vCPU/4GiB measurements: NOT RUN for this revision. Historical
+results below are not a new acceptance claim.
+
 Prepared, **NOT INTEGRATED**. Tests ran as unprivileged builder on existing isolated
 Ubuntu24.04 under `/home/builder/customos-desktop-validation/source`; no real
 package installed, existing default/user/profile/database modified, or process

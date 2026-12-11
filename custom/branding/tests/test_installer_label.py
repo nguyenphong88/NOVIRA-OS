@@ -51,13 +51,13 @@ class CustomLabelTests(unittest.TestCase):
         return log.read_text().splitlines()
     def test_single_active_adapter_preserves_brand_with_stale_kernel_gpt_cache(self):
         self.assertEqual(self.run_hooks(src='/dev/vda2',fstype='ext4',type='part',pttype='gpt',pkname='vda',partn='2'),
-                         ['e2label /dev/vda2 CustomOS',upstream.SFDISK+' /dev/vda 2 CustomOS'])
+                         ['e2label /dev/vda2 NOVIRA',upstream.SFDISK+' /dev/vda 2 NOVIRA'])
     def test_user_labels_preserved(self):
         self.assertEqual(self.run_hooks(src='/dev/vda2',fstype='ext4',label='MyRoot',type='part',pttype='gpt',partlabel='my-part',pkname='vda',partn='2'),[])
     def test_user_filesystem_label_preserved_but_empty_partition_named(self):
-        self.assertEqual(self.run_hooks(src='/dev/vda2',fstype='ext4',label='MyRoot',type='part',pttype='gpt',pkname='vda',partn='2'),[upstream.SFDISK+' /dev/vda 2 CustomOS'])
+        self.assertEqual(self.run_hooks(src='/dev/vda2',fstype='ext4',label='MyRoot',type='part',pttype='gpt',pkname='vda',partn='2'),[upstream.SFDISK+' /dev/vda 2 NOVIRA'])
     def test_mbr_and_lvm_do_not_change_partition_tables(self):
-        self.assertEqual(self.run_hooks(src='/dev/vda2',fstype='ext4',type='part',pttype='dos'),['e2label /dev/vda2 CustomOS'])
+        self.assertEqual(self.run_hooks(src='/dev/vda2',fstype='ext4',type='part',pttype='dos'),['e2label /dev/vda2 NOVIRA'])
     def test_no_mounted_target_no_writes(self): self.assertEqual(self.run_hooks(),[])
     def test_unknown_source_or_oversized_label_refused(self):
         brand=read_brand(BASE/'brand.json'); brand['product_name']='X'*17

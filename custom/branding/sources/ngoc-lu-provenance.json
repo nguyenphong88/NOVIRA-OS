@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "source_page": "https://commons.wikimedia.org/wiki/File:NgocLu.gif",
+  "source_page_revision": "https://commons.wikimedia.org/w/index.php?title=File:NgocLu.gif&oldid=934748709",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/NgocLu.gif",
+  "source_file": "NgocLu.gif",
+  "source_sha256": "2a7a44c4d5493eb32dbc6fa7870e6df6a0ca7c18dd164e5cb65aeda2a6fe86f2",
+  "source_dimensions": [
+    486,
+    487
+  ],
+  "source_credit": "Paris 16 (edit), Wikimedia Commons, 2008-03-22",
+  "source_license_label": "PD-Art / Public Domain Mark 1.0 on Commons",
+  "license_notes": "Ancient underlying work. Commons asserts public-domain reproduction; its PD-Art template also requests more precise underlying-work parameters. This record is source attribution, not an independent legal opinion.",
+  "trace_file": "ngoc-lu-trace.svg",
+  "trace_sha256": "a78c7a6e64ae6f9342dbb900e6425bd59a8d922799318a40611dcc83f56bd567",
+  "method": "Four-connected exact pixel-cell boundaries, evenodd fill; remove collinear vertices only",
+  "threshold": "min(R,G,B)>128 and max(R,G,B)-min(R,G,B)<16",
+  "foreground_pixels": 68225,
+  "contours": 4007,
+  "vertices": 45644,
+  "source_center": [
+    243.5,
+    242.5
+  ],
+  "icon_center": [
+    64,
+    64
+  ],
+  "source_scale": 0.235,
+  "limitations": "Low-resolution engraving trace, including its defects and irregularities; not a measured archaeological facsimile. No source motif was synthesized or repaired."
+}

@@ -1,3 +1,9 @@
+customos-branding (0.1.1~dev1) unstable; urgency=medium
+
+  * Central NOVIRA identity, credit and original offline wallpaper collection.
+
+ -- NOVIRA Project <novira@localhost>  Fri, 11 Dec 2026 00:00:00 +0700
+
 customos-branding (0.1.0~dev1) unstable; urgency=medium
 
   * Add data-only centralized branding and separate reversible slideshow adapter.

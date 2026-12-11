@@ -6,13 +6,17 @@ override_dh_auto_build:
 	python3 generate.py --output build/root
 
 override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 	python3 -m unittest discover -s tests -v
+endif
 
 override_dh_auto_install:
 	install -d debian/customos-branding/usr/share/customos
 	cp -a build/root/usr/share/customos/branding debian/customos-branding/usr/share/customos/
+	install -d debian/customos-branding/usr/share/gnome-background-properties
+	cp build/root/usr/share/gnome-background-properties/novira.xml debian/customos-branding/usr/share/gnome-background-properties/
 	install -d debian/customos-branding-ubiquity/usr/share/ubiquity-slideshow/slides
 	ln -s ../../customos/branding/slideshow/slides/index.html debian/customos-branding-ubiquity/usr/share/ubiquity-slideshow/slides/index.html
 
 override_dh_installdocs:
-	dh_installdocs README.md COPYING
+	dh_installdocs README.md COPYING NOVIRA-ASSETS.md sources/ngoc-lu-provenance.json

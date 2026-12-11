@@ -1,3 +1,4 @@
+# Inherited upstream automation: disabled for NOVIRA repositories until separately reviewed.
 # Every day: has Veyon published a stable release newer than the one packages/veyon/4.11 builds? Then the recipe is
 # moved to it in the runner (tools/upstream.py bump), the packages are built from the source package as Launchpad
 # builds them, `make test` runs (fresh install, upgrade from Ubuntu's 4.7.5 and from the Veyon the CaramOS PPA has,
@@ -33,6 +34,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.repository == 'VN-Linux-Family/CaramOS'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -87,7 +89,7 @@ jobs:
 
   build:
     needs: check
-    if: needs.check.outputs.build == 'true'
+    if: github.repository == 'VN-Linux-Family/CaramOS' && (needs.check.outputs.build == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:

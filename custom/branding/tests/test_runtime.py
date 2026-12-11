@@ -1,4 +1,5 @@
 import importlib.util
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -33,9 +34,9 @@ class RuntimeTests(unittest.TestCase):
         with Image.open(self.base/'assets/wallpaper.png') as image:
             self.assertEqual(image.size,(1920,1080)); self.assertEqual(image.getpixel((0,0)),(243,248,252))
         with Image.open(self.base/'assets/boot-bios.png') as image: self.assertEqual(image.size,(640,480))
-        changed=json.loads(json.dumps(brand)); changed['palette']['primary']='#ff0033'
+        changed=json.loads(json.dumps(brand)); changed['palette']['bronze']='#ff0033'
         render(changed,self.base/'other')
-        self.assertNotEqual((self.base/'assets/logo.png').read_bytes(),(self.base/'other/logo.png').read_bytes())
+        self.assertNotEqual(hashlib.sha256((self.base/'assets/logo.png').read_bytes()).hexdigest(),hashlib.sha256((self.base/'other/logo.png').read_bytes()).hexdigest())
     def test_checked_actual_source_payload_and_compatibility(self):
         original=self.stage()
         for version in ('4.0','5.8'):
@@ -48,19 +49,19 @@ class RuntimeTests(unittest.TestCase):
         self.assertIn('caramos-theme-applied',first_login.read_text())
         self.assertTrue(first_login.stat().st_mode & 0o111)
         subprocess.run(['bash','-n',str(first_login)],check=True)
-        self.assertIn('GRUB_DISTRIBUTOR=CustomOS',(self.root/'etc/default/grub.d/90-customos-branding.cfg').read_text())
+        self.assertIn('GRUB_DISTRIBUTOR=NOVIRA',(self.root/'etc/default/grub.d/90-customos-branding.cfg').read_text())
         subprocess.run(['sh','-n',str(self.root/'etc/default/grub.d/90-customos-branding.cfg')],check=True)
         old=(SOURCE/'usr/lib/os-release').read_text().splitlines()
         new=(self.root/'usr/lib/os-release').read_text().splitlines()
         for key in ('ID=','ID_LIKE=','VERSION_ID=','VERSION_CODENAME=','UBUNTU_CODENAME=','CARAMOS_BASE='):
             self.assertEqual([line for line in old if line.startswith(key)],[line for line in new if line.startswith(key)])
-        self.assertIn('PRETTY_NAME="CustomOS 0.1 Preview"',new)
+        self.assertIn('PRETTY_NAME="NOVIRA 0.1 Preview"',new)
         original_info=(SOURCE/'etc/linuxmint/info').read_text().splitlines()
         updated_info=(self.root/'etc/linuxmint/info').read_text().splitlines()
         for key in ('RELEASE=','CODENAME=','EDITION=','DESKTOP=','TOOLKIT=','NEW_FEATURES_URL=','RELEASE_NOTES_URL=','USER_GUIDE_URL='):
             self.assertEqual([line for line in original_info if line.startswith(key)],[line for line in updated_info if line.startswith(key)])
-        self.assertIn('GRUB_TITLE=CustomOS 0.1 Preview Cinnamon',updated_info)
-        self.assertTrue((self.root/'etc/issue').read_text().startswith('CustomOS 0.1 Preview'))
+        self.assertIn('GRUB_TITLE=NOVIRA 0.1 Preview Cinnamon',updated_info)
+        self.assertTrue((self.root/'etc/issue').read_text().startswith('NOVIRA 0.1 Preview'))
         self.assertTrue((self.root/'boot/grub/themes/customos/background.png').is_file())
         dropin=self.root/'etc/default/grub.d/90-customos-branding.cfg'
         for initial,expected in [('/boot/grub/themes/caramos/theme.txt','/boot/grub/themes/customos/theme.txt'),('/admin/theme.txt','/admin/theme.txt'),('','')]:
@@ -75,7 +76,7 @@ class RuntimeTests(unittest.TestCase):
         text=(self.root/'usr/share/applications/ubiquity.desktop').read_text()
         self.assertIn('Exec=/usr/bin/customos-installer\n',text)
         self.assertNotIn('Exec=sudo ',text)
-        self.assertIn('Name[vi]=Cài đặt CustomOS',text)
+        self.assertIn('Name[vi]=Cài đặt NOVIRA',text)
         self.assertFalse((self.root/'usr/share/doc/customos-branding-runtime').exists())
         hook=self.root/m.LABEL_HOOK
         self.assertTrue(hook.stat().st_mode & 0o111)
