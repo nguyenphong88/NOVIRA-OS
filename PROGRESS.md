@@ -456,3 +456,5 @@ Second Live boot passed Casper, automatic Lotus observed again. A host invocatio
 
 ## Preview 3 install IN PROGRESS · dev9
 At 22:28 guest Ubiquity PID 3674 still active. Offline codec box left unchecked. vda1 FAT 512 MiB mounted /target/boot/efi, vda2 ext4 63.5 GiB /target. Slideshow p3-install-copy.png. NEVER rerun qa-autoinstall.py on this partitioned disk. Continue observing via serial 58225. Exit code and installed reboot NOT RUN. If paused inspect QMP status and verify dev9 before resume.
+
+Dev9 Preview 3 Ubiquity RC=0 (installer-exit-code), vda2 ext4 label and GPT PARTLABEL NOVIRA, vda1 FAT, BootOrder 0004 first NOVIRA EFI/novira/shimx64.efi. GRUB NOVIRA 0.1 Preview Cinnamon. /target ID=caramos PRETTY_NAME NOVIRA 0.1 Preview, helper hash 757acc8e… matched, Live preload removed. No I/O or SQUASHFS error before poweroff. Sent systemctl poweroff. Check QMP tray and eject only Preview 3 on dev9 at prompt, Enter, then installed boot no ISO. Do not reinstall.
