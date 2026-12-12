@@ -22,6 +22,9 @@ def plan(tree,assets,brand):
         updated=text.replace('CaramOS 1.5.4.5',title).replace('CustomOS 0.1 Preview',title)
         for old in ('CaramOS','CustomOS'):
             updated=updated.replace(old,brand['product_name'])
+        # The 800x600 Live menu clips the distinguishing words at the end.
+        updated=updated.replace(f'menuentry "Start {title} Cinnamon 64-bit (compatibility mode)"',
+                                f'menuentry "{brand["product_name"]} (compatibility mode)"')
         if boot_commands(text)!=boot_commands(updated): raise ValueError('Refusing to change a kernel/initrd command')
         if updated!=text: changed[path.relative_to(tree).as_posix()]=updated.encode()
     for name,source in [('boot/grub/live-theme/background.png','boot-background.png'),('boot/grub/splash.png','boot-bios.png'),('isolinux/splash.png','boot-bios.png')]:

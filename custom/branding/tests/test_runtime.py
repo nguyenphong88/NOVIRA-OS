@@ -89,6 +89,7 @@ class RuntimeTests(unittest.TestCase):
         tree=Path(os.environ['CUSTOMOS_BRANDING_ISOTREE'])
         brand=read_brand(BASE/'brand.json')
         changes=apply_boot.plan(tree,self.root/'usr/share/customos/branding/runtime',brand)
+        self.assertIn(b'menuentry "NOVIRA (compatibility mode)"',changes['boot/grub/grub.cfg'])
         self.assertIn('boot/grub/live-theme/background.png',changes)
         self.assertIn('isolinux/splash.png',changes)
         self.assertNotIn('.disk/info',changes)
