@@ -1,5 +1,19 @@
 # Desktop defaults validation — 2026-12-10
 
+## 2026-12-12 · Nemo desktop template
+
+The primary Desktop Entry lacked a Vietnamese name despite translated action
+labels. Preview 1 Live showed “Files”. The lead verified that dev7's staged
+template has mode 0755 and the same SHA-256 as the LF source overlay
+(`ac51300154e0ac9607ff61b6572f2c9a5ecfdf962d65f837fb29fc3b0e15391c`).
+
+Run `python -m unittest discover -s custom/desktop/tests -p test_sync_nemo.py -v`.
+Windows exercised label translation, idempotency, command and action preservation,
+home isolation and refusal of unexpected content. POSIX symlink and mode checks
+require Linux. On a new ISO verify new desktop launch labels under vi_VN and
+English, actual double-click launch, right-click actions, existing user
+preservation and that Super+E continues to open Nemo. These VM checks are pending.
+
 ## NOVIRA0.1.3 shell wrapper revision — 2026-12-11
 
 Added original NOVIRA/NOVIRA-Dark wrappers importing the actual installed

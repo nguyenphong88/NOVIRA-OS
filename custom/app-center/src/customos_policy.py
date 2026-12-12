@@ -4,16 +4,37 @@ No network requests, writable catalog trust, installation commands or privileged
 """
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+import hashlib
 import json
 from pathlib import Path
 
 from .apps_api import ApiError, SearchPage, SiteApp, SiteAppDetail, SiteCategory, catalog_matches
-from .catalog import localized
+from .catalog import CATALOG_FILE, CatalogError, localized, parse_catalog
 from .i18n import prefers_vietnamese
 
 BRAND_FILE = Path('/usr/share/customos/branding/brand.json')
 LOGO_FILE = Path('/usr/share/customos/branding/logo.svg')
 HIDDEN_BROWSE = frozenset(('libreoffice', 'wps-office', 'caramos-business'))
+# Reviewed bytes emitted by customos-app-catalog 0.1.1~dev1, including the final LF.
+# Pin the actual helper path, never the UI's development data-dir override.
+PACKAGED_SHA256 = 'dd60adb6348107f54f45d68c09c6d14bc8e839ad017b51f01defff2dd7efe282'
+PACKAGED_SIZE = 95198
+
+
+def load_packaged_catalog():
+    """Verify and parse one bounded read of the offline development catalog."""
+    error = ('Không xác minh được danh mục ứng dụng. Hãy kiểm tra gói customos-app-catalog.'
+             if prefers_vietnamese() else
+             'Cannot verify the application catalog. Check the customos-app-catalog package.')
+    try:
+        with CATALOG_FILE.open('rb') as stream:
+            data = stream.read(PACKAGED_SIZE + 1)
+    except OSError as exc:
+        raise CatalogError(error) from exc
+    if len(data) != PACKAGED_SIZE or hashlib.sha256(data).hexdigest() != PACKAGED_SHA256:
+        raise CatalogError(error)
+    # The inherited helper still performs independent recipe and protection checks.
+    return parse_catalog(json.loads(data), recipe_dir=None)
 
 def product_name():
     try:

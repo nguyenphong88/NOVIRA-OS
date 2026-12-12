@@ -45,6 +45,12 @@ if a.iso_name.startswith('NOVIRA-'):
                 'branding':'0.1.2~dev1', 'branding-ubiquity':'0.1.2~dev1',
                 'branding-live':'0.1.3~dev1', 'branding-runtime':'0.1.7~dev1',
                 'branding-plymouth':'0.1.0~dev2'}
+    if a.iso_name == 'NOVIRA-0.1-preview2-cinnamon-amd64.iso':
+        versions.update({'app-center-ui':'0.1.3~dev1', 'app-catalog':'0.1.1~dev1',
+                         'branding-plymouth':'0.1.0~dev3'})
+        assert b'menuentry "NOVIRA (compatibility mode)"' in read('/boot/grub/grub.cfg')
+    elif a.iso_name != 'NOVIRA-0.1-preview1-cinnamon-amd64.iso':
+        p.error('Review version requirements for this NOVIRA image')
     for package,version in versions.items():
         assert f'customos-{package} {version}'.encode() in manifest.splitlines(), package
     for name in ('/boot/grub/grub.cfg','/isolinux/live.cfg','/boot/grub/live-theme/theme.txt'):

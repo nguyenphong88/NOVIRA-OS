@@ -3,6 +3,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import posixpath
 import shutil
 import socket
 import subprocess
@@ -92,6 +93,56 @@ class BrandPolicy(unittest.TestCase):
         self.assertTrue(all(any(keyword.arg == 'label' and isinstance(keyword.value, ast.Name)
                                 and keyword.value.id == 'text' for keyword in call.keywords)
                             for call in label_calls))
+
+class OfflineCatalogGate(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.file = Path(temp.name) / 'catalog.json'
+        source = UPSTREAM / build.ENTRY.lstrip('/')
+        self.payload = build.catalog_payload(source).encode('utf-8')
+        self.file.write_bytes(self.payload)
+        pin = patch.object(policy, 'CATALOG_FILE', self.file)
+        pin.start()
+        self.addCleanup(pin.stop)
+
+    def test_patched_entry_point_and_offline_artcraft_search(self):
+        source = (UPSTREAM / build_ui.BASE / 'ui/app.py').read_text(encoding='utf-8')
+        text = build_ui.patched('ui/app.py', source)
+        compile(text, 'app.py', 'exec')
+        self.assertIn('catalog = load_packaged_catalog()', text)
+        self.assertNotIn('data_dir()', text)
+        if os.name == 'nt':
+            # The inherited parser checks Linux /opt paths with os.path.normpath.
+            # Isolate POSIX path semantics to that module on the Windows dev host.
+            linux_paths = patch('caramos_app_center.catalog.os', types.SimpleNamespace(path=posixpath, environ=os.environ))
+            linux_paths.start()
+            self.addCleanup(linux_paths.stop)
+        with patch.dict(os.environ, {'CARAMOS_APP_CENTER_DATA': 'untrusted'}), \
+                patch.object(socket.socket, 'connect', side_effect=AssertionError('network forbidden')):
+            catalog = policy.load_packaged_catalog()
+            local = policy.LocalCatalog(catalog)
+            self.addCleanup(local.pool.shutdown)
+            self.assertEqual([a.slug for a in local.search('ArtCraft').apps], ['artcraft-launcher'])
+            self.assertEqual([a.slug for a in local.search('Mister Download Manager').apps], ['misterdownloadmanager'])
+            for key in policy.HIDDEN_BROWSE:
+                self.assertIn(key, catalog.apps)
+                self.assertNotIn(key, local.catalog.apps)
+
+    def test_unreviewed_or_missing_bytes_never_reach_parser(self):
+        changed = self.payload.replace(b'ArtCraft Launcher', b'BadCraft Launcher', 1)
+        self.assertNotEqual(changed, self.payload)
+        self.assertEqual(len(changed), len(self.payload))
+        with patch.object(policy, 'parse_catalog') as parse:
+            for raw in (changed, self.payload[:-1], self.payload + b' ', b'', None):
+                if raw is None:
+                    self.file.unlink()
+                else:
+                    self.file.write_bytes(raw)
+                with self.assertRaisesRegex(policy.CatalogError, 'customos-app-catalog'):
+                    policy.load_packaged_catalog()
+            parse.assert_not_called()
+
 
 @unittest.skipUnless(os.name == 'posix', 'Linux exact source/path and DPKG semantics required')
 class UIPolicy(unittest.TestCase):

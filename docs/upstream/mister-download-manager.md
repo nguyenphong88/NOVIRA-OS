@@ -1,0 +1,8 @@
+# Mister Download Manager · NOVIRA Preview 2
+
+Kiểm tra ngày 12/12/2026. [Mã nguồn v0.5.2](https://github.com/anefzaoui/misterdownloadmanager/tree/605a0c74e50361afe77bf1721d7172636bd5c57e) có [giấy phép GPL-3.0](https://github.com/anefzaoui/misterdownloadmanager/blob/605a0c74e50361afe77bf1721d7172636bd5c57e/LICENSE). [Bản phát hành](https://github.com/anefzaoui/misterdownloadmanager/releases/tag/v0.5.2) cung cấp DEB amd64. ISO chỉ chứa công thức cài theo lựa chọn người dùng.
+
+- MisterDownloadManager-0.5.2-linux-x86_64.deb, 17.630.732 byte, SHA-256 `9d330d9684a0819cea987cae7601b1c5078fc7752095ea6e6b2f2fef035a92e1` khớp API GitHub và SHA256SUMS.txt.
+- GPG trả VALIDSIG với [khóa từ cùng commit](https://github.com/anefzaoui/misterdownloadmanager/blob/605a0c74e50361afe77bf1721d7172636bd5c57e/crates/tools/keys/mdm-release.asc) `5826D399249DE856EA087D802E293C28E8A69D74`. Chưa có chứng thực danh tính độc lập. Kiểm tra chữ ký ở bước duyệt phiên bản. Khi cài, mã kiểm tra kích thước, SHA-256 và cả ba trường định danh DEB trước APT.
+- Đã đọc ar/control và danh sách payload, chưa thực thi. Package misterdownloadmanager, Version 0.5.2, Architecture amd64. Phụ thuộc libc6 >= 2.35, libgtk-3-0, libgl1, libegl1, libxkbcommon0, libxkbcommon-x11-0 và ca-certificates. Control không có maintainer script. Desktop Entry misterdownloadmanager.desktop nhận %U, khai báo magnet và BitTorrent. Có cả CLI, MCP và nmhost. Chưa xác nhận hành vi runtime.
+- VM còn phải kiểm tra giải phụ thuộc, không thay đổi mặc định MIME ngoài ý muốn, quyền tích hợp trình duyệt, tiến trình nền, cài/mở/tải lại tệp thử, nâng cấp có kiểm soát và gỡ giữ dữ liệu. Không tự bật native messaging hoặc MCP.

@@ -8,7 +8,7 @@ from export_assets import svg_to_png
 from plymouth_assets import export
 
 PACKAGE='customos-branding-plymouth'
-VERSION='0.1.0~dev2'
+VERSION='0.1.0~dev3'
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

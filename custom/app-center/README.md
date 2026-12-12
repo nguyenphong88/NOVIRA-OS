@@ -1,8 +1,12 @@
+## Preview 2 development pins
+
+The current 0.1.1~dev1 catalog supersedes the single-app development record below. The UI 0.1.3~dev1 requires this exact catalog and checks its bytes before parsing. The two opt-in recipes select their reviewed pin from their package-owned file name. Neither is installed by default. See [Mister audit](../../docs/upstream/mister-download-manager.md). A signed external catalog and last-known-good recovery remain open.
+
 # CustomOS App Center catalog foundation
 
-Development source, not integrated or release accepted. Keeps inherited App Center1.2.0 installation backends, Polkit helper, protected.json and protected removal simulation unchanged. A separately named `customos-app-catalog` package owns catalog data and one fixed reviewed ArtCraft recipe. It diverts only the fixed upstream catalog path to a relative symlink; removal restores the retained latest upstream catalog. Foreign diversions/occupied backups fail closed. No personal files or installed packages are removed by changing the catalog. An optional, separately packaged UI adapter is described below.
+Development source, not integrated or release accepted. Keeps inherited App Center1.2.0 installation backends, Polkit helper, protected.json and protected removal simulation unchanged. A separately named `customos-app-catalog` package owns catalog data and two fixed reviewed recipes. It diverts only the fixed upstream catalog path to a relative symlink; removal restores the retained latest upstream catalog. Foreign diversions/occupied backups fail closed. No personal files or installed packages are removed by changing the catalog. An optional, separately packaged UI adapter is described below.
 
-The catalog package alone removes LibreOffice/WPS and CaramOS Business from initial picker steps, clears selections and adds only ArtCraft. Their metadata remains for installed-app management and detection. Without the optional UI adapter, search can still show retained metadata/upstream web recommendations. This distinction must remain explicit in integration results.
+The catalog package alone removes LibreOffice/WPS and CaramOS Business from initial picker steps, clears selections and adds ArtCraft and Mister Download Manager. Their metadata remains for installed-app management and detection. Without the optional UI adapter, search can still show retained metadata/upstream web recommendations. This distinction must remain explicit in integration results.
 
 Builder refuses semantically changed upstream catalog bytes until its canonical SHA256 is reviewed. The package requires exact App Center1.2.0 to avoid silent API/schema drift. Offline data is available without a catalog server. OTA isolation must be installed first before online VM validation. No protected policy, keyring or installation backend is replaced by this module.
 
@@ -37,6 +41,12 @@ python3 build_ui.py --upstream /path/to/pinned/app-center-checkout --output buil
 ```
 
 Tests need `CUSTOMOS_UPSTREAM_APP_CENTER` set to the pinned upstream checkout when it is outside the repository relative path. Neither build nor tests install system packages. Validation record distinguishes temp-root/package checks from installed VM tests.
+
+## Offline catalog integrity for UI 0.1.3~dev1
+
+The adapter patches the checked `ui/app.py` startup call to read the same fixed `CATALOG_FILE` as the inherited helper. The catalog lookup ignores the development `CARAMOS_APP_CENTER_DATA` override. The loader reads at most 95,199 bytes, checks the exact size and SHA-256 of the reviewed JSON in `customos-app-catalog 0.1.0~dev1`, and gives the same verified bytes to JSON decoding and the upstream parser. Picker, search and installed-app inventory receive that parsed model. Missing or changed bytes follow the upstream startup error path (stderr, exit 1). No online fallback or automatic repair occurs. Restore the reviewed package pair offline before retrying.
+
+The pin covers this development catalog only. Review any catalog changes, including serialization and the pinned UI dependency, together before building. Keep the pin in the UI independent of the package under test. The privileged helper, recipe checks and removal policy retain their upstream behavior. Independent remote releases still require the signed catalog and last-known-good design below.
 
 ## Signed catalog gate
 

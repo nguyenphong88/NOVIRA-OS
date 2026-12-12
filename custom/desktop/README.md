@@ -1,8 +1,23 @@
 # NOVIRA native desktop defaults
 
-Version0.1.3 is prepared source, not yet accepted in an ISO. The existing package
+The current defaults package is 0.1.4~dev1. Preview 1 reached Cinnamon Live.
+See ../../docs/compatibility/novira-preview1.md for the actual scope of QA.
+The existing package
 name and /usr/share/customos paths stay stable to preserve upgrade compatibility.
 The official product is NOVIRA, a project by Dong Duong Tech.
+
+## New-user Nemo shortcut for the next preview
+
+Run `python3 custom/desktop/sync_nemo.py --rootfs "$WORK_DIR/squashfs"` only
+on the staged ISO root. The helper accepts the reviewed executable
+`etc/skel/Desktop/nemo.desktop` or its exact localized result. It supplies
+“Tệp” in Vietnamese and “File Explorer” in English while retaining Nemo's
+actions, file associations, other locales and upstream launch command.
+Existing home directories and global Nemo application entries are out of scope.
+To revert before repacking, restore the original executable from the clean
+upstream overlay in a new staging tree and omit the helper.
+
+## Earlier package changes
 
 0.1.3 adds original NOVIRA and NOVIRA-Dark Cinnamon shell wrappers importing the
 installed Cinnamon-Delight light/dark CSS. The panel becomes a joined rectangular
@@ -41,7 +56,7 @@ actual Live test identified the effective renderer preference. See branding's
 RUNTIME-VALIDATION.md for the new build/hash and actual schema/lifecycle tests;
 the older validation below describes0.1.0 history. No user DB is rewritten.
 
-Prepared source, not integrated or accepted in a NOVIRA ISO. Uses existing
+Uses existing
 Cinnamon/Muffin/Nemo and inherited applets; no new desktop shell or daemon.
 Original artwork comes from the central customos-branding package. Existing
 Cinnamon-Delight light and Cinnamon-Delight-Dark remain selectable in Settings

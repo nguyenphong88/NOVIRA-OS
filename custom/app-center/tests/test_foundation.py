@@ -34,7 +34,8 @@ class Foundation(unittest.TestCase):
             self.assertIn(app, parsed.apps)
             self.assertFalse(any(app in s.apps for s in parsed.steps))
         self.assertTrue(all(not s.default for s in parsed.steps))
-        self.assertEqual(len(parsed.apps), len(self.original['apps']) + 1)
+        self.assertEqual(parsed.app('misterdownloadmanager').recipe, 'misterdownloadmanager')
+        self.assertEqual(len(parsed.apps), len(self.original['apps']) + 2)
         self.assertEqual(build.catalog(self.original), data)  # no caller mutation
 
     def test_unknown_catalog_refused_before_packaging(self):

@@ -61,3 +61,15 @@ Source version `customos-app-center-ui 0.1.2~dev1` accepts centralized branding 
 Executed on Windows Python 3.14: `python -m unittest discover -s custom/app-center/tests -v`: 21 discovered, **3 PASS,18 SKIPPED** in0.055s. The three platform-independent tests load the actual schema2 NOVIRA brand plus legacy schema1, exercise malformed data/missing files and literal metacharacters/Vietnamese text, and inspect actual upstream label helpers for the plain-text rendering path. Linux-only tests retain their platform guards; skips are not PASS. `git diff --check` passed for the three source/test files.
 
 Linux exact-source/hash/DPKG lifecycle rerun, DEB build, real GTK rendering and ISO integration for0.1.2 remain NOT RUN by this agent. Root owns the subsequent native build and guest validation. No VM/SSH/package installation or backend source edits were performed for this source fix.
+
+## Offline UI 0.1.3~dev1 — 2026-12-12
+
+Read the existing `customos-app-catalog_0.1.0~dev1_all.deb` data archive locally. The packaged `usr/share/customos/app-center/catalog.json` is 94,080 bytes with SHA-256 `875faa1a8497b2dc37830c4e78345eb21052b2761475221e0b4ceb86d8bb2e92`, matching the regenerated payload and the UI pin.
+
+Windows host `python -m unittest discover -s custom/app-center/tests` ran 26 cases with 7 passing and 19 platform skips. The two new tests compile the patched entry point, exercise the reviewed catalog through the inherited parser and offline provider with POSIX path normalization for Linux AppImage paths, check ArtCraft search and inventory visibility, and reject missing, empty, truncated, extended and same-length edited data before parsing. An initial Windows run failed on the parser's Linux /opt check. Only the Windows test fixture supplies POSIX path semantics.
+
+Linux build, DPKG lifecycle, GTK launch and ISO validation for this adapter revision remain pending. The pin does not validate remote signatures, cache recovery or application binaries.
+
+## Preview 2 catalog update (supersedes the single-app comparison above)
+
+0.1.1~dev1 payload 95,198 bytes, SHA-256 dd60adb6348107f54f45d68c09c6d14bc8e839ad017b51f01defff2dd7efe282. The inherited parser rejected extras as a category. Used internet with the extras picker step. Windows 10 tests passed, 19 Linux-only tests skipped. See docs/upstream/mister-download-manager.md for the signature and identity audit.

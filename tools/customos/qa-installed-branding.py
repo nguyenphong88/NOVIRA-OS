@@ -15,7 +15,9 @@ def run(*args):
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--novira',action='store_true',help='Require the NOVIRA preview1 versions and identity')
-novira=parser.parse_args().novira
+parser.add_argument('--preview2',action='store_true',help='Require NOVIRA Preview 2 package pins')
+args=parser.parse_args()
+novira=args.novira or args.preview2
 brand="NOVIRA" if novira else "CustomOS"
 checks = {}
 details = {}
@@ -40,7 +42,10 @@ checks['os_display'] = release.get('PRETTY_NAME', '').strip('"') == brand+' 0.1 
 checks['runtime_version'] = run('dpkg-query', '-W', '-f=${Version}', 'customos-branding-runtime').stdout == ('0.1.7~dev1' if novira else '0.1.4~dev1')
 if novira:
     themes=Path('/usr/share/plymouth/themes')
-    checks['theme_version']=run('dpkg-query','-W','-f=${Version}','customos-branding-plymouth').stdout=='0.1.0~dev2'
+    checks['theme_version']=run('dpkg-query','-W','-f=${Version}','customos-branding-plymouth').stdout==('0.1.0~dev3' if args.preview2 else '0.1.0~dev2')
+    if args.preview2:
+        for name,version in [('app-catalog','0.1.1~dev1'),('app-center-ui','0.1.3~dev1')]:
+            checks[name]=run('dpkg-query','-W','-f=${Version}','customos-'+name).stdout==version
     checks['theme_active']=(themes/'default.plymouth').resolve()==themes/'novira/novira.plymouth'
     checks['theme_pngs']=len(list((themes/'novira').glob('*.png')))==365
     checks['lotus_service']=run('systemctl','is-active','fcitx5-lotus-server@qa.service').stdout.strip()=='active'

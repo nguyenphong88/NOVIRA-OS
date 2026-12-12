@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 
 PACKAGE = 'customos-app-catalog'
-VERSION = '0.1.0~dev1'
+VERSION = '0.1.1~dev1'
 UPSTREAM_DIGEST = '833c9a73ef69042ceb5b5e4cec8371f034f7ac070ee68b2c9bab46c166ac4245'
 ENTRY = '/usr/share/caramos-app-center/catalog.json'
 
@@ -24,6 +24,8 @@ def catalog(data):
         step['default'] = []
         if step['id'] == 'office':
             step['apps'].insert(0, 'artcraft-launcher')
+        if step['id'] == 'extras':
+            step['apps'].append('misterdownloadmanager')
     result['steps'] = [step for step in result['steps'] if step['apps']]
     result['apps'].append({
         'id': 'artcraft-launcher', 'name': 'ArtCraft Launcher', 'category': 'office',
@@ -36,6 +38,18 @@ def catalog(data):
         'remove_note': {'vi': 'Gỡ Launcher không tự xóa tài liệu hay các Craft Apps đã cài riêng.',
                         'en': 'Removing the launcher does not automatically remove documents or separately installed Craft Apps.'},
     })
+    result['apps'].append({
+        'id': 'misterdownloadmanager', 'name': 'Mister Download Manager', 'category': 'internet',
+        'install': {'recipe': 'misterdownloadmanager'}, 'detect': {'deb': 'misterdownloadmanager'},
+        'icon_name': 'folder-download', 'size_mb': 44,
+        'website': 'https://github.com/anefzaoui/misterdownloadmanager',
+        'summary': {'vi': 'Quản lý và tiếp tục tải tệp.', 'en': 'Manage and resume downloads.'},
+        'pros': {'vi': ['Có gói Linux cho máy 64 bit.'], 'en': ['Native Linux package for x86-64.']},
+        'cons': {'vi': ['Chưa kiểm thử tích hợp trình duyệt trên NOVIRA.'],
+                 'en': ['Browser integration has not been tested on NOVIRA.']},
+        'remove_note': {'vi': 'Chỉ gỡ gói ứng dụng. Giữ lại các tệp đã tải.',
+                        'en': 'Remove the application package and keep downloaded files.'},
+    })
     return result
 
 def write(root, name, text, mode=0o644):
@@ -44,8 +58,12 @@ def write(root, name, text, mode=0o644):
     path.write_text(text, encoding='utf-8', newline='\n')
     path.chmod(mode)
 
-def stage(root, source):
+def catalog_payload(source):
     data = catalog(json.loads(source.read_text(encoding='utf-8')))
+    return json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+
+def stage(root, source):
+    payload = catalog_payload(source)
     write(root, 'DEBIAN/control', f'''Package: {PACKAGE}
 Version: {VERSION}
 Architecture: all
@@ -53,15 +71,16 @@ Maintainer: CustomOS Project <customos@localhost>
 Depends: caramos-app-center (= 1.2.0), python3
 Section: admin
 Priority: optional
-Description: Separate CustomOS App Center catalog and reviewed ArtCraft recipe
+Description: Separate CustomOS App Center catalog and reviewed download recipes
  Retains inherited installation/protected-package backends and installed-app data.
 ''')
-    write(root, 'usr/share/customos/app-center/catalog.json', json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+    write(root, 'usr/share/customos/app-center/catalog.json', payload)
     link = root / ENTRY.lstrip('/')
     link.parent.mkdir(parents=True, exist_ok=True)
     link.symlink_to('../customos/app-center/catalog.json')
-    write(root, 'usr/share/caramos-app-center/recipes/artcraft-launcher',
-          Path(__file__).with_name('src').joinpath('artcraft_recipe.py').read_text(encoding='utf-8'), 0o755)
+    recipe = Path(__file__).with_name('src').joinpath('artcraft_recipe.py').read_text(encoding='utf-8')
+    for name in ('artcraft-launcher', 'misterdownloadmanager'):
+        write(root, 'usr/share/caramos-app-center/recipes/' + name, recipe, 0o755)
     write(root, 'DEBIAN/preinst', f'''#!/bin/sh
 set -eu
 case "$1" in install|upgrade)

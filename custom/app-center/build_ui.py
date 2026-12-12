@@ -8,7 +8,7 @@ import subprocess
 from build import write
 
 PACKAGE = 'customos-app-center-ui'
-VERSION = '0.1.2~dev1'
+VERSION = '0.1.3~dev1'
 BASE = 'usr/lib/python3/dist-packages/caramos_app_center'
 DESKTOP = 'usr/share/applications/caramos-app-center.desktop'
 # Only actual unprivileged UI modules and the launcher are diverted.
@@ -34,7 +34,10 @@ def patched(name, text):
         return once(text, '''_("You are trying CaramOS from the USB: apps installed now are lost when the "
                                      "computer turns off. Install CaramOS to keep them.")''', 'live_session_notice()')
     if name == 'ui/app.py':
-        text = once(text, 'from ..i18n import _\n', 'from ..i18n import _\nfrom ..customos_policy import app_name\n')
+        text = once(text, 'from ..catalog import CatalogError, data_dir, load_catalog',
+                    'from ..catalog import CatalogError\nfrom ..customos_policy import app_name, load_packaged_catalog')
+        text = once(text, 'catalog = load_catalog(data_dir() / "catalog.json", recipe_dir=None)',
+                    'catalog = load_packaged_catalog()')
         return once(text, 'GLib.set_application_name(_("CaramOS App Center"))', 'GLib.set_application_name(app_name())')
     if name == 'ui/common.py':
         text = once(text, 'from ..plan import format_size  # noqa: E402',
@@ -99,7 +102,7 @@ def stage(root, upstream):
 Version: {VERSION}
 Architecture: all
 Maintainer: CustomOS Project <customos@localhost>
-Depends: caramos-app-center (= 1.2.0), customos-app-catalog (= 0.1.0~dev1), customos-branding, python3
+Depends: caramos-app-center (= 1.2.0), customos-app-catalog (= 0.1.1~dev1), customos-branding, python3
 Section: admin
 Priority: optional
 Description: Checked CustomOS branding and local catalog UI adapter
