@@ -48,9 +48,11 @@ class InputSession(unittest.TestCase):
             def launch(**changes):
                 return subprocess.check_output(['/bin/sh',str(path)],env={**env,**changes},text=True).strip()
             self.assertEqual(launch(),'-d')
-            bus = root/'busctl'
-            bus.write_text('#!/bin/sh\necho poll >> "$HOME/events"\necho "b $READY"\n')
-            bus.chmod(0o755)
+            probe = root/'xprop'
+            probe.write_text('#!/bin/sh\necho poll >> "$HOME/events"\n'
+                             'case "$READY" in true) echo "window id # 0x2000006";; '
+                             'closed) exit 1;; *) echo "not found";; esac\n')
+            probe.chmod(0o755)
             sleep = root/'sleep'
             sleep.write_text('#!/bin/sh\nexit 0\n')
             sleep.chmod(0o755)
@@ -59,9 +61,10 @@ class InputSession(unittest.TestCase):
                 events.write_text('')
                 output = launch(XDG_CURRENT_DESKTOP='X-Cinnamon', READY=ready, LOOKUP=lookup)
                 return output, len(events.read_text().splitlines())
-            self.assertEqual(cinnamon('true'), ('-d --disable ibusfrontend', 1))
+            self.assertEqual(cinnamon('true'), ('-d', 1))
             self.assertEqual(cinnamon('true', '0'), ('', 1))
-            self.assertEqual(cinnamon('false'), ('-d --disable ibusfrontend', 30))
+            self.assertEqual(cinnamon('false'), ('-d', 60))
+            self.assertEqual(cinnamon('closed'), ('', 1))
             for override in [dict(LOOKUP='0'),dict(UID_TEST='0'),dict(GTK_IM_MODULE='ibus'),
                              dict(XMODIFIERS='@im=ibus'),dict(XDG_SESSION_TYPE='wayland')]:
                 self.assertEqual(launch(**override),'')
