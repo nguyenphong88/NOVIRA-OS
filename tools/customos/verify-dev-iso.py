@@ -45,9 +45,12 @@ if a.iso_name.startswith('NOVIRA-'):
                 'branding':'0.1.2~dev1', 'branding-ubiquity':'0.1.2~dev1',
                 'branding-live':'0.1.3~dev1', 'branding-runtime':'0.1.7~dev1',
                 'branding-plymouth':'0.1.0~dev2'}
-    if a.iso_name == 'NOVIRA-0.1-preview2-cinnamon-amd64.iso':
+    if a.iso_name in ('NOVIRA-0.1-preview2-cinnamon-amd64.iso',
+                      'NOVIRA-0.1-preview3-cinnamon-amd64.iso'):
         versions.update({'app-center-ui':'0.1.3~dev1', 'app-catalog':'0.1.1~dev1',
                          'branding-plymouth':'0.1.0~dev3','branding-live':'0.1.4~dev1'})
+        if a.iso_name == 'NOVIRA-0.1-preview3-cinnamon-amd64.iso':
+            versions['branding-live']='0.1.5~dev1'
         assert b'menuentry "NOVIRA (compatibility mode)"' in read('/boot/grub/grub.cfg')
     elif a.iso_name != 'NOVIRA-0.1-preview1-cinnamon-amd64.iso':
         p.error('Review version requirements for this NOVIRA image')
