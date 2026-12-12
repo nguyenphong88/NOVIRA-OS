@@ -8,13 +8,14 @@ import subprocess
 from build import write
 
 PACKAGE = 'customos-app-center-ui'
-VERSION = '0.1.4~dev1'
+VERSION = '0.1.4~dev2'
 ICON = 'usr/share/icons/hicolor/scalable/apps/customos-app-center.svg'
 BASE = 'usr/lib/python3/dist-packages/caramos_app_center'
 DESKTOP = 'usr/share/applications/caramos-app-center.desktop'
 # Only actual unprivileged UI modules and the launcher are diverted.
 # Populated from the pinned source, never from an untrusted downloaded catalog.
 HASHES = {
+    'ui/windowspage.py': 'b4c8042b6bab7ed3228e21550a363810d492c947434239b42db9e8e8ba887965',
     'ui/app.py': '71c68b40c39fe02c9d1294ed19b98aa836959b5ed7269a5b3e74b270bd1de20e',
     'ui/common.py': '06cea4eadf006260e78a8e5cb8b3d00e7de75b2a519e49b6a5263e23c29b2d1c',
     'ui/installed.py': '3534eae957aff6d5bc661e65e8302d3b69e26c2084c43f92cd6cded4aab578cc',
@@ -29,7 +30,18 @@ def once(text, old, new):
         raise ValueError('Upstream UI patch context changed: ' + old[:70])
     return text.replace(old, new, 1)
 
+def section(text, start, end, replacement):
+    """Bounded replacement in an already hash-checked upstream module."""
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise ValueError('Unexpected Windows UI boundaries')
+    i = text.index(start)
+    return text[:i] + replacement + text[text.index(end, i):]
+
+
 def patched(name, text):
+    if name == 'ui/windowspage.py':
+        return section(text, '    if look.installer and not look.vietnamese_input and look.software is not None:',
+                       '    view = Adw.ToolbarView()\n    view.add_top_bar(_header(on_back))\n    view.set_content(scrolled(clamp(column)))', '')
     if name == 'ui/wizard.py':
         text = once(text, 'from .. import firstrun\n',
                     'from .. import firstrun\nfrom ..customos_policy import live_session_notice\n')
@@ -57,6 +69,31 @@ def patched(name, text):
                     'application_name=app_name(), application_icon="customos-app-center",')
         return once(text, 'developer_name="Vietnam Linux Family",', 'developer_name=developer_credit(),')
     if name == 'ui/window.py':
+        # Neither a previous opt-in nor a remote mapping may transmit installer metadata.
+        text = section(text, '    def _look_at_windows_file(', '    @staticmethod\n    def _flathub_choice(', '''    def _look_at_windows_file(self, token: int, path: str) -> None:
+        import json
+        windows_file = windows_files.inspect_file(path)
+        try:
+            payload = (data_dir() / "alternatives.json").read_bytes()
+            alternatives = windows_files.parse_export(json.loads(payload))
+        except (OSError, ValueError):
+            alternatives = None
+        local = browse_catalog(self.catalog)
+        look = windows_files.look_at(windows_file, alternatives, windows_files.catalog_flatpak_ids(local),
+                                     local.apps)
+        choices = []
+        if not look.vietnamese_input:
+            for item in look.suggestions:
+                if item.catalog_id and item.catalog_id in local.apps:
+                    app = local.app(item.catalog_id)
+                    choices.append(Choice(item, app, installed=app.preinstalled or app.id in self.installed))
+        GLib.idle_add(self._show_windows_page, token, look, choices, False, Asking())
+
+''')
+        text = section(text, '    def _windows_ask(', '    # App lists ', '')
+        text = once(text, 'on_ask=self._windows_ask, on_always_send=self._set_always_send,',
+                    'on_ask=None, on_always_send=None,')
+        text = text.replace('windows_files.always_send()', 'False')
         text = once(text, 'from ..catalog import App, Catalog, data_dir, flathub_app',
                     'from ..catalog import App, Catalog, data_dir, flathub_app\nfrom ..customos_policy import app_name, browse_catalog, LocalCatalog')
         text = once(text, 'title=_("CaramOS App Center")', 'title=app_name()')

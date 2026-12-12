@@ -25,6 +25,46 @@ spec = importlib.util.spec_from_file_location('caramos_app_center.customos_polic
 policy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(policy)
 
+class WindowsPrivacy(unittest.TestCase):
+    def patched(self, module):
+        path = UPSTREAM / build_ui.BASE / module
+        return build_ui.patched(module, path.read_text(encoding='utf8'))
+
+    def test_no_windows_report_controls_or_call_sites(self):
+        window = self.patched('ui/window.py')
+        page = self.patched('ui/windowspage.py')
+        for call in ('windows_files.send_report', 'windows_files.load_alternatives',
+                     'windows_files.always_send', 'windows_files.set_always_send'):
+            self.assertNotIn(call, window)
+        for control in ('_ask_section(', '_always_send(', 'look.software.url'):
+            self.assertNotIn(control, page.split('def windows_page(')[1])
+
+    def test_local_windows_recommendations_even_with_previous_opt_in(self):
+        tree = ast.parse(self.patched('ui/window.py'))
+        method, = [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)
+                   and n.name == '_look_at_windows_file']
+        win = Mock()
+        win.always_send.return_value = True
+        win.look_at.return_value = types.SimpleNamespace(vietnamese_input=False, installer=True,
+            suggestions=[types.SimpleNamespace(catalog_id=i) for i in ('', 'wps-office', 'vlc')])
+        catalog = Mock()
+        catalog.apps = {'vlc': Mock(id='vlc', preinstalled=False)}
+        idle = Mock()
+        with tempfile.TemporaryDirectory() as tmp:
+            env = dict(windows_files=win, GLib=types.SimpleNamespace(idle_add=idle),
+                       data_dir=lambda: Path(tmp), browse_catalog=lambda c: catalog,
+                       Choice=Mock(), Asking=Mock())
+            exec(compile(ast.Module(body=[method], type_ignores=[]), 'worker', 'exec'), env)
+            for body in ('{}', 'not-json'):
+                (Path(tmp) / 'alternatives.json').write_text(body, encoding='utf8')
+                env['_look_at_windows_file'](Mock(installed=set()), 1, 'dummy.exe')
+                self.assertEqual(len(idle.call_args.args[3]), 1)
+                self.assertIs(idle.call_args.args[4], False)
+            win.always_send.assert_not_called()
+            win.send_report.assert_not_called()
+            win.load_alternatives.assert_not_called()
+
+
 class AppIcon(unittest.TestCase):
     def test_icon_payload_and_all_staged_ui_references(self):
         with tempfile.TemporaryDirectory() as temp:
