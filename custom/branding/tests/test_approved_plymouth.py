@@ -17,6 +17,19 @@ BRAND=json.loads((BASE/'brand.json').read_text(encoding='utf-8'))
 
 
 class ApprovedPlymouthTests(unittest.TestCase):
+    def test_two_ribbons_taper_inside_sprite_without_clipping(self):
+        import approved_mark as art
+        strips=art.silk_strips(True)
+        self.assertEqual(len(strips),36)
+        for polygon,_ in strips:
+            self.assertTrue(all(4<x<764 and 580<y<764 for x,y in polygon))
+            self.assertAlmostEqual(polygon[0][0],polygon[-1][0])
+            self.assertAlmostEqual(polygon[72][0],polygon[73][0])
+        for phase in (0,90,179):
+            svg=art.background_svg(BRAND,phase,inset=True)
+            self.assertEqual(svg.count('stop-opacity="0"'),2)
+            self.assertEqual(svg,art.background_svg(BRAND,phase+180,inset=True))
+
     def test_phase_sources_preserve_color_changes_without_fullscreen_cache(self):
         with tempfile.TemporaryDirectory() as temporary:
             def renderer(svg,path,width,height):Image.new('RGBA',(width,height)).save(path)

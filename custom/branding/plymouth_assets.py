@@ -224,8 +224,8 @@ def export(root, brand, render_svg_to_png):
     canonical = {'drum': art.drum_svg(brand), 'tracks': art.tracks_svg(brand), 'rim-0': art.rim_svg(brand, 0),
                  'rim-1': art.rim_svg(brand, 1), 'credit': art.credit_svg(brand)}
     word0=art.wordmark_svg(brand, frame=0)
-    silk0=_silk_crop(art.background_svg(brand, frame=0))
-    full=art.complete_mark_svg(brand, frame=0, background=True)
+    silk0=_silk_crop(art.background_svg(brand, frame=0, inset=True))
+    full=art.complete_mark_svg(brand, frame=0, background=True, inset=True)
     destination.mkdir(parents=True); static.mkdir(parents=True)
     manifest = {'schema_version': 2, 'status': 'VM_VALIDATION_REQUIRED',
         'animation': {'fps_requested': FPS, 'frame_count': FRAMES,
@@ -257,7 +257,7 @@ def export(root, brand, render_svg_to_png):
     for name,svg in canonical.items(): render(name,svg,LAYERS[name],save_svg=True)
     for i in range(FRAMES):
         word=word0 if i==0 else art.wordmark_svg(brand,frame=i)
-        silk=silk0 if i==0 else _silk_crop(art.background_svg(brand,frame=i))
+        silk=silk0 if i==0 else _silk_crop(art.background_svg(brand,frame=i,inset=True))
         render('word-'+str(i),word,WORD_SIZE,save_svg=i==0)
         render('silk-'+str(i),silk,SILK_SIZE,transparent=False,save_svg=i==0)
     render('animation-0001',full,STATIC_SIZE,directory=static,transparent=False,save_svg=True)

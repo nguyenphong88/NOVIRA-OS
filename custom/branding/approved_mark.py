@@ -129,13 +129,18 @@ def bezier(control,t):
     length=math.hypot(*derivative)
     return point,(-derivative[1]/length,derivative[0]/length)
 
-@lru_cache(maxsize=1)
-def silk_strips():
+@lru_cache(maxsize=2)
+def silk_strips(inset=False):
     # Keep only the accepted lower silk sweep. The owner rejected the two
     # exposed tips of the diagonal sheet behind the drum; remove that sheet.
     # No reconstructed raster is embedded.
     curves=[(((-85,579),(175,770),(520,834),(852,592)),35,.85),
             (((-80,625),(188,795),(570,829),(858,652)),21,.5)]
+    # Plymouth centers a small scene on a larger canvas. Finish both curves
+    # inside its bounds, unlike a full-bleed wallpaper or GRUB background.
+    if inset:
+        curves=[(((12,605),(212,740),(535,782),(756,614)),28,.85),
+                (((40,654),(235,778),(531,780),(728,662)),15,.5)]
     strips=[]
     for control,width,opacity in curves:
         for j in range(18):
@@ -145,7 +150,7 @@ def silk_strips():
                 points=[]
                 for i in range(73):
                     t=i/72;p,n=bezier(control,t)
-                    taper=max(0,math.sin(math.pi*t))**.4
+                    taper=max(0,math.sin(math.pi*t))**(1.15 if inset else .4)
                     points.append((p[0]+n[0]*width*s*taper,p[1]+n[1]*width*s*taper))
                 return points
             strips.append((boundary(lo)+list(reversed(boundary(hi))),edge*opacity))
@@ -298,13 +303,15 @@ def flow_color(brand,x,phase):
     return tuple(round(a*(1-amount)+b*amount) for a,b in zip(first,last))
 
 
-def background_svg(brand,frame=0):
+def background_svg(brand,frame=0,*,inset=False):
     _check(brand)
     phase=(frame%FRAMES)/FRAMES
     stops=''.join(f'<stop offset="{p}" stop-color="#{"".join(f"{v:02x}" for v in flow_color(brand,p*768,phase))}"/>' for p in (0,.2,.4,.6,.8,1))
+    if inset:
+        stops=stops.replace('offset="0"', 'offset="0" stop-opacity="0"').replace('offset="1"', 'offset="1" stop-opacity="0"')
     definitions='<linearGradient id="silk-flow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="768" y2="0">'+stops+'</linearGradient>'
     body=f'<g id="background-silk"><rect width="768" height="768" fill="{brand["palette"]["primary"]}"/>'
-    body+=''.join(f'<path d="{polygon_path(poly)}" fill="url(#silk-flow)" opacity="{opacity:.5f}"/>' for poly,opacity in silk_strips())+'</g>'
+    body+=''.join(f'<path d="{polygon_path(poly)}" fill="url(#silk-flow)" opacity="{opacity:.5f}"/>' for poly,opacity in silk_strips(inset))+'</g>'
     return _svg(body,brand['product_name']+' silk background','0 0 768 768',definitions)
 
 
@@ -321,9 +328,9 @@ def logo_svg(brand,simplified=False,frame=0):
     return _svg(_nested(halo_svg(brand,frame),0,0,512,512)+_nested(drum_svg(brand,frame,simplified),0,0,512,512),brand['product_name'])
 
 
-def complete_mark_svg(brand,frame=0,background=False):
+def complete_mark_svg(brand,frame=0,background=False,*,inset=False):
     _check(brand)
-    body=_nested(background_svg(brand,frame),0,0,768,768) if background else ''
+    body=_nested(background_svg(brand,frame,inset=inset),0,0,768,768) if background else ''
     body+=_nested(logo_svg(brand,frame=frame),128,24,512,512)
     body+=_nested(wordmark_svg(brand,frame),76,548,351*1.755,46*1.755)
     body+=_nested(credit_svg(brand),0,636,768,50)
