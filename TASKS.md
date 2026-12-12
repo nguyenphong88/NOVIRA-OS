@@ -14,7 +14,7 @@ This table supersedes older waiting/stale wording below. Historical records rema
 | NV-05 |2CPU/4GiB visual/function/performance tests at1024x768,1920x1080; Plymouth/static fallback / master QA | NOT RUN; no boot-delay requirement and no NOVIRA acceptance from older ISO |
 | NV-06 | Distinct NOVIRA ISO integration plus exact install/coldboot/reboot / master | NOT RUN after NV-01–05; no host/physical disk changes |
 | NV-07 | ArtCraft plus official Mister Download Manager audit/lifecycle; remaining v0.1 input/update/Timeshift gates / scoped owners | OPEN; only these two catalog additions authorized, no bulk expansion |
-| NV-08 | Windows Bridge Phase1 independent GTK DEB/backend/MIME/prefix/shortcuts / scoped compatibility | [Source audit](docs/compatibility/novira-windows-bridge-audit.md) complete. Offline dev10 backend lab separate from ISO. GTK/Nemo integration NOT RUN. |
+| NV-08 | Windows Bridge Phase1 independent GTK DEB/backend/MIME/prefix/shortcuts / scoped compatibility | [Source audit](docs/compatibility/novira-windows-bridge-audit.md) complete. [7-Zip EXE/MSI x64 tested](docs/compatibility/novira-wine-7zip.md) on dev10 only. x86 blocked. GTK/Nemo integration NOT RUN. |
 | NV-09 | Bridge Phase2 signed profiles/dependencies/manager/diagnostics; Phase3 backups/accounting/token research | PLANNED, NOT RUN; must not delay first stable ISO |
 
 ## Existing task/evidence history
