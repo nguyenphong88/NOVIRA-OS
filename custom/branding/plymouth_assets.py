@@ -80,6 +80,7 @@ global.prompt.SetOpacity(0);
 global.message.SetOpacity(0);
 global.frame = 0;
 global.prompt_active = 0;
+global.message_active = 0;
 
 fun position_rotor(sprite, image, z) {
     sprite.SetImage(image);
@@ -128,10 +129,13 @@ fun display_normal() {
 }
 
 fun display_message(text) {
+    # Casper uses display-message rather than a question to request media removal.
+    global.message_active = 1;
     show_text(global.message, text, Window.GetHeight()*0.94);
 }
 
 fun hide_message(text) {
+    global.message_active = 0;
     global.message.SetOpacity(0);
 }
 
@@ -146,7 +150,7 @@ if (Plymouth.SetHideMessageFunction) Plymouth.SetHideMessageFunction(hide_messag
         return preamble + '\n# Script static fallback: phase0 only, no refresh callback or rotation.\n'
     return preamble + '''
 fun refresh() {
-    if (global.prompt_active) return;
+    if (global.prompt_active || global.message_active) return;
     global.frame = (global.frame+1)%180;
     local.angle = global.frame*2*Math.Pi/180;
     # Image.Rotate positive radians are clockwise in the inspected renderer.

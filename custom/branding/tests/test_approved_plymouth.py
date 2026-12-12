@@ -100,7 +100,14 @@ const wordPosition=JSON.stringify(g.wordmark.position), silkPosition=JSON.string
 if(callbacks.refresh){callbacks.refresh();assert(Math.abs(g.drum.image.angle-2*Math.PI/180)<1e-10);
  assert(g.rim_0.image.angle<0&&g.rim_1.image.angle<0);assert.equal(g.tracks.image.angle,0);
  assert.equal(g.drum.image.source,'drum.png');
+ const eject='Please remove the installation medium, then press ENTER:';
+ callbacks.message(eject);callbacks.normal();
+ const frozen=g.drum.image;
+ for(let i=0;i<250;i++)callbacks.refresh();
+ assert.equal(g.frame,1);assert.strictEqual(g.drum.image,frozen);
+ assert.equal(g.message.image.text,eject);assert.equal(g.message.opacity,1);
  callbacks.password('Disk password',4);assert.equal(g.prompt.image.text,'Disk password ****');
+ callbacks.hide(eject);assert.equal(g.message.opacity,0);
  const frame=g.frame;callbacks.refresh();assert.equal(g.frame,frame);
  callbacks.question('Continue?','yes');assert.equal(g.prompt.image.text,'Continue? yes');
  callbacks.normal();assert.equal(g.prompt.opacity,0);

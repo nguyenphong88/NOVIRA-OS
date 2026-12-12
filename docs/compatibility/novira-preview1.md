@@ -15,3 +15,8 @@ Bản phát triển cục bộ ngày 12/12/2026, dựa trên CaramOS Cinnamon. C
 - Lotus server chạy ngay, số lần khởi động lại bằng 0. Sau khi Cinnamon nạp xong, Fcitx5 biến mất và có IBus. Chạy lại Fcitx5 thủ công trả về lotus. Chưa xác nhận gõ Telex/VNI tự động.
 - Shortcut App Center CaramOS và Files vẫn hiện. Chưa xác nhận ArtCraft, Mister Download Manager, OTA, Timeshift hoặc bộ ứng dụng văn phòng.
 - Cần kiểm tra lại lỗi đọc đĩa lúc tắt Live từng xuất hiện trên dev5. Kiểm tra cài đặt dev5 không chứng minh NOVIRA Preview 1 cài đặt thành công.
+
+## Thoát Live USB trên máy thật
+Chủ dự án ghi nhận nháy hình khi chờ tháo USB. Video 7,1 giây có sọc ngang và bóng logo lặp dọc tại giây 4,67, thông báo tháo phương tiện vẫn hiện phía dưới. Chưa xác định GPU, đường xuất hình, nguyên nhân hoặc kết quả sau Enter. Không đồng nhất với lỗi đọc sr0 trên máy ảo. Không đưa video cá nhân vào Git.
+
+Bản sửa thử cho lần dựng kế tiếp dừng cập nhật sprite khi Plymouth hiển thị thông báo, độc lập với trạng thái hỏi mật khẩu. Bất kỳ thông báo nào cũng tạm dừng chuyển động cho tới khi được ẩn. Cần kiểm tra Casper, ẩn/hiện thông báo, khởi động bình thường và tắt máy trên VM rồi thử lại trên cùng máy thật. Chưa xác nhận hết nháy.
