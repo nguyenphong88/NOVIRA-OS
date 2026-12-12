@@ -18,7 +18,10 @@ def plan(tree,assets,brand):
     for path in files:
         if path.is_symlink() or not path.is_file(): raise ValueError('Expected regular boot file: '+str(path))
         text=path.read_text(encoding='utf-8')
-        updated=text.replace('CaramOS 1.5.4.5',brand['product_name']+' '+brand['display_version']).replace('CaramOS',brand['product_name'])
+        title=brand['product_name']+' '+brand['display_version']
+        updated=text.replace('CaramOS 1.5.4.5',title).replace('CustomOS 0.1 Preview',title)
+        for old in ('CaramOS','CustomOS'):
+            updated=updated.replace(old,brand['product_name'])
         if boot_commands(text)!=boot_commands(updated): raise ValueError('Refusing to change a kernel/initrd command')
         if updated!=text: changed[path.relative_to(tree).as_posix()]=updated.encode()
     for name,source in [('boot/grub/live-theme/background.png','boot-background.png'),('boot/grub/splash.png','boot-bios.png'),('isolinux/splash.png','boot-bios.png')]:
