@@ -21,4 +21,9 @@ if [ "${XDG_CURRENT_DESKTOP:-}" = X-Cinnamon ]; then
     done
 fi
 if pgrep -u "$(id -u)" -x fcitx5 >/dev/null; then exit 0; fi
+# Cinnamon starts its own IBus manager. Leave org.freedesktop.IBus to it.
+# GTK, Qt and XIM still use the native Fcitx frontends selected by im-config.
+if [ "${XDG_CURRENT_DESKTOP:-}" = X-Cinnamon ]; then
+    exec /usr/bin/fcitx5 -d --disable ibusfrontend
+fi
 exec /usr/bin/fcitx5 -d
