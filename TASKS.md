@@ -98,4 +98,4 @@ investigation andnewnativepackagechecks. Exactnextcommands/stateinPROGRESS.md.
 - Retest GRUB at 800×600 and desktop template from 7901652 on the next ISO. Preview 1 predates these changes.
 
 ## 2026-12-12 · NOVIRA v0.1
-Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md). Preview 2 built with updated catalog, UI, desktop, input and Live shutdown changes. Verify on dev8 before acceptance. No publication of ISO or unreviewed assets.
+Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Preview 3 evidence](docs/compatibility/novira-preview3.md). Preview 3 dev9 UEFI Live boot, default GTK Telex and eject/Enter shutdown passed. Installation and reboot need separate validation. Keep hardware flicker, VNI/Qt/browser, desktop, App Center lifecycle, performance and recovery gates open. No ISO publication.

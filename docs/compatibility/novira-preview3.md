@@ -34,3 +34,14 @@ Trước tắt không có thông báo I/O hay SQUASHFS trong dmesg. Tắt bằng
 - Dựng tăng dần trên cây Preview 2, giữ nguyên hai ISO trước. Script guest-preview3-stage.sh đã kết thúc, dpkg --audit không báo lỗi, đã tháo các mount tạm. Gói cũ và bản lưu ba tệp đầu vào còn trong máy build.
 - NOVIRA-0.1-preview3-cinnamon-amd64.iso, 3.990.728.704 byte, SHA-256 `eb58716429e99148259afb54625cb3e535ab7f8a6a9574d682eabb02f37a46d7`. Đã kiểm tra lại trên host, 2.077 gói, manifest và manifest-remove khớp byte. Log và El Torito trong artifacts/customos/novira-preview3-meta.
 - Dev9 UEFI, 2 vCPU TCG, RAM 4 GiB, ổ mới 64 GiB, ngoại tuyến. Menu 800×600 hiện đủ mục (p3-grub.png). Chưa nghiệm thu v0.1.
+
+## Dev9 · lần khởi động Live đầu tiên từ ISO nguyên trạng
+
+- PASS boot UEFI et Cinnamon Live. Casper trả kết quả pass. Lotus nạp lúc 21:51:10, PID Fcitx5 2608 vẫn hoạt động sau khi desktop và Kho ứng dụng mở. Không gọi fcitx5-remote trước thử nghiệm, không thay cấu hình hay khởi động lại LightDM.
+- PASS Telex trong GTK 3. Lấy GTK_IM_MODULE và XMODIFIERS từ phiên Cinnamon, kiểm tra cửa sổ đang nhận phím rồi gõ `tieengs vieetj ` bằng QMP. Đọc lại “tiếng việt” trong tệp thử và ảnh p3-gtk.png. Desktop p3-desktop-clean.png. VNI, Qt và trình duyệt chưa nghiệm thu.
+- PASS tắt Live bằng systemctl poweroff, ổ vda trống. systemctl show xác nhận ExecStartPre=/usr/lib/customos/preload-live-shutdown. Trước khi tắt, dmesg không có lỗi đọc I/O hoặc SQUASHFS. p3-eject.png và p3-eject2.png có cùng SHA-256 sau hơn 6 giây. Đã kiểm tra đúng ổ dev9, khay mở, tháo ISO bằng QMP, xác nhận ổ quang trống và nhấn Enter. QEMU PID 1808 tự thoát trong thời gian chờ 18 giây. Không phải gắn lại ISO. Không ghi liên tục kernel sau tháo và chưa xác nhận lỗi nháy trên USB thật.
+- Lần mở đầu có Kho ứng dụng và Kiểm tra driver. Lần đóng đầu tiên vẫn có hướng dẫn “App Center”. Bản thay nhãn 1f3d911 dành cho lần dựng sau, 4/4 kiểm thử sync_skel trên Linux. Chưa khẳng định xử lý xong cảnh báo phản hồi.
+
+### Thử Live cục bộ
+
+Chỉ dùng bản này để thử Live hoặc trên VM. So sánh SHA-256 với giá trị ở trên trước khi dùng. Nếu thử USB, chọn đúng USB trống vì ghi ISO sẽ xóa dữ liệu trên USB. Không cài hoặc phân vùng ổ thật. Chọn Start NOVIRA, thử gõ Telex. Khi tắt, đợi thông báo tháo USB, tháo rồi nhấn Enter. Nếu gặp lỗi, ghi lại thông báo và model GPU. Chưa kiểm thử BIOS hoặc Secure Boot trên bản này.

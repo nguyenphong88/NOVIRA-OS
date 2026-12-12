@@ -447,3 +447,6 @@ Verified Preview 2 ISO and guest checksum. Logs and guest experiment details in 
 
 ## Preview 3 · b54b66c · dev9
 Preview 2 in-RAM dev8: GTK Telex worked twice after separate LightDM restarts. Corrected duplicate autostart on last trial. Shutdown completed after confirmed QMP eject + Enter without reinserting medium. See docs/compatibility/novira-preview3.md. Preview 3 ISO and metadata transferred and SHA-256 matched. Builder reached poweroff.target. Dev9 PID 1808 Live boot QMP 58243, serial 58225. p3-grub.png and p3-splash.png captured. Next verify unmodified Live login, native GTK and shutdown before unattended test on the named virtual disk. 1f3d911 secondary launcher patch postdates ISO, 4/4 tests on Linux. App Center response warning unresolved. Builder free 6.9 GiB, review space before next repack.
+
+## Dev9 original Preview 3 UEFI Live PASS for boot, GTK Telex and ejection
+See docs/compatibility/novira-preview3.md. No physical hardware claims. ISO sha256 eb58716429e99148259afb54625cb3e535ab7f8a6a9574d682eabb02f37a46d7. Same disposable dev9 64GiB booted again with PID 2912. Check QMP 58243 and dev9 identity, confirm guest /dev/vda blank before any guarded QA installer. Check status before continuing, never retry an installer on a partitioned disk.
