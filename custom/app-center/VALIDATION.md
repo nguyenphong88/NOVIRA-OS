@@ -73,3 +73,5 @@ Linux build, DPKG lifecycle, GTK launch and ISO validation for this adapter revi
 ## Preview 2 catalog update (supersedes the single-app comparison above)
 
 0.1.1~dev1 payload 95,198 bytes, SHA-256 dd60adb6348107f54f45d68c09c6d14bc8e839ad017b51f01defff2dd7efe282. The inherited parser rejected extras as a category. Used internet with the extras picker step. Windows 10 tests passed, 19 Linux-only tests skipped. See docs/upstream/mister-download-manager.md for the signature and identity audit.
+
+Ubuntu builder at 970c4dc ran 29/29 tests including DPKG fixtures. DEBs built and sha256sum -c passed in ~/preview2-970c4dc. Catalog 61e314d03f03a9cf33d47b4bf9ed61c37fc94237fbf1acb55780b3a6c6ea0f61, UI 1f9ea74744a131466677f2fd464ca81f80b511e18076148f8bdea765d7c1b99a. Installed graphical workflows pending.

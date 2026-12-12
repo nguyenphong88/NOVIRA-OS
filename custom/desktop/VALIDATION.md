@@ -127,3 +127,5 @@ light/dark appearance, shortcut actions/collisions and privacy behavior remain
 new defaults; root must inspect fresh-user state before claiming changed layout.
 No performance, security certification, full localization or license acceptance
 is established. Separate group/app/menu recent-history consent is still a gate.
+
+Ubuntu builder at 970c4dc ran the complete desktop suite with CaramOS build/squashfs/usr/share/glib-2.0/schemas and /usr/bin/dconf. 12/12 passed including four Nemo tests. This does not establish graphical or performance acceptance.
