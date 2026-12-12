@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 
 PACKAGE = 'customos-app-catalog'
-VERSION = '0.1.1~dev1'
+VERSION = '0.1.2~dev1'
 UPSTREAM_DIGEST = '833c9a73ef69042ceb5b5e4cec8371f034f7ac070ee68b2c9bab46c166ac4245'
 ENTRY = '/usr/share/caramos-app-center/catalog.json'
 
@@ -20,7 +20,7 @@ def catalog(data):
         raise ValueError('Unknown upstream catalog revision; review changes before building')
     result = copy.deepcopy(data)
     for step in result['steps']:
-        step['apps'] = [item for item in step['apps'] if item not in ('libreoffice', 'wps-office', 'caramos-business')]
+        step['apps'] = [item for item in step['apps'] if item not in ('caramos-business', 'chitup-office', 'ky-so-da-nang', 'libreoffice', 'obsidian', 'onlyoffice', 'wps-office')]
         step['default'] = []
         if step['id'] == 'office':
             step['apps'].insert(0, 'artcraft-launcher')

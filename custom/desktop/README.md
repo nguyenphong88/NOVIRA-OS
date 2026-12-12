@@ -1,10 +1,28 @@
 # NOVIRA native desktop defaults
 
-The current defaults package is 0.1.4~dev1. Preview 1 reached Cinnamon Live.
+The next defaults package is 0.1.5~dev1. Preview 1 reached Cinnamon Live.
 See ../../docs/compatibility/novira-preview1.md for the actual scope of QA.
 The existing package
 name and /usr/share/customos paths stay stable to preserve upgrade compatibility.
 The official product is NOVIRA, a project by Dong Duong Tech.
+
+## Local UHD build and appearance
+
+For the owner build, copy the eight approved PNG files from
+`artifacts/novira-landscapes/UHD` to the Linux build guest, then
+`export NOVIRA_UHD_DIR=/absolute/path/to/UHD` before **both** branding
+and desktop builds. Build fresh package roots, bump the branding version and
+verify the ISO pins before integration. Desktop checks the eight hashes in
+`landscapes.sha256` and stages the Vietnam collection. Hạ Long is the new
+default, Hội An the GNOME dark URI. Cinnamon retains its separate wallpaper
+choice. Branding keeps two private legacy SVGs for saved URIs and omits the
+old picker. Without the variable, both builds retain the geometric fallback.
+Never publish the local images without rights review.
+
+Open Giao diện NOVIRA / NOVIRA Appearance from Start for light or dark
+shell, GTK, icon, window and color-scheme settings. Personal backgrounds
+are untouched. Full theme controls remain in Cinnamon Settings. Test
+theme synchronization, GTK and desktop rendering in the guest before release.
 
 ## New-user Nemo shortcut for the next preview
 

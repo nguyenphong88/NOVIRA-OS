@@ -165,7 +165,7 @@ function select(i){
  const subset=rows.filter(tabs[i][1]);
  for(const g of new Set(subset.map(group)))pick.add(new Option(g,g));
  [...el('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- el('hint').textContent=['Nhóm gợi ý trong gói gốc. Nhãn NOVIRA cho biết trạng thái hiển thị trong Preview 3.',
+ el('hint').textContent=['Nhóm gợi ý trong gói gốc. Nhãn NOVIRA cho biết lựa chọn trong mã nguồn khi tạo phiếu.',
  'Bản chụp tìm kiếm trực tuyến. Các ứng dụng ngoài gói chưa có trong NOVIRA.',
  'Hai ứng dụng tùy chọn, không cài sẵn.','Gộp theo mã Flatpak, bí danh, slug hoặc app_center_id do nguồn khai báo. Tên giống nhau vẫn có thể là hai gói khác nhau.'][i];
  reset();

@@ -5,6 +5,8 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+import os
 import xml.etree.ElementTree as ET
 
 BASE = Path(__file__).resolve().parents[1]
@@ -18,6 +20,12 @@ BRAND = {"product_name": "NOVIRA", "palette": {
 
 
 class OfflineWallpaperTests(unittest.TestCase):
+    def test_uhd_keeps_only_legacy_fallbacks_out_of_picker(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, NOVIRA_UHD_DIR=folder):
+            paths = wallpapers.export(Path(folder), BRAND)
+            self.assertEqual([p.name for p in paths], ['light.svg', 'dark.svg'])
+            self.assertFalse((Path(folder) / wallpapers.COLLECTION_PATH).exists())
+
     def test_xml_collection_uses_only_expected_local_assets(self):
         root = ET.fromstring(wallpapers.collection_xml())
         self.assertEqual(root.tag, "wallpapers")
@@ -56,7 +64,9 @@ class OfflineWallpaperTests(unittest.TestCase):
                 self.assertEqual(image.mode, "RGB")
                 self.assertNotEqual(image.getpixel((0, 0)), image.getpixel((639, 359)))
 
+    @patch.dict(os.environ)
     def test_export_stays_in_package_stage_and_preserves_unrelated_files(self):
+        os.environ.pop('NOVIRA_UHD_DIR', None)
         from PIL import Image
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder) / "package"

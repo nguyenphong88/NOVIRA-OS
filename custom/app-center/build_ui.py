@@ -8,7 +8,8 @@ import subprocess
 from build import write
 
 PACKAGE = 'customos-app-center-ui'
-VERSION = '0.1.3~dev1'
+VERSION = '0.1.4~dev1'
+ICON = 'usr/share/icons/hicolor/scalable/apps/customos-app-center.svg'
 BASE = 'usr/lib/python3/dist-packages/caramos_app_center'
 DESKTOP = 'usr/share/applications/caramos-app-center.desktop'
 # Only actual unprivileged UI modules and the launcher are diverted.
@@ -16,6 +17,7 @@ DESKTOP = 'usr/share/applications/caramos-app-center.desktop'
 HASHES = {
     'ui/app.py': '71c68b40c39fe02c9d1294ed19b98aa836959b5ed7269a5b3e74b270bd1de20e',
     'ui/common.py': '06cea4eadf006260e78a8e5cb8b3d00e7de75b2a519e49b6a5263e23c29b2d1c',
+    'ui/installed.py': '3534eae957aff6d5bc661e65e8302d3b69e26c2084c43f92cd6cded4aab578cc',
     'ui/shell.py': 'bbeaaf61be06916430b492c78caabe762b8311773443fc6db4a8e7e033b8d9e7',
     'ui/window.py': 'ff14146ec9726850cbab803c6798ebe6450e44bc59077cfabcabb0aebeb6a264',
     'ui/wizard.py': '45253afa51367ca35a67a26fb07fb0eac4436d46590f931f4d62a8126a3916e3',
@@ -40,9 +42,15 @@ def patched(name, text):
                     'catalog = load_packaged_catalog()')
         return once(text, 'GLib.set_application_name(_("CaramOS App Center"))', 'GLib.set_application_name(app_name())')
     if name == 'ui/common.py':
-        text = once(text, 'from ..plan import format_size  # noqa: E402',
-                    'from ..plan import format_size  # noqa: E402\nfrom ..customos_policy import LOGO_FILE  # noqa: E402')
-        return once(text, 'SYSTEM_LOGO = Path("/usr/share/pixmaps/caramos-logo.png")', 'SYSTEM_LOGO = LOGO_FILE')
+        text = once(text, 'SYSTEM_LOGO = Path("/usr/share/pixmaps/caramos-logo.png")',
+                    f'SYSTEM_LOGO = Path("/{ICON}")')
+        return once(text, '''    """The CaramOS logo; next to the data directory when running from the source tree."""
+
+    if SYSTEM_LOGO.is_file():
+        return SYSTEM_LOGO
+    return data_dir().parent / "pixmaps" / "caramos-logo.png"''', '    return SYSTEM_LOGO')
+    if name == 'ui/installed.py':
+        return once(text, 'Kind.COMPONENT: "caramos-logo"', 'Kind.COMPONENT: "customos-app-center"')
     if name == 'ui/shell.py':
         text = once(text, 'from ..i18n import _\n', 'from ..i18n import _\nfrom ..customos_policy import app_name, developer_credit\n')
         text = once(text, 'application_name=_("CaramOS App Center"), application_icon="caramos-logo",',
@@ -52,6 +60,11 @@ def patched(name, text):
         text = once(text, 'from ..catalog import App, Catalog, data_dir, flathub_app',
                     'from ..catalog import App, Catalog, data_dir, flathub_app\nfrom ..customos_policy import app_name, browse_catalog, LocalCatalog')
         text = once(text, 'title=_("CaramOS App Center")', 'title=app_name()')
+        text = once(text, 'default_height=height)',
+                    'default_height=height)\n        self.set_icon_name("customos-app-center")')
+        if text.count('Gio.ThemedIcon.new("caramos-logo")') != 2:
+            raise ValueError('Notification icon context changed')
+        text = text.replace('Gio.ThemedIcon.new("caramos-logo")', 'Gio.ThemedIcon.new("customos-app-center")')
         text = once(text, 'SearchView(self.catalog, api,', 'SearchView(browse_catalog(self.catalog), api,')
         old = '''        from .. import updates
         from ..apps_api import ApiCache, AppsApi
@@ -102,7 +115,7 @@ def stage(root, upstream):
 Version: {VERSION}
 Architecture: all
 Maintainer: CustomOS Project <customos@localhost>
-Depends: caramos-app-center (= 1.2.0), customos-app-catalog (= 0.1.1~dev1), customos-branding, python3
+Depends: caramos-app-center (= 1.2.0), customos-app-catalog (= 0.1.2~dev1), customos-branding, python3
 Section: admin
 Priority: optional
 Description: Checked CustomOS branding and local catalog UI adapter
@@ -110,10 +123,9 @@ Description: Checked CustomOS branding and local catalog UI adapter
 ''')
     for name, text in contents.items():
         write(root, DESKTOP if name == 'desktop' else f'{BASE}/{name}', text)
-    write(root, f'{BASE}/customos_policy.py', Path(__file__).with_name('src').joinpath('customos_policy.py').read_text())
-    icon = root / 'usr/share/icons/hicolor/scalable/apps/customos-app-center.svg'
-    icon.parent.mkdir(parents=True, exist_ok=True)
-    icon.symlink_to('../../../../customos/branding/logo.svg')
+    src = Path(__file__).with_name('src')
+    write(root, f'{BASE}/customos_policy.py', (src / 'customos_policy.py').read_text(encoding='utf-8'))
+    write(root, ICON, (src / 'app-center.svg').read_text(encoding='utf-8'))
     paths = [('/' + DESKTOP) if name == 'desktop' else f'/{BASE}/{name}' for name in HASHES]
     path_list = ' '.join(paths)
     write(root, 'DEBIAN/preinst', f'''#!/bin/sh
@@ -145,6 +157,7 @@ esac
 ''', 0o755)
     write(root, 'usr/share/doc/customos-app-center-ui/copyright', '''CustomOS UI policy/adapter, copyright 2026 CustomOS contributors
 Patched App Center UI copyright 2026 Vietnam Linux Family
+App Center bag icon copyright 2026 NOVIRA contributors
 License: GPL-3.0-or-later
 Upstream source: https://github.com/VN-Linux-Family/CaramOS-app-center
 Full GPL text: /usr/share/common-licenses/GPL-3

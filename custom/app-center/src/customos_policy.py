@@ -14,11 +14,11 @@ from .i18n import prefers_vietnamese
 
 BRAND_FILE = Path('/usr/share/customos/branding/brand.json')
 LOGO_FILE = Path('/usr/share/customos/branding/logo.svg')
-HIDDEN_BROWSE = frozenset(('libreoffice', 'wps-office', 'caramos-business'))
-# Reviewed bytes emitted by customos-app-catalog 0.1.1~dev1, including the final LF.
+HIDDEN_BROWSE = frozenset(('caramos-business', 'chitup-office', 'ky-so-da-nang', 'libreoffice', 'obsidian', 'onlyoffice', 'wps-office'))
+# Reviewed bytes emitted by customos-app-catalog 0.1.2~dev1, including the final LF.
 # Pin the actual helper path, never the UI's development data-dir override.
-PACKAGED_SHA256 = 'dd60adb6348107f54f45d68c09c6d14bc8e839ad017b51f01defff2dd7efe282'
-PACKAGED_SIZE = 95198
+PACKAGED_SHA256 = '76dd080ebefce078ef5e1b6e4c6a13fe78322ee437fb4d948fbe2279540de50f'
+PACKAGED_SIZE = 95106
 
 
 def load_packaged_catalog():

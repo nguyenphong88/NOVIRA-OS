@@ -11,7 +11,7 @@ from generate import read_brand
 from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
-VERSION='0.1.7~dev1'
+VERSION='0.1.8~dev1'
 LIVE_VERSION='0.1.5~dev1'
 LIVE_PRELOAD='usr/lib/customos/preload-live-shutdown'
 LIVE_CACHE='usr/lib/systemd/system/casper.service.d/50-novira-preload.conf'

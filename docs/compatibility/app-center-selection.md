@@ -1,5 +1,13 @@
 # Chọn ứng dụng trong Kho ứng dụng NOVIRA
 
+## Kết quả duyệt ngày 13/12/2026
+
+Phiếu đợt 1 đã được đối chiếu theo ID, đủ 51/51. Danh mục 0.1.2~dev1 ẩn onlyoffice, chitup-office, wps-office, libreoffice, obsidian, caramos-business và ky-so-da-nang. Giữ 44 mục gốc cùng artcraft-launcher và misterdownloadmanager. Không gỡ ứng dụng, không bật tìm kiếm trực tuyến.
+
+Ngoài gói, chờ xác minh nguồn, giấy phép và backend trước khi hiện fcitx5-lotus, app.drey.Dialect, app.ytmdesktop.ytmdesktop, ch.openboard.OpenBoard, ch.threema.threema-web-desktop, com.dropbox.Client và com.freerdp.FreeRDP. Giữ ẩn cn.wps.wps_365, com.abisource.AbiWord, com.collaboraoffice.Office, com.github.libresprite.LibreSprite và các mục chưa chọn.
+
+## Bản gốc trước khi duyệt
+
 Ngày đối chiếu 13/12/2026. Đây là phiếu lựa chọn để chủ dự án duyệt trước khi thay đổi danh mục.
 
 Mở `artifacts/qa/catalog-review/novira-apps.html` bằng trình duyệt trên máy. Bắt đầu ở **Gói gốc**, lọc theo nhóm hoặc tìm tên không dấu. Chọn **Hiện**, **Ẩn** hoặc để **Chưa chọn**. Chuyển sang **Tìm kiếm VNLF** nếu muốn đề xuất thêm ứng dụng. Nhấn **Xuất toàn bộ CSV** trước khi đóng để giữ kết quả, kể cả khi đang lọc. Trình duyệt có thể hạn chế lưu lựa chọn khi mở tệp trực tiếp. Bản `novira-apps.csv` trong cùng thư mục là phiếu trắng có thể sửa bằng bảng tính.

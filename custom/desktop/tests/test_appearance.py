@@ -1,0 +1,55 @@
+from pathlib import Path
+import json
+import runpy
+import tempfile
+import unittest
+from unittest.mock import Mock
+import xml.etree.ElementTree as ET
+
+BASE = Path(__file__).resolve().parents[1]
+desktop = runpy.run_path(str(BASE / 'build.py'))
+appearance = runpy.run_path(str(BASE / 'appearance.py'))
+
+
+class AppearanceTests(unittest.TestCase):
+    def test_modes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            desktop['install_themes'](root)
+            style = json.loads((root / 'usr/share/cinnamon/styles.d/40_novira.styles').read_text())['styles'][0]
+            for mode in ('light', 'dark'):
+                changes = appearance['settings_for'](style, mode)
+                self.assertEqual(changes[-1][-1], 'NOVIRA' if mode == 'light' else 'NOVIRA-Dark')
+                self.assertFalse(any('background' in schema for schema, _, _ in changes))
+
+    def test_rollback(self):
+        settings = Mock()
+        settings.set_string.side_effect = [True, False]
+        settings.get_user_value.return_value = None
+        with self.assertRaises(RuntimeError):
+            appearance['apply'](lambda _: settings, [('a', 'k', 'v'), ('b', 's', 'r')])
+        settings.reset.assert_called_once_with('k')
+
+    def test_bad_collection(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'Ha-Long.png').write_bytes(b'wrong')
+            with self.assertRaisesRegex(ValueError, 'Unapproved'):
+                desktop['install_landscapes'](Path(folder) / 'root', folder, '')
+
+    def test_owner_uhd(self):
+        source = BASE.parents[1] / 'artifacts/novira-landscapes/UHD'
+        if not source.exists():
+            self.skipTest('Local approved artwork unavailable')
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            config = desktop['install_landscapes'](root, source, (BASE / 'data/00-customos-desktop').read_text())
+            self.assertEqual(config.count('Ha-Long.png'), 2)
+            self.assertIn('Hoi-An.png', config)
+            items = ET.parse(root / 'usr/share/gnome-background-properties/novira-vietnam.xml').getroot()
+            self.assertEqual(len(items), 8)
+            for item in items:
+                self.assertTrue((root / item.findtext('filename').lstrip('/')).is_file())
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,27 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+d=$(mktemp -d)
+trap 'rm -rf -- "$d"' EXIT
+install -Dm755 bridge.py "$d/usr/bin/novira-windows-bridge"
+install -Dm755 associations.py "$d/usr/bin/novira-bridge-associations"
+mkdir -p "$d/DEBIAN" "$d/usr/share/applications"
+cat > "$d/DEBIAN/control" <<'EOF'
+Package: novira-windows-bridge
+Version: 0.1~lab1
+Architecture: amd64
+Maintainer: NOVIRA <novira@localhost>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, bubblewrap, wine, wine64, wine32:i386
+Description: NOVIRA experimental Windows application launcher
+EOF
+cat > "$d/usr/share/applications/novira-windows-bridge.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=NOVIRA Windows Bridge
+Exec=/usr/bin/novira-windows-bridge %f
+Icon=application-x-executable
+Terminal=false
+NoDisplay=true
+MimeType=application/x-msdownload;application/x-ms-dos-executable;application/vnd.microsoft.portable-executable;application/x-dosexec;application/x-msi;application/x-ms-installer;
+EOF
+dpkg-deb --root-owner-group --build "$d" novira-windows-bridge.deb

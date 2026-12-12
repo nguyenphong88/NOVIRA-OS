@@ -1,5 +1,10 @@
 # Tasks
 
+## 2026-12-13 · sau Preview 3
+
+- Catalog 46 mục, icon App Center, giao diện sáng/tối và bộ 8 ảnh 4K đã có mã nguồn. Dựng đồng thời branding 0.1.8~dev1 và desktop 0.1.5~dev1 với NOVIRA_UHD_DIR trỏ tới 8 PNG đã ghim, kiểm tra danh sách ảnh còn lại và hồ sơ người dùng cũ. Chạy lại kiểm thử Linux, cập nhật pin QA cho ISO mới. Preview 3 giữ nguyên.
+- NV-08 [Windows Bridge](custom/windows-bridge/README.md) đã có DEB thử. Chưa chạy Bridge, Wine32, Zalo, HTKK hoặc iTaxViewer trong NOVIRA. Không phát hành.
+
 ## NOVIRA owner order — 2026-12-11
 
 This table supersedes older waiting/stale wording below. Historical records remain evidence for their named artifacts only. Detailed new checks: [NOVIRA requirements](docs/architecture/novira-requirements.md).

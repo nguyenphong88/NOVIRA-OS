@@ -8,6 +8,7 @@ No cultural/historical accuracy claim, drum motif, external image or font is use
 from __future__ import annotations
 
 from pathlib import Path
+import os
 import re
 import xml.etree.ElementTree as ET
 
@@ -137,6 +138,15 @@ def export(root, brand):
     """
     root = Path(root)
     outputs = []
+    # Desktop package owns the UHD picker. Keep legacy fallback URIs usable
+    # for existing personal preferences and the Control Center adapter.
+    if "NOVIRA_UHD_DIR" in os.environ:
+        for variant in ("light", "dark"):
+            svg = root / ASSET_PATH / f"{variant}.svg"
+            svg.parent.mkdir(parents=True, exist_ok=True)
+            svg.write_text(render_svg(brand, variant), encoding="utf-8", newline="\n")
+            outputs.append(svg)
+        return outputs
     for variant in VARIANTS:
         svg = root / ASSET_PATH / f"{variant}.svg"
         svg.parent.mkdir(parents=True, exist_ok=True)

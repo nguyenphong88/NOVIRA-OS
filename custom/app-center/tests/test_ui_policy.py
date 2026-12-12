@@ -11,6 +11,7 @@ import sys
 import tempfile
 import types
 import unittest
+from xml.etree import ElementTree
 from unittest.mock import Mock, patch
 
 HERE = Path(__file__).resolve().parents[1]
@@ -23,6 +24,28 @@ from caramos_app_center.catalog import parse_catalog
 spec = importlib.util.spec_from_file_location('caramos_app_center.customos_policy', HERE / 'src/customos_policy.py')
 policy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(policy)
+
+class AppIcon(unittest.TestCase):
+    def test_icon_payload_and_all_staged_ui_references(self):
+        with tempfile.TemporaryDirectory() as temp:
+            tree = Path(temp) / 'upstream'
+            root = Path(temp) / 'payload'
+            for name in build_ui.HASHES:
+                rel = build_ui.DESKTOP if name == 'desktop' else f'{build_ui.BASE}/{name}'
+                # Simulate Linux checkout even on Git for Windows. Builder still checks exact hashes.
+                (tree / rel).parent.mkdir(parents=True, exist_ok=True)
+                (tree / rel).write_bytes((UPSTREAM / rel).read_bytes().replace(b'\r\n', b'\n'))
+            build_ui.stage(root, tree)
+            icon = root / build_ui.ICON
+            self.assertFalse(icon.is_symlink())
+            self.assertEqual(ElementTree.parse(icon).getroot().get('viewBox'), '0 0 64 64')
+            self.assertIn('Icon=' + icon.stem, (root / build_ui.DESKTOP).read_text(encoding='utf8'))
+            for path in (root / build_ui.BASE / 'ui').glob('*.py'):
+                text = path.read_text(encoding='utf8')
+                self.assertNotIn('caramos-logo', text)
+                if path.name in ('common.py', 'window.py', 'shell.py', 'installed.py'):
+                    self.assertIn(icon.stem, text)
+
 
 class BrandPolicy(unittest.TestCase):
     """Plain-text branding has no GTK display or Linux package dependency."""

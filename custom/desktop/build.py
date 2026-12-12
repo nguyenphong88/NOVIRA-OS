@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Build native desktop defaults without installing or changing a session."""
 import argparse
+import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
+import xml.etree.ElementTree as ET
 
 PACKAGE = 'customos-desktop-defaults'
-VERSION = '0.1.4~dev1'
+VERSION = '0.1.5~dev1'
 PROFILE = 'user-db:user\nsystem-db:customos\nsystem-db:local\n'
 
 
@@ -57,7 +61,12 @@ def theme_css(palette, dark=False):
   transition-duration: 0;
 }}
 #panel .applet-box {{ padding-left: 8px; padding-right: 8px; }}
-#panel .grouped-window-list-item-box {{ margin-left: 0; }}
+#panel .grouped-window-list-item-box.bottom {{
+  margin-left: 0;
+  padding-left: 11px;
+  padding-right: 11px;
+  border-bottom: 3px solid transparent;
+}}
 #panel .applet-box:hover, #panel .applet-box:checked,
 #panel .panelRight > .applet-box:hover, #panel .panelRight > .applet-box:checked,
 #panel .panelRight > .systray .applet-box:hover, #panel .panelRight > .systray .applet-box:checked,
@@ -68,8 +77,11 @@ def theme_css(palette, dark=False):
 }}
 #panel .grouped-window-list-item-box.bottom:checked,
 #panel .grouped-window-list-item-box.bottom:active {{
-  border-bottom: 2px solid {accent};
+  border-bottom: 3px solid {accent};
+  background-color: {hover};
+  color: {text};
 }}
+#panel .grouped-window-list-item-box .progress {{ background-color: {accent}; }}
 
 /* Keep native menu contents and keyboard behavior; use familiar square edges. */
 .menu, .menu.top, .menu.bottom, .menu.left, .menu.right,
@@ -81,7 +93,14 @@ def theme_css(palette, dark=False):
 .menu-background .menu-application-button, .menu-background .menu-application-button-selected,
 .menu-background .menu-favorites-button, .menu-background #menu-search-entry {{ border-radius: 2px; }}
 .popup-menu-item, .popup-menu .popup-menu-item {{ border-radius: 2px; }}
+.menu-background #menu-search-entry {{ padding: 8px 12px; border-radius: 0; }}
 .menu-background #menu-search-entry:focus {{ border-color: {accent}; }}
+.menu-background .menu-application-button-selected,
+.menu-background .menu-category-button-selected {{
+  background-color: {hover};
+  color: {text};
+  border-radius: 0;
+}}
 '''
 
 
@@ -108,6 +127,41 @@ def write(root, path, text, mode=0o644):
     dest.chmod(mode)
 
 
+LANDSCAPES = {'Ha-Long': 'Vịnh Hạ Long', 'Hoi-An': 'Phố cổ Hội An',
+              'Mu-Cang-Chai': 'Mù Cang Chải', 'Ho-Guom': 'Hồ Gươm',
+              'Trang-An': 'Tràng An', 'Hue': 'Sông Hương · Huế',
+              'Da-Lat': 'Trại Mát · Đà Lạt', 'Phu-Quoc': 'Bãi Sao · Phú Quốc'}
+
+
+def install_landscapes(root, source, defaults):
+    folder = Path('usr/share/novira/landscapes')
+    pins = {name: digest for digest, name in (line.split() for line in
+            Path(__file__).with_name('landscapes.sha256').read_text().splitlines())}
+    collection = ET.Element('wallpapers')
+    (root / folder).mkdir(parents=True)
+    for key, title in LANDSCAPES.items():
+        name = key + '.png'
+        src = Path(source) / name
+        if src.is_symlink() or not src.is_file() or src.stat().st_size > 10_000_000:
+            raise ValueError('Missing or invalid landscape: ' + name)
+        data = src.read_bytes()
+        if hashlib.sha256(data).hexdigest() != pins[name]:
+            raise ValueError('Unapproved landscape: ' + name)
+        dest = root / folder / name
+        dest.write_bytes(data)
+        dest.chmod(0o644)
+        item = ET.SubElement(collection, 'wallpaper', deleted='false')
+        ET.SubElement(item, 'name').text = title
+        ET.SubElement(item, 'filename').text = '/' + (folder / name).as_posix()
+        ET.SubElement(item, 'options').text = 'zoom'
+    write(root, 'usr/share/gnome-background-properties/novira-vietnam.xml',
+          ET.tostring(collection, encoding='unicode') + '\n')
+    for mode, key in [('light', 'Ha-Long'), ('dark', 'Hoi-An')]:
+        defaults = defaults.replace('/usr/share/customos/branding/wallpapers/' + mode + '.svg',
+                                    '/' + (folder / (key + '.png')).as_posix())
+    return defaults
+
+
 def stage(root, dconf):
     root = Path(root)
     data = Path(__file__).parent / 'data'
@@ -115,7 +169,7 @@ def stage(root, dconf):
 Version: {VERSION}
 Architecture: all
 Maintainer: Dong Duong Tech <novira@localhost>
-Depends: dpkg (>= 1.19.0), dconf-service, cinnamon, nemo, customos-branding, gnome-system-monitor
+Depends: dpkg (>= 1.19.0), dconf-service, cinnamon, nemo, customos-branding, gnome-system-monitor, python3-gi, gir1.2-gtk-3.0
 Section: x11
 Priority: optional
 Description: NOVIRA Windows-inspired Cinnamon desktop defaults
@@ -125,9 +179,26 @@ Description: NOVIRA Windows-inspired Cinnamon desktop defaults
     write(root, 'etc/dconf/profile/user', PROFILE)
     database = root / 'etc/dconf/db/customos'
     database.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([str(dconf), 'compile', str(database), str(data)], check=True)
+    defaults = (data / '00-customos-desktop').read_text(encoding='utf-8')
+    if 'NOVIRA_UHD_DIR' in os.environ:
+        defaults = install_landscapes(root, os.environ['NOVIRA_UHD_DIR'], defaults)
+    with tempfile.TemporaryDirectory() as tmp:
+        write(Path(tmp), '00-customos-desktop', defaults)
+        subprocess.run([str(dconf), 'compile', str(database), tmp], check=True)
     database.chmod(0o644)
-    write(root, 'usr/share/customos/desktop/00-customos-desktop', (data / '00-customos-desktop').read_text())
+    write(root, 'usr/share/customos/desktop/00-customos-desktop', defaults)
+    write(root, 'usr/bin/novira-appearance', (data.parent / 'appearance.py').read_text(encoding='utf-8'), 0o755)
+    write(root, 'usr/share/applications/novira-appearance.desktop', '''[Desktop Entry]
+Type=Application
+Name=NOVIRA Appearance
+Name[vi]=Giao diện NOVIRA
+Comment=Choose light or dark mode
+Comment[vi]=Chọn chế độ sáng hoặc tối
+Exec=novira-appearance
+Icon=preferences-desktop-theme
+Categories=Settings;DesktopSettings;
+OnlyShowIn=X-Cinnamon;
+''')
     install_themes(root)
     write(root, 'DEBIAN/preinst', f'''#!/bin/sh
 set -eu
