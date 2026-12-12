@@ -45,3 +45,7 @@ Trước tắt không có thông báo I/O hay SQUASHFS trong dmesg. Tắt bằng
 ### Thử Live cục bộ
 
 Chỉ dùng bản này để thử Live hoặc trên VM. So sánh SHA-256 với giá trị ở trên trước khi dùng. Nếu thử USB, chọn đúng USB trống vì ghi ISO sẽ xóa dữ liệu trên USB. Không cài hoặc phân vùng ổ thật. Chọn Start NOVIRA, thử gõ Telex. Khi tắt, đợi thông báo tháo USB, tháo rồi nhấn Enter. Nếu gặp lỗi, ghi lại thông báo và model GPU. Chưa kiểm thử BIOS hoặc Secure Boot trên bản này.
+
+## Dev9 · cài đặt và khởi động từ ổ đã cài
+
+Lần đầu dừng trước khi phân vùng vì lỗi truyền mật khẩu QA, mã 143. Đã xác minh ổ vẫn trống, sửa kiểm tra định dạng và chạy lại. Ubiquity GTK tiếng Việt ngoại tuyến trả 0. EFI FAT 512 MiB, ext4 63,5 GiB, GPT và nhãn ext4 NOVIRA. Boot0004 đứng đầu, EFI/novira/shimx64.efi. Gói Live đã gỡ helper. Sau cài, tháo ISO và Enter tắt máy thành công lần nữa. QMP xác nhận không còn ISO. Khởi động nguội tới màn hình đăng nhập tiếng Việt (p3-coldboot.png). Chờ kiểm tra Cinnamon, bộ gõ và reboot từ hệ đã cài.
