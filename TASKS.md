@@ -1,5 +1,7 @@
 # Tasks
 
+- NV-SEC release gate [security and privacy review](docs/security/novira-release-review.md). Final artifacts NOT RUN. Repeat after package changes.
+
 ## 2026-12-13 · sau Preview 3
 
 - Catalog 46 mục, icon App Center, giao diện sáng/tối và bộ 8 ảnh 4K đã có mã nguồn. Dựng đồng thời branding 0.1.8~dev1 và desktop 0.1.5~dev1 với NOVIRA_UHD_DIR trỏ tới 8 PNG đã ghim, kiểm tra danh sách ảnh còn lại và hồ sơ người dùng cũ. Chạy lại kiểm thử Linux, cập nhật pin QA cho ISO mới. Preview 3 giữ nguyên.
