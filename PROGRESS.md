@@ -433,3 +433,6 @@ Builder stage complete with four checked packages via guest-preview2-stage.sh, s
 
 ## 2026-12-12 · Preview 1 dev7 closed, Preview 2 transfer
 Dev7 powered off after cold boot, installed branding checks 22/22 and second Cinnamon login. Automatic Fcitx5 absent on both sessions. GTK Telex worked after D-Bus activation only. Live eject FAILED. See docs/compatibility/novira-preview1.md. Builder completed Preview 2 from 618d62f, SHA-256 91fea2bed5b50a7d21b452d451f7b0e30e9fc2c448a62644a3fc03d0f6ae66ca. Local transfer still in progress. Verify the .part before renaming, compare novira-preview2-meta, then boot dev8 UEFI on a fresh disk.
+
+## Preview 2 · dev8 UEFI
+Local SHA-256 matches builder, exact manifests and metadata verified with verify-dev-iso.py. Builder reached poweroff.target. Started ./tools/customos/start-customos-dev-qa.ps1 -Firmware uefi -Boot live -IsoName NOVIRA-0.1-preview2-cinnamon-amd64.iso -DiskName customos-dev8-install.qcow2 -SerialSocket -VirtualClock on a fresh 64 GiB disposable disk. QMP 58243 confirms Preview 2 attached. p2-grub.png shows complete 800x600 compatibility entry. Next inspect Live boot and pgrep before D-Bus, see docs/compatibility/novira-preview2.md.

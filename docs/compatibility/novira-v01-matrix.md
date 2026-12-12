@@ -14,7 +14,7 @@ Ngày 12/12/2026, mốc nguồn `6c89e2c`. Preview 1 được dựng từ `4cf3b
 | Khởi động ổ đã cài | Dev7 PASS khởi động nguội không ISO, 22/22 kiểm tra branding, reboot vào Cinnamon. Casper vẫn cài. | Kiểm tra lại riêng với Preview 2. |
 | Bộ gõ | Dev7 FAILED tự khởi động cả Live và sau cài. GTK Telex chỉ đạt sau can thiệp. | Preview 2 cần pgrep trước mọi truy vấn D-Bus rồi thử Telex và VNI. |
 
-## 2. Bản ISO thử kế tiếp · Công việc có thể chuẩn bị song song
+## 2. [Preview 2](novira-preview2.md) · Đối chiếu từng mục trên dev8
 
 | Nhóm | Phạm vi và điều kiện nhập bản dựng | Xác minh sau tích hợp |
 |---|---|---|
