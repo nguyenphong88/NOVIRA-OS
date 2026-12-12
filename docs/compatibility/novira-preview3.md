@@ -48,4 +48,8 @@ Chỉ dùng bản này để thử Live hoặc trên VM. So sánh SHA-256 với 
 
 ## Dev9 · cài đặt và khởi động từ ổ đã cài
 
-Lần đầu dừng trước khi phân vùng vì lỗi truyền mật khẩu QA, mã 143. Đã xác minh ổ vẫn trống, sửa kiểm tra định dạng và chạy lại. Ubiquity GTK tiếng Việt ngoại tuyến trả 0. EFI FAT 512 MiB, ext4 63,5 GiB, GPT và nhãn ext4 NOVIRA. Boot0004 đứng đầu, EFI/novira/shimx64.efi. Gói Live đã gỡ helper. Sau cài, tháo ISO và Enter tắt máy thành công lần nữa. QMP xác nhận không còn ISO. Khởi động nguội tới màn hình đăng nhập tiếng Việt (p3-coldboot.png). Chờ kiểm tra Cinnamon, bộ gõ và reboot từ hệ đã cài.
+Lần đầu dừng trước khi phân vùng vì lỗi truyền mật khẩu QA, mã 143. Đã xác minh ổ vẫn trống, sửa kiểm tra định dạng và chạy lại. Ubiquity GTK tiếng Việt ngoại tuyến trả 0. EFI FAT 512 MiB, ext4 63,5 GiB, GPT và nhãn ext4 NOVIRA. Boot0004 đứng đầu, EFI/novira/shimx64.efi. Gói Live đã gỡ helper. Sau cài, tháo ISO và Enter tắt máy thành công lần nữa. QMP xác nhận không còn ISO. Khởi động nguội tới màn hình đăng nhập tiếng Việt (p3-coldboot.png).
+
+Ngày 13/12/2026, VM UEFI 2 vCPU, 4 GiB, ngoại tuyến. PASS đăng nhập Cinnamon từ ổ đã cài (p3-installed-ready.png). Fcitx5 PID 2430 nạp Lotus trước D-Bus. Chạy qa-installed-branding.py --preview3 trong khách, 27/27 kiểm tra đạt, gồm hai mã băm cấu hình bộ gõ, dịch vụ Lotus và loại bỏ helper tắt Live.
+
+PASS systemctl reboot từ phiên đã cài, không có ISO. Boot0004 (p3-reboot2.png), Plymouth (p3-reboot4.png), đăng nhập (p3-greet7.png), Cinnamon và cửa sổ App Center đang kiểm tra ứng dụng (p3-reboot-cinnamon2.png), Fcitx5 PID 2227 (p3-reboot-id.png). Tắt bằng systemctl poweroff, QEMU thoát. Chưa xác nhận gõ tiếng Việt sau cài, vòng đời ứng dụng, BIOS hay máy thật. Giữ nguyên dev9 vì đây là ổ nền của dev10.

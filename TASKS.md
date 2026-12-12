@@ -14,7 +14,7 @@ This table supersedes older waiting/stale wording below. Historical records rema
 | NV-05 |2CPU/4GiB visual/function/performance tests at1024x768,1920x1080; Plymouth/static fallback / master QA | NOT RUN; no boot-delay requirement and no NOVIRA acceptance from older ISO |
 | NV-06 | Distinct NOVIRA ISO integration plus exact install/coldboot/reboot / master | NOT RUN after NV-01–05; no host/physical disk changes |
 | NV-07 | ArtCraft plus official Mister Download Manager audit/lifecycle; remaining v0.1 input/update/Timeshift gates / scoped owners | OPEN; only these two catalog additions authorized, no bulk expansion |
-| NV-08 | Windows Bridge Phase1 independent GTK DEB/backend/MIME/prefix/shortcuts / scoped compatibility | AUTHORIZED, NOT RUN; after stable base, validate before ISO integration. Existing EXE/MSI source audit first. |
+| NV-08 | Windows Bridge Phase1 independent GTK DEB/backend/MIME/prefix/shortcuts / scoped compatibility | [Source audit](docs/compatibility/novira-windows-bridge-audit.md) complete. Offline dev10 backend lab separate from ISO. GTK/Nemo integration NOT RUN. |
 | NV-09 | Bridge Phase2 signed profiles/dependencies/manager/diagnostics; Phase3 backups/accounting/token research | PLANNED, NOT RUN; must not delay first stable ISO |
 
 ## Existing task/evidence history
@@ -98,4 +98,4 @@ investigation andnewnativepackagechecks. Exactnextcommands/stateinPROGRESS.md.
 - Retest GRUB at 800×600 and desktop template from 7901652 on the next ISO. Preview 1 predates these changes.
 
 ## 2026-12-12 · NOVIRA v0.1
-Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Preview 3 evidence](docs/compatibility/novira-preview3.md). Preview 3 dev9 UEFI Live boot, default GTK Telex and eject/Enter shutdown passed. Installation and reboot need separate validation. Keep hardware flicker, VNI/Qt/browser, desktop, App Center lifecycle, performance and recovery gates open. No ISO publication.
+Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Preview 3 evidence](docs/compatibility/novira-preview3.md). Preview 3 dev9 UEFI Live boot, default GTK Telex and eject/Enter shutdown passed. Dev9 installed Cinnamon and reboot passed in UEFI VM. Preserve dev9 as the offline Wine lab backing disk. Keep hardware flicker, VNI/Qt/browser, desktop, App Center lifecycle, performance and recovery gates open. No ISO publication.
