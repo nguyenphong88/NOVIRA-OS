@@ -6,6 +6,8 @@ param([switch]$VirtualClock,
     [switch]$DebugConsole,
     [switch]$SerialSocket,
     [switch]$Paused,
+    [ValidatePattern('^customos-packages-[a-zA-Z0-9-]+\.iso$')][string]$ReviewMedia,
+    [ValidatePattern('^[0-9a-f]{64}$')][string]$ReviewSHA256,
     [switch]$DisableHpet
 )
 $ErrorActionPreference='Stop'
@@ -37,6 +39,13 @@ $vmArgs=@('-name','customos-development-qa','-machine',$machineOption,'-accel','
 if ($Boot -eq 'live') {
     $vmArgs+=@('-drive',"file=../customos/$IsoName,media=cdrom,readonly=on",'-boot','order=d')
 } else { $vmArgs+=@('-boot','order=c') }
+if ($ReviewMedia -or $ReviewSHA256) {
+    if ($Boot -ne 'installed' -or !$ReviewMedia -or !$ReviewSHA256) { throw 'Review CD requires installed boot and an explicit checksum' }
+    $review=Get-Item -LiteralPath (Join-Path $qaPath $ReviewMedia)
+    if ($review.Attributes -band [IO.FileAttributes]::ReparsePoint -or
+        (Get-FileHash -LiteralPath $review.FullName -Algorithm SHA256).Hash -ne $ReviewSHA256) { throw 'Invalid review medium' }
+    $vmArgs+=@('-drive',"file=$ReviewMedia,media=cdrom,format=raw,readonly=on")
+}
 if ($DebugConsole -and ($Firmware -ne 'bios' -or $Boot -ne 'live')) { throw 'Direct-kernel diagnostics require BIOS Live; not firmware boot evidence' }
 if ($SerialSocket -or $DebugConsole) {
     $serialIndex=[array]::IndexOf($vmArgs,'-serial')
@@ -70,5 +79,5 @@ if ($VirtualClock) {
     $vmArgs += @('-icount','shift=auto,sleep=on')
 }
 $vmProcess=Start-Process -FilePath (Join-Path $toolPath 'qemu-system-x86_64.exe') -ArgumentList $vmArgs -WorkingDirectory $qaPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $qaPath 'customos-dev-stderr.log')
-@{virtualClock=[bool]$VirtualClock;pid=$vmProcess.Id;machine=$machineOption;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=58243;network='none';memoryMiB=4096;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath 'customos-dev-config.json')
+@{reviewMedia=$ReviewMedia;reviewSHA256=$ReviewSHA256;bootIsoAttached=($Boot -eq 'live');virtualClock=[bool]$VirtualClock;pid=$vmProcess.Id;machine=$machineOption;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=58243;network='none';memoryMiB=4096;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath 'customos-dev-config.json')
 Write-Output "Development QA started PID $($vmProcess.Id), QMP58243, $Firmware; no release acceptance implied"
