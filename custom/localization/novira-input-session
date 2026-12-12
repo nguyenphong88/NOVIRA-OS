@@ -8,5 +8,17 @@ set -eu
 if [ -e "$HOME/.xinputrc" ]; then
     grep -Eq '^[[:space:]]*run_im[[:space:]]+fcitx5[[:space:]]*$' "$HOME/.xinputrc" || exit 0
 fi
+# im-launch may start Fcitx before Cinnamon finishes initializing IBus.
+# Check once at session readiness, without delaying the session itself.
+if [ "${XDG_CURRENT_DESKTOP:-}" = X-Cinnamon ]; then
+    remaining=30
+    while [ "$remaining" -gt 0 ]; do
+        state=$(busctl --user --timeout=2s call org.gnome.SessionManager \
+            /org/gnome/SessionManager org.gnome.SessionManager IsSessionRunning 2>/dev/null) || break
+        [ "$state" = "b false" ] || break
+        sleep 1
+        remaining=$((remaining - 1))
+    done
+fi
 if pgrep -u "$(id -u)" -x fcitx5 >/dev/null; then exit 0; fi
 exec /usr/bin/fcitx5 -d

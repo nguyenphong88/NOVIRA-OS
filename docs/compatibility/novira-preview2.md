@@ -15,9 +15,11 @@ Dùng ổ ảo mới customos-dev8-install.qcow2. Giữ nguyên dev7. QEMU TCG U
 | Hạng mục | Trạng thái |
 |---|---|
 | ISO cục bộ | PASS. SHA-256 khớp máy build, 2.077 gói, manifest, manifest-remove và mục MD5 metadata khớp. |
-| GRUB và Plymouth | GRUB UEFI 800×600 PASS, mục compatibility mode hiển thị trọn vẹn (artifacts/qa/p2-grub.png). Plymouth đang chờ quan sát. |
-| Cinnamon Live | NOT RUN |
-| Fcitx5 và Lotus | NOT RUN. Kiểm tra tiến trình trước khi gọi fcitx5-remote. |
+| GRUB và Plymouth | GRUB UEFI 800×600 PASS, mục compatibility mode hiển thị trọn vẹn. Plymouth hiện logo thu nhỏ trên 1280×800. Xem p2-grub.png và p2-boot2.png trong artifacts/qa. |
+| Cinnamon Live | PASS khởi động mặc định, Casper trả pass. Có nền cục bộ và thanh dưới (p2-live3.png). Tiện ích driver báo không phản hồi rồi tự phục hồi trên TCG. Kho ứng dụng mở ngoại tuyến, không chọn sẵn mục nào (p2-catalog3.png). Catalog chứa ArtCraft và Mister, chưa xác nhận mở rộng nhóm văn phòng hay cài ứng dụng. |
+| Fcitx5 và Lotus | FAILED tự chạy. Lotus server có mặt, Fcitx5 nạp Lotus lúc 20:39:58 rồi gỡ trong cùng giây. Không thấy fcitx5 qua pgrep trước truy vấn D-Bus. Gọi lại novira-input-session thủ công khi IsSessionRunning trả true, PID 3651 giữ ổn định và fcitx5-remote trả lotus. |
 | Tắt Live | NOT RUN. Ghi riêng trạng thái hiển thị và lỗi đọc khi tháo đĩa. |
 | Cài UEFI, boot ổ và reboot | NOT RUN |
 | BIOS, Secure Boot, USB thật | NOT RUN |
+
+Bản thử sau ISO chờ IsSessionRunning của Cinnamon có giới hạn trước khi kiểm tra tiến trình. Đã đối chiếu SHA-256 ba tệp trong /tmp/customos-qa, chạy 2/2 unittest thành công trên dev8. Chạy thử script trong phiên sẵn sàng thấy đúng trạng thái D-Bus và không khởi động trùng. Chưa kiểm chứng đăng nhập mới. Không sửa rootfs của phiên Live.

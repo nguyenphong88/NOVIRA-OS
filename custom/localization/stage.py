@@ -9,6 +9,7 @@ PINS = {
     'caramos-fcitx5-lotus-enable.desktop': '43ea2a562e915557feab0a6480af334c0de5e4ef88e0eed87b48b539c692035c',
 }
 WRAPPER = 'usr/local/bin/novira-input-session'
+PREVIEW2_WRAPPER = '36355c85bcdcc2417b004c7ea315ef5ec7f0b0d6dd5f1683c65a11776f22d3f8'
 UPDATED = {
     'org.fcitx.Fcitx5.desktop': '5619bf116a3f96181d7ab04e33085b9202361f40bca4a344f1aaf4dd08ce5d50',
     'caramos-fcitx5-lotus-enable.desktop': '1f2b8bc025edd5feb8d10951720772bded1c340bcb6236c109eb52009b8f39b0',
@@ -38,8 +39,10 @@ def stage(root):
     if wrapper.parent.resolve(strict=True) != wrapper.parent or wrapper.is_symlink():
         raise ValueError('Untrusted wrapper path')
     script = Path(__file__).with_name(wrapper.name).read_bytes()
-    if wrapper.exists() and wrapper.read_bytes() != script:
-        raise ValueError('Unknown wrapper')
+    if wrapper.exists():
+        previous = wrapper.read_bytes()
+        if previous != script and hashlib.sha256(previous).hexdigest() != PREVIEW2_WRAPPER:
+            raise ValueError('Unknown wrapper')
     files = {wrapper: (script, 0o755)}
     for name in PINS:
         path = root / 'etc/xdg/autostart' / name

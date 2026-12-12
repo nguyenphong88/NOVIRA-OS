@@ -24,6 +24,11 @@ class InputSession(unittest.TestCase):
             first = folder/'org.fcitx.Fcitx5.desktop'
             self.assertIn('Exec=/' + stage.WRAPPER, first.read_text())
             self.assertNotIn('--replace', first.read_text())
+            wrapper = root/stage.WRAPPER
+            wrapper.write_text('foreign')
+            with self.assertRaises(ValueError):
+                stage.stage(root)
+            wrapper.unlink()
             first.write_text('unexpected')
             with self.assertRaises(ValueError):
                 stage.stage(root)
@@ -43,6 +48,20 @@ class InputSession(unittest.TestCase):
             def launch(**changes):
                 return subprocess.check_output(['/bin/sh',str(path)],env={**env,**changes},text=True).strip()
             self.assertEqual(launch(),'-d')
+            bus = root/'busctl'
+            bus.write_text('#!/bin/sh\necho poll >> "$HOME/events"\necho "b $READY"\n')
+            bus.chmod(0o755)
+            sleep = root/'sleep'
+            sleep.write_text('#!/bin/sh\nexit 0\n')
+            sleep.chmod(0o755)
+            def cinnamon(ready, lookup='1'):
+                events = root/'events'
+                events.write_text('')
+                output = launch(XDG_CURRENT_DESKTOP='X-Cinnamon', READY=ready, LOOKUP=lookup)
+                return output, len(events.read_text().splitlines())
+            self.assertEqual(cinnamon('true'), ('-d', 1))
+            self.assertEqual(cinnamon('true', '0'), ('', 1))
+            self.assertEqual(cinnamon('false'), ('-d', 30))
             for override in [dict(LOOKUP='0'),dict(UID_TEST='0'),dict(GTK_IM_MODULE='ibus'),
                              dict(XMODIFIERS='@im=ibus'),dict(XDG_SESSION_TYPE='wayland')]:
                 self.assertEqual(launch(**override),'')
