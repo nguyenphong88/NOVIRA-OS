@@ -21,6 +21,7 @@ class InputSession(unittest.TestCase):
             stage.stage(root)
             self.assertFalse((root/'home').exists())
             self.assertNotIn('X-Cinnamon', (folder/'caramos-fcitx5-lotus-enable.desktop').read_text())
+            self.assertIn('Exec=/' + stage.WRAPPER + ' --vendor', (folder/stage.VENDOR).read_text())
             first = folder/'org.fcitx.Fcitx5.desktop'
             self.assertIn('Exec=/' + stage.WRAPPER, first.read_text())
             self.assertNotIn('--replace', first.read_text())
@@ -32,6 +33,18 @@ class InputSession(unittest.TestCase):
             first.write_text('unexpected')
             with self.assertRaises(ValueError):
                 stage.stage(root)
+
+    def test_vendor_session_guard(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)/'fixture'
+            script = Path(__file__).with_name('novira-input-session').read_text()
+            path.write_text(script.replace('$(id -u)', '1000').replace(
+                '/usr/local/bin/caramos-fcitx5-lotus-enable', '/bin/echo vendor'))
+            for desktop, session, expected in [('X-Cinnamon', '', ''), ('GNOME:X-Cinnamon', '', ''),
+                                               ('', 'cinnamon', ''), ('MATE', 'mate', 'vendor')]:
+                output = subprocess.check_output(['/bin/sh', str(path), '--vendor'], text=True,
+                    env=dict(XDG_CURRENT_DESKTOP=desktop, GDMSESSION=session))
+                self.assertEqual(output.strip(), expected)
 
     def test_preferences_and_duplicate_guard(self):
         with tempfile.TemporaryDirectory() as d:

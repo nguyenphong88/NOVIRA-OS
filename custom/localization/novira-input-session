@@ -2,6 +2,13 @@
 # Cinnamon/X11 only. Honour im-config and leave running daemons and user files alone.
 set -eu
 [ "$(id -u)" != 0 ] || exit 0
+# Cinnamon also launched the vendor entry with OnlyShowIn=GNOME;... .
+# Guard at execution time. Other sessions retain the original helper.
+if [ "${1:-}" = --vendor ]; then
+    case ":${XDG_CURRENT_DESKTOP:-}:" in *:X-Cinnamon:*|*:Cinnamon:*) exit 0 ;; esac
+    [ "${GDMSESSION:-}" != cinnamon ] || exit 0
+    exec /usr/local/bin/caramos-fcitx5-lotus-enable
+fi
 [ "${XDG_SESSION_TYPE:-}" = x11 ] || exit 0
 [ "${XMODIFIERS:-}" = '@im=fcitx' ] || exit 0
 [ "${GTK_IM_MODULE:-}" = fcitx ] || exit 0

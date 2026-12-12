@@ -10,21 +10,26 @@ PINS = {
 }
 WRAPPER = 'usr/local/bin/novira-input-session'
 PREVIEW2_WRAPPER = '36355c85bcdcc2417b004c7ea315ef5ec7f0b0d6dd5f1683c65a11776f22d3f8'
+VENDOR = 'caramos-fcitx5-lotus-enable.desktop'
+PREVIEW2_VENDOR = '1f2b8bc025edd5feb8d10951720772bded1c340bcb6236c109eb52009b8f39b0'
 UPDATED = {
     'org.fcitx.Fcitx5.desktop': '5619bf116a3f96181d7ab04e33085b9202361f40bca4a344f1aaf4dd08ce5d50',
-    'caramos-fcitx5-lotus-enable.desktop': '1f2b8bc025edd5feb8d10951720772bded1c340bcb6236c109eb52009b8f39b0',
+    VENDOR: '724b3d00b7021748d601a9997c68ce4eebeb01c665d85e724bd044536f13f855',
 }
 
 
 def plan(name, data):
-    if hashlib.sha256(data).hexdigest() == UPDATED[name]:
+    digest = hashlib.sha256(data).hexdigest()
+    if digest == UPDATED[name]:
         return data
-    if hashlib.sha256(data).hexdigest() != PINS[name]:
+    if digest != PINS[name] and not (name == VENDOR and digest == PREVIEW2_VENDOR):
         raise ValueError('Unknown input method autostart: ' + name)
     desktops = b'OnlyShowIn=X-Cinnamon;GNOME;MATE;XFCE;LXQt;KDE;'
     if name.startswith('caramos-'):
         # The vendor helper invokes ibus exit, which can reach Fcitx via its IBus frontend.
-        return data.replace(desktops, desktops.replace(b'X-Cinnamon;', b''))
+        data = data.replace(desktops, desktops.replace(b'X-Cinnamon;', b''))
+        return data.replace(b'Exec=/usr/local/bin/caramos-fcitx5-lotus-enable',
+                            b'Exec=/' + WRAPPER.encode() + b' --vendor')
     data = data.replace(b'Exec=fcitx5 -d --replace', b'Exec=/' + WRAPPER.encode())
     data = data.replace(desktops, b'OnlyShowIn=X-Cinnamon;')
     return b''.join(line for line in data.splitlines(keepends=True)
