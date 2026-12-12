@@ -10,6 +10,32 @@ import sync_skel as m
 
 
 class DesktopTemplate(unittest.TestCase):
+    def test_secondary_launchers(self):
+        upstream = BASE.parents[1] / 'packages/caramos-app-center'
+        entries = {}
+        for name in m.EXTRA:
+            path = self.root/name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            entries[path] = (upstream/name).read_text(encoding='utf8').encode()
+            path.write_bytes(entries[path])
+        path.write_bytes(b'local edit')
+        with self.assertRaises(ValueError):
+            m.sync_extra(self.root, upstream)
+        for original, data in entries.items():
+            if original != path:
+                self.assertEqual(original.read_bytes(), data)
+        path.write_bytes(entries[path])
+        self.assertEqual(m.sync_extra(self.root, upstream), 4)
+        self.assertEqual(m.sync_extra(self.root, upstream), 0)
+        for path, data in entries.items():
+            new = path.read_bytes()
+            self.assertIn('Name[vi]=Kho ứng dụng'.encode(), new)
+            self.assertIn(b'Icon=customos-app-center', new)
+            def preserved(content):
+                return [line for line in content.splitlines()
+                        if not line.startswith((b'Name=', b'Name[vi]=', b'Icon='))]
+            self.assertEqual(preserved(data), preserved(new))
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
