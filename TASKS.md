@@ -94,4 +94,5 @@ investigation andnewnativepackagechecks. Exactnextcommands/stateinPROGRESS.md.
 
 ## 2026-12-12
 - Dev5 overlay UEFI reboot, Cinnamon panel and 18 installed checks completed. Lotus early ACL race observed. Validate retry policy on the new ISO.
-- Compact Plymouth with tapered ribbon tips rendered on both diskless test VMs. ISO boot, installer, cold boot and Vietnamese input checks on NOVIRA remain outstanding.
+- Compact Plymouth with tapered ribbon tips rendered on both diskless test VMs and Preview 1 booted on dev7 UEFI. Installation in progress. Cold boot, reboot and automatic Vietnamese input still pending.
+- Retest GRUB at 800×600 and desktop template from 7901652 on the next ISO. Preview 1 predates these changes.
