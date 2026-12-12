@@ -94,8 +94,8 @@ investigation andnewnativepackagechecks. Exactnextcommands/stateinPROGRESS.md.
 
 ## 2026-12-12
 - Dev5 overlay UEFI reboot, Cinnamon panel and 18 installed checks completed. Lotus early ACL race observed. Validate retry policy on the new ISO.
-- Compact Plymouth with tapered ribbon tips rendered on both diskless test VMs and Preview 1 booted on dev7 UEFI. Installation in progress. Cold boot, reboot and automatic Vietnamese input still pending.
+- Preview 1 dev7 UEFI installed, cold booted and rebooted. Live eject and autonomous Fcitx5 FAILED. Keep dev7 for regression. See docs/compatibility/novira-preview1.md.
 - Retest GRUB at 800×600 and desktop template from 7901652 on the next ISO. Preview 1 predates these changes.
 
 ## 2026-12-12 · NOVIRA v0.1
-Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) for current gates. Preserve dev7 through completion and installed reboot. Next ISO requires new catalog, UI, desktop template, Plymouth and fresh native checks. Recheck the installed Fcitx5 process before choosing a fix. No publication of ISO or unreviewed assets.
+Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md). Preview 2 built with updated catalog, UI, desktop, input and Live shutdown changes. Verify on dev8 before acceptance. No publication of ISO or unreviewed assets.

@@ -9,10 +9,10 @@ Ngày 12/12/2026, mốc nguồn `6c89e2c`. Preview 1 được dựng từ `4cf3b
 | Việc | Bằng chứng hiện có | Bước tiếp theo |
 |---|---|---|
 | Toàn vẹn và Live | Đã đối chiếu SHA-256, 2.077 gói, initrd, cấu trúc BIOS/UEFI. VM UEFI 2 vCPU, RAM 4 GiB, ngoại tuyến đã qua GRUB, Plymouth, Casper và Cinnamon. | Legacy BIOS và Secure Boot chưa kiểm thử thực tế. Không suy ra từ bản ghi boot. |
-| Cài đặt | Đang cài trên dev7 64 GiB. Có EFI vfat và ext4, màn hình tiếng Việt, slideshow. | Theo dõi `/tmp/customos-qa/installer-exit-code`, kiểm tra giao diện kết thúc và log. Không chạy lại bộ cài trên ổ đã phân vùng. Tái hiện riêng lỗi dịch khi hủy phiên tương tác trên ổ ảo khác. |
-| Tắt Live | FAILED trên USB theo video về sọc và bóng logo ở lời nhắc tháo thiết bị. [Lỗi đọc sr0 trên dev5](dev5-live-shutdown-investigation.md) còn mở, chưa xác lập cùng nguyên nhân. | Ghi trạng thái mount và loop, thời điểm yêu cầu tháo, Enter, lỗi SQUASHFS/I/O, kết quả tắt. Giữ video cá nhân ngoài Git. |
-| Khởi động ổ đã cài | BLOCKED chờ cài xong và tắt an toàn. | Khởi động nguội không ISO, đăng nhập, kiểm tra `qa-installed-branding.py --novira` trong guest, kiểm chứng GPT, nhãn ext4, EFI, GRUB, ID tương thích, gói Live đã gỡ, DPKG, Plymouth, Lotus. Reboot lần nữa tới đăng nhập và Cinnamon. |
-| Bộ gõ | FAILED trong Live. Lotus server chạy nhưng Fcitx5 thoát, IBus hiện diện. Đã can thiệp thủ công để chẩn đoán. | Quan sát phiên đăng nhập sạch trước mọi can thiệp. So sánh thứ tự autostart, XIM và D-Bus. Kiểm tra riêng server và khả năng nhập chữ. |
+| Cài đặt | Dev7 UEFI GTK mã 0, EFI FAT, ext4 và GPT NOVIRA. | Lặp trên dev8 với Preview 2. Tái hiện lỗi dịch khi hủy trên ổ riêng. |
+| Tắt Live | FAILED trên dev7 với lỗi sr0, loop0 và SQUASHFS sau tháo ISO. Chưa xác lập liên hệ với nháy hình trên USB. | Kiểm tra riêng preload libzstd và tạm dừng Plymouth trên Preview 2. |
+| Khởi động ổ đã cài | Dev7 PASS khởi động nguội không ISO, 22/22 kiểm tra branding, reboot vào Cinnamon. Casper vẫn cài. | Kiểm tra lại riêng với Preview 2. |
+| Bộ gõ | Dev7 FAILED tự khởi động cả Live và sau cài. GTK Telex chỉ đạt sau can thiệp. | Preview 2 cần pgrep trước mọi truy vấn D-Bus rồi thử Telex và VNI. |
 
 ## 2. Bản ISO thử kế tiếp · Công việc có thể chuẩn bị song song
 
