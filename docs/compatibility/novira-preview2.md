@@ -18,7 +18,7 @@ Dùng ổ ảo mới customos-dev8-install.qcow2. Giữ nguyên dev7. QEMU TCG U
 | GRUB và Plymouth | GRUB UEFI 800×600 PASS, mục compatibility mode hiển thị trọn vẹn. Plymouth hiện logo thu nhỏ trên 1280×800. Xem p2-grub.png và p2-boot2.png trong artifacts/qa. |
 | Cinnamon Live | PASS khởi động mặc định, Casper trả pass. Có nền cục bộ và thanh dưới (p2-live3.png). Tiện ích driver báo không phản hồi rồi tự phục hồi trên TCG. Kho ứng dụng mở ngoại tuyến, không chọn sẵn mục nào (p2-catalog3.png). Catalog chứa ArtCraft và Mister, chưa xác nhận mở rộng nhóm văn phòng hay cài ứng dụng. |
 | Fcitx5 và Lotus | FAILED tự chạy. Lotus server có mặt, Fcitx5 nạp Lotus lúc 20:39:58 rồi gỡ trong cùng giây. Không thấy fcitx5 qua pgrep trước truy vấn D-Bus. Gọi lại novira-input-session thủ công khi IsSessionRunning trả true, PID 3651 giữ ổn định và fcitx5-remote trả lotus. |
-| Tắt Live | NOT RUN. Ghi riêng trạng thái hiển thị và lỗi đọc khi tháo đĩa. |
+| Tắt Live | FAILED trên dev8 chưa cài. Trước tắt không thấy lỗi I/O, systemd đã nạp ExecStartPre đọc libzstd. Hai ảnh p2-off3.png và p2-off4.png giống hệt ở bước tháo phương tiện. QMP báo khay mở, đã tháo ISO, xác minh trống rồi nhấn Enter. ESC hiện lỗi sr0 sector 3339892, loop0 sector 3309562 và SQUASHFS 0x64fff6da (p2-off6.png). Gắn lại cùng ISO chỉ đọc, QEMU thoát. Chưa xác nhận nguyên nhân nháy hình USB thật. |
 | Cài UEFI, boot ổ và reboot | NOT RUN |
 | BIOS, Secure Boot, USB thật | NOT RUN |
 

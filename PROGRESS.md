@@ -436,3 +436,6 @@ Dev7 powered off after cold boot, installed branding checks 22/22 and second Cin
 
 ## Preview 2 · dev8 UEFI
 Local SHA-256 matches builder, exact manifests and metadata verified with verify-dev-iso.py. Builder reached poweroff.target. Started ./tools/customos/start-customos-dev-qa.ps1 -Firmware uefi -Boot live -IsoName NOVIRA-0.1-preview2-cinnamon-amd64.iso -DiskName customos-dev8-install.qcow2 -SerialSocket -VirtualClock on a fresh 64 GiB disposable disk. QMP 58243 confirms Preview 2 attached. p2-grub.png shows complete 800x600 compatibility entry. Next inspect Live boot and pgrep before D-Bus, see docs/compatibility/novira-preview2.md.
+
+## 2026-12-12 · dev8 shutdown checkpoint
+Both VMs off, dev8 empty. Preview 2 Live boot and Casper pass, catalog opened, input autostart and shutdown FAILED, see docs/compatibility/novira-preview2.md. Post-ISO candidate bcc82dc only tested in /tmp. Next run git status --short and python tools/customos/verify-dev-iso.py --iso-name NOVIRA-0.1-preview2-cinnamon-amd64.iso --expected-meta artifacts/customos/novira-preview2-meta. Map 0x64fff6da on this exact squashfs and investigate post-eject readers before rebuilding. Test automatic input on new login and repeat Live eject, installation and reboot. No physical acceptance.
