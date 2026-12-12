@@ -8,14 +8,15 @@ set -eu
 if [ -e "$HOME/.xinputrc" ]; then
     grep -Eq '^[[:space:]]*run_im[[:space:]]+fcitx5[[:space:]]*$' "$HOME/.xinputrc" || exit 0
 fi
-# On slow machines IsSessionRunning can precede Muffin initialization.
-# Wait only in this autostart process, never in Cinnamon's startup path.
-if [ "${XDG_CURRENT_DESKTOP:-}" = X-Cinnamon ] && command -v xprop >/dev/null; then
-    remaining=60
+# Cinnamon's own RUNNING (2) follows applet startup. The session manager
+# and Muffin both report ready too early during the Live boot on slow CPUs.
+if [ "${XDG_CURRENT_DESKTOP:-}" = X-Cinnamon ] && command -v busctl >/dev/null; then
+    remaining=40
     while [ "$remaining" -gt 0 ]; do
-        state=$(LC_ALL=C xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null) || exit 0
-        case "$state" in *'window id # 0x'[1-9a-fA-F]*) break ;; esac
-        sleep 2
+        state=$(busctl --user --auto-start=no --timeout=4s call org.Cinnamon \
+            /org/Cinnamon org.Cinnamon GetRunState 2>/dev/null) || state=
+        [ "$state" = "i 2" ] && break
+        sleep 1
         remaining=$((remaining - 1))
     done
 fi

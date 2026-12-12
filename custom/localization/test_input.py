@@ -48,10 +48,10 @@ class InputSession(unittest.TestCase):
             def launch(**changes):
                 return subprocess.check_output(['/bin/sh',str(path)],env={**env,**changes},text=True).strip()
             self.assertEqual(launch(),'-d')
-            probe = root/'xprop'
+            probe = root/'busctl'
             probe.write_text('#!/bin/sh\necho poll >> "$HOME/events"\n'
-                             'case "$READY" in true) echo "window id # 0x2000006";; '
-                             'closed) exit 1;; *) echo "not found";; esac\n')
+                             'case "$READY" in true) echo "i 2";; '
+                             'timeout) exit 1;; *) echo "i 1";; esac\n')
             probe.chmod(0o755)
             sleep = root/'sleep'
             sleep.write_text('#!/bin/sh\nexit 0\n')
@@ -63,8 +63,8 @@ class InputSession(unittest.TestCase):
                 return output, len(events.read_text().splitlines())
             self.assertEqual(cinnamon('true'), ('-d', 1))
             self.assertEqual(cinnamon('true', '0'), ('', 1))
-            self.assertEqual(cinnamon('false'), ('-d', 60))
-            self.assertEqual(cinnamon('closed'), ('', 1))
+            self.assertEqual(cinnamon('false'), ('-d', 40))
+            self.assertEqual(cinnamon('timeout'), ('-d', 40))
             for override in [dict(LOOKUP='0'),dict(UID_TEST='0'),dict(GTK_IM_MODULE='ibus'),
                              dict(XMODIFIERS='@im=ibus'),dict(XDG_SESSION_TYPE='wayland')]:
                 self.assertEqual(launch(**override),'')
