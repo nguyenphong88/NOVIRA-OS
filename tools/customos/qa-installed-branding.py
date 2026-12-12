@@ -16,10 +16,19 @@ def run(*args):
 parser=argparse.ArgumentParser()
 parser.add_argument('--novira',action='store_true',help='Require the NOVIRA preview1 versions and identity')
 parser.add_argument('--preview2',action='store_true',help='Require NOVIRA Preview 2 package pins')
+parser.add_argument('--preview3',action='store_true',help='Check Preview 3 input and Live cleanup too')
 args=parser.parse_args()
+args.preview2 = args.preview2 or args.preview3
 novira=args.novira or args.preview2
 brand="NOVIRA" if novira else "CustomOS"
 checks = {}
+if args.preview3:
+    import hashlib
+    for path, digest in [
+        ('/usr/local/bin/novira-input-session','757acc8e01026c5748923b72422ae7dc5e62fa5d56c1d065692f71a011bcdc28'),
+        ('/etc/xdg/autostart/caramos-fcitx5-lotus-enable.desktop','724b3d00b7021748d601a9997c68ce4eebeb01c665d85e724bd044536f13f855')]:
+        checks[path]=hashlib.sha256(Path(path).read_bytes()).hexdigest()==digest
+    checks['no_live_preload']=not Path('/usr/lib/customos/preload-live-shutdown').exists()
 details = {}
 checks['root_disk'] = run('findmnt', '-n', '-o', 'SOURCE,FSTYPE', '/').stdout.strip() == '/dev/vda2 ext4'
 cmdline = Path('/proc/cmdline').read_text().strip()
