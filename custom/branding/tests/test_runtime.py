@@ -111,7 +111,12 @@ class RuntimeTests(unittest.TestCase):
         def dpkg(*args):
             result=subprocess.run(['dpkg','--root='+str(target),'--force-not-root','--force-script-chrootless','--force-depends',*args],env=env,capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
-        dpkg('-i',str(deb)); dpkg('--remove',m.PACKAGE)
+        dpkg('-i',str(deb))
+        cache=target/m.LIVE_CACHE
+        self.assertIn('ExecStartPre=-/usr/bin/dd if=/usr/lib/x86_64-linux-gnu/libzstd.so.1 of=/dev/null',cache.read_text())
+        self.assertNotIn('ExecStart=',cache.read_text())
+        dpkg('--remove',m.PACKAGE)
+        self.assertFalse(cache.exists())
         for name in inputs: self.assertEqual((target/name).read_bytes(),(SOURCE/name).read_bytes())
         dpkg('-i',str(deb))
         # The executed adapter removes these copies only inside the installer
