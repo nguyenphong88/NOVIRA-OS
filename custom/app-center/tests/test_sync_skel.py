@@ -5,13 +5,14 @@ import tempfile
 import unittest
 
 BASE = Path(__file__).resolve().parents[1]
+UPSTREAM = Path(os.environ.get('CUSTOMOS_UPSTREAM_APP_CENTER', BASE.parents[1] / 'packages/caramos-app-center'))
 sys.path.insert(0, str(BASE))
 import sync_skel as m
 
 
 class DesktopTemplate(unittest.TestCase):
     def test_secondary_launchers(self):
-        upstream = BASE.parents[1] / 'packages/caramos-app-center'
+        upstream = UPSTREAM
         entries = {}
         for name in m.EXTRA:
             path = self.root/name
@@ -44,7 +45,7 @@ class DesktopTemplate(unittest.TestCase):
         self.dst = self.root / 'etc/skel/Desktop' / m.LAUNCHER
         for f in (self.src, self.dst):
             f.parent.mkdir(parents=True)
-        upstream = BASE.parents[1] / 'packages/caramos-app-center/usr/share/applications' / m.LAUNCHER
+        upstream = UPSTREAM / 'usr/share/applications' / m.LAUNCHER
         original = upstream.read_text(encoding='utf8')
         self.dst.write_bytes(original.encode())
         self.src.write_bytes(original.replace('Name=CaramOS App Center','Name=App Center')

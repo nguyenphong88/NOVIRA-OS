@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import os
 import runpy
 import tempfile
 import unittest
@@ -37,7 +38,7 @@ class AppearanceTests(unittest.TestCase):
                 desktop['install_landscapes'](Path(folder) / 'root', folder, '')
 
     def test_owner_uhd(self):
-        source = BASE.parents[1] / 'artifacts/novira-landscapes/UHD'
+        source = Path(os.environ.get('NOVIRA_TEST_UHD_DIR', BASE.parents[1] / 'artifacts/novira-landscapes/UHD'))
         if not source.exists():
             self.skipTest('Local approved artwork unavailable')
         with tempfile.TemporaryDirectory() as folder:

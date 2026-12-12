@@ -4,6 +4,7 @@ The caller owns original-file collection, source hashes, diversions and rollback
 These functions never edit a user database, history, wallpaper or running session.
 """
 import json
+import os
 from pathlib import Path
 import re
 
@@ -11,6 +12,9 @@ MENU = 'usr/share/cinnamon/applets/Cinnamenu@json'
 CONTROL = 'usr/share/cinnamon/applets/caramos-control-center@caramos/applet.js'
 LIGHT = 'file:///usr/share/customos/branding/wallpapers/light.svg'
 DARK = 'file:///usr/share/customos/branding/wallpapers/dark.svg'
+if 'NOVIRA_UHD_DIR' in os.environ:
+    LIGHT = 'file:///usr/share/novira/landscapes/Ha-Long.png'
+    DARK = 'file:///usr/share/novira/landscapes/Hoi-An.png'
 
 
 def once(text, before, after):

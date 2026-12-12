@@ -1,3 +1,9 @@
+customos-branding (0.1.3~dev1) unstable; urgency=medium
+
+  * Let desktop defaults own the local UHD picker on NOVIRA landscape builds.
+
+ -- NOVIRA Build Agent <novira-agent@localhost>  Sun, 13 Dec 2026 00:00:00 +0700
+
 customos-branding (0.1.2~dev1) unstable; urgency=medium
 
   * Integrate owner-approved geometric identity and exact central palette.

@@ -17,7 +17,9 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--novira',action='store_true',help='Require the NOVIRA preview1 versions and identity')
 parser.add_argument('--preview2',action='store_true',help='Require NOVIRA Preview 2 package pins')
 parser.add_argument('--preview3',action='store_true',help='Check Preview 3 input and Live cleanup too')
+parser.add_argument('--preview4',action='store_true',help='Require reviewed catalog, local-only Windows UI and UHD desktop')
 args=parser.parse_args()
+args.preview3 = args.preview3 or args.preview4
 args.preview2 = args.preview2 or args.preview3
 novira=args.novira or args.preview2
 brand="NOVIRA" if novira else "CustomOS"
@@ -48,12 +50,23 @@ checks['grub_theme_assets'] = (Path('/boot/grub/themes/customos/background.png')
 release = dict(line.split('=', 1) for line in Path('/etc/os-release').read_text().splitlines() if '=' in line)
 checks['compatibility_id'] = release.get('ID') == 'caramos' and release.get('VERSION_ID', '').strip('"') == '1.5.4.5'
 checks['os_display'] = release.get('PRETTY_NAME', '').strip('"') == brand+' 0.1 Preview'
-checks['runtime_version'] = run('dpkg-query', '-W', '-f=${Version}', 'customos-branding-runtime').stdout == ('0.1.7~dev1' if novira else '0.1.4~dev1')
+runtime = '0.1.8~dev1' if args.preview4 else ('0.1.7~dev1' if novira else '0.1.4~dev1')
+checks['runtime_version'] = run('dpkg-query', '-W', '-f=${Version}', 'customos-branding-runtime').stdout == runtime
+if args.preview4:
+    ui = Path('/usr/lib/python3/dist-packages/caramos_app_center/ui/window.py').read_text()
+    checks['windows_local_only'] = 'windows_files.parse_export' in ui and not any(
+        word in ui for word in ('windows_files.send_report', 'windows_files.load_alternatives'))
+    checks['appearance'] = os.access('/usr/bin/novira-appearance', os.X_OK)
+    checks['landscapes'] = len(list(Path('/usr/share/novira/landscapes').glob('*.png'))) == 8
+    checks['shop_icon'] = Path('/usr/share/icons/hicolor/scalable/apps/customos-app-center.svg').is_file()
 if novira:
     themes=Path('/usr/share/plymouth/themes')
     checks['theme_version']=run('dpkg-query','-W','-f=${Version}','customos-branding-plymouth').stdout==('0.1.0~dev3' if args.preview2 else '0.1.0~dev2')
     if args.preview2:
-        for name,version in [('app-catalog','0.1.1~dev1'),('app-center-ui','0.1.3~dev1')]:
+        pins = [('app-catalog','0.1.1~dev1'),('app-center-ui','0.1.3~dev1')]
+        if args.preview4:
+            pins = [('app-catalog','0.1.2~dev1'),('app-center-ui','0.1.4~dev2'),('desktop-defaults','0.1.5~dev1')]
+        for name,version in pins:
             checks[name]=run('dpkg-query','-W','-f=${Version}','customos-'+name).stdout==version
     checks['theme_active']=(themes/'default.plymouth').resolve()==themes/'novira/novira.plymouth'
     checks['theme_pngs']=len(list((themes/'novira').glob('*.png')))==365

@@ -13,8 +13,11 @@ endif
 override_dh_auto_install:
 	install -d debian/customos-branding/usr/share/customos
 	cp -a build/root/usr/share/customos/branding debian/customos-branding/usr/share/customos/
-	install -d debian/customos-branding/usr/share/gnome-background-properties
-	cp build/root/usr/share/gnome-background-properties/novira.xml debian/customos-branding/usr/share/gnome-background-properties/
+ifeq (,$(NOVIRA_UHD_DIR))
+	install -Dm644 build/root/usr/share/gnome-background-properties/novira.xml debian/customos-branding/usr/share/gnome-background-properties/novira.xml
+else
+	test ! -e build/root/usr/share/gnome-background-properties/novira.xml
+endif
 	install -d debian/customos-branding-ubiquity/usr/share/ubiquity-slideshow/slides
 	ln -s ../../customos/branding/slideshow/slides/index.html debian/customos-branding-ubiquity/usr/share/ubiquity-slideshow/slides/index.html
 
