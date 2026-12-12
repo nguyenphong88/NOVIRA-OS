@@ -450,3 +450,6 @@ Preview 2 in-RAM dev8: GTK Telex worked twice after separate LightDM restarts. C
 
 ## Dev9 original Preview 3 UEFI Live PASS for boot, GTK Telex and ejection
 See docs/compatibility/novira-preview3.md. No physical hardware claims. ISO sha256 eb58716429e99148259afb54625cb3e535ab7f8a6a9574d682eabb02f37a46d7. Same disposable dev9 64GiB booted again with PID 2912. Check QMP 58243 and dev9 identity, confirm guest /dev/vda blank before any guarded QA installer. Check status before continuing, never retry an installer on a partitioned disk.
+
+## Dev9 UEFI unattended QA · Preview 3
+Second Live boot passed Casper, automatic Lotus observed again. A host invocation mistake sent a diagnostic command to an unvalidated guest password prompt. Stopped the first QA installer (143) before any partition existed. Verified empty 64GiB vda again. Preserved interrupted-before-partition/ logs in guest. Added getpass on ttyS0 and enforced generated credential format, tested rejection before seeding. Correct DPAPI serial submission started PID 3674 with updated helper hash 099f1cd566e793c1168828a72662d57c602305bbc7aba6805781ddbd3c5d9d0f. Host PID 2912, QMP 58243, dev9, serial 58225 working directory /tmp/customos-qa. Check wmctrl -l, lsblk, /target, installer-exit-code. Do not run another installer.

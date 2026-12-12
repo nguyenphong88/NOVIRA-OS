@@ -4,7 +4,9 @@ Password arrives through an echo-off prompt/environment, never argv or a seed fi
 The normal interactive launcher is tested separately. No debug password logging.
 """
 import crypt
+import getpass
 import os
+import re
 from pathlib import Path
 import subprocess
 
@@ -15,7 +17,16 @@ assert Path('/sys/block/vda/size').read_text().strip() == '134217728'
 assert [p.name for p in Path('/sys/block').glob('vd*')] == ['vda']
 assert not list(Path('/sys/block/vda').glob('vda[0-9]*')), 'Refuse a partitioned disk; inspect its state first'
 assert 'QEMU' in Path('/proc/cpuinfo').read_text()
-password = os.environ.pop('QA_PASSWORD')
+status = Path('/tmp/customos-qa/installer-exit-code')
+assert not status.exists(), 'Preserve the previous installer result'
+password = os.environ.pop('QA_PASSWORD', None)
+if password is None:
+    if not os.isatty(0) or os.ttyname(0) != '/dev/ttyS0':
+        raise SystemExit('Require the isolated QA serial terminal')
+    password = getpass.getpass('QA serial credential (echo off)> ')
+# qa-credential.py uses token_urlsafe(18). Never seed a diagnostic command.
+if not re.fullmatch(r'[A-Za-z0-9_-]{24}', password):
+    raise SystemExit('Invalid QA credential format. No installer started.')
 hashed = crypt.crypt(password, crypt.mksalt(crypt.METHOD_SHA512))
 del password
 values = {
@@ -40,8 +51,6 @@ seed += 'ubiquity ubiquity/reboot boolean false\nubiquity ubiquity/download_upda
 subprocess.run(['sudo','-n','debconf-set-selections'], input=seed, text=True, check=True)
 del seed, hashed, values
 log = Path('/tmp/customos-qa/autoinstall.log').open('w')
-status = Path('/tmp/customos-qa/installer-exit-code')
-assert not status.exists(), 'Preserve the previous installer result'
 command = ['sudo','-n','env','DISPLAY=:0','XAUTHORITY=/home/caram/.Xauthority',
  'LANG=vi_VN.UTF-8','LANGUAGE=vi:en','WEBKIT_DISABLE_COMPOSITING_MODE=1',
  '/usr/bin/ubiquity','--automatic','gtk_ui']
