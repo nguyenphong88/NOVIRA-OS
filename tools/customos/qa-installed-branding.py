@@ -1,4 +1,5 @@
 """Read-only acceptance checks for the named 64GiB installed QEMU fixture."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,10 @@ assert Path('/sys/block/vda/size').read_text().strip() == '134217728'
 def run(*args):
     return subprocess.run(args, capture_output=True, text=True, timeout=30)
 
+parser=argparse.ArgumentParser()
+parser.add_argument('--novira',action='store_true',help='Require the NOVIRA preview1 versions and identity')
+novira=parser.parse_args().novira
+brand="NOVIRA" if novira else "CustomOS"
 checks = {}
 details = {}
 checks['root_disk'] = run('findmnt', '-n', '-o', 'SOURCE,FSTYPE', '/').stdout.strip() == '/dev/vda2 ext4'
@@ -19,20 +24,26 @@ cmdline = Path('/proc/cmdline').read_text().strip()
 checks['installed_cmdline'] = 'boot=casper' not in cmdline.split() and 'root=UUID=' in cmdline
 checks['default_console_args'] = not any(value.startswith('console=') for value in cmdline.split())
 checks['hostname'] = Path('/etc/hostname').read_text().strip() == 'customos-qa'
-checks['root_label'] = run('blkid', '-p', '-s', 'LABEL', '-o', 'value', '/dev/vda2').stdout.strip() == 'CustomOS'
-checks['partition_label'] = run('lsblk', '-dn', '-o', 'PARTLABEL', '/dev/vda2').stdout.strip() == 'CustomOS'
-checks['tty_brand'] = Path('/etc/issue').read_text().startswith('CustomOS 0.1 Preview')
+checks['root_label'] = run('blkid', '-p', '-s', 'LABEL', '-o', 'value', '/dev/vda2').stdout.strip() == brand
+checks['partition_label'] = run('lsblk', '-dn', '-o', 'PARTLABEL', '/dev/vda2').stdout.strip() == brand
+checks['tty_brand'] = Path('/etc/issue').read_text().startswith(brand+' 0.1 Preview')
 grub = Path('/boot/grub/grub.cfg').read_text()
 titles = re.findall(r"^\s*menuentry '([^']+)'[^\n]*gnulinux-", grub, re.M)
 details['grub_titles'] = titles
-checks['grub_titles'] = bool(titles) and all(title.startswith('CustomOS') for title in titles)
+checks['grub_titles'] = bool(titles) and all(title.startswith(brand) for title in titles)
 checks['grub_theme_selected'] = '/themes/customos/theme.txt' in grub
 checks['grub_theme_assets'] = (Path('/boot/grub/themes/customos/background.png').read_bytes()
                                == Path('/usr/share/customos/branding/runtime/boot-background.png').read_bytes())
 release = dict(line.split('=', 1) for line in Path('/etc/os-release').read_text().splitlines() if '=' in line)
 checks['compatibility_id'] = release.get('ID') == 'caramos' and release.get('VERSION_ID', '').strip('"') == '1.5.4.5'
-checks['os_display'] = release.get('PRETTY_NAME', '').strip('"') == 'CustomOS 0.1 Preview'
-checks['runtime_version'] = run('dpkg-query', '-W', '-f=${Version}', 'customos-branding-runtime').stdout == '0.1.4~dev1'
+checks['os_display'] = release.get('PRETTY_NAME', '').strip('"') == brand+' 0.1 Preview'
+checks['runtime_version'] = run('dpkg-query', '-W', '-f=${Version}', 'customos-branding-runtime').stdout == ('0.1.7~dev1' if novira else '0.1.4~dev1')
+if novira:
+    themes=Path('/usr/share/plymouth/themes')
+    checks['theme_version']=run('dpkg-query','-W','-f=${Version}','customos-branding-plymouth').stdout=='0.1.0~dev2'
+    checks['theme_active']=(themes/'default.plymouth').resolve()==themes/'novira/novira.plymouth'
+    checks['theme_pngs']=len(list((themes/'novira').glob('*.png')))==365
+    checks['lotus_service']=run('systemctl','is-active','fcitx5-lotus-server@qa.service').stdout.strip()=='active'
 for name in ('customos-installer', 'customos-branding-live', 'customos-branding-ubiquity'):
     value = run('dpkg-query', '-W', '-f=${db:Status-Status}', name)
     checks['removed_' + name] = value.stdout.strip() != 'installed'

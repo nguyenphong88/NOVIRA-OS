@@ -40,7 +40,20 @@ else:
     assert len(manifest.splitlines()) == 2074
     assert hashlib.sha256(manifest).hexdigest() == '93f9593f128a1f692ddfee793cb6e3aa97d34d04917bff9b2d4eb8f15f0d444a'
     assert hashlib.sha256(removal).hexdigest() == 'd1d9aa213049623ac70168e0fc02f9572300413bea306a0267e19e0da3c70714'
-assert b'customos-app-center-ui 0.1.1~dev1\n' in manifest
+if a.iso_name.startswith('NOVIRA-'):
+    versions = {'app-center-ui':'0.1.2~dev1', 'desktop-defaults':'0.1.4~dev1',
+                'branding':'0.1.2~dev1', 'branding-ubiquity':'0.1.2~dev1',
+                'branding-live':'0.1.3~dev1', 'branding-runtime':'0.1.7~dev1',
+                'branding-plymouth':'0.1.0~dev2'}
+    for package,version in versions.items():
+        assert f'customos-{package} {version}'.encode() in manifest.splitlines(), package
+    for name in ('/boot/grub/grub.cfg','/isolinux/live.cfg','/boot/grub/live-theme/theme.txt'):
+        text=read(name)
+        assert b'NOVIRA' in text and b'CustomOS' not in text and b'CaramOS' not in text, name
+    assert b'customos-branding-plymouth' not in removal.splitlines()
+    assert b'customos-branding-live' in removal.splitlines()
+else:
+    assert b'customos-app-center-ui 0.1.1~dev1\n' in manifest
 assert b'customos-live-integrity-policy 0.1.1\n' in manifest
 assert not any(line.startswith(b'libreoffice') for line in manifest.splitlines())
 for name, payload in (('filesystem.manifest', manifest), ('filesystem.manifest-remove', removal)):

@@ -91,3 +91,7 @@ Owner-approvedcleanedrevision4 replacesrejectedtraceidentity. Productionmodule,
 centralpalette,exporters andanimated/staticPlymouthsourceintegrated. Newpackage
 versions/sourcepresent butLinuxbuild/VMacceptanceNOTRUN. ISOstillblockedbybootQA
 investigation andnewnativepackagechecks. Exactnextcommands/stateinPROGRESS.md.
+
+## 2026-12-12
+- Dev5 overlay UEFI reboot, Cinnamon panel and 18 installed checks completed. Lotus early ACL race observed. Validate retry policy on the new ISO.
+- Compact Plymouth with tapered ribbon tips rendered on both diskless test VMs. ISO boot, installer, cold boot and Vietnamese input checks on NOVIRA remain outstanding.
