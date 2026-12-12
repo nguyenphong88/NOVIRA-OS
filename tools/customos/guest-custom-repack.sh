@@ -27,6 +27,7 @@ ISO_VOLUME_LABEL=$(python3 -c 'import json,unicodedata; b=json.load(open("custom
 SQUASHFS_COMP=lz4
 SQUASHFS_OPTS='-noappend -processors 2 -mem 1G'
 if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
+    python3 custom/localization/stage.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/app-center/sync_skel.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/desktop/sync_nemo.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/branding/apply_boot.py --iso-tree "$WORK_DIR/custom" \

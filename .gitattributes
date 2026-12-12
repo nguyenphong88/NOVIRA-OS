@@ -6,3 +6,4 @@
 /custom/branding/sources/*.svg text eol=lf
 /custom/branding/sources/*.gif binary
 /custom/desktop/data/* text eol=lf
+/custom/localization/* text eol=lf

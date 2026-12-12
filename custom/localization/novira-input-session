@@ -1,0 +1,12 @@
+#!/bin/sh
+# Cinnamon/X11 only. Honour im-config and leave running daemons and user files alone.
+set -eu
+[ "$(id -u)" != 0 ] || exit 0
+[ "${XDG_SESSION_TYPE:-}" = x11 ] || exit 0
+[ "${XMODIFIERS:-}" = '@im=fcitx' ] || exit 0
+[ "${GTK_IM_MODULE:-}" = fcitx ] || exit 0
+if [ -e "$HOME/.xinputrc" ]; then
+    grep -Eq '^[[:space:]]*run_im[[:space:]]+fcitx5[[:space:]]*$' "$HOME/.xinputrc" || exit 0
+fi
+if pgrep -u "$(id -u)" -x fcitx5 >/dev/null; then exit 0; fi
+exec /usr/bin/fcitx5 -d

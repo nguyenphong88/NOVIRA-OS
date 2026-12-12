@@ -1,0 +1,62 @@
+"""Apply audited Cinnamon autostart changes only to the development ISO staging tree."""
+import argparse
+import hashlib
+from pathlib import Path
+import tempfile
+
+PINS = {
+    'org.fcitx.Fcitx5.desktop': 'ed4e0cdf14610690000fc862f858976924b8ffbfc675c7ce9f3943b4d5c522e8',
+    'caramos-fcitx5-lotus-enable.desktop': '43ea2a562e915557feab0a6480af334c0de5e4ef88e0eed87b48b539c692035c',
+}
+WRAPPER = 'usr/local/bin/novira-input-session'
+UPDATED = {
+    'org.fcitx.Fcitx5.desktop': '5619bf116a3f96181d7ab04e33085b9202361f40bca4a344f1aaf4dd08ce5d50',
+    'caramos-fcitx5-lotus-enable.desktop': '1f2b8bc025edd5feb8d10951720772bded1c340bcb6236c109eb52009b8f39b0',
+}
+
+
+def plan(name, data):
+    if hashlib.sha256(data).hexdigest() == UPDATED[name]:
+        return data
+    if hashlib.sha256(data).hexdigest() != PINS[name]:
+        raise ValueError('Unknown input method autostart: ' + name)
+    desktops = b'OnlyShowIn=X-Cinnamon;GNOME;MATE;XFCE;LXQt;KDE;'
+    if name.startswith('caramos-'):
+        # The vendor helper invokes ibus exit, which can reach Fcitx via its IBus frontend.
+        return data.replace(desktops, desktops.replace(b'X-Cinnamon;', b''))
+    data = data.replace(b'Exec=fcitx5 -d --replace', b'Exec=/' + WRAPPER.encode())
+    data = data.replace(desktops, b'OnlyShowIn=X-Cinnamon;')
+    return b''.join(line for line in data.splitlines(keepends=True)
+                    if not line.startswith((b'X-GNOME-Autostart-Phase=', b'X-GNOME-Provides=')))
+
+
+def stage(root):
+    root = root.resolve(strict=True)
+    if root == Path(root.anchor):
+        raise ValueError('Offline staging only')
+    wrapper = root / WRAPPER
+    if wrapper.parent.resolve(strict=True) != wrapper.parent or wrapper.is_symlink():
+        raise ValueError('Untrusted wrapper path')
+    script = Path(__file__).with_name(wrapper.name).read_bytes()
+    if wrapper.exists() and wrapper.read_bytes() != script:
+        raise ValueError('Unknown wrapper')
+    files = {wrapper: (script, 0o755)}
+    for name in PINS:
+        path = root / 'etc/xdg/autostart' / name
+        if path.resolve(strict=True) != path or not path.is_file():
+            raise ValueError('Unexpected autostart path')
+        files[path] = (plan(name, path.read_bytes()), 0o644)
+        if hashlib.sha256(files[path][0]).hexdigest() != UPDATED[name]:
+            raise ValueError('Unexpected Cinnamon autostart output')
+    for dst, (payload, mode) in files.items():
+        with tempfile.TemporaryDirectory(dir=dst.parent) as d:
+            tmp = Path(d) / dst.name
+            tmp.write_bytes(payload)
+            tmp.chmod(mode)
+            tmp.replace(dst)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--rootfs', type=Path, required=True)
+    stage(parser.parse_args().rootfs)
