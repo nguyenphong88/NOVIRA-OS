@@ -12,7 +12,8 @@ from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
 VERSION='0.1.7~dev1'
-LIVE_VERSION='0.1.4~dev1'
+LIVE_VERSION='0.1.5~dev1'
+LIVE_PRELOAD='usr/lib/customos/preload-live-shutdown'
 LIVE_CACHE='usr/lib/systemd/system/casper.service.d/50-novira-preload.conf'
 DRIVER='usr/share/caramos-ota/driver-check/caramos_driver_check'
 MENU='usr/share/cinnamon/applets/Cinnamenu@json'
@@ -224,12 +225,8 @@ def stage_live(root,source):
         lines.append(line)
     write(root,path,'\n'.join(lines)+'\n')
     write(root,LABEL_HOOK,label_hook(brand,source),0o755)
-    # Preview 1: after optical eject the Live root attempted to fault in
-    # libzstd block 2. Read the SONAME before casper-stop opens the tray.
-    # Best effort only: never prevent the normal eject/prompt path.
-    write(root,LIVE_CACHE,'''[Service]
-ExecStartPre=-/usr/bin/dd if=/usr/lib/x86_64-linux-gnu/libzstd.so.1 of=/dev/null bs=128K status=none
-''')
+    write(root,LIVE_PRELOAD,Path(__file__).with_name('preload-live-shutdown.sh').read_text(),0o755)
+    write(root,LIVE_CACHE,f'[Service]\nExecStartPre=-/{LIVE_PRELOAD}\n')
     write(root,'usr/share/doc/customos-branding-live/root-label-source.sha256',LABEL_SOURCE_SHA256+'  50caramos_root_label\n')
     write(root,'DEBIAN/control',f'''Package: {PACKAGE}
 Version: {LIVE_VERSION}
