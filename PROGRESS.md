@@ -444,3 +444,6 @@ Quota stop 4% 5h, 70% weekly. Both VMs off, no active tasks. Read-only Preview 2
 
 ## Preview 3 diagnosis on dev8
 Verified Preview 2 ISO and guest checksum. Logs and guest experiment details in docs/compatibility/novira-preview3.md. Builder has fcfa7f1 and ~/preview3 with tested live package, offline staging not yet upgraded. QA Live dev8 c5 restarting LightDM to evaluate GetRunState, serial 58225 as caram in /tmp/customos-qa. Inspect trial4-timeline, pgrep and GTK before poweroff. /run drop-in points to 09c61ee preload script. Only eject ide0-cd0 when tray is open and exact dev8 and Preview 2 match. No installed boot claims.
+
+## Preview 3 · b54b66c · dev9
+Preview 2 in-RAM dev8: GTK Telex worked twice after separate LightDM restarts. Corrected duplicate autostart on last trial. Shutdown completed after confirmed QMP eject + Enter without reinserting medium. See docs/compatibility/novira-preview3.md. Preview 3 ISO and metadata transferred and SHA-256 matched. Builder reached poweroff.target. Dev9 PID 1808 Live boot QMP 58243, serial 58225. p3-grub.png and p3-splash.png captured. Next verify unmodified Live login, native GTK and shutdown before unattended test on the named virtual disk. 1f3d911 secondary launcher patch postdates ISO, 4/4 tests on Linux. App Center response warning unresolved. Builder free 6.9 GiB, review space before next repack.
