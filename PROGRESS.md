@@ -419,3 +419,7 @@ Eight approved scenes rendered by local Chrome at 1920x1080 and device scale 2, 
 
 ### Native checks at 970c4dc
 Builder fast-forwarded cleanly, catalog/UI suite 29/29, desktop suite 12/12 including Nemo, boot command regression 1/1 on preserved CaramOS tree. Three packages built and SHA256SUMS rechecked in /home/builder/preview2-970c4dc with apps.log and desktop.log. Requested builder poweroff. Preview 1 rootfs stage unchanged. Next after dev7 installed checks, verify package hashes before staging, test Fcitx5 fix if needed, update initramfs, verify manifest and repack a separate Preview 2. Do not call guest-custom-repack.sh directly on old packages.
+
+### OWNER PAUSE · 2026-12-12 · supersedes the resume note
+Monitoring cancelled. Builder powered off cleanly, agents finished. Only dev7 QEMU PID 18104, verified disk customos-dev7-install.qcow2, QMP 58243 confirmed paused twice. RAM only, do not close QEMU or restart Windows. File copy finished, Ubiquity configuring APT, last observed debconf-apt-progress SET 302, no exit code yet. Last quota observation 8% 5h / 86% weekly. No new ISO. Source pushed through fbc0cc1.
+Wait for owner. On continuation check quota, verify dev7 PID and disk and python tools/customos/qmp.py --port 58243 status before resume. Then python tools/customos/qmp.py --port 58243 resume and inspect serial 58225 for /tmp/customos-qa/installer-exit-code, wmctrl -l and installer progress. Never restart the installer. Keep checks short and send progress updates. Follow docs/compatibility/novira-v01-matrix.md for remaining gates.
