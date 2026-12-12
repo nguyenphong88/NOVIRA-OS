@@ -439,3 +439,5 @@ Local SHA-256 matches builder, exact manifests and metadata verified with verify
 
 ## 2026-12-12 · dev8 shutdown checkpoint
 Both VMs off, dev8 empty. Preview 2 Live boot and Casper pass, catalog opened, input autostart and shutdown FAILED, see docs/compatibility/novira-preview2.md. Post-ISO candidate bcc82dc only tested in /tmp. Next run git status --short and python tools/customos/verify-dev-iso.py --iso-name NOVIRA-0.1-preview2-cinnamon-amd64.iso --expected-meta artifacts/customos/novira-preview2-meta. Map 0x64fff6da on this exact squashfs and investigate post-eject readers before rebuilding. Test automatic input on new login and repeat Live eject, installation and reboot. No physical acceptance.
+
+Quota stop 4% 5h, 70% weekly. Both VMs off, no active tasks. Read-only Preview 2 SquashFS mapping completed after 21b5a58: 0x64fff6da is block 0 of 2 of /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5 (202904 bytes). Next inspect late shutdown dependency chain and medium lifetime instead of assuming one library preload suffices. This checkpoint local only.
