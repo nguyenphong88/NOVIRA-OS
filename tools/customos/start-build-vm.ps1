@@ -1,4 +1,4 @@
-param([ValidateSet('whpx','tcg')][string]$Accelerator = 'whpx', [switch]$DisableHpet,
+param([switch]$VirtualClock,[ValidateSet('whpx','tcg')][string]$Accelerator = 'whpx', [switch]$DisableHpet,
       [ValidateRange(1,4)][int]$Vcpus=4)
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
@@ -20,7 +20,13 @@ $qemuArgs = @('-name','customos-builder','-machine',$machineOption,'-accel',$acc
     '-drive','file=seed.iso,media=cdrom,readonly=on',
     '-netdev','user,id=net0,hostfwd=tcp:127.0.0.1:58222-:22',
     '-device','virtio-net-pci,netdev=net0')
+if ($VirtualClock) {
+    $index = [array]::IndexOf($qemuArgs, '-accel') + 1
+    if ($qemuArgs[$index] -notlike 'tcg*') { throw 'VirtualClock requires TCG' }
+    $qemuArgs[$index] = 'tcg,thread=single'
+    $qemuArgs += @('-icount','shift=auto,sleep=on')
+}
 $vmProcess = Start-Process -FilePath $qemuPath -ArgumentList $qemuArgs -WorkingDirectory $vmPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $vmPath 'qemu-stderr.log') -RedirectStandardOutput (Join-Path $vmPath 'qemu-stdout.log')
 $vmProcess.Id | Set-Content (Join-Path $vmPath 'qemu.pid')
-@{pid=$vmProcess.Id;accelerator=$Accelerator;machine=$machineOption;vcpus=$Vcpus;disk='build.qcow2';qmpPort=58241;sshPort=58222} | ConvertTo-Json | Set-Content (Join-Path $vmPath 'build-vm-config.json')
+@{virtualClock=[bool]$VirtualClock;pid=$vmProcess.Id;accelerator=$Accelerator;machine=$machineOption;vcpus=$Vcpus;disk='build.qcow2';qmpPort=58241;sshPort=58222} | ConvertTo-Json | Set-Content (Join-Path $vmPath 'build-vm-config.json')
 Write-Output "Project build VM PID $($vmProcess.Id); SSH 127.0.0.1:58222; serial artifacts/vm/serial.log"

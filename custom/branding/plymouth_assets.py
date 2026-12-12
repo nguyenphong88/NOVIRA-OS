@@ -17,11 +17,11 @@ STATIC_THEME = Path('usr/share/plymouth/themes/novira-static')
 FPS, FRAMES = 25, 180
 LOOP_SECONDS = FRAMES / FPS
 SVG = 'http://www.w3.org/2000/svg'
-LAYERS = {'drum': (384, 384), 'tracks': (384, 384), 'rim-0': (384, 384), 'rim-1': (384, 384),
-          'credit': (576, 38)}
-WORD_SIZE = (462, 61)
-SILK_SIZE = (576, 144)
-STATIC_SIZE = (576, 576)
+LAYERS = {'drum': (256, 256), 'tracks': (256, 256), 'rim-0': (256, 256), 'rim-1': (256, 256),
+          'credit': (384, 25)}
+WORD_SIZE = (308, 41)
+SILK_SIZE = (384, 96)
+STATIC_SIZE = (336, 336)
 API_SOURCE = 'https://raw.githubusercontent.com/freedesktop-unofficial-mirror/plymouth/master/src/plugins/splash/script/'
 
 
@@ -49,7 +49,7 @@ def script(brand, animated=True):
 # 180 callbacks/25Hz = nominal7.2s, not a wall-clock guarantee under contention.
 Window.SetBackgroundTopColor(BACKGROUND);
 Window.SetBackgroundBottomColor(BACKGROUND);
-global.scale = Math.Min(0.75, Math.Min(Window.GetWidth()/900, Window.GetHeight()/850));
+global.scale = Math.Min(0.5, Math.Min(Window.GetWidth(), Window.GetHeight())*7/12288);
 global.origin_x = Math.Int((Window.GetWidth()-768*global.scale)/2);
 global.origin_y = Math.Int((Window.GetHeight()-768*global.scale)/2);
 

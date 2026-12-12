@@ -1,4 +1,4 @@
-param(
+param([switch]$VirtualClock,
     [ValidateSet('bios','uefi')][string]$Firmware='bios',
     [ValidateSet('live','installed')][string]$Boot='live',
     [string]$IsoName='CustomOS-0.1-dev-cinnamon-amd64.iso',
@@ -63,6 +63,12 @@ foreach ($logName in @('customos-dev-serial.log','customos-dev-stderr.log','cust
     $logPath=Join-Path $qaPath $logName
     if (Test-Path -LiteralPath $logPath) { Copy-Item -LiteralPath $logPath -Destination "$logPath.$(Get-Date -Format yyyyMMddTHHmmss).prior" }
 }
+if ($VirtualClock) {
+    $index = [array]::IndexOf($vmArgs, '-accel') + 1
+    if ($vmArgs[$index] -notlike 'tcg*') { throw 'VirtualClock requires TCG' }
+    $vmArgs[$index] = 'tcg,thread=single'
+    $vmArgs += @('-icount','shift=auto,sleep=on')
+}
 $vmProcess=Start-Process -FilePath (Join-Path $toolPath 'qemu-system-x86_64.exe') -ArgumentList $vmArgs -WorkingDirectory $qaPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $qaPath 'customos-dev-stderr.log')
-@{pid=$vmProcess.Id;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=58243;network='none';memoryMiB=4096;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath 'customos-dev-config.json')
+@{virtualClock=[bool]$VirtualClock;pid=$vmProcess.Id;machine=$machineOption;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=58243;network='none';memoryMiB=4096;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath 'customos-dev-config.json')
 Write-Output "Development QA started PID $($vmProcess.Id), QMP58243, $Firmware; no release acceptance implied"

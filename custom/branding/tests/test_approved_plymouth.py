@@ -26,9 +26,9 @@ class ApprovedPlymouthTests(unittest.TestCase):
             self.assertNotEqual(assets['silk-0']['svg_sha256'],assets['silk-90']['svg_sha256'])
             self.assertEqual(len([k for k in assets if k.startswith('word-')]),180)
             self.assertEqual(len([k for k in assets if k.startswith('silk-')]),180)
-            self.assertEqual((assets['silk-179']['width'],assets['silk-179']['height']),(576,144))
-            self.assertGreater(manifest['estimated_source_rgba_bytes'],70*1024*1024)
-            self.assertLess(manifest['estimated_source_rgba_bytes'],85*1024*1024)
+            self.assertEqual((assets['silk-179']['width'],assets['silk-179']['height']),(384,96))
+            self.assertGreater(manifest['estimated_source_rgba_bytes'],34*1024*1024)
+            self.assertLess(manifest['estimated_source_rgba_bytes'],36*1024*1024)
             crop=ET.fromstring((Path(temporary)/m.THEME/'silk-0.svg').read_text())
             self.assertEqual(crop.get('viewBox'),'0 576 768 192')
             self.assertNotIn('a-glint',(Path(temporary)/m.THEME/'word-0.svg').read_text())
@@ -46,7 +46,7 @@ class ApprovedPlymouthTests(unittest.TestCase):
     def test_translated_refresh_wrap_prompts_and_feature_fallback(self):
         # Only language-surface translation is performed. Native parser/API,
         # renderer, timing and memory still require root's actual VM validation.
-        for enabled,animated,width,height in [(True,True,1024,768),(True,True,1920,1080),
+        for enabled,animated,width,height in [(True,True,1024,768),(True,True,1920,1080),(True,True,1280,720),(True,True,800,600),
                                               (False,True,1024,768),(True,False,1024,768)]:
             code=m.script(BRAND,animated)
             code=re.sub(r'(?m)^\s*#(.*)$',r'//\1',code)
@@ -58,9 +58,9 @@ function image(name,w,h,text='',source=name,angle=0) { return {
  name,w,h,text,source,angle,GetWidth(){return this.w},GetHeight(){return this.h},
  Scale(w,h){return image(name,w,h,text,source,angle)},
  Rotate(a){return image(name,w,h,text,source,a)} }; }
-function Image(name){ loaded++; const dimensions={drum:[384,384],tracks:[384,384],
- 'rim-0':[384,384],'rim-1':[384,384],credit:[576,38]};
- let size=name.startsWith('word-')?[462,61]:name.startsWith('silk-')?[576,144]:dimensions[name.replace('.png','')];
+function Image(name){ loaded++; const dimensions={drum:[256,256],tracks:[256,256],
+ 'rim-0':[256,256],'rim-1':[256,256],credit:[384,25]};
+ let size=name.startsWith('word-')?[308,41]:name.startsWith('silk-')?[384,96]:dimensions[name.replace('.png','')];
  assert(size,'Unknown asset '+name); return image(name,...size); }
 Image.Text=(text)=>image('text',text.length*7,18,text);
 function Sprite(start){return {image:start,position:null,opacity:1,
@@ -74,6 +74,14 @@ Math:{Min:Math.min,Max:Math.max,Int:Math.floor,Pi:Math.PI},
 Window:{GetWidth:()=>data.width,GetHeight:()=>data.height,SetBackgroundTopColor(){},SetBackgroundBottomColor(){}}};
 vm.runInNewContext(data.code,context); const g=context.global;
 assert.equal(loaded,data.enabled&&data.animated?365:7);
+const side=Math.min(384,Math.min(data.width,data.height)*7/16);
+assert.equal(g.drum.image.w,g.drum.image.h);
+assert.equal(g.drum.image.w,Math.round(side*2/3));
+assert.equal(g.wordmark.image.w,Math.round(side*616/768));
+for(const sprite of [g.drum,g.wordmark,g.credit,g.silk]){
+ assert(Math.abs(sprite.position[0]+sprite.image.w/2-data.width/2)<=2);
+ assert(sprite.position[1]>=0 && sprite.position[1]+sprite.image.h<data.height*.86);
+}
 assert(g.drum.position[0]>=0);assert(g.credit.position[1]+g.credit.image.h<data.height);
 const wordPosition=JSON.stringify(g.wordmark.position), silkPosition=JSON.stringify(g.silk.position);
 if(callbacks.refresh){callbacks.refresh();assert(Math.abs(g.drum.image.angle-2*Math.PI/180)<1e-10);

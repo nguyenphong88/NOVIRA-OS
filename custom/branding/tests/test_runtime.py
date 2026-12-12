@@ -136,7 +136,12 @@ class RuntimeTests(unittest.TestCase):
             source=SOURCE/name; dest=target/name
             dest.parent.mkdir(parents=True,exist_ok=True)
             if source.exists(): shutil.copyfile(source,dest)
-        from plymouth_alternative import LINK, GROUP, REVIEWED
+        from plymouth_alternative import LINK, GROUP, REVIEWED, OWN
+        import plymouth_assets
+        # Supply the data package's actual descriptor in the isolated dpkg root.
+        theme=target/plymouth_assets.THEME/'novira.plymouth'
+        theme.parent.mkdir(parents=True)
+        theme.write_text(plymouth_assets.theme_file(read_brand(BASE/'brand.json')))
         reviewed=target/REVIEWED.lstrip('/'); reviewed.parent.mkdir(parents=True,exist_ok=True); reviewed.write_text('reviewed theme')
         subprocess.run(['update-alternatives','--root',str(target),'--install',LINK,GROUP,REVIEWED,'300'],check=True,capture_output=True)
         env=dict(os.environ,DPKG_ROOT=str(target),DPKG_ADMINDIR=str(target/'var/lib/dpkg'),DPKG_FORCE='not-root,script-chrootless,depends')
@@ -146,6 +151,7 @@ class RuntimeTests(unittest.TestCase):
             else: self.assertNotEqual(result.returncode,0)
             return result
         dpkg('-i',str(deb)); dpkg('-i',str(deb))
+        self.assertTrue((target/OWN.lstrip('/')).samefile(theme))
         for name in inputs: self.assertTrue((target/name).exists())
         dpkg('--remove',m.PACKAGE); dpkg('--purge',m.PACKAGE)
         for name,digest in inputs.items():
