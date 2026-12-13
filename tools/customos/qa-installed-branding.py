@@ -20,7 +20,9 @@ parser.add_argument('--preview2',action='store_true',help='Require NOVIRA Previe
 parser.add_argument('--preview3',action='store_true',help='Check Preview 3 input and Live cleanup too')
 parser.add_argument('--preview4',action='store_true',help='Require reviewed catalog, local-only Windows UI and UHD desktop')
 parser.add_argument('--p5-lab',action='store_true',help='Verify the desktop and login package upgrade on a Preview 4 child disk')
+parser.add_argument('--p5-delta',action='store_true',help='Require corrected first-login and Start layout packages')
 args=parser.parse_args()
+args.p5_lab = args.p5_lab or args.p5_delta
 args.preview4 = args.preview4 or args.p5_lab
 args.preview3 = args.preview3 or args.preview4
 args.preview2 = args.preview2 or args.preview3
@@ -55,7 +57,12 @@ checks['compatibility_id'] = release.get('ID') == 'caramos' and release.get('VER
 checks['os_display'] = release.get('PRETTY_NAME', '').strip('"') == brand+' 0.1 Preview'
 runtime = '0.1.8~dev1' if args.preview4 else ('0.1.7~dev1' if novira else '0.1.4~dev1')
 if args.p5_lab:
-    runtime = '0.1.9~dev1'
+    runtime = '0.1.10~dev1' if args.p5_delta else '0.1.9~dev1'
+    if args.p5_delta:
+        first = Path('/usr/bin/caramos-theme-apply').read_text()
+        checks['no_nemo_hide'] = all('gsettings set org.nemo.desktop ' + key not in first for key in
+                                    ('computer-icon-visible', 'network-icon-visible', 'volumes-visible'))
+        checks['start_migration'] = 'def change_menu(' in Path('/usr/bin/novira-appearance').read_text()
     config = configparser.ConfigParser(interpolation=None)
     config.read('/etc/lightdm/slick-greeter.conf')
     checks['greeter_defaults'] = all(config.get('Greeter', key, fallback=None) == value for key, value in {
@@ -78,7 +85,7 @@ if novira:
         pins = [('app-catalog','0.1.1~dev1'),('app-center-ui','0.1.3~dev1')]
         if args.preview4:
             pins = [('app-catalog','0.1.2~dev1'),('app-center-ui','0.1.4~dev2'),
-                    ('desktop-defaults','0.1.6~dev1' if args.p5_lab else '0.1.5~dev1')]
+                    ('desktop-defaults','0.1.7~dev1' if args.p5_delta else '0.1.6~dev1' if args.p5_lab else '0.1.5~dev1')]
         for name,version in pins:
             checks[name]=run('dpkg-query','-W','-f=${Version}','customos-'+name).stdout==version
     checks['theme_active']=(themes/'default.plymouth').resolve()==themes/'novira/novira.plymouth'

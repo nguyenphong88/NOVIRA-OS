@@ -13,6 +13,7 @@ import pycdlib
 PIN = '94a7989a10b2ff174b6346ea4207552b8a89e9a9e57cc1f13ec535ca20072471'
 GL_PIN = '8bc9509c1fef27074655aa7ccf35584e02b7daa0262148ae3739372c5fc15891'
 P5_PIN = '8c05a69f616c0cf4520d3045606dbd1f444c01712eee52c880a0072384400ef3'
+DELTA_PIN = 'b2fb61ac6369be53b84fe1b5f2e651f6ab2874b3c604396a72bd0c5e2cd587a5'
 
 
 def main():
@@ -20,6 +21,7 @@ def main():
     options = parser.add_mutually_exclusive_group()
     options.add_argument('--gl-only', action='store_true', help='Separate Wine graphics experiment CD')
     options.add_argument('--p5-lab', action='store_true', help='Desktop and login upgrade lab CD')
+    options.add_argument('--p5-delta', action='store_true', help='Only the two revised desktop packages and checks')
     args = parser.parse_args()
     gl = args.gl_only
     qa = ROOT / 'artifacts/qa'
@@ -28,6 +30,8 @@ def main():
     pin = GL_PIN if gl else PIN
     if args.p5_lab:
         src, out, pin = qa / 'p5-packages.tar', qa / 'customos-packages-p5.iso', P5_PIN
+    if args.p5_delta:
+        src, out, pin = qa / 'p5-delta.tar', qa / 'customos-packages-p5delta.iso', DELTA_PIN
     with src.open('rb') as fp:
         if hashlib.file_digest(fp, 'sha256').hexdigest() != pin:
             raise ValueError('Unreviewed package set')
@@ -43,7 +47,13 @@ def main():
                 if not member.isfile() or hashlib.sha256(data).hexdigest() != digest:
                     raise ValueError(path)
                 items[Path(path).name] = data
-    if len(items) != (40 if gl else 6):
+    if args.p5_delta:
+        if set(items) != {'customos-desktop-defaults_0.1.7~dev1_all.deb',
+                          'customos-branding-runtime_0.1.10~dev1_all.deb', 'novira-windows-bridge.deb'}:
+            raise ValueError('Unexpected delta package names')
+        del items['novira-windows-bridge.deb']
+        items['session.py'] = (ROOT / 'tools/customos/qa-p5-session.py').read_bytes()
+    elif len(items) != (40 if gl else 6):
         raise ValueError('Unexpected inventory')
     if not gl:
         items['installed.py'] = (ROOT / 'tools/customos/qa-installed-branding.py').read_bytes()
@@ -52,7 +62,7 @@ def main():
                                    for k, b in items.items()).encode()
     cd = pycdlib.PyCdlib()
     cd.new(interchange_level=3, rock_ridge='1.09', vol_ident='NOVIRA_GL32' if gl else
-           ('NOVIRA_P5_LAB' if args.p5_lab else 'NOVIRA_P4'))
+           ('NOVIRA_P5_DELTA' if args.p5_delta else 'NOVIRA_P5_LAB' if args.p5_lab else 'NOVIRA_P4'))
     for i, (name, data) in enumerate(items.items()):
         cd.add_fp(io.BytesIO(data), len(data), iso_path=f'/A{i}.BIN;1', rr_name=name)
     with out.open('xb') as dest:

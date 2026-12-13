@@ -127,3 +127,8 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 - NEXT dev17 prepared and OFF. Use docs/compatibility/novira-dev16.md for the exact boot command, installed checks and Windows-like UI matrix. Validate both existing and fresh Cinnamon accounts. Keep dev14 unchanged.
 - PARTIAL lab3 Nemo routes, cancel and MSI wizard on dev16. lab6 needs a Linux build and fresh EXE/MSI, shortcuts, VC14, associations settings and migration tests. Check DirectX and .NET compatibility separately. No application compatibility approval.
 - BLOCKED security. Resolve docs/security/preview4-patch-review.md findings, then repeat on exact ISO and installed system. No public release.
+
+### 2026-12-13 dev17 checkpoint
+- DONE dev17 two-package upgrade and reboot, 33 checks before and after. Opt-in Start apply, undo, reapply, local search aliases, dark mode and shortcut evidence in docs/compatibility/novira-dev17.md.
+- NEXT dev18 prepared and off. Test P5 delta CD with new and existing accounts using the recorded command. Test lab6 separately, no Microsoft installers on OS media.
+- OPEN fwupd-refresh activation timeout, lock screen LockedHint, transient tray size, Super+D key repetition, pin/unpin, remaining UI, Windows application lifecycle, security fixes, updates and rollback. Release blocked.

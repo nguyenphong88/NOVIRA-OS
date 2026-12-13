@@ -1,7 +1,9 @@
 """Create a local read-only test CD. Never distribute the payloads."""
 from pathlib import Path
+import argparse
 import hashlib
 import io
+import tarfile
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,20 +24,47 @@ PINS = {
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--lab6', action='store_true', help='Local-only Bridge and VC14 validation disc')
+    lab6 = parser.parse_args().lab6
     qa = ROOT / 'artifacts/qa'
-    output = qa / 'customos-packages-wine9.iso'
+    output = qa / ('customos-packages-lab6.iso' if lab6 else 'customos-packages-wine9.iso')
     iso = pycdlib.PyCdlib()
-    iso.new(interchange_level=3, rock_ridge='1.09', vol_ident='NOVIRA_WINE_QA')
-    for i, (name, pin) in enumerate(PINS.items()):
-        path = qa / 'windows9' / name
+    iso.new(interchange_level=3, rock_ridge='1.09', vol_ident='NOVIRA_LAB6' if lab6 else 'NOVIRA_WINE_QA')
+    pins = PINS.copy()
+    if lab6:
+        pins = {k: v for k, v in pins.items() if k.endswith(('.exe', '.msi'))}
+        pins.update({
+            'vc_redist.x86.exe': '067b997e8e2d444eda6f5adce816fcab23154192c4c04f8eebb24b01a757f4bf',
+            'vc_redist.x64.exe': '7aca0477c32519e54d888102ecf02495c8c05f83d61858a73bf75958ddc29835',
+        })
+        with (qa / 'p5-delta.tar').open('rb') as fp:
+            if hashlib.file_digest(fp, 'sha256').hexdigest() != 'b2fb61ac6369be53b84fe1b5f2e651f6ab2874b3c604396a72bd0c5e2cd587a5':
+                raise ValueError('Unknown build')
+            fp.seek(0)
+            with tarfile.open(fileobj=fp) as archive:
+                deb = archive.extractfile('novira-windows-bridge.deb').read()
+        iso.add_fp(io.BytesIO(deb), len(deb), iso_path='/BRIDGE.DEB;1', rr_name='novira-windows-bridge.deb')
+    for i, (name, pin) in enumerate(pins.items()):
+        path = (qa if name.startswith('vc_redist.') else qa / 'windows9') / name
         if path.resolve(strict=True) != path or hashlib.sha256(path.read_bytes()).hexdigest() != pin:
             raise ValueError(name)
         iso.add_file(str(path), iso_path=f'/QA{i}.BIN;1', rr_name=name)
-    data = ''.join(f'{pin}  {name}\n' for name, pin in PINS.items()).encode()
+    if lab6:
+        pins['novira-windows-bridge.deb'] = hashlib.sha256(deb).hexdigest()
+    data = ''.join(f'{pin}  {name}\n' for name, pin in pins.items()).encode()
     iso.add_fp(io.BytesIO(data), len(data), iso_path='/SHA256SUM;1', rr_name='SHA256SUMS')
     with output.open('xb') as f:
         iso.write_fp(f)
     iso.close()
+    check = pycdlib.PyCdlib()
+    check.open(str(output))
+    for name, expected in pins.items():
+        buf = io.BytesIO()
+        check.get_file_from_iso_fp(buf, rr_path='/' + name)
+        if hashlib.sha256(buf.getvalue()).hexdigest() != expected:
+            raise ValueError(name)
+    check.close()
     print(hashlib.sha256(output.read_bytes()).hexdigest())
 
 

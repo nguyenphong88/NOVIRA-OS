@@ -47,3 +47,7 @@
 - Keep the local installed search and exclude unfiltered App Center suggestions from Cinnamenu. The App Center remains responsible for the curated catalog.
 - Reuse Slick Greeter authentication. Center the account prompt without changing PAM or enabling automatic login by default. Large avatar remains open.
 - Require user-selected local VC14 and original app installer to select a per-app prefix. Validate runtime by digest because both reviewed Microsoft bootstrappers have x86 headers. No redistribution. Never loosen permission checks for legacy lab1 prefixes.
+
+### 2026-12-13 Handling existing Cinnamon accounts
+- Do not reset user profiles. Cinnamon updates schema defaults while preserving saved values. Offer explicit Start layout changes and undo in Appearance. Only known legacy defaults on menu instance 0 are eligible. Reject conflicting undo. Preserve other user settings and pins.
+- Test Desktop and Wine on separate read-only review CDs. The VC14 media stays local and excluded from the OS, Git and publishing.

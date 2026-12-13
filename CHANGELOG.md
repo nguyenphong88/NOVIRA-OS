@@ -36,3 +36,7 @@
 - Built Desktop 0.1.6~dev1 and runtime 0.1.9~dev1 with list Start, local search, keyboard defaults and centered greeter. No ISO refresh.
 - Tested opt-in Nemo associations with Bridge lab3. Added local VC14 selection and improved error privacy in later source. See docs/compatibility/novira-dev16.md.
 - Separated Noble and ESM Apps advisory candidates for the Preview 4 inventory.
+
+## 2026-12-13 Desktop lab follow-up
+- Added opt-in Start conversion and rollback for the default Cinnamon menu instance. Stopped writing first-login overrides that hid network and volume icons.
+- Verified earlier Desktop packages on dev17 and built revised Desktop 0.1.7, runtime 0.1.10 and separate Bridge lab6. No OS ISO replacement.
