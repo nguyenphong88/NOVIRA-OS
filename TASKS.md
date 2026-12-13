@@ -112,3 +112,7 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 - OPEN — transient App Center unresponsive prompt during first run on TCG. Recheck startup latency and legacy name on a clean install. Check catalog choices, install/update/remove and English locale separately.
 - IN PROGRESS — Preview 4 repack. Require host checksum, metadata, Live, UEFI install/reboot, shutdown, privacy/security review, restore tests. No public ISO.
 - Separate lab — dev11 reboot after Wine32 passed. Zalo launch failed. Test additional graphics packages on a child only. HTKK and iTaxViewer still open.
+
+## Preview 4 · dev14 supersedes IN PROGRESS above
+- DONE local repack, host metadata, UEFI Live, assisted offline install, eject, disk-only boot, credentials and installed checks 32/32. No real hardware claim.
+- NEXT allow first installed Cinnamon desktop to finish loading, check App Center, GTK input, reboot and system health. Continue security review and restore tests. Do not publish ISO.
