@@ -4,6 +4,8 @@ import argparse
 import configparser
 import hashlib
 import json
+import os
+from greeter import configure
 from pathlib import Path
 import shlex
 import subprocess
@@ -11,7 +13,7 @@ from generate import read_brand
 from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
-VERSION='0.1.8~dev1'
+VERSION='0.1.9~dev1'
 LIVE_VERSION='0.1.5~dev1'
 LIVE_PRELOAD='usr/lib/customos/preload-live-shutdown'
 LIVE_CACHE='usr/lib/systemd/system/casper.service.d/50-novira-preload.conf'
@@ -73,9 +75,8 @@ def stage(root,source):
         write(root,name,json.dumps(menu,ensure_ascii=False,indent=2)+'\n')
     from desktop_adapters import adapt
     adapt(root, source, brand, original, write)
-    greeter=original(GREETER)
-    greeter=once(greeter,'background=/usr/share/backgrounds/caramos/default.png','background=/usr/share/customos/branding/runtime/wallpaper.png')
-    write(root,GREETER,greeter)
+    landscapes = 'NOVIRA_UHD_DIR' in os.environ
+    write(root,GREETER,configure(original(GREETER), landscapes))
     first_login='usr/bin/caramos-theme-apply'
     text=original(first_login)
     text=once(text,"WALLPAPER_URI='file:///usr/share/backgrounds/caramos/default.png'\ngsettings set org.cinnamon.desktop.background picture-uri \"$WALLPAPER_URI\" 2>/dev/null || true\ngsettings set org.gnome.desktop.background picture-uri \"$WALLPAPER_URI\" 2>/dev/null || true",
@@ -200,7 +201,7 @@ UseEndAnimation=false
 Version: {VERSION}
 Architecture: all
 Maintainer: CustomOS Project <customos@localhost>
-Depends: customos-branding (>= 0.1.2~dev1), customos-branding-plymouth (>= 0.1.0~dev1), customos-desktop-defaults (>= 0.1.4~dev1), dpkg (>= 1.19.0), plymouth, python3
+Depends: customos-branding (>= 0.1.2~dev1), customos-branding-plymouth (>= 0.1.0~dev1), customos-desktop-defaults (>= 0.1.5~dev1), dpkg (>= 1.19.0), plymouth, python3
 Section: x11
 Priority: optional
 Description: Checked CustomOS desktop login splash and driver presentation

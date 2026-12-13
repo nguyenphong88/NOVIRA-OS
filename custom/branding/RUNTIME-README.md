@@ -38,7 +38,12 @@ The persistent runtime package:
 - Diverts actual Cinnamenu4.0/5.8 schemas, changing the separate menu-icon defaults
   to the central original raster logo. Global Cinnamon icon keys alone do not
   control Cinnamenu. Existing personal icon JSON files are untouched.
-- Diverts the exact slick-greeter config and changes only its known wallpaper.
+- Diverts the reviewed Slick Greeter configuration. Runtime 0.1.9 centers the
+  login panel, disables the grid and hides the hostname. The UHD build uses
+  the same pinned Ha Long image as desktop-defaults. Without NOVIRA_UHD_DIR
+  the build selects the packaged static background. Ship matching packages.
+  Do not enable LightDM automatic login or edit PAM from the branding package.
+  See [login options](../../docs/compatibility/novira-login.md).
 - Adds original central-palette raster assets, a native two-step Plymouth theme
   and checked daemon config without a forced Theme. Original theme and
   alternative registration remain available. Runtime0.1.1 adds the reversible

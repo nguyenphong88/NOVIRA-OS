@@ -116,3 +116,8 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 ## Preview 4 · dev14 supersedes IN PROGRESS above
 - DONE local repack, host metadata, UEFI Live, assisted offline install, eject, disk-only boot, credentials and installed checks 32/32. No real hardware claim.
 - NEXT allow first installed Cinnamon desktop to finish loading, check App Center, GTK input, reboot and system health. Continue security review and restore tests. Do not publish ISO.
+
+## 2026-12-13 · dev14 installed and dev15 login
+- DONE second dev14 boot, installed Cinnamon desktop, GTK Telex, 46 visible entries, 7 hidden, OTA command/timer checks. Dev15 English App Center UI, centered login, opt-in automatic login, Super+L and password unlock, opt-out confirmed. See docs/compatibility/novira-login.md.
+- BLOCKED release pending package updates and audit in docs/security/novira-release-review.md. Slow startup, high VM CPU, App Center transient unresponsive, logind LockedHint, avatar layout and user-facing login settings flow need follow-up.
+- NEXT use isolated builder for fresh branding runtime package and Linux test suite. Keep Preview 4 immutable. Test Bridge lab2 on separate Wine lab child, signed application lifecycle and backup/restore separately. No public ISO.
