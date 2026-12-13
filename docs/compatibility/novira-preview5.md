@@ -22,6 +22,14 @@ $hash
 3. Mở Nemo, tạo và đổi tên một thư mục thử trong phiên Live bằng F2. Thử nhập “Tiếng Việt có dấu” trong trình soạn thảo, kiểm tra chuyển Anh/Việt. Mở App Center ngoại tuyến, kiểm tra danh mục. Bản này chưa tích hợp Windows Bridge, Wine hoặc thư viện Microsoft.
 4. Tắt máy từ menu, theo dõi nháy hình và chỉ rút USB khi hệ thống yêu cầu hoặc máy đã tắt. Nếu gặp lỗi, ghi model máy, CPU, GPU, RAM, chế độ boot, độ phân giải, bước xảy ra và thời lượng. Che thông tin cá nhân trong ảnh hoặc video.
 
+## Biểu tượng cách xa mép trái
+
+Trên dev19 Live ở 1280×800, nhấp phải vùng trống → Tùy chỉnh. Kéo thanh ngang dưới cùng về trái, khoảng 1/8 chiều dài tính từ đầu trái. Giữ thanh dọc và kích thước biểu tượng. Có thể bấm “Đặt lại khoảng cách lưới” để hoàn tác. Trên máy đã tự sắp xếp thủ công, giữ nguyên lựa chọn sắp xếp của người dùng.
+
+Nemo 6.6.3 đặt lưới giữa vùng 1280×760. Ô mặc định rộng 130 px, icon rộng 48 px. Với 9 cột, lề trái icon là (1280 − 9 × 130) / 2 + (130 − 48) / 2 = 96 px. Trên Live, mức ngang 80% cho 44 px và 69% cho 37 px. Khoảng cách dọc giữ 100 px. Giá trị theo màn hình nằm trong desktop-metadata của Nemo. Thay đổi riêng khóa GSettings horizontal-grid-adjust không di chuyển icon trong lần thử. Kết quả phụ thuộc độ phân giải. ISO chưa đổi mặc định.
+
+Đối chiếu [kích thước ô](https://github.com/linuxmint/nemo/blob/1f0689771f6836bd774f0120a602a06e52c718eb/src/nemo-icon-view-grid-container.c#L1410-L1444) và [cách căn lưới](https://github.com/linuxmint/nemo/blob/1f0689771f6836bd774f0120a602a06e52c718eb/libnemo-private/nemo-centered-placement-grid.c#L46-L80). Ảnh QA cục bộ dev19-plain.png và dev19-compact-check.png.
+
 ## Giới hạn
 
 Đối chiếu manifest 2.077 gói với dữ liệu Noble lưu từ [lần đánh giá Preview 4](../security/preview4-patch-review.md) cho 432 gói dưới ngưỡng phiên bản, 1.556 gói chưa có quy tắc phù hợp. Đây là các mục cần rà soát. Chưa xác nhận CVE áp dụng, lưu lượng ra ngoài, quyền riêng tư hoặc độ an toàn của từng ứng dụng. Cần đánh giá lại hệ đã cài và bản phát hành cuối.

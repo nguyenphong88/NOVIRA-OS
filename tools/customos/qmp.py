@@ -11,7 +11,7 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, choices=[58241, 58242, 58243], required=True)
-parser.add_argument('action', choices=['status', 'screenshot', 'key', 'text', 'text-file', 'text-stdin', 'click', 'double-click', 'checkpoint', 'checkpoints', 'load-checkpoint', 'resume', 'powerdown', 'quit', 'package-media'])
+parser.add_argument('action', choices=['status', 'screenshot', 'key', 'text', 'text-file', 'text-stdin', 'click', 'double-click', 'right-click', 'checkpoint', 'checkpoints', 'load-checkpoint', 'resume', 'powerdown', 'quit', 'package-media'])
 parser.add_argument('value', nargs='?')
 parser.add_argument('--timeout', type=int, default=55, help='QMP reply timeout in seconds (10..600); long saves may continue after client timeout')
 args = parser.parse_args()
@@ -86,7 +86,7 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=10) as sock:
         keys = [{'type': 'qcode', 'data': item} for item in args.value.split('-')]
         print(json.dumps(request('send-key', {'keys': keys, 'hold-time': 80})))
         time.sleep(0.12)  # Let QEMU release keys before the next short-lived client call.
-    elif args.action in ('click', 'double-click'):
+    elif args.action in ('click', 'double-click', 'right-click'):
         if not args.value:
             parser.error('click requires x,y coordinates from an observed screenshot')
         x, y = map(int, args.value.split(','))
@@ -96,10 +96,11 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=10) as sock:
         if not (0 <= x < width and 0 <= y < height):
             parser.error('Click outside observed display')
         request('input-send-event', {'events': [{'type': 'abs', 'data': {'axis': 'x', 'value': round(x * 32767 / (width - 1))}}, {'type': 'abs', 'data': {'axis': 'y', 'value': round(y * 32767 / (height - 1))}}]})
+        button = 'right' if args.action == 'right-click' else 'left'
         for _ in range(2 if args.action == 'double-click' else 1):
-            request('input-send-event', {'events': [{'type': 'btn', 'data': {'button': 'left', 'down': True}}]})
+            request('input-send-event', {'events': [{'type': 'btn', 'data': {'button': button, 'down': True}}]})
             time.sleep(0.08)
-            request('input-send-event', {'events': [{'type': 'btn', 'data': {'button': 'left', 'down': False}}]})
+            request('input-send-event', {'events': [{'type': 'btn', 'data': {'button': button, 'down': False}}]})
             time.sleep(0.1)
         print(json.dumps({'clicked': [x, y], 'display': [width, height]}))
     elif args.action in ('text', 'text-file', 'text-stdin'):
