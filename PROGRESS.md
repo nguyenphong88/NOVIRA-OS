@@ -514,3 +514,5 @@ Lab2 non-root build and 9/9 Python tests passed on installed Linux dev14 without
 2026-12-13 Desktop 0.1.6 and Bridge lab3 source. Host Desktop 9 passed / 2 skipped, Bridge 11 passed / 1 skipped. Native Linux tests pending. No change to Preview4 or Wine runtime libraries.
 
 2026-12-13 dev16 disposable offline overlay of dev13 Preview3. Installed lab3 over lab1, Wine 9 both arches. dev16-wine.json lists built-ins only. lab4 source accepts two opt-in offline VC14 installers by hash. Authenticode and hash checked on Windows, unit tests 12 passed 1 skipped. No redistribution, runtime install NOT RUN. Builder retesting under p5-75d5d0/out2 after supplying both missing test fixtures.
+
+2026-12-13 Linux 75d5d0c + config + packages/caramos-ota/tests/test_iso_root_label.py. 19 Desktop, 35 App Center, 64 branding passed. Six DEBs SHA checked. artifacts/qa/p5-packages.tar 8c05a69f616c0cf4520d3045606dbd1f444c01712eee52c880a0072384400ef3 and p5-75d5d0.log. Lab4 passed 13 Linux tests. dev16 lab3 Nemo EXE canceled, MSI maintenance UI reached after tightening two lab1 directories on child disk only. lab5 UI fixes pending VM.

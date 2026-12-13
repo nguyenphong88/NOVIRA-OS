@@ -63,7 +63,8 @@ def settings(file):
 
     restore = file.exists()
     title = 'Khôi phục liên kết tệp?' if restore else 'Mở EXE và MSI bằng NOVIRA?'
-    question = Gtk.MessageDialog(text=title, buttons=Gtk.ButtonsType.CANCEL)
+    question = Gtk.MessageDialog(text=title)
+    question.add_button('Hủy', Gtk.ResponseType.CANCEL)
     question.format_secondary_text(
         'Chỉ khôi phục liên kết hiện đang dùng Windows Bridge. Ứng dụng và dữ liệu vẫn được giữ.'
         if restore else
@@ -81,7 +82,8 @@ def settings(file):
         code = 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         status, code = 'Không thể hoàn tất thay đổi.\n' + str(exc), 1
-    info = Gtk.MessageDialog(text='NOVIRA Windows Bridge', buttons=Gtk.ButtonsType.CLOSE)
+    info = Gtk.MessageDialog(text='NOVIRA Windows Bridge')
+    info.add_button('Đóng', Gtk.ResponseType.CLOSE)
     info.format_secondary_text(status)
     info.run()
     info.destroy()

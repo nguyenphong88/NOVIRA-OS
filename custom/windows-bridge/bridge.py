@@ -100,8 +100,11 @@ def prepare_prefix(home, key, uid, create=True):
                 current.mkdir(mode=0o700, exist_ok=True)
         info = current.lstat()
         mask = 0o077 if part == key else 0o022
-        if not stat.S_ISDIR(info.st_mode) or info.st_uid != uid or info.st_mode & mask:
-            raise ValueError('Thư mục dữ liệu không an toàn. Dữ liệu hiện có được giữ nguyên.')
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != uid:
+            raise ValueError(f'Không xác minh được chủ sở hữu hoặc loại thư mục {current}.')
+        if info.st_mode & mask:
+            raise ValueError(f'Quyền thư mục {current} quá rộng. Kiểm tra trong Tệp → Thuộc tính → '
+                             'Quyền truy cập. NOVIRA chưa thay đổi dữ liệu hoặc quyền.')
     return current
 
 
@@ -195,8 +198,8 @@ def main():
     import tempfile
 
     def dialog(message, confirm=False):
-        window = Gtk.MessageDialog(text='NOVIRA Windows Bridge',
-                                   buttons=Gtk.ButtonsType.CANCEL if confirm else Gtk.ButtonsType.CLOSE)
+        window = Gtk.MessageDialog(text='NOVIRA Windows Bridge')
+        window.add_button('Hủy' if confirm else 'Đóng', Gtk.ResponseType.CANCEL)
         window.format_secondary_text(message)
         if confirm:
             window.add_button('Tiếp tục', Gtk.ResponseType.OK)
@@ -209,7 +212,8 @@ def main():
 
     try:
         if len(sys.argv) == 1:
-            start = Gtk.MessageDialog(text='NOVIRA Windows Bridge', buttons=Gtk.ButtonsType.CLOSE)
+            start = Gtk.MessageDialog(text='NOVIRA Windows Bridge')
+            start.add_button('Đóng', Gtk.ResponseType.CLOSE)
             start.format_secondary_text('Chỉ mở tệp từ nguồn bạn tin cậy.\n' + RUNTIMES)
             start.add_button('Nhấp đúp EXE/MSI', 1)
             start.add_button('Visual C++…', 3)
@@ -270,7 +274,8 @@ def main():
                                check=True, stdin=subprocess.DEVNULL)
                 return 0
             action = 'Cài đặt' if kind == 'MSI' else 'Chạy'
-            if not dialog(f'{action} {path.name} ({kind}, {arch})?\nSHA-256: {key}\n'
+            detail = arch if arch != '?' else 'chưa rõ kiến trúc'
+            if not dialog(f'{action} {path.name} ({kind}, {detail})?\nSHA-256: {key}\n'
                           'Chưa xác minh chữ ký, nhà phát hành hay tương thích.\n'
                           'Chỉ tiếp tục nếu bạn tin nguồn tệp. Chế độ thử ngoại tuyến, '
                           'dùng chung màn hình X11. Wine không bảo đảm an toàn.\n' + RUNTIMES, True):
