@@ -106,3 +106,9 @@ investigation andnewnativepackagechecks. Exactnextcommands/stateinPROGRESS.md.
 
 ## 2026-12-12 · NOVIRA v0.1
 Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Preview 3 evidence](docs/compatibility/novira-preview3.md). Preview 3 dev9 UEFI Live boot, default GTK Telex and eject/Enter shutdown passed. Dev9 installed Cinnamon and reboot passed in UEFI VM. Preserve dev9 as the offline Wine lab backing disk. Keep hardware flicker, VNI/Qt/browser, desktop, App Center lifecycle, performance and recovery gates open. No ISO publication.
+
+## 2026-12-13 · Preview 4
+- DONE on dev12 (installed Preview 3 child only) — five-package upgrade, 32 installed checks, GTK theme switch both ways, local scenery, Lotus engine selected. Evidence in PROGRESS.md.
+- OPEN — transient App Center unresponsive prompt during first run on TCG. Recheck startup latency and legacy name on a clean install. Check catalog choices, install/update/remove and English locale separately.
+- IN PROGRESS — Preview 4 repack. Require host checksum, metadata, Live, UEFI install/reboot, shutdown, privacy/security review, restore tests. No public ISO.
+- Separate lab — dev11 reboot after Wine32 passed. Zalo launch failed. Test additional graphics packages on a child only. HTKK and iTaxViewer still open.
