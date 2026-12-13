@@ -11,6 +11,38 @@ import bridge
 
 
 class Tests(unittest.TestCase):
+    def test_maintenance_is_confined_to_selected_prefix(self):
+        args = bridge.maintenance_command(Path('prefix'), ':0', 'auth')
+        self.assertEqual(args[-2:], ['/usr/bin/wine', 'uninstaller'])
+        self.assertEqual(args[args.index('--bind')+1:args.index('--bind')+3],
+                         ['prefix', '/home/user/prefix'])
+        self.assertIn('--unshare-all', args)
+        self.assertNotIn('--share-net', args)
+
+    def test_private_label_is_stable(self):
+        with TemporaryDirectory() as tmp:
+            prefix = Path(tmp) / ('a' * 64)
+            bridge.remember_name(prefix, 'bad\nname')
+            bridge.remember_name(prefix, '/secret/name')
+            self.assertFalse(prefix.with_suffix('.name').exists())
+            bridge.remember_name(prefix, 'Bộ cài.exe')
+            bridge.remember_name(prefix, 'other.exe')
+            self.assertEqual(prefix.with_suffix('.name').read_text(encoding='utf-8'), 'Bộ cài.exe')
+
+    @unittest.skipUnless(os.name == 'posix', 'Requires Linux mode bits')
+    def test_inventory_skips_external_drive_and_open_prefix(self):
+        with TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            uid = os.getuid()
+            self.assertEqual(bridge.prefix_list(home, uid), [])
+            a, b, c = [bridge.prepare_prefix(home, letter * 64, uid) for letter in 'abc']
+            (a / 'drive_c').mkdir()
+            (b / 'drive_c').symlink_to(home)
+            (c / 'drive_c').mkdir()
+            c.chmod(0o755)
+            bridge.remember_name(a, 'setup.msi')
+            self.assertEqual(bridge.prefix_list(home, uid), [(a.name, 'setup.msi')])
+
     def test_cancel_does_not_echo_command_or_paths(self):
         error = bridge.subprocess.CalledProcessError(66, ['/usr/bin/bwrap', '/home/qa/.Xauthority'])
         self.assertIn('66', bridge.error_message(error))

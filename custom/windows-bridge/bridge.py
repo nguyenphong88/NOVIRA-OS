@@ -127,6 +127,100 @@ def installed_file(prefix, path):
     return relative, arch, digest.hexdigest()
 
 
+def prefix_list(home, uid):
+    base = home / '.local/share/novira/bridge'
+    if not base.exists() or base.resolve(strict=True) != base:
+        return []
+    rows = []
+    for child in sorted(base.iterdir()):
+        try:
+            prefix = prepare_prefix(home, child.name, uid, create=False)
+            drive = prefix / 'drive_c'
+            if not drive.is_dir() or drive.resolve(strict=True) != drive:
+                continue
+            label = 'Ứng dụng chưa đặt tên'
+            note = base / (child.name + '.name')
+            if note.is_file() and not note.is_symlink() and note.stat().st_size <= 1024:
+                name = note.read_text(encoding='utf-8')
+                if name.isprintable() and name.strip():
+                    label = name
+            rows.append((child.name, label))
+        except (OSError, ValueError, RuntimeError):
+            continue
+    return rows
+
+
+def remember_name(prefix, name):
+    # Outside the Wine mount. Only keep a basename, never the source directory.
+    if not name.isprintable() or Path(name).name != name:
+        return
+    try:
+        with prefix.with_suffix('.name').open('x', encoding='utf-8') as note:
+            note.write(name)
+    except FileExistsError:
+        pass
+
+
+def maintenance_command(prefix, display, auth):
+    return runner(prefix, display, auth) + ['/usr/bin/wine', 'uninstaller']
+
+
+def manage(Gtk, home, uid, display, auth, dialog):
+    rows = prefix_list(home, uid)
+    if not rows:
+        dialog('Chưa có ứng dụng Windows trong tài khoản này.')
+        return 0
+    window = Gtk.Dialog(title='Ứng dụng Windows')
+    window.set_border_width(12)
+    window.add_buttons('Đóng', Gtk.ResponseType.CLOSE, 'Gỡ hoặc sửa…', 1,
+                       'Thêm vào Start…', 2, 'Mở…', 3)
+    box = window.get_content_area()
+    box.set_spacing(10)
+    box.add(Gtk.Label(label='Chọn môi trường theo tên bộ cài và mã SHA-256 rút gọn.'))
+    picker = Gtk.ComboBoxText()
+    for key, label in rows:
+        picker.append(key, f'{label[:48]}  ·  {key[:12]}')
+    picker.set_active(0)
+    box.add(picker)
+    window.show_all()
+    action = window.run()
+    key = picker.get_active_id()
+    window.destroy()
+    if not key or action not in (1, 2, 3):
+        return 0
+    prefix = prepare_prefix(home, key, uid, create=False)
+    if action == 1:
+        if not dialog(f'Mở danh sách gỡ hoặc sửa của {key[:12]}?\n'
+                      'Trình gỡ có thể xóa dữ liệu của phần mềm. Hãy sao lưu trước. '
+                      'NOVIRA giữ thư mục Wine và lối tắt. Chỉ tiếp tục nếu tin cậy ứng dụng. '
+                      'Dùng chung phiên X11.', True):
+            return 0
+        private_authority(home, auth, uid)
+        prefix = prepare_prefix(home, key, uid, create=False)
+        args = maintenance_command(prefix, display, auth)
+    else:
+        chosen = choose_file(Gtk, prefix / 'drive_c')
+        if not chosen:
+            return 0
+        if action == 2:
+            try:
+                shortcut(prefix, chosen, home / '.local/share/applications')
+            except FileExistsError:
+                dialog('Lối tắt đã tồn tại. Không ghi đè.')
+                return 0
+            dialog('Đã thêm lối tắt vào Start.')
+            return 0
+        relative, arch, digest = installed_file(prefix, chosen)
+        if not dialog(f'Chạy {relative} ({arch})?\nSHA-256: {digest}\n'
+                      'Chưa xác minh chữ ký. Dùng chung màn hình X11. Chỉ mở nếu tin cậy.', True):
+            return 0
+        private_authority(home, auth, uid)
+        prefix = prepare_prefix(home, key, uid, create=False)
+        args, _, _ = installed_command(prefix, relative.encode().hex(), digest, display, auth)
+    subprocess.run(args, check=True, stdin=subprocess.DEVNULL)
+    return 0
+
+
 def shortcut(prefix, path, folder):
     key = prefix.name
     if not re.fullmatch('[0-9a-f]{64}', key):
@@ -198,6 +292,7 @@ def error_message(exc):
 
 def main():
     runtime = False
+    manager = False
     installed = len(sys.argv) == 5 and sys.argv[1] == '--installed'
     if os.geteuid() == 0 or (not installed and len(sys.argv) not in (1, 2)):
         return 2
@@ -227,20 +322,23 @@ def main():
             start.format_secondary_text('Chỉ mở tệp từ nguồn bạn tin cậy.\n' + RUNTIMES)
             start.add_button('Nhấp đúp EXE/MSI', 1)
             start.add_button('Visual C++…', 3)
+            start.add_button('Quản lý…', 4)
             start.add_button('Mở tệp…', 2)
             result = start.run()
             start.destroy()
             if result == 1:
                 return subprocess.call(['/usr/bin/novira-bridge-associations', '--settings'])
-            if result not in (2, 3):
+            if result not in (2, 3, 4):
                 return 0
+            manager = result == 4
             runtime = result == 3
-            path = choose_file(Gtk, title='Chọn tệp EXE/MSI gốc của ứng dụng cần Visual C++' if runtime else None)
-            if not path:
-                return 0
+            if not manager:
+                path = choose_file(Gtk, title='Chọn tệp EXE/MSI gốc của ứng dụng cần Visual C++' if runtime else None)
+                if not path:
+                    return 0
         elif not installed:
             path = Path(sys.argv[1])
-        if not installed and (not path.is_file() or path.is_symlink() or not path.name.isprintable()):
+        if not (installed or manager) and (not path.is_file() or path.is_symlink() or not path.name.isprintable()):
             raise ValueError('Chỉ mở tệp cục bộ thông thường.')
         uid = os.geteuid()
         home = Path(pwd.getpwuid(uid).pw_dir)
@@ -250,6 +348,8 @@ def main():
         for binary in ('/usr/bin/bwrap', '/usr/bin/wine'):
             if not Path(binary).is_file() or not os.access(binary, os.X_OK):
                 raise ValueError('Thiếu thành phần bắt buộc: ' + binary)
+        if manager:
+            return manage(Gtk, home, uid, display, auth, dialog)
         if installed:
             key, encoded, expected = sys.argv[2:]
             prefix = prepare_prefix(home, key, uid, create=False)
@@ -280,6 +380,7 @@ def main():
                     return 0
                 private_authority(home, auth, uid)
                 prefix = prepare_prefix(home, key, uid)
+                remember_name(prefix, path.name)
                 subprocess.run(command('EXE', prefix, vc, display, auth),
                                check=True, stdin=subprocess.DEVNULL)
                 return 0
@@ -292,6 +393,7 @@ def main():
                 return 0
             private_authority(home, auth, uid)
             prefix = prepare_prefix(home, key, uid)
+            remember_name(prefix, path.name)
             args = command(kind, prefix, payload, display, auth)
             subprocess.run(args, check=True, stdin=subprocess.DEVNULL)
             drive = prefix / 'drive_c'

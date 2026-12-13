@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('action', choices=['create', 'type', 'serial'])
 parser.add_argument('--port', type=int, choices=[58242, 58243], default=58242)
-parser.add_argument('--profile', choices=['baseline', 'preview5'], default='baseline')
+parser.add_argument('--profile', choices=['baseline', 'preview5', 'bridge20'], default='baseline')
 args = parser.parse_args()
 sealed_file = root / 'artifacts/qa' / f'{args.profile}-qa-password.dpapi'
 shell = r'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'

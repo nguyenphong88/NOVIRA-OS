@@ -1,4 +1,8 @@
-# Windows Bridge 0.1~lab6
+# Windows Bridge 0.1~lab7
+
+Open **Quản lý…** to select an existing environment. Entries show the original installer basename and the first twelve characters of its SHA-256. This is a list of prefixes with a local drive_c, including incomplete installations. Older entries may have only the digest. A local .name file beside the prefix records the basename after approval. It contains no source directory. Nothing is uploaded.
+
+**Mở…** checks the chosen EXE in drive_c, asks for confirmation and rechecks the digest before launch. **Thêm vào Start…** creates a launcher without executing the file. **Gỡ hoặc sửa…** opens Wine's own uninstaller for the selected prefix after confirmation. Availability of repair and removal depends on what the Windows installer registered. Back up first. The vendor uninstaller may remove files. Bridge never automatically deletes the prefix or the shortcut.
 
 The launcher requires the LightDM account's private, regular `~/.Xauthority`, an owner-only prefix, and account-owned directories from home through the prefix with no group or other write access. It refuses unsafe paths without changing existing permissions. An unavailable Wine or bubblewrap executable stops the launch. The snapshot uses Linux no-follow and nonblocking open flags, then identifies and hashes the same bytes that it copies. These checks do not protect against a concurrent malicious process running under the same Linux account. Earlier VM evidence does not validate lab3.
 
