@@ -168,6 +168,64 @@ class OfflineCatalogGate(unittest.TestCase):
         pin = patch.object(policy, 'CATALOG_FILE', self.file)
         pin.start()
         self.addCleanup(pin.stop)
+        if os.name == 'nt':
+            # The inherited parser checks Linux /opt paths with os.path.normpath.
+            # Isolate POSIX path semantics to that module on the Windows dev host.
+            linux_paths = patch('caramos_app_center.catalog.os', types.SimpleNamespace(path=posixpath, environ=os.environ))
+            linux_paths.start()
+            self.addCleanup(linux_paths.stop)
+
+    def test_selection_matches_picker_search_categories_and_detail(self):
+        # Keep the owner's selection independent of both build.py and UI constants.
+        hidden = {'onlyoffice', 'chitup-office', 'wps-office', 'libreoffice',
+                  'obsidian', 'caramos-business', 'ky-so-da-nang'}
+        original = json.loads((UPSTREAM / build.ENTRY.lstrip('/')).read_text(encoding='utf-8'))
+        ids = {item['id'] for item in original['apps']}
+        self.assertEqual(len(ids), 51)
+        expected = (ids - hidden) | {'artcraft-launcher', 'misterdownloadmanager'}
+        self.assertEqual(len(expected), 46)
+        with patch.object(socket.socket, 'connect', side_effect=AssertionError('network forbidden')), \
+                patch.object(socket, 'getaddrinfo', side_effect=AssertionError('DNS forbidden')):
+            catalog = policy.load_packaged_catalog()
+            provider = policy.LocalCatalog(catalog)
+            self.addCleanup(provider.pool.shutdown)
+            self.assertCountEqual((key for step in provider.catalog.steps for key in step.apps), expected)
+            self.assertTrue(all(not step.default and not step.link and not step.web_category
+                                for step in provider.catalog.steps))
+            self.assertCountEqual((a.slug for a in provider.search('').apps), expected)
+            by_category = []
+            for category in provider.categories():
+                result = provider.search('', category.slug)
+                self.assertEqual(category.app_count, len(result.apps))
+                by_category.extend(a.slug for a in result.apps)
+            self.assertCountEqual(by_category, expected)
+            for key in hidden:
+                self.assertIn(key, catalog.apps)
+                self.assertNotIn(key, (a.slug for a in provider.search(key).apps))
+                with self.assertRaises(policy.ApiError):
+                    provider.detail(key)
+            for key in expected:
+                detail = provider.detail(key)
+                self.assertEqual(detail.app.slug, key)
+                self.assertFalse(detail.app.icon_url or detail.app.download_url or detail.screenshots)
+
+    def test_session_locale_priority_and_fallback_without_mocking_language(self):
+        catalog = policy.load_packaged_catalog()
+        for session, lang in (({'LANG': 'vi_VN.UTF-8'}, 'vi'),
+                              ({'LANG': 'en_US.UTF-8'}, 'en'),
+                              ({'LANG': 'fr_FR.UTF-8'}, 'en'),
+                              ({'LC_MESSAGES': 'vi_VN', 'LANG': 'en_US'}, 'vi'),
+                              ({'LC_ALL': 'C', 'LANG': 'vi_VN'}, 'en'),
+                              ({'LANGUAGE': 'en:vi', 'LC_ALL': 'vi_VN.UTF-8'}, 'en')):
+            with self.subTest(session=session), patch.dict(os.environ, session, clear=True), \
+                    patch.object(policy, 'BRAND_FILE', HERE.parent / 'branding/brand.json'):
+                self.assertEqual(policy.app_name(), 'Kho ứng dụng NOVIRA' if lang == 'vi' else 'NOVIRA App Center')
+                local = policy.LocalCatalog(catalog)
+                self.addCleanup(local.pool.shutdown)
+                for key in ('artcraft-launcher', 'misterdownloadmanager'):
+                    summary = catalog.apps[key].summary[lang]
+                    self.assertEqual(local.detail(key).app.short_desc, summary)
+                    self.assertEqual(local.search(key).apps[0].short_desc, summary)
 
     def test_patched_entry_point_and_offline_artcraft_search(self):
         source = (UPSTREAM / build_ui.BASE / 'ui/app.py').read_text(encoding='utf-8')
@@ -175,12 +233,6 @@ class OfflineCatalogGate(unittest.TestCase):
         compile(text, 'app.py', 'exec')
         self.assertIn('catalog = load_packaged_catalog()', text)
         self.assertNotIn('data_dir()', text)
-        if os.name == 'nt':
-            # The inherited parser checks Linux /opt paths with os.path.normpath.
-            # Isolate POSIX path semantics to that module on the Windows dev host.
-            linux_paths = patch('caramos_app_center.catalog.os', types.SimpleNamespace(path=posixpath, environ=os.environ))
-            linux_paths.start()
-            self.addCleanup(linux_paths.stop)
         with patch.dict(os.environ, {'CARAMOS_APP_CENTER_DATA': 'untrusted'}), \
                 patch.object(socket.socket, 'connect', side_effect=AssertionError('network forbidden')):
             catalog = policy.load_packaged_catalog()

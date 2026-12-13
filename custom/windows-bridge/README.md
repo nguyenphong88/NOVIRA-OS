@@ -1,4 +1,6 @@
-# Windows Bridge 0.1~lab1
+# Windows Bridge 0.1~lab2
+
+The lab2 source requires the LightDM account's private, regular `~/.Xauthority`, an owner-only prefix, and account-owned directories from home through the prefix with no group or other write access. It refuses unsafe paths without changing existing permissions. Check these requirements on the lab guest before packaging. An unavailable Wine or bubblewrap executable stops the launch. The snapshot uses Linux no-follow and nonblocking open flags, then identifies and hashes the same bytes that it copies. These checks do not protect against a concurrent malicious process running under the same Linux account. Lab1 VM evidence does not validate lab2.
 
 Build with bash build.sh on Linux. Install only on an offline disposable child disk. Enable i386 in that guest first. Simulate the transaction against the actual installed status and verify packages before applying. The builder simulation used the Preview 3 rootfs status and Noble main, universe, restricted and multiverse including updates and security. It needs 138 upgrades including libc6 and systemd, 110 new packages and no removals. Never apply directly to the installed reference or host.
 
@@ -6,4 +8,4 @@ As the regular desktop user run novira-bridge-associations enable to test Nemo d
 
 This prototype reads PE machine flags and checks only the compound-file header for MSI. It does not verify publisher, classify EXE installers or support multi-file installers. Confirmation binds to a temporary copy. Prefixes are keyed by exact file hash, so a new version gets a different prefix. No installed-app shortcuts yet. The launcher requests isolated namespaces and no network via bwrap. X11 remains shared and the desktop session is sensitive. Use only trusted samples in an isolated VM. Do not disable AppArmor or host restrictions if namespaces fail. Verify Wine child lifetime, actual X11 access and MSI handling before integration.
 
-Tests cover argument construction, basic identification and mocked association rollback only. The earlier successful 7-Zip tests ran Wine directly.
+Run `python3 -B -m unittest discover -s custom/windows-bridge -v` from the repository root. Tests cover argument construction, basic identification, snapshot contents, path policy, refusal as root and mocked association rollback. Linux-only fixtures cover symlinks and FIFOs. Desktop confirmation, namespace setup and application execution require the separate guest tests.

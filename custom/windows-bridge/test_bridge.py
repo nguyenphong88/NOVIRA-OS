@@ -1,5 +1,9 @@
 from pathlib import Path
+import hashlib
+import os
+import stat
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import associations
@@ -7,6 +11,89 @@ import bridge
 
 
 class Tests(unittest.TestCase):
+    def test_snapshot(self):
+        with TemporaryDirectory() as tmp:
+            src = Path(tmp) / 'sample.msi'
+            staged = Path(tmp) / 'copy'
+            data = bytes.fromhex('d0cf11e0a1b11ae1') + bytes(1048576) + b'end'
+            src.write_bytes(data)
+            # Windows lacks these Linux open flags. Only test copy semantics there.
+            with patch.object(os, 'O_NOFOLLOW', getattr(os, 'O_NOFOLLOW', 0), create=True), \
+                    patch.object(os, 'O_NONBLOCK', getattr(os, 'O_NONBLOCK', 0), create=True):
+                result = bridge.snapshot(src, staged)
+                src.write_bytes(b'changed')
+                self.assertEqual(result, ('MSI', '?', hashlib.sha256(data).hexdigest()))
+                self.assertEqual(staged.read_bytes(), data)
+                with self.assertRaises(ValueError):
+                    bridge.snapshot(src, Path(tmp) / 'another')
+
+    def test_authority(self):
+        home = Path.cwd().resolve()
+        auth = home / '.Xauthority'
+        for mode, uid in [(stat.S_IFREG | 0o644, 1000), (stat.S_IFREG | 0o600, 1001),
+                          (stat.S_IFDIR | 0o700, 1000), (stat.S_IFLNK | 0o600, 1000)]:
+            with patch.object(Path, 'lstat', return_value=SimpleNamespace(st_mode=mode, st_uid=uid)):
+                with self.assertRaises(ValueError):
+                    bridge.private_authority(home, auth, 1000)
+        with self.assertRaises(ValueError):
+            bridge.private_authority(home, home, 1000)
+        with patch.object(Path, 'lstat', return_value=SimpleNamespace(st_mode=stat.S_IFREG | 0o600, st_uid=1000)):
+            bridge.private_authority(home, auth, 1000)
+
+    def test_private_prefix(self):
+        home = Path.cwd().resolve()
+        key = 'f' * 64
+        target = home / '.local/share/novira/bridge' / key
+        good = SimpleNamespace(st_uid=1000, st_mode=stat.S_IFDIR | 0o700)
+        with patch.object(Path, 'mkdir', autospec=True) as mkdir, patch.object(Path, 'lstat', autospec=True) as info:
+            with self.assertRaises(ValueError):
+                bridge.prepare_prefix(home, '../escape', 1000)
+            mkdir.assert_not_called()
+            for mode, uid in [(stat.S_IFLNK | 0o700, 1000), (stat.S_IFDIR | 0o777, 1000),
+                              (stat.S_IFDIR | 0o700, 1001)]:
+                info.side_effect = lambda p: SimpleNamespace(st_mode=mode, st_uid=uid) if p == target.parent else good
+                with self.assertRaises(ValueError):
+                    bridge.prepare_prefix(home, key, 1000)
+                self.assertNotIn(target, [c.args[0] for c in mkdir.call_args_list if c.args])
+            info.side_effect = lambda p: SimpleNamespace(st_mode=stat.S_IFDIR | 0o755, st_uid=1000) if p == target else good
+            with self.assertRaises(ValueError):
+                bridge.prepare_prefix(home, key, 1000)
+            info.side_effect = None
+            info.return_value = good
+            self.assertEqual(bridge.prepare_prefix(home, key, 1000), target)
+
+    @unittest.skipUnless(os.name == 'posix', 'Requires Linux file types and permissions')
+    def test_linux_paths(self):
+        with TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            auth = home / '.Xauthority'
+            auth.touch(mode=0o600)
+            bridge.private_authority(home, auth, os.geteuid())
+            link = home / 'link.exe'
+            link.symlink_to(auth)
+            with self.assertRaises(OSError):
+                bridge.snapshot(link, home / 'payload')
+            fifo = home / 'pipe.exe'
+            os.mkfifo(fifo)
+            with self.assertRaises(ValueError):
+                bridge.snapshot(fifo, home / 'payload2')
+            redirect = home / 'other'
+            redirect.mkdir(mode=0o700)
+            (home / '.local').symlink_to(redirect)
+            with self.assertRaises(ValueError):
+                bridge.prepare_prefix(home, 'f' * 64, os.geteuid())
+            self.assertFalse((redirect / 'share').exists())
+
+    def test_fail_closed(self):
+        for kind, display in [('BAT', ':0'), ('EXE', 'remote:1'), ('MSI', '')]:
+            with self.assertRaises(ValueError):
+                bridge.command(kind, 'prefix', 'file', display, 'auth')
+        with patch.object(os, 'geteuid', return_value=0, create=True), \
+                patch.object(bridge.sys, 'argv', ['bridge', 'sample.exe']), \
+                patch.object(bridge.subprocess, 'run') as run:
+            self.assertEqual(bridge.main(), 2)
+            run.assert_not_called()
+
     def test_pe(self):
         for machine, arch in [(b'L\x01', 'x86'), (b'd\x86', 'x64')]:
             data = bytearray(512)
