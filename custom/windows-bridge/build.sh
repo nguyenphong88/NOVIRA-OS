@@ -8,11 +8,23 @@ install -Dm755 associations.py "$d/usr/bin/novira-bridge-associations"
 mkdir -p "$d/DEBIAN" "$d/usr/share/applications"
 cat > "$d/DEBIAN/control" <<'EOF'
 Package: novira-windows-bridge
-Version: 0.1~lab2
+Version: 0.1~lab3
 Architecture: amd64
 Maintainer: NOVIRA <novira@localhost>
-Depends: python3, python3-gi, gir1.2-gtk-3.0, bubblewrap, wine, wine64, wine32:i386
+Depends: python3, python3-gi, gir1.2-gtk-3.0, bubblewrap, wine, wine64, wine32:i386, xdg-utils
 Description: NOVIRA experimental Windows application launcher
+EOF
+cat > "$d/usr/share/applications/novira-bridge-settings.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=NOVIRA Windows Bridge
+Comment=Open Windows files and manage EXE/MSI associations
+Comment[vi]=Mở ứng dụng Windows và quản lý nhấp đúp EXE/MSI
+Exec=/usr/bin/novira-windows-bridge
+Icon=application-x-executable
+Terminal=false
+Categories=Utility;
+Keywords=Windows;EXE;MSI;Wine;
 EOF
 cat > "$d/usr/share/applications/novira-windows-bridge.desktop" <<'EOF'
 [Desktop Entry]

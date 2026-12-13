@@ -102,7 +102,7 @@ def control_source(text, brand):
     return text
 
 
-def adapt(root, source, brand, original, write):
+def adapt(root, source, brand, original, write, local_search=lambda text: text):
     """Stage checked files using the caller's hash collector and writer.
 
     Collect/validate every input before writing any output. This is not an
@@ -115,7 +115,7 @@ def adapt(root, source, brand, original, write):
         name = f'{MENU}/{version}/applet.js'
         files[name] = menu_source(original(name), version)
     name = f'{MENU}/5.8/caramosSearch.js'
-    files[name] = search_source(original(name))
+    files[name] = local_search(search_source(original(name)))
     files[CONTROL] = control_source(original(CONTROL), brand)
     for name, text in files.items():
         write(root, name, text)

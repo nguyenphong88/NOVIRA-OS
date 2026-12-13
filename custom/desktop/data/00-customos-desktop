@@ -7,7 +7,7 @@ app-menu-icon-name='/usr/share/customos/branding/logo.svg'
 system-icon='/usr/share/customos/branding/logo.svg'
 enabled-applets=['panel1:left:0:Cinnamenu@json:0', 'panel1:left:1:grouped-window-list@cinnamon.org:1', 'panel1:right:0:systray@cinnamon.org:2', 'panel1:right:1:caramos-printers@caramos:10', 'panel1:right:2:notifications@cinnamon.org:5', 'panel1:right:3:calendar@cinnamon.org:7', 'panel1:right:4:caramos-control-center@caramos:0', 'panel1:right:5:cornerbar@cinnamon.org:9']
 next-applet-id=11
-favorite-apps=['firefox.desktop','nemo.desktop','caramos-app-center.desktop','cinnamon-settings.desktop']
+favorite-apps=['nemo.desktop','firefox.desktop','caramos-app-center.desktop','cinnamon-settings.desktop','org.gnome.SystemMonitor.desktop']
 
 [org/cinnamon/theme]
 name='NOVIRA'
@@ -37,6 +37,11 @@ remember-recent-files=false
 [org/nemo/desktop]
 computer-icon-visible=true
 trash-icon-visible=true
+network-icon-visible=true
+volumes-visible=true
+
+[org/nemo/window-state]
+side-pane-view='tree'
 
 [org/cinnamon/desktop/keybindings/wm]
 panel-run-dialog=['<Super>r','<Alt>F2']
@@ -55,12 +60,17 @@ screensaver=['<Super>l','<Control><Alt>l','XF86ScreenSaver']
 looking-glass-keybinding=@as []
 custom-list=['custom0','custom1','custom2','customos-settings','customos-system-monitor']
 
+[org/cinnamon/desktop/keybindings/custom-keybindings/custom0]
+name='Flameshot'
+command='flameshot gui'
+binding=['<Super><Shift>s']
+
 [org/cinnamon/desktop/keybindings/custom-keybindings/customos-settings]
 name='Settings'
 command='cinnamon-settings'
 binding=['<Super>i']
 
 [org/cinnamon/desktop/keybindings/custom-keybindings/customos-system-monitor]
-name='System Monitor'
+name='Task Manager'
 command='gnome-system-monitor'
 binding=['<Control><Shift>Escape']

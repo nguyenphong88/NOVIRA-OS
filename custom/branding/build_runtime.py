@@ -9,6 +9,7 @@ from greeter import configure
 from pathlib import Path
 import shlex
 import subprocess
+import sys
 from generate import read_brand
 from runtime_assets import render
 
@@ -63,6 +64,11 @@ def stage(root,source):
         originals[name]=hashlib.sha256(data).hexdigest()
         return data.decode('utf-8')
     schemas=list((source/MENU).glob('*/settings-schema.json'))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'desktop'))
+    try:
+        from start_menu import configure as configure_start_menu, local_search
+    finally:
+        sys.path.pop(0)
     if {path.parent.name for path in schemas}!={'4.0','5.8'}:
         raise ValueError('Unknown Cinnamenu schema versions')
     for path in schemas:
@@ -72,9 +78,10 @@ def stage(root,source):
             raise ValueError('Unknown Cinnamenu defaults; review before adapting')
         menu['menu-icon']['default']='/usr/share/customos/branding/runtime/logo.png'
         menu['menu-icon']['default_icon']='/usr/share/customos/branding/runtime/logo.png'
+        configure_start_menu(menu, path.parent.name)
         write(root,name,json.dumps(menu,ensure_ascii=False,indent=2)+'\n')
     from desktop_adapters import adapt
-    adapt(root, source, brand, original, write)
+    adapt(root, source, brand, original, write, local_search)
     landscapes = 'NOVIRA_UHD_DIR' in os.environ
     write(root,GREETER,configure(original(GREETER), landscapes))
     first_login='usr/bin/caramos-theme-apply'
@@ -201,7 +208,7 @@ UseEndAnimation=false
 Version: {VERSION}
 Architecture: all
 Maintainer: CustomOS Project <customos@localhost>
-Depends: customos-branding (>= 0.1.2~dev1), customos-branding-plymouth (>= 0.1.0~dev1), customos-desktop-defaults (>= 0.1.5~dev1), dpkg (>= 1.19.0), plymouth, python3
+Depends: customos-branding (>= 0.1.2~dev1), customos-branding-plymouth (>= 0.1.0~dev1), customos-desktop-defaults (>= 0.1.6~dev1), dpkg (>= 1.19.0), plymouth, python3
 Section: x11
 Priority: optional
 Description: Checked CustomOS desktop login splash and driver presentation

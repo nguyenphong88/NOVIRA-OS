@@ -11,7 +11,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 PACKAGE = 'customos-desktop-defaults'
-VERSION = '0.1.5~dev1'
+VERSION = '0.1.6~dev1'
 PROFILE = 'user-db:user\nsystem-db:customos\nsystem-db:local\n'
 
 
@@ -93,7 +93,20 @@ def theme_css(palette, dark=False):
 .menu-background .menu-application-button, .menu-background .menu-application-button-selected,
 .menu-background .menu-favorites-button, .menu-background #menu-search-entry {{ border-radius: 2px; }}
 .popup-menu-item, .popup-menu .popup-menu-item {{ border-radius: 2px; }}
-.menu-background #menu-search-entry {{ padding: 8px 12px; border-radius: 0; }}
+.menu-background.gridmenu, .menu.menu-background.gridmenu.bottom {{
+  background-color: {panel};
+  background-image: none;
+  color: {text};
+  border-radius: 0;
+}}
+.gridmenu .menu-categories-box {{ background-color: {hover}; }}
+.menu-background #menu-search-entry {{
+  padding: 8px 12px;
+  border-radius: 0;
+  background-color: {panel};
+  color: {text};
+  border: 1px solid {text};
+}}
 .menu-background #menu-search-entry:focus {{ border-color: {accent}; }}
 .menu-background .menu-application-button-selected,
 .menu-background .menu-category-button-selected {{
@@ -169,7 +182,7 @@ def stage(root, dconf):
 Version: {VERSION}
 Architecture: all
 Maintainer: Dong Duong Tech <novira@localhost>
-Depends: dpkg (>= 1.19.0), dconf-service, cinnamon, nemo, customos-branding, gnome-system-monitor, python3-gi, gir1.2-gtk-3.0
+Depends: dpkg (>= 1.19.0), dconf-service, cinnamon, nemo, customos-branding, gnome-system-monitor, flameshot, python3-gi, gir1.2-gtk-3.0
 Section: x11
 Priority: optional
 Description: NOVIRA Windows-inspired Cinnamon desktop defaults

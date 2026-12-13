@@ -1,6 +1,6 @@
 # NOVIRA native desktop defaults
 
-The next defaults package is 0.1.5~dev1. Preview 1 reached Cinnamon Live.
+The next defaults package is 0.1.6~dev1. Preview 1 reached Cinnamon Live.
 See ../../docs/compatibility/novira-preview1.md for the actual scope of QA.
 The existing package
 name and /usr/share/customos paths stay stable to preserve upgrade compatibility.
@@ -52,6 +52,17 @@ clock/calendar, sound/network/battery controls and Show Desktop. The existing
 Cinnamenu supplies search, app categories, favourites and session actions; Nemo
 supplies file management, Computer, Trash and mounted devices. These capabilities
 still require actual UI acceptance; package compilation is not that evidence.
+
+0.1.6 puts Nemo first in favourites and adds GNOME System Monitor, keeps
+the Nemo tree sidebar and shows Network alongside Computer, Trash and volumes.
+Super opens Cinnamenu with an application list and left-side favourites.
+The runtime branding build uses `start_menu.py` to set schema defaults for
+both pinned versions, without writing per-user JSON. Existing user settings
+take priority. Web search is off by default. The 5.8 adapter skips catalog
+suggestions even for existing profiles so hidden apps cannot resurface via
+the separate store cache. Installed applications retain their search aliases.
+Check both fresh and existing profiles, keyboard navigation and light/dark
+contrast in a Cinnamon session before acceptance.
 
 0.1.2 removes the vendor Feedback & Help applet from the default panel and adds
 Start favourites for the browser, Nemo, App Center and native Settings. It does

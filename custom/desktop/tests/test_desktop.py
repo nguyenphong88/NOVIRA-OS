@@ -70,6 +70,9 @@ class DesktopTests(unittest.TestCase):
         # A valid GVariant can still name an unavailable applet or application.
         # Check the real pinned rootfs rather than asserting a copy of our list.
         rootfs = SCHEMAS.parents[3]
+        for command in ('flameshot', 'nemo', 'gnome-system-monitor', 'cinnamon-settings'):
+            target = rootfs / 'usr/bin' / command
+            self.assertTrue(target.is_file() or target.is_symlink(), str(target))
         config = configparser.ConfigParser(interpolation=None)
         config.read(SOURCE / 'data/00-customos-desktop')
         applets = GLib.Variant.parse(GLib.VariantType.new('as'),

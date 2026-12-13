@@ -8,6 +8,9 @@ import stat
 import subprocess
 import sys
 
+RUNTIMES = ('Visual C++ và DirectX bổ sung chưa được kiểm chứng cho tệp này. '
+            '.NET Framework bị tắt trong bản thử nghiệm. Không tự tải thư viện.')
+
 
 def identify(path, data):
     ext = path.suffix.lower()
@@ -24,9 +27,7 @@ def identify(path, data):
     raise ValueError('Tệp EXE/MSI không hợp lệ hoặc kiến trúc chưa hỗ trợ.')
 
 
-def command(kind, prefix, payload, display, auth):
-    if kind not in ('EXE', 'MSI'):
-        raise ValueError('Loại tệp chưa hỗ trợ.')
+def runner(prefix, display, auth):
     if not re.fullmatch(r':[0-9]+(?:\.0)?', display):
         raise ValueError('Cần phiên Cinnamon X11 cục bộ.')
     sock = '/tmp/.X11-unix/X' + display[1:].split('.')[0]
@@ -38,13 +39,20 @@ def command(kind, prefix, payload, display, auth):
             '--ro-bind', '/usr', '/usr', '--proc', '/proc', '--dev', '/dev',
             '--tmpfs', '/tmp', '--ro-bind', sock, sock,
             '--ro-bind', str(auth), '/home/user/.Xauthority',
-            '--bind', str(prefix), '/home/user/prefix',
-            '--ro-bind', str(payload), '/tmp/setup.' + kind.lower()]
+            '--bind', str(prefix), '/home/user/prefix']
     for name in ('bin', 'lib', 'lib64', 'sbin'):
         args.extend(['--symlink', 'usr/' + name, '/' + name])
     for name in ('fonts', 'ld.so.cache', 'alternatives', 'wine'):
         args.extend(['--ro-bind-try', '/etc/' + name, '/etc/' + name])
-    args.extend(['--chdir', '/tmp', '/usr/bin/wine'])
+    return args
+
+
+def command(kind, prefix, payload, display, auth):
+    if kind not in ('EXE', 'MSI'):
+        raise ValueError('Loại tệp chưa hỗ trợ.')
+    args = runner(prefix, display, auth)
+    args.extend(['--ro-bind', str(payload), '/tmp/setup.' + kind.lower(),
+                 '--chdir', '/tmp', '/usr/bin/wine'])
     return args + (['msiexec', '/i', '/tmp/setup.msi'] if kind == 'MSI' else ['/tmp/setup.exe'])
 
 
@@ -76,14 +84,15 @@ def private_authority(home, auth, uid):
         raise ValueError('Quyền truy cập tệp xác thực X11 không an toàn.')
 
 
-def prepare_prefix(home, key, uid):
+def prepare_prefix(home, key, uid, create=True):
     if not re.fullmatch('[0-9a-f]{64}', key) or home.resolve(strict=True) != home:
         raise ValueError('Đường dẫn dữ liệu không hợp lệ.')
     current = home
     for part in (None, '.local', 'share', 'novira', 'bridge', key):
         if part:
             current = current / part
-            current.mkdir(mode=0o700, exist_ok=True)
+            if create:
+                current.mkdir(mode=0o700, exist_ok=True)
         info = current.lstat()
         mask = 0o077 if part == key else 0o022
         if not stat.S_ISDIR(info.st_mode) or info.st_uid != uid or info.st_mode & mask:
@@ -91,8 +100,79 @@ def prepare_prefix(home, key, uid):
     return current
 
 
+def installed_file(prefix, path):
+    # Never follow the Wine drive links, or accept targets outside this prefix.
+    drive = prefix / 'drive_c'
+    if (not path.is_relative_to(drive) or path.resolve(strict=True) != path
+            or not path.is_file() or path.suffix.lower() != '.exe'):
+        raise ValueError('Chọn một tệp EXE đã cài trong ổ C của ứng dụng.')
+    relative = path.relative_to(drive).as_posix()
+    if not relative.isprintable() or '\\' in relative or ':' in relative:
+        raise ValueError('Tên đường dẫn không được hỗ trợ.')
+    with path.open('rb') as src:
+        header = src.read(1048576)
+        _, arch = identify(path, header)
+        digest = hashlib.sha256(header)
+        while chunk := src.read(1048576):
+            digest.update(chunk)
+    return relative, arch, digest.hexdigest()
+
+
+def shortcut(prefix, path, folder):
+    key = prefix.name
+    if not re.fullmatch('[0-9a-f]{64}', key):
+        raise ValueError('Mã ứng dụng không hợp lệ.')
+    relative, _, digest = installed_file(prefix, path)
+    label = path.stem.strip()
+    if not label or len(label) > 128:
+        raise ValueError('Tên ứng dụng không hợp lệ.')
+    # Desktop Exec accepts only fixed code and hexadecimal data. No shell or remote arguments.
+    command = f'/usr/bin/novira-windows-bridge --installed {key} {relative.encode().hex()} {digest}'
+    entry = ('[Desktop Entry]\nType=Application\nTerminal=false\nCategories=Utility;\n'
+             f'Name={label} (NOVIRA)\nIcon=application-x-executable\nExec={command}\n')
+    folder.mkdir(parents=True, exist_ok=True)
+    if folder.resolve(strict=True) != folder:
+        raise ValueError('Thư mục ứng dụng không hợp lệ.')
+    target = folder / ('novira-win-' + hashlib.sha256(command.encode()).hexdigest() + '.desktop')
+    with target.open('x', encoding='utf-8', newline='\n') as stream:
+        stream.write(entry)
+    return target
+
+
+def installed_command(prefix, encoded, expected, display, auth):
+    if not re.fullmatch('[0-9a-f]{2,8192}', encoded):
+        raise ValueError('Đường dẫn không hợp lệ.')
+    path = prefix / 'drive_c' / bytes.fromhex(encoded).decode()
+    relative, arch, digest = installed_file(prefix, path)
+    if digest != expected or relative.encode().hex() != encoded:
+        raise ValueError('Tệp đã thay đổi. Kiểm tra ứng dụng và tạo lại lối tắt.')
+    args = runner(prefix, display, auth)
+    guest_path = '/home/user/prefix/drive_c/' + relative
+    args.extend(['--chdir', guest_path.rsplit('/', 1)[0], '/usr/bin/wine', guest_path])
+    return args, relative, arch
+
+
+def choose_file(Gtk, drive=None):
+    window = Gtk.FileChooserDialog(title='Chọn ứng dụng đã cài' if drive else 'Chọn EXE hoặc MSI',
+                                   action=Gtk.FileChooserAction.OPEN)
+    window.add_buttons('Hủy', Gtk.ResponseType.CANCEL, 'Chọn', Gtk.ResponseType.OK)
+    window.set_local_only(True)
+    if drive:
+        window.set_current_folder(str(drive))
+    filt = Gtk.FileFilter()
+    filt.set_name('EXE' if drive else 'EXE, MSI')
+    filt.add_pattern('*.[eE][xX][eE]')
+    if not drive:
+        filt.add_pattern('*.[mM][sS][iI]')
+    window.add_filter(filt)
+    name = window.get_filename() if window.run() == Gtk.ResponseType.OK else None
+    window.destroy()
+    return Path(name) if name else None
+
+
 def main():
-    if os.geteuid() == 0 or len(sys.argv) != 2:
+    installed = len(sys.argv) == 5 and sys.argv[1] == '--installed'
+    if os.geteuid() == 0 or (not installed and len(sys.argv) not in (1, 2)):
         return 2
     import gi
     gi.require_version('Gtk', '3.0')
@@ -114,8 +194,23 @@ def main():
         return result == Gtk.ResponseType.OK
 
     try:
-        path = Path(sys.argv[1])
-        if not path.is_file() or path.is_symlink() or not path.name.isprintable():
+        if len(sys.argv) == 1:
+            start = Gtk.MessageDialog(text='NOVIRA Windows Bridge', buttons=Gtk.ButtonsType.CLOSE)
+            start.format_secondary_text('Chỉ mở tệp từ nguồn bạn tin cậy.\n' + RUNTIMES)
+            start.add_button('Nhấp đúp EXE/MSI', 1)
+            start.add_button('Mở tệp…', 2)
+            result = start.run()
+            start.destroy()
+            if result == 1:
+                return subprocess.call(['/usr/bin/novira-bridge-associations', '--settings'])
+            if result != 2:
+                return 0
+            path = choose_file(Gtk)
+            if not path:
+                return 0
+        elif not installed:
+            path = Path(sys.argv[1])
+        if not installed and (not path.is_file() or path.is_symlink() or not path.name.isprintable()):
             raise ValueError('Chỉ mở tệp cục bộ thông thường.')
         uid = os.geteuid()
         home = Path(pwd.getpwuid(uid).pw_dir)
@@ -125,6 +220,18 @@ def main():
         for binary in ('/usr/bin/bwrap', '/usr/bin/wine'):
             if not Path(binary).is_file() or not os.access(binary, os.X_OK):
                 raise ValueError('Thiếu thành phần bắt buộc: ' + binary)
+        if installed:
+            key, encoded, expected = sys.argv[2:]
+            prefix = prepare_prefix(home, key, uid, create=False)
+            _, relative, arch = installed_command(prefix, encoded, expected, display, auth)
+            if not dialog(f'Chạy {relative} ({arch})?\nSHA-256: {expected}\n'
+                          'Chưa xác minh chữ ký. Dùng chung màn hình X11. Chỉ mở nếu tin cậy.', True):
+                return 0
+            private_authority(home, auth, uid)
+            prefix = prepare_prefix(home, key, uid, create=False)
+            args, _, _ = installed_command(prefix, encoded, expected, display, auth)
+            subprocess.run(args, check=True, stdin=subprocess.DEVNULL)
+            return 0
         with tempfile.TemporaryDirectory() as tmp:
             payload = Path(tmp) / 'payload'
             kind, arch, key = snapshot(path, payload)
@@ -132,12 +239,20 @@ def main():
             if not dialog(f'{action} {path.name} ({kind}, {arch})?\nSHA-256: {key}\n'
                           'Chưa xác minh chữ ký, nhà phát hành hay tương thích.\n'
                           'Chỉ tiếp tục nếu bạn tin nguồn tệp. Chế độ thử ngoại tuyến, '
-                          'dùng chung màn hình X11. Wine không bảo đảm an toàn.', True):
+                          'dùng chung màn hình X11. Wine không bảo đảm an toàn.\n' + RUNTIMES, True):
                 return 0
             private_authority(home, auth, uid)
             prefix = prepare_prefix(home, key, uid)
             args = command(kind, prefix, payload, display, auth)
             subprocess.run(args, check=True, stdin=subprocess.DEVNULL)
+            drive = prefix / 'drive_c'
+            if drive.is_dir() and drive.resolve() == drive and dialog(
+                    'Nếu đã cài xong ứng dụng, bạn có muốn chọn tệp EXE để tạo lối tắt trong Start? '
+                    'Bấm Hủy để bỏ qua.', True):
+                chosen = choose_file(Gtk, drive)
+                if chosen:
+                    shortcut(prefix, chosen, home / '.local/share/applications')
+                    dialog('Đã thêm lối tắt vào Start.')
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError) as exc:
         dialog('Không thể chạy ứng dụng.\n' + str(exc))
         return 1

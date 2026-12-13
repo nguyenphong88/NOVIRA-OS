@@ -11,6 +11,68 @@ import bridge
 
 
 class Tests(unittest.TestCase):
+    def test_installed_shortcut(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            prefix = root / ('a' * 64)
+            target = prefix / 'drive_c/Program Files/Thử %f ; a.exe'
+            target.parent.mkdir(parents=True)
+            data = bytearray(512)
+            data[:2] = b'MZ'
+            data[60] = 128
+            data[128:134] = b'PE\0\0L\x01'
+            data[150] = 2
+            target.write_bytes(data)
+            folder = root / 'applications'
+            result = bridge.shortcut(prefix, target, folder)
+            content = result.read_text(encoding='utf-8')
+            lines = [line for line in content.splitlines() if line.startswith('Exec=')]
+            self.assertEqual(len(lines), 1)
+            self.assertRegex(lines[0], r'^Exec=/usr/bin/novira-windows-bridge --installed [a-f0-9]{64} [a-f0-9]+ [a-f0-9]{64}$')
+            _, _, key, encoded, digest = lines[0].split()
+            self.assertEqual(key, prefix.name)
+            args, name, arch = bridge.installed_command(prefix, encoded, digest, ':0', 'auth')
+            self.assertEqual(name, 'Program Files/' + target.name)
+            self.assertEqual(arch, 'x86')
+            self.assertEqual(args[-4:], ['--chdir', '/home/user/prefix/drive_c/Program Files',
+                                         '/usr/bin/wine', '/home/user/prefix/drive_c/' + name])
+            self.assertIn('--unshare-all', args)
+            with self.assertRaises(FileExistsError):
+                bridge.shortcut(prefix, target, folder)
+            target.write_bytes(data + b'other')
+            with self.assertRaises(ValueError):
+                bridge.installed_command(prefix, encoded, digest, ':0', 'auth')
+            outside = prefix / 'outside.exe'
+            outside.write_bytes(data)
+            with self.assertRaises(ValueError):
+                bridge.shortcut(prefix, outside, folder)
+            with self.assertRaises(ValueError):
+                bridge.installed_command(prefix, b'../outside.exe'.hex(), digest, ':0', 'auth')
+
+    def test_restore_rejects_malformed_backup_before_mutation(self):
+        with TemporaryDirectory() as tmp, patch.object(associations, 'mime', return_value=associations.HANDLER) as mime:
+            target = Path(tmp) / 'backup'
+            target.write_text('{"application/x-msi":"--version"}')
+            with self.assertRaises(ValueError):
+                associations.configure(target, False)
+            self.assertTrue(target.exists())
+            self.assertTrue(all(c.args[0] == 'query' for c in mime.call_args_list))
+
+    def test_partial_install_rolls_back(self):
+        defaults = dict.fromkeys(associations.TYPES, 'original.desktop')
+        def mime(op, value, key):
+            if op == 'query':
+                return defaults[key]
+            if key == associations.TYPES[2] and value == associations.HANDLER:
+                raise OSError('Simulated desktop failure')
+            defaults[key] = value
+        with TemporaryDirectory() as tmp, patch.object(associations, 'mime', mime):
+            target = Path(tmp) / 'backup'
+            with self.assertRaises(OSError):
+                associations.configure(target, True)
+            self.assertEqual(set(defaults.values()), {'original.desktop'})
+            self.assertFalse(target.exists())
+
     def test_snapshot(self):
         with TemporaryDirectory() as tmp:
             src = Path(tmp) / 'sample.msi'
