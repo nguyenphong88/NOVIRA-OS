@@ -42,3 +42,8 @@
   stablecustomosalternativealiastonewtheme; validateactualinitrdcopybeforeISO.
   VMvisualapprovaldoesnotfollowfromownerdesignapproval. Preserveoriginaldev5
   disk, useoverlayforbootdiagnostics; nofalseRAMsnapshotclaimafterpflashfailure.
+
+### 2026-12-13 Desktop and application boundaries
+- Keep the local installed search and exclude unfiltered App Center suggestions from Cinnamenu. The App Center remains responsible for the curated catalog.
+- Reuse Slick Greeter authentication. Center the account prompt without changing PAM or enabling automatic login by default. Large avatar remains open.
+- Require user-selected local VC14 and original app installer to select a per-app prefix. Validate runtime by digest because both reviewed Microsoft bootstrappers have x86 headers. No redistribution. Never loosen permission checks for legacy lab1 prefixes.

@@ -31,3 +31,8 @@
 - Built/tested dev4: installer exit0, UEFI installed boot and default reboot, CustomOS GRUB theme/title/logo and desktop. Preserved GPT label failure caused by stale kernel metadata and duplicate writers.
 - Fixed installer label handling with a checked single-hook diversion and target-backup cleanup;25 Linux tests passed. Built dev5, independently hashed/verified and booted normal UEFI Live.
 - Exact dev5 full install/reboot regression remains NOT RUN; quota closure occurred before any new partition write.
+
+## 2026-12-13 Unreleased
+- Built Desktop 0.1.6~dev1 and runtime 0.1.9~dev1 with list Start, local search, keyboard defaults and centered greeter. No ISO refresh.
+- Tested opt-in Nemo associations with Bridge lab3. Added local VC14 selection and improved error privacy in later source. See docs/compatibility/novira-dev16.md.
+- Separated Noble and ESM Apps advisory candidates for the Preview 4 inventory.

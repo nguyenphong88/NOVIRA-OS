@@ -121,3 +121,9 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 - DONE second dev14 boot, installed Cinnamon desktop, GTK Telex, 46 visible entries, 7 hidden, OTA command/timer checks. Dev15 English App Center UI, centered login, opt-in automatic login, Super+L and password unlock, opt-out confirmed. See docs/compatibility/novira-login.md.
 - BLOCKED release pending package updates and audit in docs/security/novira-release-review.md. Slow startup, high VM CPU, App Center transient unresponsive, logind LockedHint, avatar layout and user-facing login settings flow need follow-up.
 - NEXT use isolated builder for fresh branding runtime package and Linux test suite. Keep Preview 4 immutable. Test Bridge lab2 on separate Wine lab child, signed application lifecycle and backup/restore separately. No public ISO.
+
+### 2026-12-13 P5 laboratory
+- DONE Linux package tests and six DEBs. Run python -B tools/customos/qa-p5-payload.py for archived payload verification with Windows bsdtar and Python 3.14.
+- NEXT dev17 prepared and OFF. Use docs/compatibility/novira-dev16.md for the exact boot command, installed checks and Windows-like UI matrix. Validate both existing and fresh Cinnamon accounts. Keep dev14 unchanged.
+- PARTIAL lab3 Nemo routes, cancel and MSI wizard on dev16. lab6 needs a Linux build and fresh EXE/MSI, shortcuts, VC14, associations settings and migration tests. Check DirectX and .NET compatibility separately. No application compatibility approval.
+- BLOCKED security. Resolve docs/security/preview4-patch-review.md findings, then repeat on exact ISO and installed system. No public release.
