@@ -9,8 +9,9 @@ root = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('action', choices=['create', 'type', 'serial'])
 parser.add_argument('--port', type=int, choices=[58242, 58243], default=58242)
+parser.add_argument('--profile', choices=['baseline', 'preview5'], default='baseline')
 args = parser.parse_args()
-sealed_file = root / 'artifacts/qa/baseline-qa-password.dpapi'
+sealed_file = root / 'artifacts/qa' / f'{args.profile}-qa-password.dpapi'
 shell = r'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
 def powershell(code, value):
     result = subprocess.run([shell, '-NoProfile', '-NonInteractive', '-Command', code], input=value, text=True, capture_output=True)
@@ -22,7 +23,8 @@ if args.action == 'create':
         raise SystemExit('Existing QA credential preserved')
     password = secrets.token_urlsafe(18)
     sealed = powershell("[void][Reflection.Assembly]::LoadWithPartialName('System.Security'); $d=[Text.Encoding]::UTF8.GetBytes([Console]::In.ReadToEnd()); [Console]::Write([Convert]::ToBase64String([Security.Cryptography.ProtectedData]::Protect($d,$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)))", password)
-    sealed_file.write_text(sealed, encoding='ascii')
+    with sealed_file.open('x', encoding='ascii') as output:
+        output.write(sealed)
     print('Created random QA credential; only current-user DPAPI ciphertext persisted.')
 else:
     password = powershell("[void][Reflection.Assembly]::LoadWithPartialName('System.Security'); $d=[Convert]::FromBase64String([Console]::In.ReadToEnd()); [Console]::Write([Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect($d,$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)))", sealed_file.read_text(encoding='ascii'))
