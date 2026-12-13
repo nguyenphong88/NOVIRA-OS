@@ -1,5 +1,6 @@
 """Make a local read-only review CD. No archive paths are extracted to disk."""
 from pathlib import Path
+import argparse
 import hashlib
 import io
 import sys
@@ -10,33 +11,40 @@ sys.path.insert(0, str(ROOT / 'artifacts/toolchain/python'))
 import pycdlib
 
 PIN = '94a7989a10b2ff174b6346ea4207552b8a89e9a9e57cc1f13ec535ca20072471'
+GL_PIN = '8bc9509c1fef27074655aa7ccf35584e02b7daa0262148ae3739372c5fc15891'
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--gl-only', action='store_true', help='Separate Wine graphics experiment CD')
+    gl = parser.parse_args().gl_only
     qa = ROOT / 'artifacts/qa'
-    src = qa / 'preview4-0dba877/preview4-debs.tar'
-    out = qa / 'customos-packages-preview4.iso'
+    src = qa / ('gl-only.tar' if gl else 'preview4-0dba877/preview4-debs.tar')
+    out = qa / ('customos-packages-gl32.iso' if gl else 'customos-packages-preview4.iso')
     with src.open('rb') as fp:
-        if hashlib.file_digest(fp, 'sha256').hexdigest() != PIN:
+        if hashlib.file_digest(fp, 'sha256').hexdigest() != (GL_PIN if gl else PIN):
             raise ValueError('Unreviewed package set')
         fp.seek(0)
         with tarfile.open(fileobj=fp) as tar:
             items = {}
             for line in tar.extractfile('SHA256SUMS').read().decode().splitlines():
                 digest, path = line.split()
+                if not path.endswith('.deb') or Path(path).name in items:
+                    raise ValueError(path)
                 member = tar.getmember(path)
                 data = tar.extractfile(member).read()
                 if not member.isfile() or hashlib.sha256(data).hexdigest() != digest:
                     raise ValueError(path)
                 items[Path(path).name] = data
-    if len(items) != 6:
+    if len(items) != (40 if gl else 6):
         raise ValueError('Unexpected inventory')
-    items['installed.py'] = (ROOT / 'tools/customos/qa-installed-branding.py').read_bytes()
-    items['landscapes.sha256'] = (ROOT / 'custom/desktop/landscapes.sha256').read_bytes()
+    if not gl:
+        items['installed.py'] = (ROOT / 'tools/customos/qa-installed-branding.py').read_bytes()
+        items['landscapes.sha256'] = (ROOT / 'custom/desktop/landscapes.sha256').read_bytes()
     items['SHA256SUMS'] = ''.join(f'{hashlib.sha256(b).hexdigest()}  {k}\n'
                                    for k, b in items.items()).encode()
     cd = pycdlib.PyCdlib()
-    cd.new(interchange_level=3, rock_ridge='1.09', vol_ident='NOVIRA_P4')
+    cd.new(interchange_level=3, rock_ridge='1.09', vol_ident='NOVIRA_GL32' if gl else 'NOVIRA_P4')
     for i, (name, data) in enumerate(items.items()):
         cd.add_fp(io.BytesIO(data), len(data), iso_path=f'/A{i}.BIN;1', rr_name=name)
     with out.open('xb') as dest:
