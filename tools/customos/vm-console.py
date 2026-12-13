@@ -7,6 +7,7 @@ import sys
 import base64
 import shlex
 import gzip
+import hashlib
 import json
 
 parser = argparse.ArgumentParser()
@@ -15,11 +16,14 @@ parser.add_argument('--send')
 parser.add_argument('--send-file')
 parser.add_argument('--send-stdin', action='store_true', help='Read payload from stdin; redact it from returned text')
 parser.add_argument('--upload', help='Upload a small public diagnostic file into /tmp/customos-qa/')
+parser.add_argument('--verify-upload', action='store_true', help='Wait for a matching SHA-256 printed by the guest')
 parser.add_argument('--enter', action='store_true')
 parser.add_argument('--wait', type=float, default=3)
 parser.add_argument('--expect')
 parser.add_argument('--live-login', action='store_true', help='Only send the public Live username after a fresh serial login prompt')
 args = parser.parse_args()
+if args.verify_upload and (not args.upload or args.expect or args.enter):
+    parser.error('Verified upload requires --upload and manages its own response and newline')
 if args.live_login:
     if args.port != 58225 or any((args.send is not None, args.send_file, args.upload, args.send_stdin, args.enter)):
         parser.error('Live login requires the dedicated development port and no payload')
@@ -43,7 +47,11 @@ if args.upload:
         parser.error('Upload wire limit2400 bytes to avoid terminal line truncation')
     target = '/tmp/customos-qa/' + source.name
     decoder = ' | base64 -d | gzip -d > ' if compressed else ' | base64 -d > '
-    payload = 'mkdir -p /tmp/customos-qa; printf %s ' + shlex.quote(base64.b64encode(transfer).decode()) + decoder + shlex.quote(target) + '\n'
+    payload = 'mkdir -p /tmp/customos-qa && printf %s ' + shlex.quote(base64.b64encode(transfer).decode()) + decoder + shlex.quote(target)
+    if args.verify_upload:
+        payload += ' && sha256sum ' + shlex.quote(target)
+        args.expect = hashlib.sha256(content).hexdigest() + '  ' + target
+    payload += '\n'
 if args.enter:
     payload += '\n'
 payload = payload.replace('\r\n', '\n')
@@ -79,6 +87,9 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=5) as sock:
         data.extend(chunk)
         if args.expect and args.expect.encode() in data:
             break
-sys.stdout.buffer.write(data.replace(redact, b'<redacted>') if redact else data)
+if not args.verify_upload:
+    sys.stdout.buffer.write(data.replace(redact, b'<redacted>') if redact else data)
 if args.expect and args.expect.encode() not in data:
     raise SystemExit(3)
+if args.verify_upload:
+    print(args.expect)
