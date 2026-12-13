@@ -11,6 +11,14 @@ import bridge
 
 
 class Tests(unittest.TestCase):
+    def test_runtime_uses_pinned_product_not_bootstrap_arch(self):
+        for digest, target in bridge.VC14.items():
+            with patch.object(bridge, 'snapshot', return_value=('EXE', 'x86', digest)):
+                self.assertEqual(bridge.prepare_vc14(None, None), (target, digest))
+        for result in (('MSI', '?', next(iter(bridge.VC14))), ('EXE', 'x64', 'a' * 64)):
+            with patch.object(bridge, 'snapshot', return_value=result), self.assertRaises(ValueError):
+                bridge.prepare_vc14(None, None)
+
     def test_installed_shortcut(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()

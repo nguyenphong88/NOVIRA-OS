@@ -512,3 +512,5 @@ Lab2 non-root build and 9/9 Python tests passed on installed Linux dev14 without
 2026-12-13 Preview4 USN triage. Four tests passed. See docs/security/preview4-patch-review.md and artifacts/qa/p4-{installed,live}-prioritized.json. 431 installed and 432 live candidates, 33 High binaries each. Security acceptance BLOCKED.
 
 2026-12-13 Desktop 0.1.6 and Bridge lab3 source. Host Desktop 9 passed / 2 skipped, Bridge 11 passed / 1 skipped. Native Linux tests pending. No change to Preview4 or Wine runtime libraries.
+
+2026-12-13 dev16 disposable offline overlay of dev13 Preview3. Installed lab3 over lab1, Wine 9 both arches. dev16-wine.json lists built-ins only. lab4 source accepts two opt-in offline VC14 installers by hash. Authenticode and hash checked on Windows, unit tests 12 passed 1 skipped. No redistribution, runtime install NOT RUN. Builder retesting under p5-75d5d0/out2 after supplying both missing test fixtures.

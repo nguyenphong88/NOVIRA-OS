@@ -8,7 +8,12 @@ import stat
 import subprocess
 import sys
 
-RUNTIMES = ('Visual C++ và DirectX bổ sung chưa được kiểm chứng cho tệp này. '
+VC14 = {
+    '067b997e8e2d444eda6f5adce816fcab23154192c4c04f8eebb24b01a757f4bf': 'x86',
+    '7aca0477c32519e54d888102ecf02495c8c05f83d61858a73bf75958ddc29835': 'x64',
+}
+RUNTIMES = ('Có thể chọn Visual C++ v14 trong NOVIRA Windows Bridge. '
+            'Chưa kiểm chứng DirectX bổ sung. '
             '.NET Framework bị tắt trong bản thử nghiệm. Không tự tải thư viện.')
 
 
@@ -152,8 +157,8 @@ def installed_command(prefix, encoded, expected, display, auth):
     return args, relative, arch
 
 
-def choose_file(Gtk, drive=None):
-    window = Gtk.FileChooserDialog(title='Chọn ứng dụng đã cài' if drive else 'Chọn EXE hoặc MSI',
+def choose_file(Gtk, drive=None, title=None):
+    window = Gtk.FileChooserDialog(title=title or ('Chọn ứng dụng đã cài' if drive else 'Chọn EXE hoặc MSI'),
                                    action=Gtk.FileChooserAction.OPEN)
     window.add_buttons('Hủy', Gtk.ResponseType.CANCEL, 'Chọn', Gtk.ResponseType.OK)
     window.set_local_only(True)
@@ -170,7 +175,16 @@ def choose_file(Gtk, drive=None):
     return Path(name) if name else None
 
 
+def prepare_vc14(path, payload):
+    kind, _, digest = snapshot(path, payload)
+    # The bootstrapper PE machine is not necessarily the runtime architecture.
+    if kind != 'EXE' or digest not in VC14:
+        raise ValueError('Cần gói Visual C++ v14 14.52.37025 x86 hoặc x64 đúng SHA-256 đã duyệt.')
+    return VC14[digest], digest
+
+
 def main():
+    runtime = False
     installed = len(sys.argv) == 5 and sys.argv[1] == '--installed'
     if os.geteuid() == 0 or (not installed and len(sys.argv) not in (1, 2)):
         return 2
@@ -198,14 +212,16 @@ def main():
             start = Gtk.MessageDialog(text='NOVIRA Windows Bridge', buttons=Gtk.ButtonsType.CLOSE)
             start.format_secondary_text('Chỉ mở tệp từ nguồn bạn tin cậy.\n' + RUNTIMES)
             start.add_button('Nhấp đúp EXE/MSI', 1)
+            start.add_button('Visual C++…', 3)
             start.add_button('Mở tệp…', 2)
             result = start.run()
             start.destroy()
             if result == 1:
                 return subprocess.call(['/usr/bin/novira-bridge-associations', '--settings'])
-            if result != 2:
+            if result not in (2, 3):
                 return 0
-            path = choose_file(Gtk)
+            runtime = result == 3
+            path = choose_file(Gtk, title='Chọn tệp EXE/MSI gốc của ứng dụng cần Visual C++' if runtime else None)
             if not path:
                 return 0
         elif not installed:
@@ -235,6 +251,24 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             payload = Path(tmp) / 'payload'
             kind, arch, key = snapshot(path, payload)
+            if runtime:
+                if key in VC14:
+                    raise ValueError('Chọn ứng dụng trước rồi chọn gói thư viện.')
+                lib = choose_file(Gtk, title='Chọn vc_redist.x86.exe hoặc vc_redist.x64.exe (14.52.37025)')
+                if not lib:
+                    return 0
+                vc = Path(tmp) / 'vc.exe'
+                target, digest = prepare_vc14(lib, vc)
+                if not dialog(f'Cài Visual C++ v14 14.52.37025 ({target}) cho {path.name}?\n'
+                              f'SHA-256 thư viện: {digest}\nSHA-256 ứng dụng: {key}\n'
+                              'Chỉ chạy bộ cài thư viện. Chưa xác nhận tương thích. '
+                              'Dùng chung phiên X11. Sau đó mở lại đúng tệp ứng dụng.', True):
+                    return 0
+                private_authority(home, auth, uid)
+                prefix = prepare_prefix(home, key, uid)
+                subprocess.run(command('EXE', prefix, vc, display, auth),
+                               check=True, stdin=subprocess.DEVNULL)
+                return 0
             action = 'Cài đặt' if kind == 'MSI' else 'Chạy'
             if not dialog(f'{action} {path.name} ({kind}, {arch})?\nSHA-256: {key}\n'
                           'Chưa xác minh chữ ký, nhà phát hành hay tương thích.\n'
