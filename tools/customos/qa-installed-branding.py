@@ -1,5 +1,6 @@
 """Read-only acceptance checks for the named 64GiB installed QEMU fixture."""
 import argparse
+import configparser
 import json
 import os
 from pathlib import Path
@@ -18,7 +19,9 @@ parser.add_argument('--novira',action='store_true',help='Require the NOVIRA prev
 parser.add_argument('--preview2',action='store_true',help='Require NOVIRA Preview 2 package pins')
 parser.add_argument('--preview3',action='store_true',help='Check Preview 3 input and Live cleanup too')
 parser.add_argument('--preview4',action='store_true',help='Require reviewed catalog, local-only Windows UI and UHD desktop')
+parser.add_argument('--p5-lab',action='store_true',help='Verify the desktop and login package upgrade on a Preview 4 child disk')
 args=parser.parse_args()
+args.preview4 = args.preview4 or args.p5_lab
 args.preview3 = args.preview3 or args.preview4
 args.preview2 = args.preview2 or args.preview3
 novira=args.novira or args.preview2
@@ -51,6 +54,15 @@ release = dict(line.split('=', 1) for line in Path('/etc/os-release').read_text(
 checks['compatibility_id'] = release.get('ID') == 'caramos' and release.get('VERSION_ID', '').strip('"') == '1.5.4.5'
 checks['os_display'] = release.get('PRETTY_NAME', '').strip('"') == brand+' 0.1 Preview'
 runtime = '0.1.8~dev1' if args.preview4 else ('0.1.7~dev1' if novira else '0.1.4~dev1')
+if args.p5_lab:
+    runtime = '0.1.9~dev1'
+    config = configparser.ConfigParser(interpolation=None)
+    config.read('/etc/lightdm/slick-greeter.conf')
+    checks['greeter_defaults'] = all(config.get('Greeter', key, fallback=None) == value for key, value in {
+        'content-align': 'center', 'show-hostname': 'false', 'draw-grid': 'false',
+        'background': '/usr/share/novira/landscapes/Ha-Long.png',
+        'draw-user-backgrounds': 'false',
+    }.items())
 checks['runtime_version'] = run('dpkg-query', '-W', '-f=${Version}', 'customos-branding-runtime').stdout == runtime
 if args.preview4:
     ui = Path('/usr/lib/python3/dist-packages/caramos_app_center/ui/window.py').read_text()
@@ -65,7 +77,8 @@ if novira:
     if args.preview2:
         pins = [('app-catalog','0.1.1~dev1'),('app-center-ui','0.1.3~dev1')]
         if args.preview4:
-            pins = [('app-catalog','0.1.2~dev1'),('app-center-ui','0.1.4~dev2'),('desktop-defaults','0.1.5~dev1')]
+            pins = [('app-catalog','0.1.2~dev1'),('app-center-ui','0.1.4~dev2'),
+                    ('desktop-defaults','0.1.6~dev1' if args.p5_lab else '0.1.5~dev1')]
         for name,version in pins:
             checks[name]=run('dpkg-query','-W','-f=${Version}','customos-'+name).stdout==version
     checks['theme_active']=(themes/'default.plymouth').resolve()==themes/'novira/novira.plymouth'

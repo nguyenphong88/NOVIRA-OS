@@ -80,8 +80,8 @@ def settings(file):
         configure(file, not restore)
         status = 'Đã khôi phục liên kết.' if restore else 'Đã bật nhấp đúp EXE và MSI.'
         code = 0
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
-        status, code = 'Không thể hoàn tất thay đổi.\n' + str(exc), 1
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        status, code = 'Không thể hoàn tất thay đổi. Kiểm tra liên kết EXE và MSI trong Thuộc tính tệp.', 1
     info = Gtk.MessageDialog(text='NOVIRA Windows Bridge')
     info.add_button('Đóng', Gtk.ResponseType.CLOSE)
     info.format_secondary_text(status)

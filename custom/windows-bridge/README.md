@@ -1,4 +1,4 @@
-# Windows Bridge 0.1~lab5
+# Windows Bridge 0.1~lab6
 
 The launcher requires the LightDM account's private, regular `~/.Xauthority`, an owner-only prefix, and account-owned directories from home through the prefix with no group or other write access. It refuses unsafe paths without changing existing permissions. An unavailable Wine or bubblewrap executable stops the launch. The snapshot uses Linux no-follow and nonblocking open flags, then identifies and hashes the same bytes that it copies. These checks do not protect against a concurrent malicious process running under the same Linux account. Earlier VM evidence does not validate lab3.
 

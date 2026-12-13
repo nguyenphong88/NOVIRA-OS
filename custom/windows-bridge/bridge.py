@@ -100,10 +100,11 @@ def prepare_prefix(home, key, uid, create=True):
                 current.mkdir(mode=0o700, exist_ok=True)
         info = current.lstat()
         mask = 0o077 if part == key else 0o022
+        label = '~/' + current.relative_to(home).as_posix() if current != home else '~'
         if not stat.S_ISDIR(info.st_mode) or info.st_uid != uid:
-            raise ValueError(f'Không xác minh được chủ sở hữu hoặc loại thư mục {current}.')
+            raise ValueError(f'Không xác minh được chủ sở hữu hoặc loại thư mục {label}.')
         if info.st_mode & mask:
-            raise ValueError(f'Quyền thư mục {current} quá rộng. Kiểm tra trong Tệp → Thuộc tính → '
+            raise ValueError(f'Quyền thư mục {label} quá rộng. Kiểm tra trong Tệp → Thuộc tính → '
                              'Quyền truy cập. NOVIRA chưa thay đổi dữ liệu hoặc quyền.')
     return current
 
@@ -184,6 +185,15 @@ def prepare_vc14(path, payload):
     if kind != 'EXE' or digest not in VC14:
         raise ValueError('Cần gói Visual C++ v14 14.52.37025 x86 hoặc x64 đúng SHA-256 đã duyệt.')
     return VC14[digest], digest
+
+
+def error_message(exc):
+    if isinstance(exc, subprocess.CalledProcessError):
+        return ('Tiến trình đã dừng hoặc bị hủy (mã %d). '
+                'Kiểm tra trạng thái ứng dụng trước khi thử lại.' % exc.returncode)
+    if isinstance(exc, OSError):
+        return 'Không truy cập được tệp hoặc tài nguyên hệ thống. Kiểm tra quyền và dung lượng trống.'
+    return 'Không thể chạy ứng dụng.\n' + str(exc)
 
 
 def main():
@@ -293,7 +303,7 @@ def main():
                     shortcut(prefix, chosen, home / '.local/share/applications')
                     dialog('Đã thêm lối tắt vào Start.')
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError) as exc:
-        dialog('Không thể chạy ứng dụng.\n' + str(exc))
+        dialog(error_message(exc))
         return 1
     return 0
 

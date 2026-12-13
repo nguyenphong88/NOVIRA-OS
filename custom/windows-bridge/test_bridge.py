@@ -11,6 +11,13 @@ import bridge
 
 
 class Tests(unittest.TestCase):
+    def test_cancel_does_not_echo_command_or_paths(self):
+        error = bridge.subprocess.CalledProcessError(66, ['/usr/bin/bwrap', '/home/qa/.Xauthority'])
+        self.assertIn('66', bridge.error_message(error))
+        for exc in (error, PermissionError(13, 'denied', '/home/qa/setup.exe')):
+            for detail in ('/home/', 'bwrap', 'Xauthority', 'setup.exe'):
+                self.assertNotIn(detail, bridge.error_message(exc))
+
     def test_runtime_uses_pinned_product_not_bootstrap_arch(self):
         for digest, target in bridge.VC14.items():
             with patch.object(bridge, 'snapshot', return_value=('EXE', 'x86', digest)):
