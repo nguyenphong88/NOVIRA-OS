@@ -13,6 +13,28 @@ appearance = runpy.run_path(str(BASE / 'appearance.py'))
 
 
 class AppearanceTests(unittest.TestCase):
+    def test_packaged_menu_round_trip_and_conflicts(self):
+        ns = {'__name__': 'test'}
+        exec(desktop['appearance_source'](), ns)
+        values = {k: dict(default=new, value=old) for k, (old, new) in ns['MENU'].items()}
+        values['custom-menu-width']['value'] = 738
+        values['web-search-option']['value'] = 0
+        values['recent-apps'] = {'value': ['demo.desktop']}
+        original = json.dumps(values)
+        plan = ns['menu_plan'](values)
+        self.assertEqual(len(plan), 7)
+        self.assertFalse({'custom-menu-width', 'web-search-option', 'recent-apps'} & plan.keys())
+        for key, value in plan.items():
+            values[key]['value'] = value
+        self.assertFalse(ns['menu_plan'](values))
+        with self.assertRaises(KeyError):
+            ns['menu_plan'](values, ['recent-apps'])
+        for key, value in ns['menu_plan'](values, list(plan)).items():
+            values[key]['value'] = value
+        self.assertEqual(json.dumps(values), original)
+        with self.assertRaises(ValueError):
+            ns['menu_plan'](values, list(plan))
+
     def test_modes(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

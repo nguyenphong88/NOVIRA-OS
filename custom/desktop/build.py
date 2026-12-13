@@ -6,13 +6,24 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 
 PACKAGE = 'customos-desktop-defaults'
-VERSION = '0.1.6~dev1'
+VERSION = '0.1.7~dev1'
 PROFILE = 'user-db:user\nsystem-db:customos\nsystem-db:local\n'
+
+
+def appearance_source():
+    folder = Path(__file__).resolve().parent
+    source = (folder / 'appearance.py').read_text(encoding='utf-8')
+    defaults = runpy.run_path(str(folder / 'start_menu.py'))['DEFAULTS']
+    pairs = {key: (old, new) for key, (old, new, _) in defaults.items()}
+    if source.count('MENU = {}') != 1:
+        raise ValueError('Review appearance menu integration')
+    return source.replace('MENU = {}', 'MENU = ' + repr(pairs))
 
 
 def theme_css(palette, dark=False):
@@ -200,7 +211,7 @@ Description: NOVIRA Windows-inspired Cinnamon desktop defaults
         subprocess.run([str(dconf), 'compile', str(database), tmp], check=True)
     database.chmod(0o644)
     write(root, 'usr/share/customos/desktop/00-customos-desktop', defaults)
-    write(root, 'usr/bin/novira-appearance', (data.parent / 'appearance.py').read_text(encoding='utf-8'), 0o755)
+    write(root, 'usr/bin/novira-appearance', appearance_source(), 0o755)
     write(root, 'usr/share/applications/novira-appearance.desktop', '''[Desktop Entry]
 Type=Application
 Name=NOVIRA Appearance

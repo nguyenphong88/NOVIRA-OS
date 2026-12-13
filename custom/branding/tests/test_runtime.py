@@ -47,7 +47,9 @@ class RuntimeTests(unittest.TestCase):
         self.assertNotIn('gsettings set org.cinnamon.desktop.background',first_login.read_text())
         self.assertNotIn('gsettings set org.gnome.desktop.background',first_login.read_text())
         self.assertNotIn('gsettings set org.cinnamon.theme name',first_login.read_text())
-        self.assertNotIn('gsettings set org.nemo.desktop computer-icon-visible false',first_login.read_text())
+        for key in ('computer-icon-visible', 'network-icon-visible', 'volumes-visible'):
+            self.assertNotIn(f'gsettings set org.nemo.desktop {key} ', first_login.read_text())
+        self.assertIn('gsettings set org.nemo.desktop trash-icon-visible true', first_login.read_text())
         self.assertIn('caramos-theme-applied',first_login.read_text())
         self.assertTrue(first_login.stat().st_mode & 0o111)
         subprocess.run(['bash','-n',str(first_login)],check=True)

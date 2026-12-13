@@ -14,7 +14,7 @@ from generate import read_brand
 from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
-VERSION='0.1.9~dev1'
+VERSION='0.1.10~dev1'
 LIVE_VERSION='0.1.5~dev1'
 LIVE_PRELOAD='usr/lib/customos/preload-live-shutdown'
 LIVE_CACHE='usr/lib/systemd/system/casper.service.d/50-novira-preload.conf'
@@ -90,8 +90,9 @@ def stage(root,source):
               '# CustomOS: background defaults belong to the system dconf profile.\n# Preserve explicit user preferences; do not create first-login overrides.')
     text=once(text,"gsettings set org.cinnamon.theme name 'Cinnamon-Delight' 2>/dev/null || true",
               '# NOVIRA: shell theme comes from desktop defaults; preserve personal choices.')
-    text=once(text,'gsettings set org.nemo.desktop computer-icon-visible false 2>/dev/null || true',
-              '# NOVIRA: Computer visibility comes from desktop defaults, not a first-login override.')
+    for key in ('computer-icon-visible', 'network-icon-visible', 'volumes-visible'):
+        text=once(text, f'gsettings set org.nemo.desktop {key} false 2>/dev/null || true',
+                  f'# NOVIRA: {key} follows desktop defaults and user preferences.')
     write(root,first_login,text,0o755)
     plymouth=original(PLYMOUTH,optional=True)
     if (source/'usr/share/plymouth/plymouthd.defaults').exists():
