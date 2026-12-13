@@ -9,6 +9,21 @@ Preview 3 eb58716429e99148259afb54625cb3e535ab7f8a6a9574d682eabb02f37a46d7. Ch�
 - 2.077 gói Live, trừ 111 trong danh sách gỡ. Đủ 1.966 gói dự kiến cùng phiên bản. Máy đã cài có 1.971 gói. Năm gói bổ sung gồm firefox-locale-en, wbritish, grub-efi-amd64-bin, grub-efi-amd64-signed và shim-signed. Kiểm tra nguồn và chữ ký cả năm khi đánh giá ISO cuối.
 - Bằng chứng artifacts/qa/dev11-inventory.json và dev11-before.txt. Đây là kiểm kê, chưa đối chiếu CVE hay xác nhận hành vi mạng.
 
+## Preview 4 ngày 13/12/2026 · BLOCKED
+
+ISO b53a96f27a04d3d510f7f14802ee00df0fafd76e474d542c8b796b46564c21a7. Sàng lọc ngoại tuyến với [USN OVAL Noble của Canonical](https://security-metadata.canonical.com/oval/com.ubuntu.noble.usn.oval.xml.bz2) tạo 2026-12-11T09:11:34, SHA-256 0555d21a7964e6351a0ec67735f704ecbbe2942399df5e4868448065c9fa3a18. Dùng python-debian 1.1.1 và `python tools/customos/qa-usn.py FEED INVENTORY`. Lưu kết quả trong artifacts/qa/p4-{installed,live}-usn.json.
+
+| Danh sách | Gói | Dưới ít nhất một ngưỡng USN | Không có quy tắc phù hợp |
+|---|---:|---:|---:|
+| novira-preview4-meta/filesystem.manifest | 2077 | 432 | 1556 |
+| dev14-installed.txt | 1971 | 431 | 1451 |
+
+Đây là so sánh phiên bản gói nhị phân, chưa đánh giá đầy đủ logic OVAL, kernel đang chạy, ESM, nguồn Mint/PPA, bản vá backport hoặc các gói ngoài DPKG. 301 tham chiếu ngoài phạm vi. Không dùng số gói làm số CVE hoặc chứng nhận an toàn. Ưu tiên cập nhật bản nền qua kho đã xác minh trong VM có snapshot và kiểm thử lại trước khi phát hành. Không áp trực tiếp từng ngưỡng cũ.
+
+Đã xác nhận bằng dpkg trên dev14 trong p4-patch-check.log rằng APT 2.8.3 thấp hơn [2.8.4ubuntu0.1](https://ubuntu.com/security/notices/USN-8996-1), sudo 1.9.15p5-3ubuntu5.24.04.1 thấp hơn [1.9.15p5-3ubuntu5.24.04.4](https://ubuntu.com/security/notices/USN-8895-1), OpenSSL 3.0.13-0ubuntu3.6 thấp hơn [3.0.13-0ubuntu3.9](https://ubuntu.com/security/notices/USN-8155-1). Còn các mốc mới hơn trong báo cáo.
+
+Hai lệnh OTA gốc trả 78. Timer kiểm tra OTA, thông báo và ảnh nền không hoạt động. apt-daily và apt-daily-upgrade vẫn hoạt động. Xem p4-policy.log và p4-ota.log. Chưa đo lưu lượng mạng vì VM không có NIC.
+
 ## Các điều kiện chưa hoàn thành
 
 | Phạm vi | Bằng chứng cần lưu | Trạng thái |
