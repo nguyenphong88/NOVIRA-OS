@@ -1,0 +1,57 @@
+"""Make a local read-only review CD. No archive paths are extracted to disk."""
+from pathlib import Path
+import hashlib
+import io
+import sys
+import tarfile
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'artifacts/toolchain/python'))
+import pycdlib
+
+PIN = '94a7989a10b2ff174b6346ea4207552b8a89e9a9e57cc1f13ec535ca20072471'
+
+
+def main():
+    qa = ROOT / 'artifacts/qa'
+    src = qa / 'preview4-0dba877/preview4-debs.tar'
+    out = qa / 'customos-packages-preview4.iso'
+    with src.open('rb') as fp:
+        if hashlib.file_digest(fp, 'sha256').hexdigest() != PIN:
+            raise ValueError('Unreviewed package set')
+        fp.seek(0)
+        with tarfile.open(fileobj=fp) as tar:
+            items = {}
+            for line in tar.extractfile('SHA256SUMS').read().decode().splitlines():
+                digest, path = line.split()
+                member = tar.getmember(path)
+                data = tar.extractfile(member).read()
+                if not member.isfile() or hashlib.sha256(data).hexdigest() != digest:
+                    raise ValueError(path)
+                items[Path(path).name] = data
+    if len(items) != 6:
+        raise ValueError('Unexpected inventory')
+    items['installed.py'] = (ROOT / 'tools/customos/qa-installed-branding.py').read_bytes()
+    items['landscapes.sha256'] = (ROOT / 'custom/desktop/landscapes.sha256').read_bytes()
+    items['SHA256SUMS'] = ''.join(f'{hashlib.sha256(b).hexdigest()}  {k}\n'
+                                   for k, b in items.items()).encode()
+    cd = pycdlib.PyCdlib()
+    cd.new(interchange_level=3, rock_ridge='1.09', vol_ident='NOVIRA_P4')
+    for i, (name, data) in enumerate(items.items()):
+        cd.add_fp(io.BytesIO(data), len(data), iso_path=f'/A{i}.BIN;1', rr_name=name)
+    with out.open('xb') as dest:
+        cd.write_fp(dest)
+    cd.close()
+    cd = pycdlib.PyCdlib()
+    cd.open(str(out))
+    for name, expected in items.items():
+        check = io.BytesIO()
+        cd.get_file_from_iso_fp(check, rr_path='/' + name)
+        if check.getvalue() != expected:
+            raise ValueError(name)
+    cd.close()
+    print(out.name, hashlib.sha256(out.read_bytes()).hexdigest())
+
+
+if __name__ == '__main__':
+    main()

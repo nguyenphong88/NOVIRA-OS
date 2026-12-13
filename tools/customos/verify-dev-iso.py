@@ -46,11 +46,18 @@ if a.iso_name.startswith('NOVIRA-'):
                 'branding-live':'0.1.3~dev1', 'branding-runtime':'0.1.7~dev1',
                 'branding-plymouth':'0.1.0~dev2'}
     if a.iso_name in ('NOVIRA-0.1-preview2-cinnamon-amd64.iso',
-                      'NOVIRA-0.1-preview3-cinnamon-amd64.iso'):
+                      'NOVIRA-0.1-preview3-cinnamon-amd64.iso',
+                      'NOVIRA-0.1-preview4-cinnamon-amd64.iso'):
         versions.update({'app-center-ui':'0.1.3~dev1', 'app-catalog':'0.1.1~dev1',
                          'branding-plymouth':'0.1.0~dev3','branding-live':'0.1.4~dev1'})
-        if a.iso_name == 'NOVIRA-0.1-preview3-cinnamon-amd64.iso':
+        if a.iso_name != 'NOVIRA-0.1-preview2-cinnamon-amd64.iso':
             versions['branding-live']='0.1.5~dev1'
+        if a.iso_name == 'NOVIRA-0.1-preview4-cinnamon-amd64.iso':
+            versions.update({'branding':'0.1.3~dev1', 'branding-ubiquity':'0.1.3~dev1',
+                             'app-center-ui':'0.1.4~dev2', 'app-catalog':'0.1.2~dev1',
+                             'desktop-defaults':'0.1.5~dev1', 'branding-runtime':'0.1.8~dev1'})
+            assert not any(row.startswith((b'novira-windows-bridge ', b'wine32:', b'wine64 '))
+                           for row in manifest.splitlines())
         assert b'menuentry "NOVIRA (compatibility mode)"' in read('/boot/grub/grub.cfg')
     elif a.iso_name != 'NOVIRA-0.1-preview1-cinnamon-amd64.iso':
         p.error('Review version requirements for this NOVIRA image')
