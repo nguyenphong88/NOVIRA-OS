@@ -7,6 +7,7 @@ import sys
 import base64
 import shlex
 import gzip
+import json
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, choices=[58224, 58225], default=58224)
@@ -17,7 +18,16 @@ parser.add_argument('--upload', help='Upload a small public diagnostic file into
 parser.add_argument('--enter', action='store_true')
 parser.add_argument('--wait', type=float, default=3)
 parser.add_argument('--expect')
+parser.add_argument('--live-login', action='store_true', help='Only send the public Live username after a fresh serial login prompt')
 args = parser.parse_args()
+if args.live_login:
+    if args.port != 58225 or any((args.send is not None, args.send_file, args.upload, args.send_stdin, args.enter)):
+        parser.error('Live login requires the dedicated development port and no payload')
+    config = Path(__file__).resolve().parents[2] / 'artifacts/qa/customos-dev-config.json'
+    vm = json.loads(config.read_text(encoding='utf-8-sig'))
+    if not (vm['boot'] == 'live' and vm['bootIsoAttached'] and vm['serialSocket']
+            and vm['network'] == 'none' and vm['qmpPort'] == 58243):
+        parser.error('Require the offline development Live VM')
 if sum([args.send is not None, bool(args.send_file), bool(args.upload), args.send_stdin]) > 1:
     parser.error('Choose send, send-file, or upload')
 if not 0 < args.wait <= 55:
@@ -40,6 +50,23 @@ payload = payload.replace('\r\n', '\n')
 data = bytearray()
 with socket.create_connection(('127.0.0.1', args.port), timeout=5) as sock:
     sock.settimeout(0.25)
+    if args.live_login:
+        sock.sendall(b'\n')
+        deadline = time.monotonic() + 8
+        prompt = bytearray()
+        while time.monotonic() < deadline:
+            try:
+                block = sock.recv(1024)
+            except socket.timeout:
+                if prompt.rstrip().splitlines()[-1:] == [b'caram login:']:
+                    break
+                continue
+            if not block or len(prompt) > 2048 or b'password' in block.lower():
+                parser.error('Unexpected serial response')
+            prompt.extend(block)
+        else:
+            parser.error('No fresh Live username prompt')
+        payload = 'caram\n'
     sock.sendall(payload.encode())
     deadline = time.monotonic() + args.wait
     while time.monotonic() < deadline:
