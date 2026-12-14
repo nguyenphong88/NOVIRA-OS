@@ -1,0 +1,32 @@
+NOVIRA Windows Bridge lab8 · Chỉ dùng trên máy thử đã cài Preview 5
+
+Gói thử chưa được kiểm thử trên Preview 5 hoặc phần cứng thật. Đã cài và thử
+7-Zip x64 trên máy ảo dùng nền Preview 3 có Wine. Chưa duyệt bảo mật.
+Không dùng trên máy làm việc hoặc với dữ liệu thật. X11 dùng chung với Wine.
+Chỉ thử tệp tin cậy. Không chạy Wine hoặc Bridge bằng quyền quản trị.
+
+1. Sao lưu dữ liệu và tạo điểm khôi phục hệ thống đã kiểm tra. Cắm nguồn.
+   Giải nén toàn bộ ZIP vào thư mục riêng trong Home. Cần mạng để tải Wine.
+2. Nhấp phải vùng trống trong thư mục đã giải nén, mở Terminal, chạy
+   bash preview5.sh
+   Có thể chỉ kiểm tra SHA-256 gói bằng bash preview5.sh --verify
+3. NOVIRA cho phép bật i386 nếu thiếu và làm mới chỉ mục APT. Kiểm tra nguồn
+   và danh sách thay đổi. Dừng nếu có kho lạ, lỗi chữ ký hoặc nâng cấp lớn.
+   CAI cho phép tiếp tục cài. APT không được phép gỡ gói. Nếu lỗi, giữ log
+   đã che thông tin cá nhân. Không ép cài hoặc bỏ qua xác minh.
+4. Mở Start → NOVIRA Windows Bridge → Nhấp đúp EXE/MSI và xác nhận.
+   Có thể dùng Mở tệp để thử riêng. Sau khi cài xong chọn EXE chính trong
+   Program Files để thêm vào Start. Lần đầu có thể chờ lâu, tránh mở lặp.
+   Mỗi bộ cài có mã khác tạo môi trường riêng, khoảng 1,3 GiB với 7-Zip.
+   Ứng dụng chạy ngoại tuyến. Không kèm bộ cài Microsoft hoặc 7-Zip.
+
+Hoàn tác
+   Trong Quản lý, gỡ ứng dụng Windows nếu muốn. Sao lưu trước khi gỡ.
+   Trình gỡ có thể báo mã 1 dù đã gỡ. Kiểm tra kết quả trước khi thử lại.
+   Nếu đã bật nhấp đúp, chọn Nhấp đúp EXE/MSI → Khôi phục trước khi gỡ Bridge.
+   Gỡ riêng Bridge bằng sudo apt-get remove novira-windows-bridge
+   Xem kỹ danh sách trước khi xác nhận. Dữ liệu ~/.local/share/novira/bridge
+   và lối tắt cá nhân được giữ. Không tự động gỡ Wine, hoàn tác cập nhật
+   hoặc xóa dữ liệu. Nếu công cụ mới bật i386 và chưa cài gói i386 nào,
+   có thể chạy sudo dpkg --remove-architecture i386 rồi sudo apt-get update
+   Không gỡ kiến trúc đã có trước. Dùng điểm khôi phục nếu cần phục hồi hệ.
