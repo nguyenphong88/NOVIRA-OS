@@ -1,5 +1,13 @@
 # Kiểm tra bảo mật và dữ liệu trước phát hành
 
+## Preview 6 · 14/12/2026 · BLOCKED
+
+Đã chạy qa-usn.py với python-debian 1.1.1 và [USN OVAL Noble của Canonical](https://security-metadata.canonical.com/oval/com.ubuntu.noble.usn.oval.xml.bz2) tạo 2026-12-14T00:07:07. SHA-256 dữ liệu 8a469c848e360700fa401d62865c0d7f19228c4f1a67efb9d421d5c633947a0e. Manifest Preview 6 c8bce3b7e9f1e540e7610952087c8c81efa4f5b390a1aa7f307987b0204133ee. Báo cáo cục bộ artifacts/qa/p6-live-usn.json và p5-compare-p6-usn.json.
+
+Hai manifest có cùng danh sách cần rà khi dùng cùng dữ liệu. Trong 2.077 gói, 453 dưới ít nhất một ngưỡng phiên bản (33 High, 387 Medium, 33 Low theo cảnh báo cao nhất), 89 có quy tắc nhưng không có kết quả dưới ngưỡng và 1.535 chưa khớp quy tắc. Kiểm tra ưu tiên APT, D-Bus, libc, WebKit và tài khoản. Phải xác minh bản vá ngược, HWE, ESM, nguồn Mint, ứng dụng đi kèm, máy đã cài và lưu lượng riêng. Không thể dùng các số này làm số CVE xác nhận hay phê duyệt phát hành.
+
+Công cụ tải Zalo chỉ chạy khi người dùng mở và đồng ý. Đã kiểm tra yêu cầu riêng tới zalo.me, chuyển hướng HTTPS đến nhóm tên máy chủ tải đã duyệt, kích thước và SHA-256. Chưa xác minh hành vi mạng của toàn hệ thống. Không dùng dữ liệu thật trong Preview.
+
 Trạng thái phát hành **BLOCKED**. Phải kiểm tra lại trên đúng SHA-256 bản cuối, cả Live và sau cài, trước khi kết luận. Giữ bằng chứng cục bộ đã lọc bí mật. Không gửi tệp người dùng hay nhật ký thô tới dịch vụ quét.
 
 ## Đối chiếu ngày 13/12/2026

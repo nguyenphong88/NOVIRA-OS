@@ -72,7 +72,16 @@ if a.iso_name.startswith('NOVIRA-'):
                 assert len(manifest.splitlines()) == len(before) == 2077
                 assert dict(line.split() for line in manifest.splitlines()) == before
                 assert removal == (previous / 'filesystem.manifest-remove').read_bytes()
-                assert iso.eltorito_boot_catalog is not None
+                boot = iso.eltorito_boot_catalog
+                assert boot.initial_entry.boot_indicator == 0x88
+                assert any(section.platform_id == 0xef and entry.boot_indicator == 0x88
+                           for section in boot.sections for entry in section.section_entries)
+                for filename in ('filesystem.squashfs', 'initrd.lz', 'vmlinuz', 'filesystem.size'):
+                    md5 = hashlib.md5()
+                    with iso.open_file_from_iso(rr_path='/casper/' + filename) as stream:
+                        while chunk := stream.read(4 * 1024 * 1024):
+                            md5.update(chunk)
+                    assert f'{md5.hexdigest()}  ./casper/{filename}' in sums.splitlines(), filename
             assert not any(row.startswith((b'novira-windows-bridge ', b'wine32:', b'wine64 '))
                            for row in manifest.splitlines())
         assert b'menuentry "NOVIRA (compatibility mode)"' in read('/boot/grub/grub.cfg')

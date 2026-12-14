@@ -568,3 +568,5 @@ Local artifacts/customos/Bridge-Preview5-lab8.zip SHA256 5a50e68410ae04d241f06f4
 Preview 6 desktop dev2. Downloaded official Zalo PC using request-specific Windows user agent, size and SHA-256 matched. No execution. Three download tests passed outside Windows hardlink sandbox. Cinnamon runtime testing pending.
 
 Builder before-preview6 snapshot, 27 Linux desktop tests passed, 261c840 desktop dev2 built. Preview 6 has three package upgrades. No Wine runtime or Windows installers embedded. Next run guest-preview4-stage.sh --preview6 and repack.
+
+Preview 6 stage and xorriso complete, transfer and SHA verification pending. Builder ~/p6-121c2e7 logs. 2077 packages, exact three changes. Same 453 Noble threshold candidates as Preview 5 on the December 14 feed. Panel menu mocked contract passed. VM Live still NOT RUN.
