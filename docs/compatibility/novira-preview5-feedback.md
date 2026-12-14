@@ -1,6 +1,6 @@
 # Preview 5 · Phản hồi máy thật ngày 14/12/2026
 
-Nguồn là chủ dự án. Máy báo lỗi tắt nguồn là Dell Latitude 7480, Core i5, RAM 8 GB, ổ 256 GB. Chưa rõ GPU, driver, chế độ khởi động và tình trạng nháy ở từng phiên Live hoặc đã cài. Không suy rộng sang máy khác. Cả 13 mục đang mở, chưa sửa, kiểm thử hồi quy chưa chạy. Giữ số gốc để đối chiếu.
+Nguồn là chủ dự án. Máy báo lỗi tắt nguồn là Dell Latitude 7480, Core i5, RAM 8 GB, ổ 256 GB. Chưa rõ GPU, driver, chế độ khởi động và tình trạng nháy ở từng phiên Live hoặc đã cài. Không suy rộng sang máy khác. Giữ số gốc để đối chiếu với [tiến độ sau Preview 5](novira-preview6-work.md).
 
 ## P0 · Ưu tiên an toàn dữ liệu
 

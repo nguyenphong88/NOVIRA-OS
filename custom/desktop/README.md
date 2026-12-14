@@ -1,6 +1,6 @@
 # NOVIRA native desktop defaults
 
-The next defaults package is 0.1.6~dev1. Preview 1 reached Cinnamon Live.
+The Preview 6 candidate is 0.1.8~dev1. With NOVIRA_UHD_DIR set, the package registers the same pinned images in Cinnamon and GNOME. It diverts five inherited launchers and the CaramOS wallpaper index, keeping their files available for removal rollback. It does not uninstall the lab software. Nemo defaults to double-click, Trash and confirmation for permanent deletion. The offline sync_nemo.py step also seeds monitor 0 for new users. Never run it on a personal home directory.
 See ../../docs/compatibility/novira-preview1.md for the actual scope of QA.
 The existing package
 name and /usr/share/customos paths stay stable to preserve upgrade compatibility.
