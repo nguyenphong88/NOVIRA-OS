@@ -1,4 +1,6 @@
-# Windows Bridge 0.1~lab8
+# Windows Bridge 0.1~lab9
+
+Lab9 looks for a single 7-Zip File Manager or Zalo launcher under known Program Files and per-user AppData locations. Successful installer exit can add a Start entry without another file picker. Multiple matches or missing files retain manual selection. These names do not verify a publisher. Launch still needs confirmation and a matching digest. The Preview 5 helper offers MIME opt-in after installation. It never changes associations from a root maintainer script. Existing opt-in state is preserved.
 
 Lab8 runs Wine initialization inside a separate bubblewrap invocation before mounting the installer. It waits for wineserver64 to finish even if the loader returns 53 during initialization. Both system32 and syswow64 must contain nonempty, local kernel32.dll, ntdll.dll and msiexec.exe files. This checks for partial setup, not authenticity. Other failures stop the launch. An incomplete existing prefix requires confirmation before a Wine update. No automatic retry of the application.
 

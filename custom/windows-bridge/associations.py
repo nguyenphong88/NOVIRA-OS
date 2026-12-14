@@ -91,10 +91,13 @@ def settings(file):
 
 
 if __name__ == '__main__':
-    if os.geteuid() == 0 or sys.argv[1:] not in (['enable'], ['restore'], ['--settings']):
+    if os.geteuid() == 0 or sys.argv[1:] not in (['enable'], ['restore'], ['--settings'], ['--offer']):
         sys.exit('Use enable, restore or --settings as a desktop user')
     import pwd
     file = Path(pwd.getpwuid(os.geteuid()).pw_dir) / '.local/state/novira/mime.json'
-    if sys.argv[1] == '--settings':
+    if sys.argv[1] == '--offer' and file.exists():
+        # Reinstalling must never offer to undo an earlier opt-in.
+        sys.exit(0)
+    if sys.argv[1] in ('--settings', '--offer'):
         sys.exit(settings(file))
     configure(file, sys.argv[1] == 'enable')

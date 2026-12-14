@@ -237,6 +237,44 @@ def maintenance_command(prefix, display, auth):
     return runner(prefix, display, auth) + ['/usr/bin/wine', 'uninstaller']
 
 
+def detected_launcher(prefix):
+    """Match known main programs only. A name never establishes trust."""
+    drive = prefix / 'drive_c'
+    roots = [drive / name for name in ('Program Files', 'Program Files (x86)')]
+    users = drive / 'users'
+    try:
+        if users.is_dir() and users.resolve(strict=True) == users:
+            for index, user in enumerate(users.iterdir()):
+                if index >= 32:
+                    return None
+                if user.is_symlink() or not user.is_dir():
+                    continue
+                local = user / 'AppData/Local'
+                roots.extend((local, local / 'Programs', user / 'AppData/Roaming'))
+        matches = []
+        for root in roots:
+            for name in ('7-Zip/7zFM.exe', 'Zalo/Zalo.exe', 'ZaloPC/Zalo.exe'):
+                path = root / name
+                if path.resolve() == path and path.is_file():
+                    matches.append(path)
+        if len(matches) == 1:
+            with matches[0].open('rb') as stream:
+                identify(matches[0], stream.read(1048576))
+            return matches[0]
+    except (OSError, RuntimeError, ValueError):
+        pass
+    return None
+
+
+def add_start_entry(prefix, chosen, home, dialog):
+    try:
+        shortcut(prefix, chosen, home / '.local/share/applications')
+    except FileExistsError:
+        dialog('Lối tắt đã tồn tại. Không ghi đè.')
+        return
+    dialog('Đã thêm lối tắt vào Start.\n' + chosen.relative_to(prefix / 'drive_c').as_posix())
+
+
 def manage(Gtk, home, uid, display, auth, dialog):
     rows = prefix_list(home, uid)
     if not rows:
@@ -271,16 +309,11 @@ def manage(Gtk, home, uid, display, auth, dialog):
         prefix = prepare_prefix(home, key, uid, create=False)
         args = maintenance_command(prefix, display, auth)
     else:
-        chosen = choose_file(Gtk, prefix / 'drive_c')
+        chosen = detected_launcher(prefix) or choose_file(Gtk, prefix / 'drive_c')
         if not chosen:
             return 0
         if action == 2:
-            try:
-                shortcut(prefix, chosen, home / '.local/share/applications')
-            except FileExistsError:
-                dialog('Lối tắt đã tồn tại. Không ghi đè.')
-                return 0
-            dialog('Đã thêm lối tắt vào Start.')
+            add_start_entry(prefix, chosen, home, dialog)
             return 0
         relative, arch, digest = installed_file(prefix, chosen)
         if not dialog(f'Chạy {relative} ({arch})?\nSHA-256: {digest}\n'
@@ -460,6 +493,7 @@ def main():
             action = 'Cài đặt' if kind == 'MSI' else 'Chạy'
             detail = arch if arch != '?' else 'chưa rõ kiến trúc'
             if not dialog(f'{action} {path.name} ({kind}, {detail})?\nSHA-256: {key}\n'
+                          'Tự thêm lối tắt Start nếu nhận diện được 7-Zip hoặc Zalo.\n'
                           'Chưa xác minh chữ ký, nhà phát hành hay tương thích.\n'
                           'Chỉ tiếp tục nếu bạn tin nguồn tệp. Chế độ thử ngoại tuyến, '
                           'dùng chung màn hình X11. Wine không bảo đảm an toàn.\n' + RUNTIMES, True):
@@ -471,13 +505,15 @@ def main():
                 return 0
             execute(command(kind, prefix, payload, display, auth))
             drive = prefix / 'drive_c'
-            if drive.is_dir() and drive.resolve() == drive and dialog(
+            chosen = detected_launcher(prefix)
+            if chosen:
+                add_start_entry(prefix, chosen, home, dialog)
+            elif drive.is_dir() and drive.resolve() == drive and dialog(
                     'Nếu đã cài xong ứng dụng, bạn có muốn chọn tệp EXE để tạo lối tắt trong Start? '
                     'Bấm Hủy để bỏ qua.', True):
                 chosen = choose_file(Gtk, drive)
                 if chosen:
-                    shortcut(prefix, chosen, home / '.local/share/applications')
-                    dialog('Đã thêm lối tắt vào Start.')
+                    add_start_entry(prefix, chosen, home, dialog)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError) as exc:
         dialog(error_message(exc))
         return 1

@@ -558,3 +558,5 @@ Local artifacts/customos/Bridge-Preview5-lab8.zip SHA256 5a50e68410ae04d241f06f4
 2026-12-14 Owner resumed below 10% weekly. Preview 6 source for feedback 3/4/9/10. Windows sync tests 3 passed and 3 POSIX skipped. Builder started for isolated testing. ISO unchanged. Next run Linux tests and review Ubiquity.
 
 2026-12-14 Builder confirmed wrong XML directory in Preview 5. At 308a66e after adding missing brand.json to test archive, 35 App Center and 22 desktop tests passed, one UHD skipped. Next run with UHD and test reversible UI cleanup in a temporary root. No changes to Preview 5.
+
+2026-12-14 At 3d0dbc5 all 24 desktop and 35 App Center tests passed on builder with UHD. Six Preview 5 UI copies restored after two configure runs. Packages in ~/p6-3d0dbc5/out on builder. Bridge lab9 source ready for Linux tests, Preview 5 helper still pinned to lab8 until verified.

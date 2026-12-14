@@ -90,6 +90,40 @@ class Tests(unittest.TestCase):
             with patch.object(bridge, 'snapshot', return_value=result), self.assertRaises(ValueError):
                 bridge.prepare_vc14(None, None)
 
+    def test_known_launchers_only_and_no_execution(self):
+        with TemporaryDirectory() as tmp, patch.object(bridge.subprocess, 'run', side_effect=AssertionError):
+            home = Path(tmp).resolve()
+            prefix = home / ('a' * 64)
+            drive = prefix / 'drive_c'
+            data = bytearray(512)
+            data[:2] = b'MZ'
+            data[60] = 128
+            data[128:134] = b'PE\0\0L\x01'
+            data[150] = 2
+            zalo = drive / 'users/test/AppData/Local/Programs/Zalo/Zalo.exe'
+            zalo.parent.mkdir(parents=True)
+            (zalo.parent / 'Uninstall.exe').write_bytes(data)
+            zalo.write_bytes(b'invalid')
+            self.assertIsNone(bridge.detected_launcher(prefix))
+            zalo.write_bytes(data)
+            self.assertEqual(bridge.detected_launcher(prefix), zalo)
+            seven = drive / 'Program Files (x86)/7-Zip/7zFM.exe'
+            seven.parent.mkdir(parents=True)
+            seven.write_bytes(data)
+            self.assertIsNone(bridge.detected_launcher(prefix))
+            zalo.unlink()
+            self.assertEqual(bridge.detected_launcher(prefix), seven)
+            messages = []
+            for _ in range(2):
+                bridge.add_start_entry(prefix, seven, home, messages.append)
+            self.assertIn('Không ghi đè', messages[-1])
+            self.assertEqual(len(list(home.glob('.local/share/applications/*.desktop'))), 1)
+            if os.name == 'posix':
+                outside = home / 'outside.exe'
+                seven.rename(outside)
+                seven.symlink_to(outside)
+                self.assertIsNone(bridge.detected_launcher(prefix))
+
     def test_installed_shortcut(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
