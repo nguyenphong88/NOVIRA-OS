@@ -48,18 +48,31 @@ if a.iso_name.startswith('NOVIRA-'):
     if a.iso_name in ('NOVIRA-0.1-preview2-cinnamon-amd64.iso',
                       'NOVIRA-0.1-preview3-cinnamon-amd64.iso',
                       'NOVIRA-0.1-preview4-cinnamon-amd64.iso',
-                      'NOVIRA-0.1-preview5-cinnamon-amd64.iso'):
+                      'NOVIRA-0.1-preview5-cinnamon-amd64.iso',
+                      'NOVIRA-0.1-preview6-cinnamon-amd64.iso'):
         versions.update({'app-center-ui':'0.1.3~dev1', 'app-catalog':'0.1.1~dev1',
                          'branding-plymouth':'0.1.0~dev3','branding-live':'0.1.4~dev1'})
         if a.iso_name != 'NOVIRA-0.1-preview2-cinnamon-amd64.iso':
             versions['branding-live']='0.1.5~dev1'
         if a.iso_name in ('NOVIRA-0.1-preview4-cinnamon-amd64.iso',
-                          'NOVIRA-0.1-preview5-cinnamon-amd64.iso'):
+                          'NOVIRA-0.1-preview5-cinnamon-amd64.iso',
+                          'NOVIRA-0.1-preview6-cinnamon-amd64.iso'):
             versions.update({'branding':'0.1.3~dev1', 'branding-ubiquity':'0.1.3~dev1',
                              'app-center-ui':'0.1.4~dev2', 'app-catalog':'0.1.2~dev1',
                              'desktop-defaults':'0.1.5~dev1', 'branding-runtime':'0.1.8~dev1'})
             if a.iso_name == 'NOVIRA-0.1-preview5-cinnamon-amd64.iso':
                 versions.update({'desktop-defaults':'0.1.7~dev1', 'branding-runtime':'0.1.10~dev1'})
+            if a.iso_name == 'NOVIRA-0.1-preview6-cinnamon-amd64.iso':
+                versions.update({'desktop-defaults':'0.1.8~dev2', 'branding-runtime':'0.1.10~dev1',
+                                 'app-center-ui':'0.1.5~dev1', 'app-catalog':'0.1.3~dev1'})
+                previous = path.parent / 'novira-preview5-meta'
+                before = dict(line.split() for line in (previous / 'filesystem.manifest').read_bytes().splitlines())
+                for key in ('desktop-defaults', 'app-center-ui', 'app-catalog'):
+                    before[('customos-' + key).encode()] = versions[key].encode()
+                assert len(manifest.splitlines()) == len(before) == 2077
+                assert dict(line.split() for line in manifest.splitlines()) == before
+                assert removal == (previous / 'filesystem.manifest-remove').read_bytes()
+                assert iso.eltorito_boot_catalog is not None
             assert not any(row.startswith((b'novira-windows-bridge ', b'wine32:', b'wine64 '))
                            for row in manifest.splitlines())
         assert b'menuentry "NOVIRA (compatibility mode)"' in read('/boot/grub/grub.cfg')

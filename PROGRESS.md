@@ -566,3 +566,5 @@ Local artifacts/customos/Bridge-Preview5-lab8.zip SHA256 5a50e68410ae04d241f06f4
 2026-12-14 Checkpoint at 35% five-hour and 3% weekly remaining per Codex CLI. Builder and dev19 powered off. Preview 5 disk-only UEFI reached greeter, EFI identity FAILED. No login, no Preview 6 ISO. Three installer branch probes and three EFI parser tests passed. Resume after quota check with python -B tools/customos/qa-p5-partman-back.py then reproduce item 1 in disposable QA, test Trash and lab9 in Nemo. See docs/compatibility/novira-preview6-work.md.
 
 Preview 6 desktop dev2. Downloaded official Zalo PC using request-specific Windows user agent, size and SHA-256 matched. No execution. Three download tests passed outside Windows hardlink sandbox. Cinnamon runtime testing pending.
+
+Builder before-preview6 snapshot, 27 Linux desktop tests passed, 261c840 desktop dev2 built. Preview 6 has three package upgrades. No Wine runtime or Windows installers embedded. Next run guest-preview4-stage.sh --preview6 and repack.
