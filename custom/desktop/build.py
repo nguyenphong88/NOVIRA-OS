@@ -12,7 +12,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 PACKAGE = 'customos-desktop-defaults'
-VERSION = '0.1.7~dev1'
+VERSION = '0.1.8~dev1'
 PROFILE = 'user-db:user\nsystem-db:customos\nsystem-db:local\n'
 
 

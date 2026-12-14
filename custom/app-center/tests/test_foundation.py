@@ -30,7 +30,7 @@ class Foundation(unittest.TestCase):
         data = build.catalog(self.original)
         parsed = parse_catalog(data, None)
         self.assertEqual(parsed.app('artcraft-launcher').recipe, 'artcraft-launcher')
-        for app in ('caramos-business', 'chitup-office', 'ky-so-da-nang', 'libreoffice', 'obsidian', 'onlyoffice', 'wps-office'):
+        for app in ('caramos-business', 'chitup-office', 'ky-so-da-nang', 'libreoffice', 'obsidian', 'onlyoffice', 'teams', 'wps-office', 'zalo-full'):
             self.assertIn(app, parsed.apps)
             self.assertFalse(any(app in s.apps for s in parsed.steps))
         self.assertTrue(all(not s.default for s in parsed.steps))

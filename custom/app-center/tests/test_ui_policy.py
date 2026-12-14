@@ -178,12 +178,12 @@ class OfflineCatalogGate(unittest.TestCase):
     def test_selection_matches_picker_search_categories_and_detail(self):
         # Keep the owner's selection independent of both build.py and UI constants.
         hidden = {'onlyoffice', 'chitup-office', 'wps-office', 'libreoffice',
-                  'obsidian', 'caramos-business', 'ky-so-da-nang'}
+                  'obsidian', 'caramos-business', 'ky-so-da-nang', 'teams', 'zalo-full'}
         original = json.loads((UPSTREAM / build.ENTRY.lstrip('/')).read_text(encoding='utf-8'))
         ids = {item['id'] for item in original['apps']}
         self.assertEqual(len(ids), 51)
         expected = (ids - hidden) | {'artcraft-launcher', 'misterdownloadmanager'}
-        self.assertEqual(len(expected), 46)
+        self.assertEqual(len(expected), 44)
         with patch.object(socket.socket, 'connect', side_effect=AssertionError('network forbidden')), \
                 patch.object(socket, 'getaddrinfo', side_effect=AssertionError('DNS forbidden')):
             catalog = policy.load_packaged_catalog()

@@ -44,6 +44,26 @@ class NemoShortcutTests(unittest.TestCase):
             self.assertEqual(self.target.stat().st_mode & 0o7777, 0o755)
         self.assertEqual(list(self.target.parent.iterdir()), [self.target])
 
+    def test_grid_is_new_user_only_and_idempotent(self):
+        self.assertTrue(m.seed_grid(self.root))
+        self.assertFalse(m.seed_grid(self.root))
+        grid = self.root / m.GRID
+        config = configparser.ConfigParser()
+        config.read(grid)
+        self.assertEqual(config['desktop-monitor-0']['desktop-grid-adjust'], '69;100;')
+        self.assertFalse((self.root / 'home/qa/.config').exists())
+        grid.write_bytes(b'custom')
+        with self.assertRaises(ValueError):
+            m.seed_grid(self.root)
+        self.assertEqual(grid.read_bytes(), b'custom')
+
+    @unittest.skipUnless(os.name == 'posix', 'Linux symlinks')
+    def test_grid_refuses_redirect(self):
+        (self.root / 'etc/skel/.config').symlink_to(self.home.parent, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            m.seed_grid(self.root)
+        self.assertFalse((self.home.parent / 'nemo').exists())
+
     def test_refuse_modified_before_and_after_sync(self):
         for localized in (False, True):
             self.target.write_bytes(self.original)

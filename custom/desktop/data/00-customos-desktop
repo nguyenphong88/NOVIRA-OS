@@ -34,6 +34,15 @@ picture-options='zoom'
 [org/cinnamon/desktop/privacy]
 remember-recent-files=false
 
+[org/nemo/preferences]
+click-policy='double'
+enable-delete=false
+swap-trash-delete=false
+confirm-trash=true
+
+[org/nemo/preferences/menu-config]
+selection-menu-move-to-trash=true
+
 [org/nemo/desktop]
 computer-icon-visible=true
 trash-icon-visible=true

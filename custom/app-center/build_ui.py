@@ -8,7 +8,7 @@ import subprocess
 from build import write
 
 PACKAGE = 'customos-app-center-ui'
-VERSION = '0.1.4~dev2'
+VERSION = '0.1.5~dev1'
 ICON = 'usr/share/icons/hicolor/scalable/apps/customos-app-center.svg'
 BASE = 'usr/lib/python3/dist-packages/caramos_app_center'
 DESKTOP = 'usr/share/applications/caramos-app-center.desktop'
@@ -152,7 +152,7 @@ def stage(root, upstream):
 Version: {VERSION}
 Architecture: all
 Maintainer: CustomOS Project <customos@localhost>
-Depends: caramos-app-center (= 1.2.0), customos-app-catalog (= 0.1.2~dev1), customos-branding, python3
+Depends: caramos-app-center (= 1.2.0), customos-app-catalog (= 0.1.3~dev1), customos-branding, python3
 Section: admin
 Priority: optional
 Description: Checked CustomOS branding and local catalog UI adapter

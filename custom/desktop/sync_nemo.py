@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Localize only the reviewed new-user Nemo shortcut in an offline ISO tree."""
+"""Prepare the new-user Nemo shortcut and grid in an offline ISO tree."""
 import argparse
 import hashlib
 import os
@@ -8,6 +8,8 @@ import tempfile
 
 
 SHORTCUT = Path('etc/skel/Desktop/nemo.desktop')
+GRID = Path('etc/skel/.config/nemo/desktop-metadata')
+GRID_DATA = b'[desktop-monitor-0]\ndesktop-grid-adjust=69;100;\n'
 UPSTREAM_SHA256 = 'ac51300154e0ac9607ff61b6572f2c9a5ecfdf962d65f837fb29fc3b0e15391c'
 LABELS = (
     (b'Name=Files\n', 'Name=File Explorer\nName[vi]=Tệp\n'.encode()),
@@ -47,7 +49,27 @@ def sync(root):
     return True
 
 
+def seed_grid(root):
+    root = Path(root).resolve(strict=True)
+    target = root / GRID
+    if root == Path(root.anchor) or not (root / SHORTCUT).is_file():
+        raise ValueError('Expected the offline Nemo template')
+    for part in [*reversed(target.parents), target]:
+        if part.is_symlink():
+            raise ValueError('Redirected desktop metadata')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        if not target.is_file() or target.read_bytes() != GRID_DATA:
+            raise ValueError('Unreviewed Nemo desktop metadata')
+        return False
+    with target.open('xb') as output:
+        output.write(GRID_DATA)
+    return True
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rootfs', required=True, type=Path)
-    print('Nemo desktop template updated:', sync(parser.parse_args().rootfs))
+    root = parser.parse_args().rootfs
+    print('Nemo desktop template updated:', sync(root))
+    print('Nemo desktop grid seeded:', seed_grid(root))

@@ -66,6 +66,16 @@ class DesktopTests(unittest.TestCase):
         self.assertFalse(list(self.stage.rglob('locks')))
         self.assertFalse((self.stage / 'etc/skel').exists())
 
+    def test_nemo_safe_defaults(self):
+        config = configparser.ConfigParser()
+        config.read(SOURCE / 'data/00-customos-desktop')
+        prefs = config['org/nemo/preferences']
+        self.assertEqual(prefs['click-policy'], "'double'")
+        self.assertFalse(prefs.getboolean('enable-delete'))
+        self.assertFalse(prefs.getboolean('swap-trash-delete'))
+        self.assertTrue(prefs.getboolean('confirm-trash'))
+        self.assertTrue(config.getboolean('org/nemo/preferences/menu-config', 'selection-menu-move-to-trash'))
+
     def test_launch_targets_and_applet_metadata_exist_in_reference_rootfs(self):
         # A valid GVariant can still name an unavailable applet or application.
         # Check the real pinned rootfs rather than asserting a copy of our list.
