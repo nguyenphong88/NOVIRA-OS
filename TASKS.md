@@ -138,4 +138,4 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 - OPEN handle maintenance status and stale entries, show initialization progress, test GTK associations, VC14 and x86, Zalo, HTKK, iTaxViewer, installed Preview 5 and release security gates. Do not ship QA media or Microsoft binaries.
 
 ### 2026-12-14 · Phản hồi Preview 5 trên máy thật
-- OPEN [13 mục và tiêu chí kiểm tra](docs/compatibility/novira-preview5-feedback.md). [Đã thử gói trên lớp ghi tạm Preview 5 và đóng gói Bridge lab9](docs/compatibility/novira-preview6-work.md). Chưa có ISO mới. Ưu tiên tái hiện mục 1 và thử thao tác mục 9 trong phiên Cinnamon.
+- OPEN [13 mục và tiêu chí kiểm tra](docs/compatibility/novira-preview5-feedback.md). [Preview 6 Live đã thử dev21](docs/compatibility/novira-preview6.md). Tiếp theo tái hiện mục 1, cài và reboot đĩa ảo, kiểm tra EFI, Lotus, shutdown, khôi phục Thùng rác, Bridge, codec và bảo mật. Không ghi đĩa vật lý.

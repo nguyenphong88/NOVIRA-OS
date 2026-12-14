@@ -570,3 +570,5 @@ Preview 6 desktop dev2. Downloaded official Zalo PC using request-specific Windo
 Builder before-preview6 snapshot, 27 Linux desktop tests passed, 261c840 desktop dev2 built. Preview 6 has three package upgrades. No Wine runtime or Windows installers embedded. Next run guest-preview4-stage.sh --preview6 and repack.
 
 Preview 6 stage and xorriso complete, transfer and SHA verification pending. Builder ~/p6-121c2e7 logs. 2077 packages, exact three changes. Same 453 Noble threshold candidates as Preview 5 on the December 14 feed. Panel menu mocked contract passed. VM Live still NOT RUN.
+
+Preview 6 verified, SHA and results docs/compatibility/novira-preview6.md. dev21 clean shutdown after eject prompt. Builder off. Weekly last observed 6%, stop before floor 5%. After checking quota resume ./tools/customos/start-customos-dev-qa.ps1 -Firmware uefi -Boot live -IsoName NOVIRA-0.1-preview6-cinnamon-amd64.iso -DiskName customos-dev21-install.qcow2 -SerialSocket -VirtualClock. Verify blank disk again before VM install. No public upload.

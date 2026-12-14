@@ -1,5 +1,9 @@
 # NOVIRA 0.1 Preview 6 · Hướng dẫn thử Live USB
 
+ISO 4.049.776.640 byte. SHA-256 `780836eeb3d2f5f18beb6704ab3f9f08a7740e2e7be524202f5c8419a778beb0`.
+
+Đã đối chiếu SHA-256 trong VM và máy chủ, hai mục El Torito, checksum Casper và danh sách gói. Dev21 UEFI 2 vCPU/4096 MiB không mạng đã vào Cinnamon sau giai đoạn màn hình đen kéo dài trong QEMU TCG. VM hiển thị cửa sổ driver và Kho ứng dụng khi khởi động. Nhật ký có lỗi IBus cần rà lại, Fcitx5 chạy, chưa thử gõ Lotus. 24/24 kiểm tra phiên Live đạt trong dev21-live-check.log. Có 8 đường dẫn ảnh, 44 mục duyệt, cấu hình lưới 69/100. Đã thấy menu chuột phải thanh tác vụ, thử chọn đơn và nhấp đúp biểu tượng Tệp, kiểm tra menu tệp không có xóa vĩnh viễn và xác nhận nội dung tệp QA trong Thùng rác. Cut và Copy vẫn bằng tiếng Anh. Thấy lời nhắc tháo đĩa và VM tắt sau Enter. Bằng chứng artifacts/qa/dev21-*.png. Chưa thử cài, reboot, BIOS, phần cứng hoặc phục hồi tệp trên bản này.
+
 Chỉ thử ngoại tuyến trên máy thử. [Kiểm tra bảo mật](../security/novira-release-review.md) còn mở. Không đăng nhập tài khoản thật, mở phân vùng chứa dữ liệu hoặc cắm USB Token. Chưa duyệt cài thay Windows.
 
 ## Kiểm tra USB
