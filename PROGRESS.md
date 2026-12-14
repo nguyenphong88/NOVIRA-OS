@@ -552,3 +552,5 @@ Dev20 and builder off. Bridge lab8 tested scope and pending work in docs/compati
 Local artifacts/customos/Bridge-Preview5-lab8.zip SHA256 5a50e68410ae04d241f06f4c3ecf7e72993f639ef94a264757c1b5bae39bc8ea. ZIP verified, bash syntax and --verify passed. No Wine payload. APT install and rollback on Preview 5 NOT RUN. No VM running. Next test helper on disposable dev19 child with verified sources.
 
 2026-12-14 Owner feedback recorded in docs/compatibility/novira-preview5-feedback.md. All 13 open, no code changes or VM tests this turn. Resume with quota check and items 1 and 9. No background jobs.
+
+2026-12-14 Quota stop before code changes. Codex account/rateLimits/read returned 78% remaining for 300 min and 9% for 10080 min, below the owner weekly floor of 10%. No VM, build or agent started. Resume from the 13-item feedback ledger at 79392d8 after checking quota.
