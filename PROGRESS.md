@@ -572,3 +572,5 @@ Builder before-preview6 snapshot, 27 Linux desktop tests passed, 261c840 desktop
 Preview 6 stage and xorriso complete, transfer and SHA verification pending. Builder ~/p6-121c2e7 logs. 2077 packages, exact three changes. Same 453 Noble threshold candidates as Preview 5 on the December 14 feed. Panel menu mocked contract passed. VM Live still NOT RUN.
 
 Preview 6 verified, SHA and results docs/compatibility/novira-preview6.md. dev21 clean shutdown after eject prompt. Builder off. Weekly last observed 6%, stop before floor 5%. After checking quota resume ./tools/customos/start-customos-dev-qa.ps1 -Firmware uefi -Boot live -IsoName NOVIRA-0.1-preview6-cinnamon-amd64.iso -DiskName customos-dev21-install.qcow2 -SerialSocket -VirtualClock. Verify blank disk again before VM install. No public upload.
+
+Codex account/rateLimits/read reported 1% weekly and 90% five-hour remaining. No VM or packaging started. Next after quota check package lab9 for installed Preview 6 with desktop 0.1.8~dev2 and runtime 0.1.10~dev1, preserve Preview 5 ZIP and verify archive and rejection of modified DEB.
