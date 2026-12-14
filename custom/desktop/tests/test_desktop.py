@@ -1,4 +1,5 @@
 import configparser
+import hashlib
 import importlib.util
 import json
 import os
@@ -7,6 +8,7 @@ import re
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 import gi
 gi.require_version('Gio', '2.0')
 from gi.repository import Gio, GLib
@@ -120,6 +122,28 @@ class DesktopTests(unittest.TestCase):
             self.assertNotIn('http', text)
             self.assertEqual(variant['gtk'], match.group(1))
             self.assertTrue((rootfs/'usr/share/themes'/variant['gtk']).is_dir())
+
+    def test_ui_preflight_and_rollback(self):
+        files = [self.root / path.lstrip('/') for path in m.LEGACY_UI]
+        for file in files:
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(b'reviewed')
+        modified = files[-1]
+        modified.write_bytes(b'local edit')
+        with patch.dict(m.LEGACY_UI, dict.fromkeys(m.LEGACY_UI, hashlib.sha256(b'reviewed').hexdigest())):
+            m.ui_scripts(self.stage)
+        self.assertNotEqual(self.script('postinst', 'configure', check=False).returncode, 0)
+        self.assertTrue(all(file.exists() for file in files))
+        self.assertEqual(modified.read_bytes(), b'local edit')
+        modified.write_bytes(b'reviewed')
+        self.script('postinst', 'configure')
+        self.script('postinst', 'configure')
+        self.assertTrue(all(not file.exists() for file in files))
+        Path(str(modified) + '.novira-hidden').write_bytes(b'upstream update')
+        self.script('postrm', 'remove')
+        self.assertEqual(modified.read_bytes(), b'upstream update')
+        for file in files[:-1]:
+            self.assertEqual(file.read_bytes(), b'reviewed')
 
     def test_real_dpkg_lifecycle_restores_latest_original_profile(self):
         deb = self.base / 'desktop.deb'

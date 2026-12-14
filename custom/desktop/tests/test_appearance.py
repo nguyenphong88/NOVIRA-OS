@@ -68,7 +68,10 @@ class AppearanceTests(unittest.TestCase):
             config = desktop['install_landscapes'](root, source, (BASE / 'data/00-customos-desktop').read_text())
             self.assertEqual(config.count('Ha-Long.png'), 2)
             self.assertIn('Hoi-An.png', config)
-            items = ET.parse(root / 'usr/share/gnome-background-properties/novira-vietnam.xml').getroot()
+            collection = root / 'usr/share/cinnamon-background-properties/novira.xml'
+            self.assertEqual(collection.read_bytes(),
+                             (root / 'usr/share/gnome-background-properties/novira-vietnam.xml').read_bytes())
+            items = ET.parse(collection).getroot()
             self.assertEqual(len(items), 8)
             for item in items:
                 self.assertTrue((root / item.findtext('filename').lstrip('/')).is_file())

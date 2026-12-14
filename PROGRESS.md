@@ -556,3 +556,5 @@ Local artifacts/customos/Bridge-Preview5-lab8.zip SHA256 5a50e68410ae04d241f06f4
 2026-12-14 Quota stop before code changes. Codex account/rateLimits/read returned 78% remaining for 300 min and 9% for 10080 min, below the owner weekly floor of 10%. No VM, build or agent started. Resume from the 13-item feedback ledger at 79392d8 after checking quota.
 
 2026-12-14 Owner resumed below 10% weekly. Preview 6 source for feedback 3/4/9/10. Windows sync tests 3 passed and 3 POSIX skipped. Builder started for isolated testing. ISO unchanged. Next run Linux tests and review Ubiquity.
+
+2026-12-14 Builder confirmed wrong XML directory in Preview 5. At 308a66e after adding missing brand.json to test archive, 35 App Center and 22 desktop tests passed, one UHD skipped. Next run with UHD and test reversible UI cleanup in a temporary root. No changes to Preview 5.

@@ -178,12 +178,54 @@ def install_landscapes(root, source, defaults):
         ET.SubElement(item, 'name').text = title
         ET.SubElement(item, 'filename').text = '/' + (folder / name).as_posix()
         ET.SubElement(item, 'options').text = 'zoom'
-    write(root, 'usr/share/gnome-background-properties/novira-vietnam.xml',
-          ET.tostring(collection, encoding='unicode') + '\n')
+    xml = ET.tostring(collection, encoding='unicode') + '\n'
+    write(root, 'usr/share/gnome-background-properties/novira-vietnam.xml', xml)
+    # Cinnamon labels a collection from the last word of its filename.
+    write(root, 'usr/share/cinnamon-background-properties/novira.xml', xml)
     for mode, key in [('light', 'Ha-Long'), ('dark', 'Hoi-An')]:
         defaults = defaults.replace('/usr/share/customos/branding/wallpapers/' + mode + '.svg',
                                     '/' + (folder / (key + '.png')).as_posix())
     return defaults
+
+
+# Exact Preview 5 files. Keep the underlying programs, Mint updates and personal
+# settings untouched. An upstream replacement follows the diversion on upgrade.
+LEGACY_UI = {
+    '/usr/share/applications/caramos-audit.desktop': 'dbfee59444d571a949ef55819780979dc7fdae5676c908e9b26c23d081168ccd',
+    '/usr/share/applications/caramos-lab.desktop': '68503ba2115d7af28992b40b87c691f905493e88e2a45e25a466bccbf4fdf9c5',
+    '/usr/share/applications/caramos-restore-look.desktop': '1f9464a57cf469f376ea8f30026bc4c68393d13af95260da16f1ac7eaf17d4a7',
+    '/usr/share/applications/caramos-help.desktop': '25976601d991f31c2641bbb5f6380f4c92ba147c78623c39594bc5930336e8f7',
+    '/usr/share/applications/caramos-update-center.desktop': 'b310c000ca04c7eeb64dd716dc7ff10e4242cb164112d7bb0a343dd5793596d1',
+    '/usr/share/cinnamon-background-properties/caramos.xml': '11c8080f5387bbc4bd7f380ae22f09eca63c35525e16f685aa6d70fbdba3be83',
+}
+
+
+def ui_scripts(root):
+    # Preflight every candidate before moving any. Never replace a local edit.
+    manifest = '\n'.join(f'{digest} {path}' for path, digest in LEGACY_UI.items())
+    write(root, 'DEBIAN/postinst', f'''#!/bin/sh
+set -eu
+[ "$1" = configure ] || exit 0
+for phase in check divert; do
+ while read -r digest path; do
+  file="${{DPKG_ROOT:-}}$path"
+  owner=$(dpkg-divert --listpackage "$path")
+  [ "$owner" != {PACKAGE} ] || continue
+  if [ -n "$owner" ] || [ -L "$file" ] || [ -L "$file.novira-hidden" ] || [ -e "$file.novira-hidden" ]; then
+   echo "Conflicting NOVIRA UI path: $path" >&2; exit 1
+  fi
+  [ -e "$file" ] || continue
+  if [ ! -f "$file" ] || [ "$(sha256sum < "$file")" != "$digest  -" ]; then
+   echo "Unreviewed NOVIRA UI source: $path" >&2; exit 1
+  fi
+  if [ "$phase" = divert ]; then
+   dpkg-divert --package {PACKAGE} --add --rename --divert "$path.novira-hidden" "$path"
+  fi
+ done <<'EOF'
+{manifest}
+EOF
+done
+''', 0o755)
 
 
 def stage(root, dconf):
@@ -224,6 +266,7 @@ Categories=Settings;DesktopSettings;
 OnlyShowIn=X-Cinnamon;
 ''')
     install_themes(root)
+    ui_scripts(root)
     write(root, 'DEBIAN/preinst', f'''#!/bin/sh
 set -eu
 case "$1" in install|upgrade)
@@ -258,6 +301,11 @@ esac
     write(root, 'DEBIAN/postrm', f'''#!/bin/sh
 set -eu
 case "$1" in remove|abort-install)
+ for path in {' '.join(LEGACY_UI)}; do
+  if [ "$(dpkg-divert --listpackage "$path")" = {PACKAGE} ]; then
+   dpkg-divert --package {PACKAGE} --remove --rename --divert "$path.novira-hidden" "$path"
+  fi
+ done
  path=/etc/dconf/profile/user
  if [ "$(dpkg-divert --listpackage "$path")" = {PACKAGE} ]; then
   dpkg-divert --package {PACKAGE} --remove --rename --divert "$path.customos-upstream" "$path"
