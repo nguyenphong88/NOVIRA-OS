@@ -1,0 +1,6 @@
+{
+  "uuid": "panel-menu@novira",
+  "name": "NOVIRA Taskbar Menu",
+  "description": "Task Manager and Show Desktop on the panel context menu",
+  "cinnamon-version": ["6.6"]
+}

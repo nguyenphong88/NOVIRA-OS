@@ -12,7 +12,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 PACKAGE = 'customos-desktop-defaults'
-VERSION = '0.1.8~dev1'
+VERSION = '0.1.8~dev2'
 PROFILE = 'user-db:user\nsystem-db:customos\nsystem-db:local\n'
 
 
@@ -235,7 +235,7 @@ def stage(root, dconf):
 Version: {VERSION}
 Architecture: all
 Maintainer: Dong Duong Tech <novira@localhost>
-Depends: dpkg (>= 1.19.0), dconf-service, cinnamon, nemo, customos-branding, gnome-system-monitor, flameshot, python3-gi, gir1.2-gtk-3.0
+Depends: dpkg (>= 1.19.0), dconf-service, cinnamon, nemo, customos-branding, gnome-system-monitor, flameshot, python3-gi, gir1.2-gtk-3.0, zenity, ca-certificates
 Section: x11
 Priority: optional
 Description: NOVIRA Windows-inspired Cinnamon desktop defaults
@@ -254,6 +254,21 @@ Description: NOVIRA Windows-inspired Cinnamon desktop defaults
     database.chmod(0o644)
     write(root, 'usr/share/customos/desktop/00-customos-desktop', defaults)
     write(root, 'usr/bin/novira-appearance', appearance_source(), 0o755)
+    extension = 'usr/share/cinnamon/extensions/panel-menu@novira/'
+    for name in ('metadata.json', 'extension.js'):
+        write(root, extension + name, (data / 'panel-menu' / name).read_text(encoding='utf-8'))
+    write(root, 'usr/bin/novira-get-zalo', Path(__file__).with_name('zalo_download.py').read_text(encoding='utf-8'), 0o755)
+    write(root, 'usr/share/applications/novira-get-zalo.desktop', '''[Desktop Entry]
+Type=Application
+Name=Download Zalo PC for Windows
+Name[vi]=Tải Zalo PC cho Windows
+Comment=Download the verified installer only
+Comment[vi]=Chỉ tải và kiểm tra bộ cài từ máy chủ chính thức
+Icon=folder-download
+Exec=/usr/bin/novira-get-zalo
+Terminal=false
+Categories=Utility;
+''')
     write(root, 'usr/share/applications/novira-appearance.desktop', '''[Desktop Entry]
 Type=Application
 Name=NOVIRA Appearance

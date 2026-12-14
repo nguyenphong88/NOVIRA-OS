@@ -1,5 +1,6 @@
 # Native Cinnamon defaults; user DB has higher priority. No preference locks.
 [org/cinnamon]
+enabled-extensions=['panel-menu@novira']
 panels-enabled=['1:0:bottom']
 panels-autohide=['1:false']
 panels-height=['1:40']
@@ -41,7 +42,18 @@ swap-trash-delete=false
 confirm-trash=true
 
 [org/nemo/preferences/menu-config]
+selection-menu-open=true
+selection-menu-cut=true
+selection-menu-copy=true
+selection-menu-paste=true
+selection-menu-rename=true
+selection-menu-open-as-root=false
 selection-menu-move-to-trash=true
+selection-menu-properties=true
+background-menu-create-new-folder=true
+background-menu-paste=true
+background-menu-properties=true
+background-menu-open-as-root=false
 
 [org/nemo/desktop]
 computer-icon-visible=true
@@ -50,7 +62,7 @@ network-icon-visible=true
 volumes-visible=true
 
 [org/nemo/window-state]
-side-pane-view='tree'
+side-pane-view='places'
 
 [org/cinnamon/desktop/keybindings/wm]
 panel-run-dialog=['<Super>r','<Alt>F2']
