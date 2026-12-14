@@ -136,3 +136,6 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 ### 2026-12-14 Bridge lab8
 - DONE dev20 offline 7-Zip x64 EXE/MSI clean installs, MSI launcher, EXE removal and data retention, MIME restore. See docs/compatibility/novira-dev20.md.
 - OPEN handle maintenance status and stale entries, show initialization progress, test GTK associations, VC14 and x86, Zalo, HTKK, iTaxViewer, installed Preview 5 and release security gates. Do not ship QA media or Microsoft binaries.
+
+### 2026-12-14 · Phản hồi Preview 5 trên máy thật
+- OPEN [13 mục và tiêu chí kiểm tra](docs/compatibility/novira-preview5-feedback.md). Ưu tiên 1 và 9, sau đó chia nhóm xử lý song song. Lượt này chỉ ghi nhận. Chờ quota và yêu cầu tiếp tục.
