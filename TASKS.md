@@ -132,3 +132,7 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 - DONE dev17 two-package upgrade and reboot, 33 checks before and after. Opt-in Start apply, undo, reapply, local search aliases, dark mode and shortcut evidence in docs/compatibility/novira-dev17.md.
 - NEXT dev18 prepared and off. Test P5 delta CD with new and existing accounts using the recorded command. Test lab6 separately, no Microsoft installers on OS media.
 - OPEN fwupd-refresh activation timeout, lock screen LockedHint, transient tray size, Super+D key repetition, pin/unpin, remaining UI, Windows application lifecycle, security fixes, updates and rollback. Release blocked.
+
+### 2026-12-14 Bridge lab8
+- DONE dev20 offline 7-Zip x64 EXE/MSI clean installs, MSI launcher, EXE removal and data retention, MIME restore. See docs/compatibility/novira-dev20.md.
+- OPEN handle maintenance status and stale entries, show initialization progress, test GTK associations, VC14 and x86, Zalo, HTKK, iTaxViewer, installed Preview 5 and release security gates. Do not ship QA media or Microsoft binaries.

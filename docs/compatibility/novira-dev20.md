@@ -19,3 +19,11 @@ Gói ebdaf746eab2da56add7e7a64486b5d751f8d3f564d45116434270ecf6fa80f3. Đĩa QA 
 | Lối tắt | Chọn tệp qua GTK. dev20-added.png, desktop-file-validate thành công. Chạy qua gio launch, xác nhận dev20-confirm7.png, thấy trình quản lý 7-Zip tiếng Việt dev20-zip-open.png. Chưa bấm trực tiếp mục Start. |
 
 Không kết luận ứng dụng tương thích đầy đủ. Chưa kiểm tra nhập Lotus, dữ liệu thật, cập nhật, in, hồ sơ có chữ ký hoặc phần cứng thật. Không đưa bộ cài Microsoft vào ISO. X11 dùng chung, chế độ thử ngoại tuyến. Bộ lọc shmget có thể ảnh hưởng ứng dụng cần SysV IPC. Giao diện Wine vẫn hiện trong lúc chuẩn bị. Không suy ra trạng thái cài chỉ từ mã tiến trình.
+
+## EXE, gỡ ứng dụng và liên kết
+
+Nhấp đúp EXE trong Nemo, xác nhận x64, cài mới 7-Zip 26.06 trong môi trường riêng. Xem dev20-execonfirm8.png, dev20-exe-wizard.png, dev20-exe-finish.png. Cả hai 7zFM.exe có SHA-256 a12710799d5cb9b3076b86dd0f92d4a503b7062bc3efac62b7f4cb8a74e05931. Mỗi drive_c khoảng 1,3 GiB. Đã chạy bản MSI qua lối tắt. Chưa mở riêng bản EXE sau cài.
+
+Quản lý → chọn EXE 9b697f65ecc2 → Gỡ hoặc sửa → xác nhận → Remove → Uninstall. dev20-removed.png, p4-dev20-retain.log. 7zFM.exe trong môi trường EXE đã mất, hai tệp QA-only.txt vẫn đúng SHA-256, bản MSI không đổi. Lỗi UX dev20-last.png, Wine uninstaller đóng với mã 1 sau khi đã gỡ, Bridge hiện cảnh báo chung và danh sách chưa làm mới. Không suy diễn thành công hoặc thất bại chỉ từ mã 1. Cần xử lý riêng trạng thái sau khi đóng trình quản lý. Danh sách Bridge là danh sách môi trường còn dữ liệu.
+
+CLI restore trả hai MIME về caramos-app-center-windows.desktop và bỏ bản sao mime.json. Sau khi đóng không có tiến trình Bridge, Wine hoặc bwrap của UID 1001. Chưa thử bật tắt qua GTK, VC14, ứng dụng x86 thực tế hoặc bản cài từ ISO mới. Chưa đạt điều kiện tích hợp ISO.
