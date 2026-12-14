@@ -27,4 +27,10 @@ Nút tải ở [trang Zalo](https://zalo.me/pc) đi qua /download/zalo-pc. Khi y
 6–8. Biểu tượng ổ đĩa, menu chuột phải tệp và taskbar vẫn cần kiểm tra giao diện.
 13. Chưa thay đổi codec. Cần rà giấy phép, gói, cơ chế cài và phụ thuộc.
 
-Trước khi tích hợp cần kiểm tra ổ ảo dev19 khởi động độc lập, tài khoản mới, tài khoản có tùy chỉnh và nâng cấp. Không dùng kết quả chroot thay cho kiểm thử Live, cài đặt, bảo mật hay phần cứng.
+## Kiểm tra bổ sung trên Preview 5 nguyên trạng
+
+- Đã khởi động dev19 từ đĩa UEFI không gắn ISO, không mạng, 2 vCPU và 4096 MiB. Thấy Plymouth và màn đăng nhập trên nền Hạ Long. Bằng chứng trong artifacts/qa gồm dev19-disk-config.json, dev19-disk-uefi.log, dev19-disk-progress1.png và dev19-disk-progress5.png. Chưa đăng nhập vào Cinnamon, kiểm tra DNS sau cài hoặc thử nâng gói trong phiên người dùng.
+- **FAILED** nhận diện EFI. Chạy `python -B tools/customos/qa-efi-identity.py artifacts/qa/dev19-disk-config.json artifacts/qa/dev19-disk-uefi.log` trả 1. Boot0004 dùng CaramOS và EFI/caramos/shimx64.efi. p4-dev19-bootcheck.log cho thấy GRUB_DISTRIBUTOR trong /etc/default/grub là CaramOS, menu đã hiện NOVIRA. dev14-postinstall.log trước đây ghi EFI/novira. Không tự sửa NVRAM. Ba bài kiểm tra bộ đọc log đạt.
+- Mục 1 vẫn mở. `python -B tools/customos/qa-p5-partman-back.py` chạy ba kiểm tra logic đạt với hai bản sao mã trình cài từ builder đã đối chiếu SHA-256 trên cây Preview 5. Dùng đối tượng mô phỏng GTK và đĩa. Khi chỉ có một ổ và cài sạch không mã hóa, có thể đi thẳng tới xác nhận. Quay lại từ xác nhận yêu cầu UNDO. Với nhiều ổ, quay lại từ trang chọn ổ bật lại nút và cho đổi phương án. Chưa tái hiện sự kiện GTK, trạng thái debconf hoặc hành vi trên ổ có Windows. Tiếp theo thử từng nhánh trên đĩa ảo dùng riêng có bố cục tương ứng, dừng trước khi ghi đĩa.
+
+Trước khi tích hợp cần kiểm tra tài khoản mới, tài khoản có tùy chỉnh và nâng cấp. Không dùng kết quả chroot thay cho kiểm thử Live, cài đặt, bảo mật hay phần cứng.
