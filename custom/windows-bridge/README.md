@@ -1,4 +1,8 @@
-# Windows Bridge 0.1~lab7
+# Windows Bridge 0.1~lab8
+
+Lab8 runs Wine initialization inside a separate bubblewrap invocation before mounting the installer. It waits for wineserver64 to finish even if the loader returns 53 during initialization. Both system32 and syswow64 must contain nonempty, local kernel32.dll, ntdll.dll and msiexec.exe files. This checks for partial setup, not authenticity. Other failures stop the launch. An incomplete existing prefix requires confirmation before a Wine update. No automatic retry of the application.
+
+On this amd64/i386 build a libseccomp filter denies shmget inside bubblewrap. Wine can then fall back to ordinary X11 image transfers without sharing the host IPC namespace. This may affect applications that require SysV shared memory. Test compatibility and resource use in the guest. X11 remains shared.
 
 Open **Quản lý…** to select an existing environment. Entries show the original installer basename and the first twelve characters of its SHA-256. This is a list of prefixes with a local drive_c, including incomplete installations. Older entries may have only the digest. A local .name file beside the prefix records the basename after approval. It contains no source directory. Nothing is uploaded.
 

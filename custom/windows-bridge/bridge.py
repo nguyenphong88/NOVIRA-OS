@@ -52,6 +52,78 @@ def runner(prefix, display, auth):
     return args
 
 
+def shm_filter(stream):
+    """Avoid XShmPutImage with unrelated SysV segment IDs in private IPC."""
+    import ctypes as c
+    import errno
+    lib = c.CDLL('libseccomp.so.2')
+    ctx_type = c.c_void_p
+    lib.seccomp_init.argtypes = [c.c_uint32]
+    lib.seccomp_init.restype = ctx_type
+    lib.seccomp_release.argtypes = [ctx_type]
+    lib.seccomp_arch_add.argtypes = [ctx_type, c.c_uint32]
+    lib.seccomp_rule_add.argtypes = [ctx_type, c.c_uint32, c.c_int, c.c_uint]
+    lib.seccomp_export_bpf.argtypes = [ctx_type, c.c_int]
+    lib.seccomp_syscall_resolve_name.argtypes = [c.c_char_p]
+    ctx = lib.seccomp_init(0x7fff0000)  # SCMP_ACT_ALLOW
+    if not ctx:
+        raise RuntimeError('Không khởi tạo được bộ lọc IPC.')
+    try:
+        syscall = lib.seccomp_syscall_resolve_name(b'shmget')
+        if (syscall < 0 or lib.seccomp_arch_add(ctx, 0x40000003) != 0  # AUDIT_ARCH_I386
+                or lib.seccomp_rule_add(ctx, 0x00050000 | errno.EPERM, syscall, 0) != 0
+                or lib.seccomp_export_bpf(ctx, stream.fileno()) != 0):
+            raise RuntimeError('Không tạo được bộ lọc IPC.')
+        stream.seek(0)
+    finally:
+        lib.seccomp_release(ctx)
+
+
+def execute(args):
+    import tempfile
+    with tempfile.TemporaryFile() as stream:
+        shm_filter(stream)
+        fd = stream.fileno()
+        subprocess.run([args[0], '--seccomp', str(fd), *args[1:]], check=True,
+                       pass_fds=(fd,), stdin=subprocess.DEVNULL)
+
+
+def ready(prefix):
+    for arch in ('system32', 'syswow64'):
+        for file in ('kernel32.dll', 'ntdll.dll', 'msiexec.exe'):
+            path = prefix / 'drive_c/windows' / arch / file
+            if (not path.is_file() or path.resolve(strict=True) != path
+                    or not path.stat().st_size):
+                return False
+    return True
+
+
+# Wine's loader may time out before wineboot has populated both architectures.
+# Keep the private namespace alive until the server has flushed the prefix.
+BOOT = """import subprocess, sys
+rc = subprocess.call([sys.argv[1], 'wineboot.exe', sys.argv[2]])
+wait = subprocess.call(['/usr/lib/wine/wineserver64', '-w'])
+sys.exit(wait or (rc if rc != 53 else 0))
+"""
+
+
+def initialize(prefix, display, auth, dialog):
+    if ready(prefix):
+        return True
+    if any(prefix.iterdir()):
+        if not dialog('Môi trường Windows chưa đầy đủ. Thử cập nhật lại thành phần hệ thống '
+                      'trong môi trường này? Hãy sao lưu dữ liệu trước khi tiếp tục.', True):
+            return False
+        loader, mode = '/usr/lib/wine/wine64', '--update'
+    else:
+        loader, mode = '/usr/bin/wine', '--init'
+    execute(runner(prefix, display, auth) + ['/usr/bin/python3', '-I', '-S', '-c', BOOT, loader, mode])
+    if not ready(prefix):
+        raise ValueError('Khởi tạo Windows 32/64 bit chưa hoàn tất. Chưa chạy bộ cài. '
+                         'Dữ liệu hiện có được giữ lại.')
+    return True
+
+
 def command(kind, prefix, payload, display, auth):
     if kind not in ('EXE', 'MSI'):
         raise ValueError('Loại tệp chưa hỗ trợ.')
@@ -217,7 +289,7 @@ def manage(Gtk, home, uid, display, auth, dialog):
         private_authority(home, auth, uid)
         prefix = prepare_prefix(home, key, uid, create=False)
         args, _, _ = installed_command(prefix, relative.encode().hex(), digest, display, auth)
-    subprocess.run(args, check=True, stdin=subprocess.DEVNULL)
+    execute(args)
     return 0
 
 
@@ -360,7 +432,7 @@ def main():
             private_authority(home, auth, uid)
             prefix = prepare_prefix(home, key, uid, create=False)
             args, _, _ = installed_command(prefix, encoded, expected, display, auth)
-            subprocess.run(args, check=True, stdin=subprocess.DEVNULL)
+            execute(args)
             return 0
         with tempfile.TemporaryDirectory() as tmp:
             payload = Path(tmp) / 'payload'
@@ -381,8 +453,9 @@ def main():
                 private_authority(home, auth, uid)
                 prefix = prepare_prefix(home, key, uid)
                 remember_name(prefix, path.name)
-                subprocess.run(command('EXE', prefix, vc, display, auth),
-                               check=True, stdin=subprocess.DEVNULL)
+                if not initialize(prefix, display, auth, dialog):
+                    return 0
+                execute(command('EXE', prefix, vc, display, auth))
                 return 0
             action = 'Cài đặt' if kind == 'MSI' else 'Chạy'
             detail = arch if arch != '?' else 'chưa rõ kiến trúc'
@@ -394,8 +467,9 @@ def main():
             private_authority(home, auth, uid)
             prefix = prepare_prefix(home, key, uid)
             remember_name(prefix, path.name)
-            args = command(kind, prefix, payload, display, auth)
-            subprocess.run(args, check=True, stdin=subprocess.DEVNULL)
+            if not initialize(prefix, display, auth, dialog):
+                return 0
+            execute(command(kind, prefix, payload, display, auth))
             drive = prefix / 'drive_c'
             if drive.is_dir() and drive.resolve() == drive and dialog(
                     'Nếu đã cài xong ứng dụng, bạn có muốn chọn tệp EXE để tạo lối tắt trong Start? '

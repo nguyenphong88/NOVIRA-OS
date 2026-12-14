@@ -11,6 +11,38 @@ import bridge
 
 
 class Tests(unittest.TestCase):
+    @unittest.skipUnless(os.name == 'posix', 'Linux seccomp')
+    def test_filter_export(self):
+        import tempfile
+        with tempfile.TemporaryFile() as stream:
+            bridge.shm_filter(stream)
+            self.assertGreater(len(stream.read()), 8)
+
+    def test_init_guards_partial_prefix(self):
+        with TemporaryDirectory() as tmp, patch.object(bridge, 'execute') as run:
+            root = Path(tmp).resolve()
+            with self.assertRaises(ValueError):
+                bridge.initialize(root, ':0', 'auth', None)
+            self.assertEqual(run.call_args.args[0][-1], '--init')
+            marker = root / 'user-data'
+            marker.write_bytes(b'data')
+            run.reset_mock()
+            self.assertFalse(bridge.initialize(root, ':0', 'auth', lambda *_: False))
+            run.assert_not_called()
+            with self.assertRaises(ValueError):
+                bridge.initialize(root, ':0', 'auth', lambda *_: True)
+            self.assertEqual(run.call_args.args[0][-1], '--update')
+            self.assertEqual(marker.read_bytes(), b'data')
+            for arch in ('system32', 'syswow64'):
+                self.assertFalse(bridge.ready(root))
+                folder = root / 'drive_c/windows' / arch
+                folder.mkdir(parents=True)
+                for name in ('kernel32.dll', 'ntdll.dll', 'msiexec.exe'):
+                    (folder / name).write_bytes(b'test')
+            run.reset_mock()
+            self.assertTrue(bridge.initialize(root, ':0', 'auth', None))
+            run.assert_not_called()
+
     def test_maintenance_is_confined_to_selected_prefix(self):
         args = bridge.maintenance_command(Path('prefix'), ':0', 'auth')
         self.assertEqual(args[-2:], ['/usr/bin/wine', 'uninstaller'])
