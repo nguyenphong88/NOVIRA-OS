@@ -51,7 +51,8 @@ if grep -En '^[[:space:]]*[^#[:space:]].*CaramOS' usr/lib/ubiquity/ubiquity/misc
 test ! -e usr/sbin/policy-rc.d
 test ! -e home/noviraqa
 test ! -e tmp/novira9
-test -z "$(find tmp -type f -print -quit)"
+[[ -z $(find tmp var/tmp -mindepth 1 -print -quit) ]]
+[[ $(stat -c %a usr/share/applications/novira-windows-transfer.desktop) == 644 ]]
 for path in usr/bin/novira-windows-bridge usr/bin/novira-bridge-associations usr/lib/novira-windows-bridge/{native_icon,runtime_catalog}.py usr/share/applications/novira-{windows-bridge,bridge-settings}.desktop;do
     cmp "$path" "$tmp/deb/$path"
     [[ $(stat -c %u:%g "$path") == 0:0 && -z $(find "$path" -perm /022) ]]

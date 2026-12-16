@@ -59,6 +59,18 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
 fi
 python3 custom/build-metadata/manifest.py --rootfs "$WORK_DIR/squashfs" --casper "$WORK_DIR/custom/casper"
 python3 custom/windows-bridge/check_iso.py "$WORK_DIR/custom/casper" "$variant"
+if [[ $variant == preview9 ]]; then
+    # The inherited repacker's tmp/* glob leaves a hidden dconf cache behind.
+    # Only clear the temporary content on this private, disposable stage.
+    stage=$WORK_DIR/squashfs
+    [[ $(findmnt -n -o FSTYPE -M "$stage") == overlay ]]
+    for dir in "$stage/tmp" "$stage/var/tmp"; do
+        [[ $(realpath -e "$dir") == "$dir" && -d $dir ]]
+        find "$dir" -xdev -mindepth 1 -delete
+        [[ -z $(find "$dir" -mindepth 1 -print -quit) ]]
+    done
+    chmod 0644 "$stage/usr/share/applications/novira-windows-transfer.desktop"
+fi
 step_repack
 sha256sum "$OUTPUT_ISO" > "$OUTPUT_ISO.sha256"
 xorriso -indev "$OUTPUT_ISO" -report_el_torito plain > "$WORK_DIR/boot-records.txt" 2>&1

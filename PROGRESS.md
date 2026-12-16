@@ -632,3 +632,7 @@ Bridge lab12.4 at 0f5311f integrated locally for the experimental image. dev23 r
 ### 2026-12-17 • lớp tạm đã qua kiểm tra
 
 APT và smoke kết thúc. Tệp chính là apply.log, desktop-tests5.log, bridge-tests.log, smoke2.log, smoke.ready, initrd9.list trong ~/p9-check. Không chạy lại APT. Đã chạy guest-p9.sh iso trong namespace riêng và nối tiếp guest-p9-media.sh có điều kiện. Đọc repack.log, qa9.log, build9.log và kiểm tra checksum trước khi đưa ISO ra khỏi VM. dev25 dùng -Preview9QA, UEFI, không NIC, customos-dev25-install.qcow2 riêng, cổng 58242/58224. Task Bridge độc lập tiếp tục thử Wine Devel trên dev23, không dùng kết quả đó để đánh dấu tương thích phiên bản ISO.
+
+### 2026-12-17 • Preview 9 đóng gói lần hai
+
+Tại ~/p9-check, lần đầu có /tmp/.cache/dconf/user 2 byte từ lớp nền. Kiểm tra từ ISO đã dừng đúng yêu cầu. Giữ log và ảnh bị loại riêng trong rejected1, không dùng cho dev25. Trên overlay riêng dọn cả mục ẩn của tmp và var/tmp, chuẩn hóa quyền desktop entry chuyển dữ liệu, kiểm tra lại cả hai thư mục từ ảnh. smoke3.log có GTK_CANCEL_OK cho cả EXE và MSI, PREVIEW9_HANDLERS_OK. Theo dõi PID 48449, build9b.log, repack.log và qa9.log. Dùng mã SHA mới nếu có MEDIA_CHECK_OK. Chưa thử VM từ ISO này.
