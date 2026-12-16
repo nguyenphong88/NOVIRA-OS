@@ -35,10 +35,13 @@ def sync_extra(root, upstream):
         updated = (original.replace(b'Name=CaramOS App Center\n', b'Name=App Center\n')
                    .replace(b'Name[vi]=App Center CaramOS\n', 'Name[vi]=Kho ứng dụng\n'.encode())
                    .replace(b'Icon=caramos-logo\n', b'Icon=customos-app-center\n'))
+        previous = updated
+        if name.endswith('-windows.desktop'):
+            updated = previous.replace(b' on CaramOS\n', b'\n').replace(' trên CaramOS\n'.encode(), b'\n')
         current = target.read_bytes()
         if current == updated:
             continue
-        if current != original:
+        if current not in (original, previous):
             raise ValueError('Preserving modified launcher: ' + name)
         pending[target] = updated
     for target, data in pending.items():

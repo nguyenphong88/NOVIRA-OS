@@ -19,7 +19,7 @@ choice. Branding keeps two private legacy SVGs for saved URIs and omits the
 old picker. Without the variable, both builds retain the geometric fallback.
 Never publish the local images without rights review.
 
-Open Giao diện NOVIRA / NOVIRA Appearance from Start for light or dark
+Open System Settings → NOVIRA Appearance (Cài đặt hệ thống → Giao diện NOVIRA) for light or dark
 shell, GTK, icon, window and color-scheme settings. Personal backgrounds
 are untouched. Full theme controls remain in Cinnamon Settings. Test
 theme synchronization, GTK and desktop rendering in the guest before release.

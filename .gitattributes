@@ -10,3 +10,6 @@
 /custom/branding/sources/*.gif binary
 /custom/desktop/data/* text eol=lf
 /custom/localization/* text eol=lf
+/custom/installer/data/*.desktop text eol=lf
+/custom/desktop/**/*.py text eol=lf
+/custom/branding/help.html text eol=lf

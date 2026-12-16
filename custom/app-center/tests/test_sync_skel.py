@@ -35,6 +35,13 @@ class DesktopTemplate(unittest.TestCase):
             def preserved(content):
                 return [line for line in content.splitlines()
                         if not line.startswith((b'Name=', b'Name[vi]=', b'Icon='))]
+            if path.name.endswith('-windows.desktop'):
+                self.assertNotIn(b'CaramOS', new)
+                path.write_bytes(new.replace(b'program\n', b'program on CaramOS\n')
+                                 .replace('Windows\n'.encode(), 'Windows trên CaramOS\n'.encode()))
+                self.assertEqual(m.sync_extra(self.root, upstream), 1)
+                self.assertEqual(path.read_bytes(), new)
+                data = data.replace(b' on CaramOS\n', b'\n').replace(' trên CaramOS\n'.encode(), b'\n')
             self.assertEqual(preserved(data), preserved(new))
 
     def setUp(self):
