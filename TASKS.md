@@ -178,3 +178,9 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 
 ### Preview 9 • desktop + Bridge
 - 63 Bridge and 36 desktop tests executed on Linux. Check APT completion, installed MIME and Cancel in the staging VM, exact ISO contents, dev25 Live, install, reboot and real application launch. See docs/compatibility/novira-preview9.md. No automatic Windows execution or user sign-in.
+
+### 2026-12-17 • Sau Preview 9
+
+- DONE riêng build, SHA-256, Casper, UEFI, cài và boot đĩa dev25, 34 kiểm tra, 7-Zip 26.06 x64 EXE/MSI mở lại. Xem docs/compatibility/novira-preview9.md.
+- FAILED độ ổn định Live, thử lại không chuyển TTY. Sửa kết quả Calculator NaN, phân biệt ứng dụng trùng, nhãn EFI mà không phá đường dẫn boot. Kiểm tra consent Core Fonts và thông báo OFL. Kiểm thử cài/gỡ quản lý thiết bị và độ bền qua cập nhật. Chưa xác nhận bảo mật, máy thật hoặc phát hành.
+- IN PROGRESS nhiệm vụ độc lập Bridge. Không merge tự động. Kiểm chứng Zalo, UltraViewer, HTKK và iTaxViewer trước khi nâng bản trong ISO. Không dùng dữ liệu thật hoặc kết nối điều khiển từ xa.

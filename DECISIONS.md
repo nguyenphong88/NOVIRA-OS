@@ -64,3 +64,7 @@ Reuse the installed calendar calculation when present, the notification applet's
 ### 2026-12-17 • Preview 9 Bridge trial
 
 Owner now prioritizes an integrated local Bridge test image. Use the distro runtime and lab12.4 with confirmation before execution and the original handler available for undo. Make this the default only in the new account template, never overwrite existing user preferences. Keep the WineHQ Devel comparison on a separate private QA disc. This overrides the earlier separate-kit preference for the test image only. It does not establish Zalo support or public release acceptance.
+
+### 2026-12-17 • Phân tách gói thử khỏi bản ISO đã xác minh
+
+Giữ nguyên Preview 9 đã băm. Gói Bridge trong ảnh là lab12.4, không tự động merge lab12.5/6/7. Duy trì trình quản lý và kho APT Mint/Ubuntu đã có. Cây thiết bị NOVIRA lab1 chỉ giúp xem thiết bị cục bộ, không tự động cài driver và không gửi yêu cầu hỗ trợ. Microsoft Core Fonts chỉ là mục tùy chọn, cần sửa preseed EULA trước khi phát hành. Không chép font Microsoft vào ISO.

@@ -55,3 +55,7 @@ Handle the large Zalo icon resource, validate both shortcuts and flush GTK progr
 
 ### Unreleased • NOVIRA Desktop 0.1.10~dev1
 - Grouped notifications, focus controls, optional Vietnamese lunar calendar and configurable taskbar search using Cinnamon. Added mounted drive usage cards to Nemo Computer. Optional per-user ZIP for installed Preview 8 with undo.
+
+## 2026-12-17 • Preview 9 thử nghiệm cục bộ
+
+Bridge lab12.4, Wine amd64/i386, desktop 0.1.10~dev1, tám nền 4K. Đã cài, đăng nhập và mở lại 7-Zip từ EXE và MSI trên dev25. Có lỗi hiển thị lúc Live, hậu tố ứng dụng trùng tên, kết quả máy tính NaN và tên EFI cũ. Quản lý thiết bị lab1 là DEB riêng ngoài ảnh. Không phải bản phát hành.
