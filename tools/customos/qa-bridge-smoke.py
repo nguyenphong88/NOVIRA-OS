@@ -46,3 +46,5 @@ if __name__ == '__main__':
         if handlers() != expected:
             sys.exit('Unexpected GIO association')
     print('Verified', sys.argv[1])
+    if sys.argv[1] == 'restore':
+        backup.unlink()

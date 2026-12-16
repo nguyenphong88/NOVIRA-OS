@@ -22,4 +22,6 @@ dev23, Preview 7 Live UEFI ngoại tuyến. Công cụ tools/customos/qa-p7-apps
 
 Chạy tools/customos/qa-p7-branding.sh trên bản sao tạm của tệp trong Live sau khi chuyển các script tương ứng và brand.json vào /tmp/customos-qa. Hai lần cho cùng SHA từng tệp, QA_COPIES_OK. Đã xác nhận logo khớp, GTK nạp novira-system 150 px với cache hicolor tạm. stage_session.py chạy trên bản sao riêng cho kết quả 2 thay đổi và 3 mục loại, lần sau 0 và 0. Kiểm tra máy dựng gồm 3 ca installer, 4 ca transfer, 3 ca đồng bộ App Center đạt, một ca bỏ qua. Chưa xem ba cửa sổ từ ISO đã sửa.
 
+Sau đó mở hai cửa sổ trong VM với bản sao UI và app.py gắn chỉ đọc theo tiến trình. dev23-mintreport3.png hiện logo đúng và NOVIRA 0.1 Preview. Khi chạy từ TTY trong lúc locales đang tạo, xuất hiện ngôn ngữ trộn và Cinnamon None. Cần kiểm tra lại trong phiên Cinnamon đầy đủ. dev23-transfer4.png hiện trống đồng và giao diện tiếng Việt. Không chọn nguồn hay sao chép dữ liệu. Ubiquity chưa mở với bản sửa.
+
 Thay đổi được áp dụng vào bản sao dựng ISO. Khi thay upstream phải kiểm tra lại SHA đầu vào. Nếu thất bại, dựng lại từ cây sạch hoặc quay về overlay trước. Không gỡ toàn bộ caramos-ota trên máy người dùng vì còn thành phần dùng chung. Chưa chứng minh độc lập mạng, chưa nghiệm thu phát hành.

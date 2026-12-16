@@ -51,3 +51,6 @@
 ### 2026-12-13 Handling existing Cinnamon accounts
 - Do not reset user profiles. Cinnamon updates schema defaults while preserving saved values. Offer explicit Start layout changes and undo in Appearance. Only known legacy defaults on menu instance 0 are eligible. Reject conflicting undo. Preserve other user settings and pins.
 - Test Desktop and Wine on separate read-only review CDs. The VC14 media stays local and excluded from the OS, Git and publishing.
+
+- 16 Dec 2026. Keep MintReport, Ubiquity and Windows Transfer with pinned presentation patches. Preserve original package identity and upstream copyrights. Do not relabel a Linux Mint distribution upgrade as NOVIRA. Retire vendor app URI and redundant autostarts. Prefer separate packaging of local transfer components before removing shared OTA code.
+- Bridge is limited to a dedicated development output. Do not merge 138 upgrades into the standard image implicitly. Treat the live APT plan and builder APT plan separately.

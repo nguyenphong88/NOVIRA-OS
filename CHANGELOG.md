@@ -40,3 +40,7 @@
 ## 2026-12-13 Desktop lab follow-up
 - Added opt-in Start conversion and rollback for the default Cinnamon menu instance. Stopped writing first-login overrides that hid network and volume icons.
 - Verified earlier Desktop packages on dev17 and built revised Desktop 0.1.7, runtime 0.1.10 and separate Bridge lab6. No OS ISO replacement.
+
+## Unreleased after Preview 7
+- Bridge lab10 kit, progress during initialization, reversible per-user associations and stale launcher handling.
+- Stage NOVIRA installer labels, MintReport logo, Windows Transfer branding and retirement of third-party URI and obsolete startup entries.

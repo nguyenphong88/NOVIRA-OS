@@ -147,3 +147,6 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 ### 2026-12-16 · Preview 7
 - DONE UEFI Live, local media verification, remove lab, isolate ticket, Driver Manager launch, EN/VI settings, dark mode and App Center browsing. See docs/compatibility/novira-preview7.md.
 - OPEN installed VM and reboot, user language change and re-login, preview label fixes on next media, PPA alternatives for Fcitx and Fastfetch, network observations, offline driver inventory, app links and signed middleware, Bridge lab9.1 full installation QA. No public release.
+
+- Preview 7 owner feedback, 16 Dec. Installer and branding patches staged in code. Verify on the next built ISO in both languages. Recheck MintReport locale and Cinnamon version, desktop and app handlers, OOBE, no legacy app URI, printer and input dependencies. See docs/compatibility/novira-p7-apps.md.
+- Bridge lab10 dev23 in progress. Require clean DPKG, both handlers, confirmation, cancel, install, Start, remove and restore on actual target. Fresh builder overlay needs space and separate runtime review. Standard Preview 7 remains unchanged.

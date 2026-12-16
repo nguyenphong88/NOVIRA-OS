@@ -1,4 +1,10 @@
-# Windows Bridge 0.1~lab9.1
+# Windows Bridge 0.1~lab10
+
+Preview 7 lab10 SHA-256 is dca11f4e251ec6550035f92600a4cba524aead3dbd401f341d074f2dd4de92cf. Use SOURCE_DATE_EPOCH=1797206400 and `python3 package_preview6.py 7`. Keep Windows installers out of the DEB and ISO. [dev23 verification](../../docs/compatibility/novira-dev23.md) tracks Linux tests, the offline VM transaction and pending checks. The ZIP and ISO paths are separate.
+
+Only the development output NOVIRA-0.1-preview8-bridge-cinnamon-amd64.iso invokes stage.sh. Use a fresh builder overlay with a reviewed Wine transaction already applied. Place the pinned DEB in /home/builder/customos-packages after the baseline package integration. A clean DPKG audit and a full runtime retained by Casper are required. Do not reuse the modified tree for a standard image. A successful manifest check cannot establish boot, installation or compatibility.
+
+## Historical lab9.1
 
 Retire the original lab9 ZIPs. The Linux kernel passed a carriage return to Python in the shebang option. The fixed DEB has SHA-256 8cb2ea6f9333f559daef7cf5df933ae86ad0c5732e7b2b707c1daecdf69f98b5. Build from LF sources with SOURCE_DATE_EPOCH=1797206400. After checking the DEB, use `python3 package_preview6.py 6` or `python3 package_preview6.py 7` with the matching manifest. See [Preview 7 QA](../../docs/compatibility/novira-preview7.md) for the scope of the GTK cancellation test and installation limits.
 
