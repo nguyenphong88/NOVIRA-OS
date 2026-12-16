@@ -13,3 +13,23 @@ Ngày 16/12/2026. Không dùng máy hoặc dữ liệu thật. Các vật phẩm
 ## Còn lại
 
 Chờ đối chiếu kết quả APT, DPKG và trạng thái liên kết cuối. Cần xác nhận mở từ Nemo, hủy không thực thi, cài x64, mở lại từ Start, gỡ, bảo toàn dữ liệu và kiểm tra ứng dụng x86. Zalo, HTKK, iTaxViewer, .NET, DirectX và VC++ chưa được nghiệm thu trên bản này. Không cấp quyền chạy nếu người dùng chưa xác nhận.
+
+## Snapshot after lab10
+
+APT completed rc=0 with warnings on unreachable remote fallback sources. Local packages configured, dpkg --audit empty. Wine, wine32:i386 and wine64 all 9.0~repack-4build3. Two restores returned both default handlers to the original ones. After package triggers a repeat enable and GIO verification succeeded. Test media NOVIRA_BRIDGE was unmounted in the guest and replaced with customos-packages-lab11.iso SHA-256 5f9c998d18f47cd18f821cc77f8d68be572a672918c90a5a19f6eb8ff4c8d4fd. Never distribute this QA CD.
+
+## Lab11
+
+Owner observed lab9.1 on hardware. Zalo downloaded and installed, Wine configuration visible, shortcut present in Start, app failed to open. Treat as FAILED. dev11 and dev13 had also not established launch. Current experiment selects the single versioned main program when unambiguous, tries software rendering for Zalo, waits on wineserver in its private namespace, uses no display for initialization only, and keeps user confirmation. No sign-in, network access or real data in QA.
+
+Linux unit tests 40/40. Lab11 DEB SHA-256 43dfc52a29f4457e00ebc9879f41d2cc3c4336e9f4a55df690d9a3946c1c9223. Verified CD, dry run and upgrade from lab10 in Live. Bridge uses a new 3200 MiB tmpfs for test prefixes because the remaining Live root overlay was 2.1 GiB. GIO MSI confirmation followed by Cancel, zero prefix files and no wineserver. Nemo double click on ZaloSetup-26.11.12.exe (dddef07c11683561c6abe19c07bbc6202214136325d6b4b39311587a16a15eb8), confirmed x86 prompt. Native preparation window observed, both kernel32 and msiexec files created. Evidence dev23-msi11.png, dev23-zalo11-confirm.png, dev23-zalo11-init2.png.
+
+## Scaling
+
+Nine host appearance tests passed. In dev23, temporary per-process override with the actual generated cs_novira.py, 1280×800. The new GTK switch toggled both Muffin flags. D-Bus GetCurrentState returned 1 and 2 beforehand, then 0.75117, 1, 1.25, 1.49533, 1.75824 and 2. Switch off restored the empty feature list. Evidence dev23-appearance3.png and dev23-appearance8.png. No physical monitor, actual scale application or multi-monitor rollback test yet.
+
+## Lab11.1
+
+On TCG the decoder returned 137. Just loading Pillow and codecs used 5.842 s user CPU and 0.814 s system CPU, exceeding the 3 CPU seconds for parsing. Load trusted codecs before metering the untrusted icon. Keep 256 MiB cap and 3 CPU seconds for decoding. The isolated substitute module returned a 214-byte PNG for 7-Zip. The running lab11 installer still uses its original build.
+
+Live VM Linux 40/40 tests before DEB, ace8aa806ee5050785a8c52cb8bf074a3cb2d7fdf540e510bd2064e15c31c716, local ZIP NOVIRA-Bridge-lab11.1-Preview7.zip SHA-256 7031dc644142d2ef08e63ba607232135e06f9e7308ee8f21123906de9c4a18d2. Script --verify passed with the DEB. APT simulation lab11 to lab11.1 indicated one upgrade, zero added and zero removed. --upgrade itself requires a real installed Preview 7. No on-disk upgrade test from lab9.1.

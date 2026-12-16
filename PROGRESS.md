@@ -587,3 +587,6 @@ Codex account/rateLimits/read reported 1% weekly and 90% five-hour remaining. No
 
 ## 2026-12-16 · dev23
 Checkpoints b2aecd4, a57d433 and d04e361. See docs/architecture/novira-progress-review.md (52/100 estimate), docs/compatibility/novira-dev23.md and docs/compatibility/novira-p7-apps.md. Preview 7 ISO unchanged. Builder off. dev23 offline Live in progress on port 58225, QMP 58243, no physical media. During apt configuration two GIO enable and two restore calls verified both fixture handlers. Check tail -c 240 /tmp/apply.log and cat /tmp/{apply,post}.rc before continuing. Post check only enables Bridge associations when apply succeeds. No Windows fixture auto-executes.
+
+## 16 Dec 2026 · b18199e follow-up
+dev23 Live apply.rc=0 post.rc=0. Lab11 installed in RAM. Lab11.1 built and exported, code tests passed. Read docs/compatibility/novira-dev23.md. dev23 setup.exe running from verified Zalo fixture. Last available weekly usedPercent=4, 300-minute null, then limits transport closed. Preserve offline VM checkpoint if needed. No public artifacts.

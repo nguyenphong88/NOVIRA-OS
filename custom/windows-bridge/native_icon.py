@@ -92,7 +92,7 @@ def _decode(blob):
            '--symlink', 'usr/lib', '/lib', '--symlink', 'usr/lib64', '/lib64',
            '/usr/bin/python3', '-I', '-B', '/usr/lib/novira-windows-bridge/native_icon.py']
     return subprocess.run(cmd, input=blob, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                          timeout=8, check=True).stdout
+                          timeout=35, check=True).stdout
 
 
 def extract_icon(exe: Path, home: Path, digest: str) -> str:
@@ -132,7 +132,12 @@ def extract_icon(exe: Path, home: Path, digest: str) -> str:
 
 
 if __name__ == '__main__':
+    import math
     import resource
+    import time
     resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
-    resource.setrlimit(resource.RLIMIT_CPU, (3, 3))
+    # Load trusted system codecs before charging the decode budget on emulated CPUs.
+    from PIL import Image, IcoImagePlugin, PngImagePlugin
+    cap = math.ceil(time.process_time()) + 3
+    resource.setrlimit(resource.RLIMIT_CPU, (cap, cap))
     sys.stdout.buffer.write(_convert(sys.stdin.buffer.read(LIMIT + 22)))
