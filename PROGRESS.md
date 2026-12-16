@@ -628,3 +628,7 @@ Codex Desktop management connection reported Transport closed. Started a separat
 ### 2026-12-17 • Preview 9 staging
 
 Bridge lab12.4 at 0f5311f integrated locally for the experimental image. dev23 remains assigned solely to the independent task. Builder working directory /home/builder/p9-check, state in apply.log, runtime.ready, smoke.log, smoke.ready and repack.log. Inspect before any retry. Do not repeat the APT transaction if runtime exists. See docs/compatibility/novira-preview9.md. P9 output NOT RUN at this checkpoint. Next, after the verified smoke test, use sudo unshare --mount --net --pid --fork --propagation private bash guest-p9.sh iso, then guest-p9-media.sh in a fresh private namespace. Use only dev25 for the new install and verify before offering the ISO.
+
+### 2026-12-17 • lớp tạm đã qua kiểm tra
+
+APT và smoke kết thúc. Tệp chính là apply.log, desktop-tests5.log, bridge-tests.log, smoke2.log, smoke.ready, initrd9.list trong ~/p9-check. Không chạy lại APT. Đã chạy guest-p9.sh iso trong namespace riêng và nối tiếp guest-p9-media.sh có điều kiện. Đọc repack.log, qa9.log, build9.log và kiểm tra checksum trước khi đưa ISO ra khỏi VM. dev25 dùng -Preview9QA, UEFI, không NIC, customos-dev25-install.qcow2 riêng, cổng 58242/58224. Task Bridge độc lập tiếp tục thử Wine Devel trên dev23, không dùng kết quả đó để đánh dấu tương thích phiên bản ISO.

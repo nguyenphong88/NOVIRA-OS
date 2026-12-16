@@ -21,7 +21,12 @@ parser.add_argument('--enter', action='store_true')
 parser.add_argument('--wait', type=float, default=3)
 parser.add_argument('--expect')
 parser.add_argument('--live-login', action='store_true', help='Only send the public Live username after a fresh serial login prompt')
+parser.add_argument('--preview9', action='store_true', help='Verify dev25 before contacting the Live console')
 args = parser.parse_args()
+if args.preview9:
+    from qa_preview9 import checked_vm
+    if args.port != 58224 or checked_vm()['boot'] != 'live':
+        parser.error('Require dev25 Live')
 if args.verify_upload and (not args.upload or args.expect or args.enter):
     parser.error('Verified upload requires --upload and manages its own response and newline')
 if args.live_login:
@@ -29,12 +34,13 @@ if args.live_login:
         parser.error('Live login requires the dedicated development port and no payload')
     preview8 = args.port == 58224
     config = Path(__file__).resolve().parents[2] / 'artifacts/qa' / (
+        'novira-dev25-config.json' if args.preview9 else
         'novira-dev24-config.json' if preview8 else 'customos-dev-config.json')
     vm = json.loads(config.read_text(encoding='utf-8-sig'))
     if not (vm['boot'] == 'live' and vm['bootIsoAttached'] and vm['serialSocket']
             and vm['network'] == 'none' and vm['qmpPort'] == (58242 if preview8 else 58243)):
         parser.error('Require the offline development Live VM')
-    if preview8 and (Path(vm['disk']).name != 'customos-dev24-install.qcow2'
+    if preview8 and not args.preview9 and (Path(vm['disk']).name != 'customos-dev24-install.qcow2'
                      or vm['isoSHA256'] != '3b5907994ae963ace365a095e2f65e3830725f1e6f3aca850222a4142b14287e'):
         parser.error('Require the reviewed Preview 8 VM')
 if sum([args.send is not None, bool(args.send_file), bool(args.upload), args.send_stdin]) > 1:

@@ -42,6 +42,7 @@ def main(phase):
     root = TEST / OPT[1:]
     if root.resolve() != root or not (root / 'bin/wineserver').is_file():
         sys.exit('Prepare first')
+    sys.path.insert(0, '/usr/lib/novira-windows-bridge')
     api = runpy.run_path(str(FUN))
     display, auth = ':0', HOME / '.Xauthority'
     api['private_authority'](HOME, auth, os.getuid())

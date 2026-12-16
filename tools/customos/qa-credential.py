@@ -9,8 +9,12 @@ root = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('action', choices=['create', 'type', 'serial'])
 parser.add_argument('--port', type=int, choices=[58242, 58243], default=58242)
-parser.add_argument('--profile', choices=['baseline', 'preview5', 'bridge20', 'preview8'], default='baseline')
+parser.add_argument('--profile', choices=['baseline', 'preview5', 'bridge20', 'preview8', 'preview9'], default='baseline')
 args = parser.parse_args()
+if args.profile == 'preview9':
+    from qa_preview9 import checked_vm
+    if checked_vm()['qmpPort'] != args.port:
+        parser.error('Require the dev25 QA port')
 if args.profile == 'preview8':
     import json
     vm = json.loads((root / 'artifacts/qa/novira-dev24-config.json').read_text(encoding='utf-8-sig'))

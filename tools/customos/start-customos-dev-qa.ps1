@@ -23,7 +23,9 @@ $qmpPort=58243
 $serialPort=58225
 $logPrefix='customos-dev'
 if ($Preview9QA) {
-    if ($IsoName -ne 'NOVIRA-0.1-preview9-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev25-install.qcow2' -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or $ReviewMedia) { throw 'Require separate dev25 Preview 9 disk and media' }
+    if ($IsoName -ne 'NOVIRA-0.1-preview9-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev25-install.qcow2' -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole) { throw 'Require separate dev25 Preview 9 disk and media' }
+    if ($ReviewMedia -and ($Boot -ne 'installed' -or $ReviewMedia -ne 'customos-packages-dev25.iso')) { throw 'Only dev25 QA CD after installation' }
+    if (Get-NetTCPConnection -LocalPort 58224 -State Listen -ErrorAction SilentlyContinue) { throw 'dev25 serial occupied' }
     $qmpPort=58242
     $serialPort=58224
     $logPrefix='novira-dev25'
@@ -48,6 +50,10 @@ if (!(Test-Path -LiteralPath $disk)) {
     if ($qaDrive.AvailableFreeSpace -lt 20GB) { throw 'Require20GiB host free space before creating a new disposable QA disk' }
     & (Join-Path $toolPath 'qemu-img.exe') create -f qcow2 $disk 64G
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create named QA virtual disk' }
+}
+if ($Preview9QA) {
+    $diskInfo = & (Join-Path $toolPath 'qemu-img.exe') info --output=json $disk | ConvertFrom-Json
+    if ($LASTEXITCODE -or $diskInfo.format -ne 'qcow2' -or $diskInfo.'virtual-size' -ne 64GB -or $diskInfo.'backing-filename' -or $diskInfo.'format-specific'.data.'data-file') { throw 'dev25 requires a stand-alone 64 GiB qcow2' }
 }
 $machineOption=if ($DisableHpet) { 'q35,hpet=off' } else { 'q35' }
 $vmArgs=@('-name','customos-development-qa','-machine',$machineOption,'-accel','tcg,thread=multi','-cpu','qemu64','-m','4096','-smp','2',

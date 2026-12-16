@@ -31,7 +31,7 @@ mkdir "$root/tmp/novira9"
 cp novira-windows-bridge.deb ../p7-lf/out/*/customos-branding-*.deb ../p7-check/out/ui/*.deb out/uhd/*.deb ../novira-windows-transfer-lab1.deb "$root/tmp/novira9/"
 (cd "$root/tmp/novira9";sha256sum -c - <<'EOF'
 6900114d8b624f9a33ae99beb892d3f630ebb1124df76818ca5b1599f5061c46  novira-windows-bridge.deb
-be24377e28d840a5e19098c364ed3b6d30642d8023043c921e07707ac72b50c2  customos-desktop-defaults_0.1.10~dev1_all.deb
+664b50de4799f8e12589b9229aebcb3c0715b317022f9a2462c8bf642cad479c  customos-desktop-defaults_0.1.10~dev1_all.deb
 1fbd5774255fead9903b20fd07fc9f46ab13f1bb0bed3dbd0fc53617fffe5d4e  novira-windows-transfer-lab1.deb
 b936a458077099296b375220391ba2d8c8173f8b7a48d9ecdefe9704a4db556a  customos-branding-live_0.1.6~dev1_all.deb
 823791b8a723b6acc05384744d051c42d78f328ab2e086031b92f9aec05bfdde  customos-branding-runtime_0.1.11~dev1_all.deb

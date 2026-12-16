@@ -59,9 +59,7 @@ done
 for path in usr/share usr/share/applications;do [[ -z $(find "$path" -maxdepth 0 -perm /022) ]];done
 for path in usr/lib/wine/wine usr/lib/wine/wine64 usr/lib/wine/wineserver64;do test -s "$path";done
 test -f etc/skel/.local/state/novira/mime.json
-[[ $(grep -c '=novira-windows-bridge.desktop
-)
-) etc/skel/.config/mimeapps.list) == 6 ]]
+[[ $(grep -c '=novira-windows-bridge\.desktop$' etc/skel/.config/mimeapps.list) == 6 ]]
 for path in extension.js stylesheet.css metadata.json;do
     cmp "usr/share/cinnamon/extensions/notification-center@novira/$path" "$src/custom/desktop/data/notification-center@novira/$path"
 done

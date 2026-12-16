@@ -1,0 +1,30 @@
+"""Require the verified dev25 QA target, separate from the dev23 Bridge session."""
+from pathlib import Path
+import json
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[2]
+NAME = 'NOVIRA-0.1-preview9-cinnamon-amd64.iso'
+
+
+def checked_vm():
+    qa = ROOT / 'artifacts/qa'
+    record = json.loads((qa / 'novira-dev25-config.json').read_text(encoding='utf-8-sig'))
+    iso = ROOT / 'artifacts/customos' / NAME
+    result = json.loads(iso.with_name(iso.stem + '-metadata-verification.json').read_text())
+    if (record['qmpPort'] != 58242 or record['network'] != 'none' or record['directKernelDebug']
+            or not record['serialSocket'] or record['firmware'] != 'uefi'
+            or Path(record['disk']) != qa / 'customos-dev25-install.qcow2'
+            or Path(record['iso']) != iso or not result['manifest_exact']
+            or not result['removal_policy_exact'] or not result['metadata_md5_covered']
+            or not re.fullmatch('[a-f0-9]{64}', result['iso_sha256'])
+            or record['isoSHA256'] != result['iso_sha256']):
+        raise SystemExit('Require verified Preview 9 in offline dev25')
+    cmd = ("Get-NetTCPConnection -LocalPort 58242,58224 -State Listen -LocalAddress 127.0.0.1 "
+           "| Select-Object -ExpandProperty OwningProcess")
+    pids = subprocess.check_output(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', cmd],
+                                   timeout=30, text=True).split()
+    if pids != [str(record['pid'])] * 2:
+        raise SystemExit('dev25 port ownership changed')
+    return record
