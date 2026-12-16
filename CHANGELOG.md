@@ -47,3 +47,8 @@
 
 ## 2026-12-16 • Bridge lab11.2 for Preview 7
 Handle the large Zalo icon resource, validate both shortcuts and flush GTK progress before setup. Zalo launch remains unresolved. No new ISO.
+
+## 2026-12-16 • Preview 8 và bản bổ sung
+
+- UEFI dev24 đã cài, khởi động từ đĩa và vào Cinnamon. Tám ảnh 4K, tùy chọn tỷ lệ lẻ, cập nhật tên và biểu tượng, gói chuyển dữ liệu độc lập. Bridge lab12.1 là gói thử riêng. Chưa nghiệm thu phát hành.
+- Sau khi xuất ISO đã thêm cấu hình trung tâm thông báo, gói bật và hoàn tác cho Preview 7/8 và sửa nền đăng nhập trong bước dựng tiếp theo. Xem docs/compatibility/novira-preview8.md.

@@ -10,6 +10,9 @@ enabled-applets=['panel1:left:0:Cinnamenu@json:0', 'panel1:left:1:grouped-window
 next-applet-id=11
 favorite-apps=['nemo.desktop','firefox.desktop','caramos-app-center.desktop','cinnamon-settings.desktop','org.gnome.SystemMonitor.desktop']
 
+[org/cinnamon/desktop/notifications]
+bottom-notifications=true
+
 [org/cinnamon/theme]
 name='NOVIRA'
 

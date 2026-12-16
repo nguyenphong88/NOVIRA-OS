@@ -18,3 +18,20 @@
 ## Dùng thử
 
 Đối chiếu SHA-256 trước khi tạo USB thử. Sao lưu dữ liệu và ưu tiên chạy Live. Nếu thử cài hãy dùng máy riêng và đĩa thử trống. Không dùng lựa chọn xóa đĩa trên máy có dữ liệu cần giữ. Preview này chưa đạt điều kiện phát hành ổn định.
+## Installation UEFI dev24
+
+Trình cài tự động Ubiquity đã kết thúc với INSTALL_RESULT=0 trên dev24. Kiểm tra lsblk thấy vda1 512 MiB VFAT, vda2 63,5 GiB EXT4. Đã quan sát thư mục EFI/BOOT và EFI/novira. Ảnh dev24-inst9.png, dev24-inst17.png, dev24-inst18.png và nhật ký novira-dev24-serial.log.*.prior lưu cục bộ trong artifacts/qa. Không phát hành nhật ký thô.
+
+### Khởi động độc lập
+
+- dev24 đã tắt Live, khởi động lại với bootIsoAttached=false, firmware UEFI nạp EFI/novira/shimx64.efi. Đã đăng nhập bằng tài khoản QA ngẫu nhiên, thấy Cinnamon, App Center và mở menu bằng chuột. Bằng chứng dev24-reboot1.png, dev24-reboot3.png, dev24-center.png và dev24-start4.png. Chữ CustomOS QA là tên tài khoản do qa-autoinstall.py đặt.
+- tools/customos/qa-dev24-installed.py trả CHECK_RC=0, 20 mục gồm phiên bản gói, EXT4, UEFI, biểu tượng và các nhãn .desktop. fcitx5-remote -n trả lotus, chưa kiểm tra nhập văn bản. Chưa kiểm thử toàn bộ phím tắt hoặc cài ứng dụng. TCG chậm, màn hình đen nhiều phút trước khi hiện Desktop. Không suy ra tốc độ trên phần cứng thật.
+- FAILED về nền đăng nhập Hạ Long. Cấu hình đã cài SHA-256 735a88104a63338d0457d4c4177d85bc75f30fa2879a98e4a5b84de7b39070c1 dùng wallpaper.png dự phòng. Tệp Ha-Long.png đúng mã băm. Bổ sung bước đối chiếu khi đóng gói cho bản tiếp theo. Trên dev24 dùng thư mục tạm chứa bản sao tệp thực, chạy hai lần đều chọn đúng Ha-Long.png (STAGE_GREETER_OK). Chưa xác nhận hiển thị nền mới sau boot. Không chỉnh máy đã cài hoặc ISO Preview 8.
+
+### Trung tâm thông báo • bản bổ sung cho Preview 7 và 8
+
+- Giải nén NOVIRA-Notifications-Preview7-8.zip, nhấp đúp NOVIRA-Notifications.sh rồi chọn Chạy và Bật. Nếu trình giải nén bỏ quyền chạy, chọn Thuộc tính → Quyền → Cho phép thực thi tệp. Hoàn tác trong cùng hộp thoại. Thay đổi chỉ áp dụng cho tài khoản hiện tại. Giữ hai tệp cùng thư mục. Có thể chạy bằng bash NOVIRA-Notifications.sh. Không chạy sudo.
+- SHA-256 của ZIP là 595de45114fe3b8663987b647ad617d204e250fd35ebd3b7776d47bcd5d1cda3. Hai tệp giải nén khớp mã băm đã thử. Nguồn custom/desktop/notifications.py và NOVIRA-Notifications.sh.
+- dev23 Live Preview 7 và dev24 đã cài Preview 8 cùng dùng notifications@cinnamon.org:5 và schema SHA-256 99b2b855a25e573b97fc8ca1801fd63a036bc8afd6121c8e13aacb8a7d98e4d5. Chỉ dev24 đã chạy bản sửa. Dùng lại Cinnamon, không có daemon hoặc tập tin lưu nội dung thông báo. Mặc định giữ thông báo thường trong phiên, bỏ qua thông báo tạm thời. Ứng dụng có thể thu hồi nội dung. Không cam kết giữ qua đăng xuất hoặc khởi động lại.
+- dev24 đã xác nhận bật, bật lại, hoàn tác trả đúng tệp gốc, bật lại qua hộp thoại. Đã mở bằng chuột, Windows+A và Windows+N, xem số lượng, thứ tự mới trước, xóa riêng và xóa hết. Chuông không biến mất. Có mục Cài đặt Thông báo. Ảnh artifacts/qa/dev24-notify-final.png, dev24-notify-empty-n.png và dev24-notify-side2.png. Không đổi lựa chọn phím riêng. Không kiểm tra cấu hình phím tùy chỉnh xung đột.
+- Đã thử tạo cấu hình /etc/skel trên cây tạm và dconf compile trong guest, 3 kiểm thử script trên host (giả lập fchmod trên Windows), 3 kiểm thử greeter. Chưa dựng lại ISO sau thay đổi. Cần dựng lại gói desktop từ defaults mới, chạy guest-custom-repack.sh rồi kiểm tra tài khoản mới.

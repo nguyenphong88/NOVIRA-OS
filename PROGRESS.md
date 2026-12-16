@@ -609,3 +609,6 @@ dev23 offline Wine 11 initial Zalo launch remained invisible, trying i386 Mesa. 
 
 ## 2026-12-16 • NV-BRIDGE-APPS
 dev23 Wine 11 GL32 + EGL32 no visible Zalo after 12 minutes, powered off cleanly. Assigned new dev23 Live session to /root/bridge_apps per owner (GPT-6.3 Astra High). Keep dev24 Preview 8 separate. Ubiquity generated initramfs on dev24 after file copy. Wait for installer-exit-code then boot installed with no CD and run qa-dev24-installed.py. No ISO changes pending Bridge validation.
+
+## dev24 • 2026-12-16
+Preview 8 UEFI installation returned 0. Reboot without CD, graphical sign-in, Cinnamon Start, App Center and 20 installed assertions OK. dev24 powered off, PID 25040 exited. Greeter still uses fallback, next repack corrects known defaults. Cinnamon notifications add-on tested on dev24 and packaged separately. See docs/compatibility/novira-preview8.md. Next verify fresh ISO user defaults with the greeter and tray changes. NV-BRIDGE-APPS remains separate.

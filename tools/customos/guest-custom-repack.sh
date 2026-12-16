@@ -43,8 +43,10 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
     python3 custom/app-center/sync_skel.py --rootfs "$WORK_DIR/squashfs"
     chroot "$WORK_DIR/squashfs" /usr/bin/update-desktop-database /usr/share/applications
     python3 custom/branding/stage_session.py "$WORK_DIR/squashfs"
+    python3 custom/branding/greeter.py "$WORK_DIR/squashfs"
     python3 custom/localization/english_entries.py "$WORK_DIR/squashfs"
     python3 custom/desktop/sync_nemo.py --rootfs "$WORK_DIR/squashfs"
+    python3 custom/desktop/notifications.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/branding/apply_boot.py --iso-tree "$WORK_DIR/custom" \
         --assets "$WORK_DIR/squashfs/usr/share/customos/branding/runtime" \
         --backup "$WORK_DIR/boot-before-$OUTPUT_ISO"
