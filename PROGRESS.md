@@ -606,3 +606,6 @@ Offline GTK library picker with five verified pins. VC14 installation only. .NET
 ## 2026-12-16 • lab12.1, dev24
 Owner requests library installers never get shortcuts. Added hash and name exclusions, bounded new app discovery plus manual fallback when ambiguous. Lab12.1 SHA-256 54f160e96bf6f21df263e853a1aec38465ba945bcf81d20badbb05776eaa5701. Both local ZIPs verified. 50/50 Linux unit tests. Exact packaged GTK picker passed on Preview 7 Live. See docs/compatibility/novira-bridge-lab121.md.
 dev23 offline Wine 11 initial Zalo launch remained invisible, trying i386 Mesa. dev24 Live booted UEFI, Appearance seen, installation to its own blank virtual disk in progress. Keep VM sockets separate, QMP/serial dev23=58243/58225, dev24=58242/58224. No quota monitoring.
+
+## 2026-12-16 • NV-BRIDGE-APPS
+dev23 Wine 11 GL32 + EGL32 no visible Zalo after 12 minutes, powered off cleanly. Assigned new dev23 Live session to /root/bridge_apps per owner (GPT-6.3 Astra High). Keep dev24 Preview 8 separate. Ubiquity generated initramfs on dev24 after file copy. Wait for installer-exit-code then boot installed with no CD and run qa-dev24-installed.py. No ISO changes pending Bridge validation.

@@ -154,3 +154,10 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 ## 2026-12-16 • dev23 follow-up
 - FAILED Zalo 26.11.12 launch. Compare a reviewed maintained runner with 32-bit graphics against Wine 9 in a disposable offline guest, verify software rendering and visible UI. No accounts or weakened sandbox.
 - NOT RUN lab9.1 upgrade on installed Preview 7, lab11.2 fresh install and launch, native laptop scaling and multi-monitor regression. Check builder free space and Wine runtime prerequisites before opt-in staging.
+
+## 2026-12-16 • NV-BRIDGE-APPS — IN PROGRESS
+
+- Task chuyên trách `/root/bridge_apps`, GPT-6.3 Astra High, từ 770ac23. Phụ trách custom/windows-bridge/, tools/customos/bridge-qa/, docs/compatibility/novira-bridge-next.md. Chỉ dùng dev23 Live ngoại tuyến. Root giữ dev24, tài liệu chung, kiểm tra gói và quyết định tích hợp ISO.
+- Ưu tiên mở lại Zalo từ Desktop và Start sau cài đặt, tiếp đến HTKK, iTaxViewer và MISA SME. Kiểm tra EXE/MSI, mở lại, Lotus, lưu/mở dữ liệu giả, in, cập nhật, gỡ giữ dữ liệu, luồng nghiệp vụ. Không dùng tài khoản thật, không nộp tờ khai hoặc ký thật. Tách kết quả theo phiên bản, VM và phần cứng.
+- Không tạo lối tắt .NET Framework, Visual C++ hoặc DirectX. Ứng dụng khác giữ tên và icon gốc khi xác định được. Giữ bước xác nhận, prefix riêng, kiểm tra nguồn thư viện. Không bỏ cơ chế cách ly để đạt tương thích.
+- Bàn giao cho root bản vá, phiên bản DEB và SHA-256 nếu có, bằng chứng các lượt chạy, giới hạn và hướng kiểm thử lại. Chỉ đưa vào ISO mới sau kiểm tra độc lập trên nền đích. Giữ nguyên ISO Preview 8 chuẩn.
