@@ -11,6 +11,25 @@ import bridge
 
 
 class Tests(unittest.TestCase):
+    @unittest.skipUnless(os.name == 'posix', 'Linux advisory locks')
+    def test_busy_prefix_does_not_start_another_server(self):
+        with TemporaryDirectory() as temp, patch.object(bridge.subprocess, 'run') as run:
+            first, other = Path(temp) / 'one', Path(temp) / 'two'
+            first.mkdir()
+            other.mkdir()
+            args = bridge.maintenance_command(first, ':0', 'auth')
+            with bridge.exclusive_prefix(first):
+                with self.assertRaisesRegex(ValueError, 'đang được dùng'):
+                    bridge.execute(args)
+                run.assert_not_called()
+                bridge.execute(bridge.maintenance_command(other, ':0', 'auth'))
+                run.assert_called_once()
+            run.side_effect = OSError('test')
+            with self.assertRaises(OSError):
+                bridge.execute(args)
+            with bridge.exclusive_prefix(first):
+                self.assertFalse(list(first.iterdir()))
+
     @unittest.skipUnless(os.name == 'posix', 'Linux seccomp')
     def test_filter_export(self):
         import tempfile

@@ -612,3 +612,6 @@ dev23 Wine 11 GL32 + EGL32 no visible Zalo after 12 minutes, powered off cleanly
 
 ## dev24 • 2026-12-16
 Preview 8 UEFI installation returned 0. Reboot without CD, graphical sign-in, Cinnamon Start, App Center and 20 installed assertions OK. dev24 powered off, PID 25040 exited. Greeter still uses fallback, next repack corrects known defaults. Cinnamon notifications add-on tested on dev24 and packaged separately. See docs/compatibility/novira-preview8.md. Next verify fresh ISO user defaults with the greeter and tray changes. NV-BRIDGE-APPS remains separate.
+
+## 2026-12-16 • 22:41
+Bridge task returned lab12.2 dev package and tests, no ISO integration. dev23 shut down after multi-CD unmount warning. Both QA VMs off. See docs/compatibility/novira-bridge-next.md and TASKS.md. Next run python -B -m unittest discover -s custom/windows-bridge and compare X11 test control against Zalo guest before any integration. No publication.

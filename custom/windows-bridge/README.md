@@ -1,5 +1,9 @@
 # Windows Bridge after Preview 7
 
+## Lab12.2, separate development package
+
+Build from LF sources with `SOURCE_DATE_EPOCH=1797206400 bash build.sh` in the Linux test guest. See [dev23 results](../../docs/compatibility/novira-bridge-next.md) for the artifact digest, per-prefix Wine lock and CLR notice. The Preview kit and ISO staging scripts below remain pinned to lab12.1. Do not substitute this development package or a Wine 11 QA disc for their approved inputs.
+
 ## Lab12.1 for installed Preview 7 and 8
 
 Build with SOURCE_DATE_EPOCH=1797206400. The local DEB SHA-256 is 54f160e96bf6f21df263e853a1aec38465ba945bcf81d20badbb05776eaa5701. Use package_preview6.py with 7 or 8. The two ZIPs check different installed package versions. Run the matching script with --verify before using it. The --upgrade path only permits an in-place upgrade of Bridge.

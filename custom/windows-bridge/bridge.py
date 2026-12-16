@@ -1,5 +1,6 @@
 #!/usr/bin/python3 -I
 """NOVIRA Windows Bridge. Experimental local-only GTK launcher."""
+from contextlib import contextmanager
 import hashlib
 import os
 from pathlib import Path
@@ -31,6 +32,27 @@ def identify(path, data):
             if arch and flags & 2 and not flags & 0x2000:
                 return 'EXE', arch
     raise ValueError('Tệp EXE/MSI không hợp lệ hoặc kiến trúc chưa hỗ trợ.')
+
+
+def clr_notice(data):
+    """Read only PE data directory 14. This cannot identify a Framework version."""
+    if len(data) < 64 or data[:2] != b'MZ':
+        return ''
+    pe = int.from_bytes(data[60:64], 'little')
+    if pe < 64 or data[pe:pe + 4] != b'PE\0\0':
+        return ''
+    size = int.from_bytes(data[pe + 20:pe + 22], 'little')
+    optional = data[pe + 24:pe + 24 + size]
+    # PE32/PE32+ NumberOfRvaAndSizes and CLR Runtime Header per Microsoft PE Format.
+    base = {0x10b: 96, 0x20b: 112}.get(int.from_bytes(optional[:2], 'little'))
+    if not base or len(optional) != size or size < base + 15 * 8:
+        return ''
+    count = int.from_bytes(optional[base - 4:base], 'little')
+    clr = optional[base + 14 * 8:base + 15 * 8]
+    if count < 15 or not int.from_bytes(clr[:4], 'little') or not int.from_bytes(clr[4:], 'little'):
+        return ''
+    return ('Tệp khai báo CLR (.NET). Chưa xác định được phiên bản cần dùng. '
+            'Bridge đang tắt mscoree nên ứng dụng có thể không mở được.\n')
 
 
 def runner(prefix, display, auth):
@@ -80,9 +102,29 @@ def shm_filter(stream):
         lib.seccomp_release(ctx)
 
 
+@contextmanager
+def exclusive_prefix(prefix):
+    # Each bwrap invocation has a private /tmp and its own wineserver. Do not
+    # let a second invocation open the same prefix while the first is active.
+    import fcntl
+    fd = os.open(prefix, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ValueError('Môi trường Windows này đang được dùng. '
+                             'Hãy chờ ứng dụng mở hoặc đóng ứng dụng trước khi thử lại.') from None
+        yield
+    finally:
+        os.close(fd)
+
+
 def execute(args):
     import tempfile
-    with tempfile.TemporaryFile() as stream:
+    offset = args.index('--bind')
+    if args[offset + 2] != '/home/user/prefix':
+        raise ValueError('Môi trường Windows không hợp lệ.')
+    with exclusive_prefix(args[offset + 1]), tempfile.TemporaryFile() as stream:
         shm_filter(stream)
         fd = stream.fileno()
         subprocess.run([args[0], '--seccomp', str(fd), *args[1:]], check=True,
@@ -170,7 +212,7 @@ def command(kind, prefix, payload, display, auth):
     return args + (['msiexec', '/i', '/tmp/setup.msi'] if kind == 'MSI' else ['/tmp/setup.exe'])
 
 
-def snapshot(path, payload):
+def snapshot(path, payload, *, notices=None):
     # Hash and identify the same bytes, even if the original is edited during copying.
     def opener(name, flags):
         return os.open(name, flags | os.O_NOFOLLOW | os.O_NONBLOCK)
@@ -181,6 +223,8 @@ def snapshot(path, payload):
             raise ValueError('Chỉ mở tệp thông thường.')
         header = src.read(1048576)
         kind, arch = identify(path, header)
+        if notices is not None and kind == 'EXE':
+            notices.append(clr_notice(header))
         digest.update(header)
         dest.write(header)
         while chunk := src.read(1048576):
@@ -218,7 +262,7 @@ def prepare_prefix(home, key, uid, create=True):
     return current
 
 
-def installed_file(prefix, path):
+def installed_file(prefix, path, *, notices=None):
     # Never follow the Wine drive links, or accept targets outside this prefix.
     drive = prefix / 'drive_c'
     if (not path.is_relative_to(drive) or path.resolve(strict=True) != path
@@ -230,6 +274,8 @@ def installed_file(prefix, path):
     with path.open('rb') as src:
         header = src.read(1048576)
         _, arch = identify(path, header)
+        if notices is not None:
+            notices.append(clr_notice(header))
         digest = hashlib.sha256(header)
         while chunk := src.read(1048576):
             digest.update(chunk)
@@ -491,9 +537,9 @@ def manage_once(Gtk, home, uid, display, auth, dialog):
         if action == 2:
             add_start_entry(prefix, chosen, home, dialog)
             return 0
-        relative, arch, digest = installed_file(prefix, chosen)
-        if not dialog(f'Chạy {relative} ({arch})?\nSHA-256: {digest}\n'
-                      'Chưa xác minh chữ ký. Dùng chung màn hình X11. Chỉ mở nếu tin cậy.', True):
+        notices = []
+        relative, arch, digest = installed_file(prefix, chosen, notices=notices)
+        if not confirm_installed(dialog, relative, arch, digest, notices):
             return 0
         private_authority(home, auth, uid)
         prefix = prepare_prefix(home, key, uid, create=False)
@@ -606,12 +652,18 @@ sys.exit(rc or wait or (1 if time.monotonic() - started < 4 else 0))
 """
 
 
-def installed_command(prefix, encoded, expected, display, auth):
+def confirm_installed(dialog, relative, arch, digest, notices):
+    return dialog(f'Chạy {relative} ({arch})?\nSHA-256: {digest}\n' + ''.join(notices) +
+                  'Chưa xác minh chữ ký. Chạy ngoại tuyến, dùng chung màn hình X11. '
+                  'Chỉ mở nếu tin cậy.', True)
+
+
+def installed_command(prefix, encoded, expected, display, auth, *, notices=None):
     if not re.fullmatch('[0-9a-f]{2,8192}', encoded):
         raise ValueError('Đường dẫn không hợp lệ.')
     path = prefix / 'drive_c' / bytes.fromhex(encoded).decode()
     try:
-        relative, arch, digest = installed_file(prefix, path)
+        relative, arch, digest = installed_file(prefix, path, notices=notices)
     except FileNotFoundError:
         raise ValueError('Lối tắt không còn trỏ tới ứng dụng. Kiểm tra lại trong NOVIRA Windows Bridge.') from None
     if digest != expected or relative.encode().hex() != encoded:
@@ -778,9 +830,9 @@ def main():
         if installed:
             key, encoded, expected = sys.argv[2:]
             prefix = prepare_prefix(home, key, uid, create=False)
-            _, relative, arch = installed_command(prefix, encoded, expected, display, auth)
-            if not dialog(f'Chạy {relative} ({arch})?\nSHA-256: {expected}\n'
-                          'Chưa xác minh chữ ký. Dùng chung màn hình X11. Chỉ mở nếu tin cậy.', True):
+            notices = []
+            _, relative, arch = installed_command(prefix, encoded, expected, display, auth, notices=notices)
+            if not confirm_installed(dialog, relative, arch, expected, notices):
                 return 0
             private_authority(home, auth, uid)
             prefix = prepare_prefix(home, key, uid, create=False)
@@ -789,7 +841,8 @@ def main():
             return 0
         with tempfile.TemporaryDirectory() as tmp:
             payload = Path(tmp) / 'payload'
-            kind, arch, key = snapshot(path, payload)
+            notices = []
+            kind, arch, key = snapshot(path, payload, notices=notices)
             if runtime:
                 if any(key == r.sha256 for r in CATALOG):
                     raise ValueError('Chọn bộ cài gốc của ứng dụng cần thư viện.')
@@ -821,7 +874,7 @@ def main():
             links = ('Không tạo lối tắt cho thư viện.\n' if skip_links else
                      'Tự thêm lối tắt Start và màn hình nếu nhận diện được ứng dụng.\n')
             if not dialog(f'{action} {path.name} ({kind}, {detail})?\nSHA-256: {key}\n'
-                          f'{links}'
+                          f'{links}' + ''.join(notices) +
                           'Chưa xác minh chữ ký, nhà phát hành hay tương thích.\n'
                           'Chỉ tiếp tục nếu bạn tin nguồn tệp. Chế độ thử ngoại tuyến, '
                           'dùng chung màn hình X11. Wine không bảo đảm an toàn.\n' + RUNTIMES, True):

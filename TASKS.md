@@ -161,3 +161,7 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 - Ưu tiên mở lại Zalo từ Desktop và Start sau cài đặt, tiếp đến HTKK, iTaxViewer và MISA SME. Kiểm tra EXE/MSI, mở lại, Lotus, lưu/mở dữ liệu giả, in, cập nhật, gỡ giữ dữ liệu, luồng nghiệp vụ. Không dùng tài khoản thật, không nộp tờ khai hoặc ký thật. Tách kết quả theo phiên bản, VM và phần cứng.
 - Không tạo lối tắt .NET Framework, Visual C++ hoặc DirectX. Ứng dụng khác giữ tên và icon gốc khi xác định được. Giữ bước xác nhận, prefix riêng, kiểm tra nguồn thư viện. Không bỏ cơ chế cách ly để đạt tương thích.
 - Bàn giao cho root bản vá, phiên bản DEB và SHA-256 nếu có, bằng chứng các lượt chạy, giới hạn và hướng kiểm thử lại. Chỉ đưa vào ISO mới sau kiểm tra độc lập trên nền đích. Giữ nguyên ISO Preview 8 chuẩn.
+
+### NV-BRIDGE-APPS • checkpoint lab12.2
+- Zalo 26.11.12 x86 mở lại FAILED trên dev23 Live ngoại tuyến. 0/53 mẫu có cửa sổ hiển thị. HTKK, iTaxViewer chờ bộ cài đã xác minh, MISA SME chưa thử. Không tích hợp. Kiểm tra lỗi X11 và ngoại lệ trong cùng môi trường với ứng dụng đối chứng trước khi đổi runner. Xem docs/compatibility/novira-bridge-next.md.
+- Preview 8 đã cài và reboot dev24. Kiểm tra lại nền đăng nhập và khay thông báo trên bản dựng tiếp theo. Gói thông báo tùy chọn đã thử trên dev24. Tách lỗi tháo CD của dev23 nhiều đĩa khỏi phản hồi nháy màn hình trên laptop.
