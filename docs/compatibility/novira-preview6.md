@@ -30,4 +30,10 @@ Dùng USB trống đã sao lưu. Ghi ISO sẽ xóa dữ liệu trên USB đích.
 
 ## Giới hạn
 
-Chưa xác nhận sửa lỗi Quay lại trong trình cài, tên EFI, nháy khi tắt hoặc tự cài codec bổ sung. Chỉ ẩn các lối vào Phòng Máy, chưa gỡ thành phần dùng chung. Sidebar dùng tính năng ổ đĩa của Nemo. Chưa thay toàn bộ icon hay sắp xếp lại mọi menu. Cấu hình cá nhân cũ được ưu tiên. Không kèm Wine, bộ cài Windows hoặc Bridge lab9. Trình cài thử lab9 dành riêng cho Preview 5 và kiểm tra phiên bản trước khi chạy.
+Chưa xác nhận sửa lỗi Quay lại trong trình cài, tên EFI, nháy khi tắt hoặc tự cài codec bổ sung. Chỉ ẩn các lối vào Phòng Máy, chưa gỡ thành phần dùng chung. Sidebar dùng tính năng ổ đĩa của Nemo. Chưa thay toàn bộ icon hay sắp xếp lại mọi menu. Cấu hình cá nhân cũ được ưu tiên. Không kèm Wine, bộ cài Windows hoặc Bridge lab9. Dùng gói thử riêng cho Preview 6 bên dưới.
+
+## Bridge lab9 riêng cho Preview 6 đã cài
+
+Gói artifacts/customos/NOVIRA-Bridge-lab9-Preview6.zip có SHA256 cf2a25c8330f6b86e49d67d38584ae568344b451c158cb171855f245f21139e7.
+Đã kiểm tra ZIP, bash -n, --verify, bốn phiên bản gói P6 và từ chối DEB bị sửa.
+Giải nén trong Home trên máy thử có điểm khôi phục. Đọc THU-PREVIEW6.txt và chạy bash preview6.sh bằng tài khoản thường. Cần mạng tải Wine. Không dùng bản Live hoặc dữ liệu thật. Chưa thử cài lab9 và chạy EXE/MSI trên P6. Chưa duyệt bảo mật.

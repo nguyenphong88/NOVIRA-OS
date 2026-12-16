@@ -13,3 +13,6 @@
 /custom/installer/data/*.desktop text eol=lf
 /custom/desktop/**/*.py text eol=lf
 /custom/branding/help.html text eol=lf
+/custom/desktop/data/panel-menu/* text eol=lf
+/custom/desktop/tests/*.js text eol=lf
+/custom/desktop/landscapes.sha256 text eol=lf

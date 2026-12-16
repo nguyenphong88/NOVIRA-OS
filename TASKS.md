@@ -139,3 +139,7 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 
 ### 2026-12-14 · Phản hồi Preview 5 trên máy thật
 - OPEN [13 mục và tiêu chí kiểm tra](docs/compatibility/novira-preview5-feedback.md). [Preview 6 Live đã thử dev21](docs/compatibility/novira-preview6.md). Tiếp theo tái hiện mục 1, cài và reboot đĩa ảo, kiểm tra EFI, Lotus, shutdown, khôi phục Thùng rác, Bridge, codec và bảo mật. Không ghi đĩa vật lý.
+
+### 2026-12-16 · Sau Preview 6
+- DONE gói thử Bridge lab9 riêng cho P6. OPEN cài trên VM P6, nhấp đúp EXE/MSI, xác nhận và shortcut, gỡ giữ dữ liệu.
+- DONE mã và thử gói Settings, Start, trợ giúp offline, nhãn. OPEN dựng ISO mới trên bản sao, thử Live và cài lại, đăng nhập vi → en_US → vi, kiểm tra F1, menu, tìm kiếm, Settings, Nemo, báo cáo, lối tắt cũ và các ứng dụng còn sót. Không đổi thư viện nền hoặc khoảng cách icon đã duyệt.
