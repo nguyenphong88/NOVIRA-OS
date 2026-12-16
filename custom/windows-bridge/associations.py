@@ -7,6 +7,7 @@ import re
 import stat
 import subprocess
 import sys
+import tempfile
 
 HANDLER = 'novira-windows-bridge.desktop'
 TYPES = ('application/vnd.microsoft.portable-executable', 'application/x-msi',
@@ -25,35 +26,83 @@ def validate_handlers(handlers):
         raise ValueError('Không xác minh được ứng dụng mặc định để khôi phục.')
 
 
-def configure(file, enable):
-    current = {t: mime('query', 'default', t) for t in TYPES}
-    if enable:
-        validate_handlers(current)
-        file.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        with file.open('x', encoding='utf-8') as out:
-            json.dump(current, out)
-        try:
-            for t in TYPES:
-                mime('default', HANDLER, t)
-            if any(mime('query', 'default', t) != HANDLER for t in TYPES):
-                raise RuntimeError('Handler change failed')
-        except Exception:
-            configure(file, False)
-            raise
-    else:
-        if not stat.S_ISREG(file.lstat().st_mode):
+def _defaults():
+    return {t: mime('query', 'default', t) for t in TYPES}
+
+
+def _save(file, handlers):
+    # Publish the complete legacy JSON in one step, never replace an earlier opt-in.
+    with tempfile.TemporaryDirectory(dir=file.parent) as d:
+        tmp = Path(d) / 'mime.json'
+        with tmp.open('x', encoding='utf-8') as out:
+            tmp.chmod(0o600)
+            json.dump(handlers, out)
+            out.flush()
+            os.fsync(out.fileno())
+        os.link(tmp, file)
+
+
+def _restore(file, previous):
+    # Alias registrations may change together. Respect defaults chosen since opt-in.
+    for t in TYPES:
+        if mime('query', 'default', t) == HANDLER:
+            mime('default', previous[t], t)
+            if mime('query', 'default', t) != previous[t]:
+                raise RuntimeError('Không thể khôi phục liên kết.')
+    if HANDLER in _defaults().values():
+        raise RuntimeError('Chưa khôi phục hết liên kết.')
+    file.unlink()
+
+
+def _configure(file, enable):
+    try:
+        mode = file.lstat().st_mode
+    except FileNotFoundError:
+        mode = None
+    if mode is not None:
+        if not stat.S_ISREG(mode):
             raise ValueError('Tệp sao lưu không hợp lệ.')
         previous = json.loads(file.read_text(encoding='utf-8'))
         validate_handlers(previous)
-        # Some MIME aliases resolve to the same registration. Query before each change.
+        if not enable:
+            return _restore(file, previous)
+        if set(_defaults().values()) == {HANDLER}:
+            return
+        raise RuntimeError('Liên kết đã thay đổi. Khôi phục trước khi bật lại.')
+
+    current = _defaults()
+    if not enable:
+        if HANDLER in current.values():
+            raise ValueError('Thiếu bản sao liên kết. Hãy chọn ứng dụng trong Thuộc tính tệp.')
+        return
+    validate_handlers(current)
+    _save(file, current)
+    try:
         for t in TYPES:
-            if mime('query', 'default', t) == HANDLER:
-                mime('default', previous[t], t)
-                if mime('query', 'default', t) != previous[t]:
-                    raise RuntimeError('Restore failed')
-        if any(mime('query', 'default', t) == HANDLER for t in TYPES):
-            raise RuntimeError('Restore incomplete')
-        file.unlink()
+            actual = mime('query', 'default', t)
+            if actual == HANDLER:
+                continue
+            if actual != current[t]:
+                raise RuntimeError('Liên kết đã thay đổi trong khi bật.')
+            mime('default', HANDLER, t)
+        if set(_defaults().values()) != {HANDLER}:
+            raise RuntimeError('Không thể bật liên kết.')
+    except Exception:
+        _restore(file, current)
+        raise
+
+
+def configure(file, enable):
+    file.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if os.name != 'posix':  # Host-side mock tests.
+        return _configure(file, enable)
+    import fcntl
+    directory = os.open(file.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(directory, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return _configure(file, enable)
+    finally:
+        os.close(directory)
 
 
 def settings(file):
@@ -100,4 +149,7 @@ if __name__ == '__main__':
         sys.exit(0)
     if sys.argv[1] in ('--settings', '--offer'):
         sys.exit(settings(file))
-    configure(file, sys.argv[1] == 'enable')
+    try:
+        configure(file, sys.argv[1] == 'enable')
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        sys.exit(str(exc))

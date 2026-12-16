@@ -51,6 +51,50 @@ class Tests(unittest.TestCase):
         self.assertIn('--unshare-all', args)
         self.assertNotIn('--share-net', args)
 
+    def test_maintenance_rechecks_files_on_exit_one(self):
+        with TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            prefix = home / ('a' * 64)
+            exe = prefix / 'drive_c/Program Files/7-Zip/7zFM.exe'
+            exe.parent.mkdir(parents=True)
+            data = bytearray(512)
+            data[:2] = b'MZ'
+            data[60] = 128
+            data[128:134] = b'PE\0\0L\x01'
+            data[150] = 2
+            exe.write_bytes(data)
+            marker = prefix / 'keep.txt'
+            marker.write_bytes(b'user')
+            entry = bridge.shortcut(prefix, exe, home / '.local/share/applications')
+            self.assertIsNone(bridge.stale_entry(prefix, entry))
+            messages = []
+
+            def uninstall(args):
+                exe.unlink()
+                raise bridge.subprocess.CalledProcessError(1, args)
+
+            def decline(message, confirm=False):
+                messages.append((message, confirm))
+                return False
+
+            with patch.object(bridge, 'execute', side_effect=uninstall):
+                bridge.maintain(prefix, home, ':0', 'auth', decline)
+            self.assertIn('mã 1', messages[0][0])
+            self.assertIn('7zFM.exe', messages[0][0])
+            self.assertTrue(messages[1][1])
+            self.assertTrue(entry.exists())
+            self.assertEqual(marker.read_bytes(), b'user')
+            self.assertIsNone(bridge.stale_entry(home / ('b' * 64), entry))
+            exe.write_bytes(data + b'new')
+            self.assertIn('thay đổi', bridge.stale_entry(prefix, entry)[1])
+            entry.write_bytes(b'# user edit\n' + entry.read_bytes())
+            self.assertIsNone(bridge.stale_entry(prefix, entry))
+
+    def test_manager_refresh_after_maintenance(self):
+        with patch.object(bridge, 'manage_once', side_effect=[True, 0]) as once:
+            self.assertEqual(bridge.manage(None, None, None, None, None, None), 0)
+            self.assertEqual(once.call_count, 2)
+
     def test_private_label_is_stable(self):
         with TemporaryDirectory() as tmp:
             prefix = Path(tmp) / ('a' * 64)

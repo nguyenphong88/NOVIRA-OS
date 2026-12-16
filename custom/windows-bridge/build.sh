@@ -11,7 +11,7 @@ install -Dm755 associations.py "$d/usr/bin/novira-bridge-associations"
 mkdir -p "$d/DEBIAN" "$d/usr/share/applications"
 cat > "$d/DEBIAN/control" <<'EOF'
 Package: novira-windows-bridge
-Version: 0.1~lab9.1
+Version: 0.1~lab10
 Architecture: amd64
 Maintainer: NOVIRA <novira@localhost>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, bubblewrap, libseccomp2, wine, wine64, wine32:i386, xdg-utils

@@ -1,4 +1,5 @@
 param([switch]$VirtualClock,
+    [switch]$BridgeLiveLab,
     [ValidateSet('bios','uefi')][string]$Firmware='bios',
     [ValidateSet('live','installed')][string]$Boot='live',
     [string]$IsoName='CustomOS-0.1-dev-cinnamon-amd64.iso',
@@ -36,9 +37,27 @@ $vmArgs=@('-name','customos-development-qa','-machine',$machineOption,'-accel','
     '-display','none','-vga','std','-monitor','none','-nic','none','-qmp','tcp:127.0.0.1:58243,server=on,wait=off',
     '-serial','file:customos-dev-serial.log','-device','qemu-xhci','-device','usb-tablet',
     '-drive',"file=$DiskName,if=virtio,format=qcow2")
+if ($BridgeLiveLab) {
+    if ($Boot -ne 'live' -or $IsoName -ne 'NOVIRA-0.1-preview7-cinnamon-amd64.iso' -or
+        $DiskName -ne 'customos-dev23-install.qcow2' -or $ReviewMedia -or $ReviewSHA256 -or $DebugConsole -or
+        $checksumLine.Substring(0,64) -ne '3d878d98e57fd860d683398abbc7e92bd75102f36cd7d5d784e5a06dd9bdc222') { throw 'Require isolated dev23 Preview 7 lab' }
+    $vmArgs[[array]::IndexOf($vmArgs,'-m')+1]='8192'
+}
 if ($Boot -eq 'live') {
     $vmArgs+=@('-drive',"file=../customos/$IsoName,media=cdrom,readonly=on",'-boot','order=d')
 } else { $vmArgs+=@('-boot','order=c') }
+if ($BridgeLiveLab) {
+    $labMedia=@{
+        'customos-packages-bridge32.iso'='cdac2d81f99fab922f4bb40bc142da7025481d1a2ccc0b43bab6eb15782905b8'
+        'customos-packages-lab10.iso'='2d83cc8ee0f9d6b49bd2f86935da95359daec6d041efea7b8b5d62119ed24dbb'
+    }
+    foreach ($name in $labMedia.Keys) {
+        $item=Get-Item -LiteralPath (Join-Path $qaPath $name)
+        if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+            (Get-FileHash -LiteralPath $item.FullName).Hash -ne $labMedia[$name]) { throw 'Unknown lab media' }
+        $vmArgs+=@('-drive',"file=$name,media=cdrom,format=raw,readonly=on")
+    }
+}
 if ($ReviewMedia -or $ReviewSHA256) {
     if ($Boot -ne 'installed' -or !$ReviewMedia -or !$ReviewSHA256) { throw 'Review CD requires installed boot and an explicit checksum' }
     $review=Get-Item -LiteralPath (Join-Path $qaPath $ReviewMedia)
@@ -79,5 +98,5 @@ if ($VirtualClock) {
     $vmArgs += @('-icount','shift=auto,sleep=on')
 }
 $vmProcess=Start-Process -FilePath (Join-Path $toolPath 'qemu-system-x86_64.exe') -ArgumentList $vmArgs -WorkingDirectory $qaPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $qaPath 'customos-dev-stderr.log')
-@{reviewMedia=$ReviewMedia;reviewSHA256=$ReviewSHA256;bootIsoAttached=($Boot -eq 'live');virtualClock=[bool]$VirtualClock;pid=$vmProcess.Id;machine=$machineOption;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=58243;network='none';memoryMiB=4096;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath 'customos-dev-config.json')
+@{reviewMedia=$ReviewMedia;reviewSHA256=$ReviewSHA256;bootIsoAttached=($Boot -eq 'live');virtualClock=[bool]$VirtualClock;pid=$vmProcess.Id;machine=$machineOption;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=58243;network='none';memoryMiB=[int]$vmArgs[[array]::IndexOf($vmArgs,'-m')+1];bridgeLabMedia=$labMedia;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath 'customos-dev-config.json')
 Write-Output "Development QA started PID $($vmProcess.Id), QMP58243, $Firmware; no release acceptance implied"

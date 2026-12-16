@@ -26,7 +26,7 @@ PINS = {
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
-    for revision in ('lab6', 'lab7', 'lab8', 'lab9'):
+    for revision in ('lab6', 'lab7', 'lab8', 'lab9', 'lab10'):
         group.add_argument('--' + revision, action='store_const', const=revision, dest='lab',
                            help='Local-only Bridge and VC14 validation disc')
     lab = parser.parse_args().lab
@@ -41,9 +41,12 @@ def main():
             'vc_redist.x86.exe': '067b997e8e2d444eda6f5adce816fcab23154192c4c04f8eebb24b01a757f4bf',
             'vc_redist.x64.exe': '7aca0477c32519e54d888102ecf02495c8c05f83d61858a73bf75958ddc29835',
         })
-    if lab in ('lab7', 'lab8', 'lab9'):
+    if lab == 'lab10':
+        pins = {k:v for k,v in pins.items() if k.startswith('7z')}
+    if lab in ('lab7', 'lab8', 'lab9', 'lab10'):
         deb = (qa / lab / 'novira-windows-bridge.deb').read_bytes()
-        builds = {'lab7': '54d81eeca4c03c647b4caed7ca189492e2bf21b159aca7ed376cc3ca06af4f28',
+        builds = {'lab10': 'dca11f4e251ec6550035f92600a4cba524aead3dbd401f341d074f2dd4de92cf',
+                  'lab7': '54d81eeca4c03c647b4caed7ca189492e2bf21b159aca7ed376cc3ca06af4f28',
                   'lab8': 'ebdaf746eab2da56add7e7a64486b5d751f8d3f564d45116434270ecf6fa80f3',
                   'lab9': 'dd0276786ba2af26bce1069461d6aaa09403b680120fbdb90e5b7857c17c525f'}
         if hashlib.sha256(deb).hexdigest() != builds[lab]:

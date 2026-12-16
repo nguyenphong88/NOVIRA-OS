@@ -1,6 +1,8 @@
 # NOVIRA roadmap
 
-Latest owner order, 2026-12-11. Historical evidence remains CustomOS-named; requirements recorded are not implementation acceptance. Read PROGRESS.md and exact artifact reports before resuming a VM.
+Current status and priorities: [Preview 7 review](docs/architecture/novira-progress-review.md). dev5 installed checks and reboot verified on dev6 overlay. Preview 7 Live reached Cinnamon, pending disk installation. Bridge lab10 under test. The following table is an archived plan, superseded for current status.
+
+## Historical order, 2026-12-11. Historical evidence remains CustomOS-named; requirements recorded are not implementation acceptance. Read PROGRESS.md and exact artifact reports before resuming a VM.
 
 | Order | Work and gate | Current evidence / state |
 |---|---|---|

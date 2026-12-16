@@ -107,7 +107,34 @@ sys.exit(wait or (rc if rc != 53 else 0))
 """
 
 
-def initialize(prefix, display, auth, dialog):
+def prepare_with_progress(args):
+    """Keep GTK responsive while wineboot initializes both architectures."""
+    from concurrent.futures import ThreadPoolExecutor
+    from gi.repository import Gtk, GLib
+    window = Gtk.Window(title='NOVIRA Windows Bridge')
+    window.set_deletable(False)
+    window.set_resizable(False)
+    window.set_position(Gtk.WindowPosition.CENTER)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+    box.set_border_width(20)
+    window.add(box)
+    spinner = Gtk.Spinner()
+    spinner.start()
+    box.add(spinner)
+    box.add(Gtk.Label(label='Đang chuẩn bị môi trường Windows 32 và 64 bit…\nLần đầu có thể mất vài phút.'))
+    window.show_all()
+    loop = GLib.MainLoop()
+    try:
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            task = executor.submit(execute, args)
+            task.add_done_callback(lambda _: GLib.idle_add(loop.quit))
+            loop.run()
+            task.result()
+    finally:
+        window.destroy()
+
+
+def initialize(prefix, display, auth, dialog, progress=None):
     if ready(prefix):
         return True
     if any(prefix.iterdir()):
@@ -117,7 +144,7 @@ def initialize(prefix, display, auth, dialog):
         loader, mode = '/usr/lib/wine/wine64', '--update'
     else:
         loader, mode = '/usr/bin/wine', '--init'
-    execute(runner(prefix, display, auth) + ['/usr/bin/python3', '-I', '-S', '-c', BOOT, loader, mode])
+    (progress or execute)(runner(prefix, display, auth) + ['/usr/bin/python3', '-I', '-S', '-c', BOOT, loader, mode])
     if not ready(prefix):
         raise ValueError('Khởi tạo Windows 32/64 bit chưa hoàn tất. Chưa chạy bộ cài. '
                          'Dữ liệu hiện có được giữ lại.')
@@ -275,7 +302,34 @@ def add_start_entry(prefix, chosen, home, dialog):
     dialog('Đã thêm lối tắt vào Start.\n' + chosen.relative_to(prefix / 'drive_c').as_posix())
 
 
+def maintain(prefix, home, display, auth, dialog):
+    # Wine can return 1 on closing the uninstaller even after a removal.
+    before = detected_launcher(prefix)
+    code = 0
+    try:
+        execute(maintenance_command(prefix, display, auth))
+    except subprocess.CalledProcessError as exc:
+        code = exc.returncode
+    after = detected_launcher(prefix)
+    message = (f'Trình gỡ hoặc sửa đã đóng (mã {code}). '
+               'Mã này không xác nhận kết quả gỡ.\n')
+    if after:
+        message += 'Hiện tìm thấy ' + after.name + '.'
+    elif before and not before.exists():
+        message += 'Không còn tìm thấy ' + before.name + ' ở vị trí cũ.'
+    else:
+        message += 'Chưa xác định được tệp mở ứng dụng.'
+    dialog(message + '\nNOVIRA giữ môi trường và dữ liệu còn lại.')
+    review_shortcuts(prefix, home, dialog)
+
+
 def manage(Gtk, home, uid, display, auth, dialog):
+    while manage_once(Gtk, home, uid, display, auth, dialog):
+        pass  # Re-read retained environments after maintenance.
+    return 0
+
+
+def manage_once(Gtk, home, uid, display, auth, dialog):
     rows = prefix_list(home, uid)
     if not rows:
         dialog('Chưa có ứng dụng Windows trong tài khoản này.')
@@ -286,7 +340,7 @@ def manage(Gtk, home, uid, display, auth, dialog):
                        'Thêm vào Start…', 2, 'Mở…', 3)
     box = window.get_content_area()
     box.set_spacing(10)
-    box.add(Gtk.Label(label='Chọn môi trường theo tên bộ cài và mã SHA-256 rút gọn.'))
+    box.add(Gtk.Label(label='Môi trường được giữ lại sau khi gỡ. Chọn theo tên bộ cài và mã rút gọn.'))
     picker = Gtk.ComboBoxText()
     for key, label in rows:
         picker.append(key, f'{label[:48]}  ·  {key[:12]}')
@@ -307,7 +361,8 @@ def manage(Gtk, home, uid, display, auth, dialog):
             return 0
         private_authority(home, auth, uid)
         prefix = prepare_prefix(home, key, uid, create=False)
-        args = maintenance_command(prefix, display, auth)
+        maintain(prefix, home, display, auth, dialog)
+        return True
     else:
         chosen = detected_launcher(prefix) or choose_file(Gtk, prefix / 'drive_c')
         if not chosen:
@@ -326,22 +381,77 @@ def manage(Gtk, home, uid, display, auth, dialog):
     return 0
 
 
-def shortcut(prefix, path, folder):
-    key = prefix.name
+def entry_data(key, relative, digest):
     if not re.fullmatch('[0-9a-f]{64}', key):
         raise ValueError('Mã ứng dụng không hợp lệ.')
-    relative, _, digest = installed_file(prefix, path)
-    label = path.stem.strip()
+    label = Path(relative).stem.strip()
     if not label or len(label) > 128:
         raise ValueError('Tên ứng dụng không hợp lệ.')
     # Desktop Exec accepts only fixed code and hexadecimal data. No shell or remote arguments.
     command = f'/usr/bin/novira-windows-bridge --installed {key} {relative.encode().hex()} {digest}'
     entry = ('[Desktop Entry]\nType=Application\nTerminal=false\nCategories=Utility;\n'
              f'Name={label} (NOVIRA)\nIcon=application-x-executable\nExec={command}\n')
+    return 'novira-win-' + hashlib.sha256(command.encode()).hexdigest() + '.desktop', entry
+
+
+def stale_entry(prefix, path):
+    """Only review unchanged Bridge-generated shortcuts for this prefix."""
+    if path.resolve(strict=True) != path or not path.is_file() or path.stat().st_size > 16384:
+        return None
+    raw = path.read_bytes()
+    match = re.search(rb' --installed ([a-f0-9]{64}) ([a-f0-9]{2,8192}) ([a-f0-9]{64})\n$', raw)
+    if not match or match[1].decode() != prefix.name:
+        return None
+    relative = bytes.fromhex(match[2].decode()).decode()
+    if (not relative.isprintable() or '\\' in relative or ':' in relative
+            or '..' in Path(relative).parts or Path(relative).is_absolute()
+            or Path(relative).suffix.lower() != '.exe'):
+        return None
+    name, entry = entry_data(prefix.name, relative, match[3].decode())
+    if name != path.name or raw != entry.encode():
+        return None
+    exe = prefix / 'drive_c' / relative
+    if exe.resolve() != exe:
+        return None
+    try:
+        if installed_file(prefix, exe)[2] != match[3].decode():
+            return relative, 'Tệp ứng dụng đã thay đổi.'
+    except FileNotFoundError:
+        return relative, 'Không tìm thấy tệp ứng dụng.'
+    return None
+
+
+def review_shortcuts(prefix, home, dialog):
+    folder = home / '.local/share/applications'
+    if not folder.is_dir() or folder.resolve() != folder:
+        return
+    for path in folder.glob('novira-win-*.desktop'):
+        try:
+            stale = stale_entry(prefix, path)
+            if not stale:
+                continue
+            relative, reason = stale
+            if dialog(f'{reason}\n{relative}\nChuyển riêng lối tắt Start cũ vào Thùng rác? '
+                      'Không xóa dữ liệu ứng dụng.', True):
+                if stale != stale_entry(prefix, path):
+                    dialog('Trạng thái đã thay đổi. Giữ nguyên lối tắt.')
+                    continue
+                from gi.repository import Gio, GLib
+                try:
+                    Gio.File.new_for_path(str(path)).trash(None)
+                except GLib.Error:
+                    dialog('Không thể chuyển lối tắt vào Thùng rác. Giữ nguyên lối tắt.')
+        except (ValueError, OSError, RuntimeError):
+            dialog('Không kiểm tra được lối tắt. Giữ nguyên tệp.')
+
+
+def shortcut(prefix, path, folder):
+    relative, _, digest = installed_file(prefix, path)
+    name, entry = entry_data(prefix.name, relative, digest)
     folder.mkdir(parents=True, exist_ok=True)
     if folder.resolve(strict=True) != folder:
         raise ValueError('Thư mục ứng dụng không hợp lệ.')
-    target = folder / ('novira-win-' + hashlib.sha256(command.encode()).hexdigest() + '.desktop')
+    target = folder / name
     with target.open('x', encoding='utf-8', newline='\n') as stream:
         stream.write(entry)
     return target
@@ -351,7 +461,10 @@ def installed_command(prefix, encoded, expected, display, auth):
     if not re.fullmatch('[0-9a-f]{2,8192}', encoded):
         raise ValueError('Đường dẫn không hợp lệ.')
     path = prefix / 'drive_c' / bytes.fromhex(encoded).decode()
-    relative, arch, digest = installed_file(prefix, path)
+    try:
+        relative, arch, digest = installed_file(prefix, path)
+    except FileNotFoundError:
+        raise ValueError('Lối tắt không còn trỏ tới ứng dụng. Kiểm tra lại trong NOVIRA Windows Bridge.') from None
     if digest != expected or relative.encode().hex() != encoded:
         raise ValueError('Tệp đã thay đổi. Kiểm tra ứng dụng và tạo lại lối tắt.')
     args = runner(prefix, display, auth)
@@ -486,7 +599,7 @@ def main():
                 private_authority(home, auth, uid)
                 prefix = prepare_prefix(home, key, uid)
                 remember_name(prefix, path.name)
-                if not initialize(prefix, display, auth, dialog):
+                if not initialize(prefix, display, auth, dialog, prepare_with_progress):
                     return 0
                 execute(command('EXE', prefix, vc, display, auth))
                 return 0
@@ -501,7 +614,7 @@ def main():
             private_authority(home, auth, uid)
             prefix = prepare_prefix(home, key, uid)
             remember_name(prefix, path.name)
-            if not initialize(prefix, display, auth, dialog):
+            if not initialize(prefix, display, auth, dialog, prepare_with_progress):
                 return 0
             execute(command(kind, prefix, payload, display, auth))
             drive = prefix / 'drive_c'
