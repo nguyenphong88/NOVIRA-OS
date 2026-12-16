@@ -1,0 +1,64 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+.menu.nv-center, .nv-center .popup-menu-content {
+    padding: 0; margin: 0; border: none; background-color: transparent;
+    background-image: none; box-shadow: none; spacing: 0;
+}
+.nv-root { padding: 6px 10px 8px 6px; spacing: 8px; font-size: 9.5pt; }
+.nv-surface {
+    color: #172336; background-color: #f3f6fb; border: 1px solid #c4cedb;
+    border-radius: 9px; padding: 5px 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.22);
+}
+.nv-dark .nv-surface { color: #f5f7fb; background-color: #20242b; border-color: #3b4049; }
+.nv-head, .nv-controls, .nv-monthbar, .nv-datebar { padding: 4px 7px; spacing: 6px; }
+.nv-heading { font-size: 10.5pt; font-weight: 600; }
+.nv-button, .nv-icon, .nv-stop {
+    background-color: rgba(105,120,145,0.12); color: inherit; border-radius: 5px;
+    padding: 4px 9px; font-size: 9pt; border: 1px solid rgba(110,125,145,0.12);
+}
+.nv-icon { padding: 4px; }
+.nv-icon:hover, .nv-button:hover, .nv-icon:focus, .nv-button:focus { background-color: rgba(96,166,221,0.28); }
+.nv-list { spacing: 4px; padding: 0 2px; }
+.nv-app { padding: 6px 8px 2px 8px; spacing: 7px; }
+.nv-name { font-size: 9pt; font-weight: 600; }
+.nv-card { padding: 4px 7px 8px 10px; border-radius: 5px; background-color: #ffffff; border: 1px solid #e3e8f0; }
+.nv-dark .nv-card { background-color: #2a2e35; border-color: #303640; }
+.nv-card:hover { border-color: #71adcf; }
+.nv-timebar { spacing: 4px; }
+.nv-timebar .nv-icon, .nv-monthbar .nv-icon { background-color: transparent; border: 0; }
+.nv-timebar .nv-icon:hover, .nv-monthbar .nv-icon:hover { background-color: rgba(110,140,180,0.25); }
+.nv-open, .nv-date, .nv-link { padding: 0; background-color: transparent; border: 0; }
+.nv-lines { spacing: 1px; padding: 2px 0; }
+.nv-title { font-weight: 600; }
+.nv-body, .nv-time, .nv-empty { color: #49596b; }
+.nv-dark .nv-body, .nv-dark .nv-time, .nv-dark .nv-empty { color: #cdd4df; }
+.nv-time { font-size: 8.5pt; }
+.nv-empty { padding: 20px; text-align: center; }
+.nv-more { padding: 0 8px; }
+.nv-footer { padding: 5px 8px; }
+.nv-link { color: #03658e; font-size: 9pt; }
+.nv-dark .nv-link { color: #75d4ff; }
+.nv-grid { background-color: #ffffff; border-radius: 5px; padding: 3px 4px 6px 4px; }
+.nv-dark .nv-grid { background-color: #282c32; }
+.nv-month { font-weight: 600; }
+.nv-week { spacing: 0; }
+.nv-day, .nv-weekday { width: 44px; text-align: center; padding: 5px 0; font-size: 9pt; }
+.nv-weekday { font-size: 8.5pt; font-weight: bold; }
+.nv-muted { color: #8290a2; }
+.nv-today, .nv-stop { background-color: #116ca6; color: white; border-radius: 15px; }
+.nv-dark .nv-today, .nv-dark .nv-stop { color: #0c2434; background-color: #67ccff; }
+.nv-minutes { font-size: 9pt; min-width: 52px; text-align: center; }
+
+.nv-dual { width: 44px; padding: 1px 0; }
+.nv-solar, .nv-lunar, .nv-lunar-caption { text-align: center; font-size: 9pt; }
+.nv-lunar { font-size: 8pt; color: #12659b; }
+.nv-dark .nv-lunar { color: #77cfff; }
+.nv-today .nv-lunar { color: white; }
+.nv-dark .nv-today .nv-lunar { color: #0c2434; }
+.nv-lunar-caption { font-size: 8.5pt; padding: 3px; }
+#panel .nv-search { padding: 4px 6px 4px 0; }
+#panel .nv-search-row {
+    background-color: rgba(126,146,167,0.18); border: 1px solid rgba(128,146,163,0.28);
+    border-radius: 17px; padding: 5px 10px; spacing: 9px;
+}
+#panel .nv-search:hover .nv-search-row { background-color: rgba(126,146,167,0.34); }
+#panel .nv-search-text { width: 130px; font-size: 10pt; }

@@ -52,3 +52,6 @@ Handle the large Zalo icon resource, validate both shortcuts and flush GTK progr
 
 - UEFI dev24 đã cài, khởi động từ đĩa và vào Cinnamon. Tám ảnh 4K, tùy chọn tỷ lệ lẻ, cập nhật tên và biểu tượng, gói chuyển dữ liệu độc lập. Bridge lab12.1 là gói thử riêng. Chưa nghiệm thu phát hành.
 - Sau khi xuất ISO đã thêm cấu hình trung tâm thông báo, gói bật và hoàn tác cho Preview 7/8 và sửa nền đăng nhập trong bước dựng tiếp theo. Xem docs/compatibility/novira-preview8.md.
+
+### Unreleased • NOVIRA Desktop 0.1.10~dev1
+- Grouped notifications, focus controls, optional Vietnamese lunar calendar and configurable taskbar search using Cinnamon. Added mounted drive usage cards to Nemo Computer. Optional per-user ZIP for installed Preview 8 with undo.

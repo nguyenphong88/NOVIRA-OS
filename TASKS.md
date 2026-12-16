@@ -171,3 +171,7 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 ### NV-BRIDGE-APPS • checkpoint lab12.2
 - Zalo 26.11.12 x86 mở lại FAILED trên dev23 Live ngoại tuyến. 0/53 mẫu có cửa sổ hiển thị. HTKK, iTaxViewer chờ bộ cài đã xác minh, MISA SME chưa thử. Không tích hợp. Kiểm tra lỗi X11 và ngoại lệ trong cùng môi trường với ứng dụng đối chứng trước khi đổi runner. Xem docs/compatibility/novira-bridge-next.md.
 - Preview 8 đã cài và reboot dev24. Kiểm tra lại nền đăng nhập và khay thông báo trên bản dựng tiếp theo. Gói thông báo tùy chọn đã thử trên dev24. Tách lỗi tháo CD của dev23 nhiều đĩa khỏi phản hồi nháy màn hình trên laptop.
+
+### NOVIRA Desktop • bổ sung cho Preview 8
+- Đã thử trên dev24 với gói người dùng. Chi tiết và giới hạn trong docs/compatibility/novira-preview8.md.
+- Chờ kiểm tra đăng nhập mới, nhiều ổ, 2 ngôn ngữ, tiêu điểm lúc hết giờ, màn hình nhỏ và nâng cấp từ bản thử. Dựng lại với UHD, thử DEB và ISO mới trước khi nghiệm thu. Không gộp nhánh Bridge đang thử riêng.

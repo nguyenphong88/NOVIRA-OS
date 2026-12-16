@@ -12,7 +12,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 PACKAGE = 'customos-desktop-defaults'
-VERSION = '0.1.9~dev2'
+VERSION = '0.1.10~dev1'
 PROFILE = 'user-db:user\nsystem-db:customos\nsystem-db:local\n'
 
 
@@ -235,7 +235,7 @@ def stage(root, dconf):
 Version: {VERSION}
 Architecture: all
 Maintainer: Dong Duong Tech <novira@localhost>
-Depends: dpkg (>= 1.19.0), dconf-service, cinnamon, nemo, customos-branding, gnome-system-monitor, flameshot, python3-gi, gir1.2-gtk-3.0, zenity, ca-certificates
+Depends: dpkg (>= 1.19.0), dconf-service, cinnamon, nemo, python-nemo, customos-branding, gnome-system-monitor, flameshot, python3-gi, gir1.2-gtk-3.0, zenity, ca-certificates
 Section: x11
 Priority: optional
 Description: NOVIRA Windows-inspired Cinnamon desktop defaults
@@ -260,6 +260,12 @@ Description: NOVIRA Windows-inspired Cinnamon desktop defaults
     extension = 'usr/share/cinnamon/extensions/panel-menu@novira/'
     for name in ('metadata.json', 'extension.js'):
         write(root, extension + name, (data / 'panel-menu' / name).read_text(encoding='utf-8'))
+    center = 'notification-center@novira'
+    for name in ('metadata.json', 'extension.js', 'stylesheet.css'):
+        write(root, f'usr/share/cinnamon/extensions/{center}/{name}',
+              (data / center / name).read_text(encoding='utf-8'))
+    write(root, 'usr/share/nemo-python/extensions/novira_drives.py',
+          Path(__file__).with_name('novira_drives.py').read_text(encoding='utf-8'))
     write(root, 'usr/bin/novira-get-zalo', Path(__file__).with_name('zalo_download.py').read_text(encoding='utf-8'), 0o755)
     write(root, 'usr/share/applications/novira-get-zalo.desktop', '''[Desktop Entry]
 Type=Application

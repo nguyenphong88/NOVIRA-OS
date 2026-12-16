@@ -619,3 +619,8 @@ Bridge task returned lab12.2 dev package and tests, no ISO integration. dev23 sh
 ## 2026-12-16 • 22:49 • Independent Bridge task
 
 Codex Desktop management connection reported Transport closed. Started a separate local Codex CLI thread on a linked worktree, confirmed model, effort and working directory. See TASKS.md for ownership. The local runner in ignored artifacts/bridge-task/ records status.log and writes RESULT.md at turn end. It queues a one-time completion or interruption notice to the ISO conversation and requests resume. Check queue.log for delivery warnings, especially when desktop transport is unavailable. A zero-byte report does not signal completion. No automatic merge, ISO repack or publication. The Bridge worktree may be active even when the ISO thread is idle.
+
+### 2026-12-16 • Desktop Preview 8
+
+- Local ZIP and uninstall guide in docs/compatibility/novira-preview8.md. Tested in the installed offline dev24 guest with a pre-existing v1 tray. Evidence under ignored artifacts/qa/dev24-{desktop-final2,n2lunar1,n2find2,n2icon,n2hidden,open-drive3}.png. Opening the root card reached Nemo at / and free/total matched df after rounding. No new ISO. Existing Windows Bridge task retains dev23 separately.
+- Next checks on a disposable guest are a fresh user with no v1 profile, cold login and restart, English, display scaling, multiple local volumes, then full desktop package integration and repeat installed boot. Run `node tools/customos/test_panel.js` and `python3 tools/customos/test_preview8_desktop.py` before restaging. The original Preview 8 checksum and pinned gate remain unchanged.

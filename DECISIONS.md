@@ -57,3 +57,6 @@
 
 ## 2026-12-16 • Keep Bridge optional
 A valid desktop entry and icon do not establish application compatibility. Keep lab11.2 separate while the Wine 9 launch failure is unresolved. Keep fractional scaling opt-in with Cinnamon handling mode application and rollback.
+
+### 2026-12-16 • Calendar, search and Nemo
+Reuse the installed calendar calculation when present, the notification applet's live list and Cinnamenu's search field. Keep the original calendar and full notifications available. A Nemo location widget preserves native mount and context actions. Show the filesystem root and mounted volumes without auto-mounting or inventing Windows drive letters. Scope the Preview 8 overlay to one account and keep its undo separate from the optional v1 tray. New images use the desktop defaults package.

@@ -1,0 +1,7 @@
+{
+  "uuid": "notification-center@novira",
+  "url": "https://github.com/nguyenphong88/NOVIRA-OS",
+  "name": "NOVIRA Notification Center",
+  "description": "Compact notification history, calendar and focus timer for the Cinnamon tray.",
+  "cinnamon-version": ["6.6"]
+}
