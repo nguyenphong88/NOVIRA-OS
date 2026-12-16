@@ -8,13 +8,14 @@ for f in bridge.py associations.py; do
 done
 install -Dm755 bridge.py "$d/usr/bin/novira-windows-bridge"
 install -Dm755 associations.py "$d/usr/bin/novira-bridge-associations"
+install -Dm644 native_icon.py "$d/usr/lib/novira-windows-bridge/native_icon.py"
 mkdir -p "$d/DEBIAN" "$d/usr/share/applications"
 cat > "$d/DEBIAN/control" <<'EOF'
 Package: novira-windows-bridge
-Version: 0.1~lab10
+Version: 0.1~lab11
 Architecture: amd64
 Maintainer: NOVIRA <novira@localhost>
-Depends: python3, python3-gi, gir1.2-gtk-3.0, bubblewrap, libseccomp2, wine, wine64, wine32:i386, xdg-utils
+Depends: python3, python3-gi, python3-pil, gir1.2-gtk-3.0, bubblewrap, libseccomp2, wine, wine64, wine32:i386, xdg-utils, xdg-user-dirs
 Description: NOVIRA experimental Windows application launcher
 EOF
 cat > "$d/usr/share/applications/novira-bridge-settings.desktop" <<'EOF'

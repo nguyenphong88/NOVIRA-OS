@@ -4,7 +4,7 @@ from pathlib import Path
 
 BRIDGE = 'novira-windows-bridge'
 REQUIRED = {BRIDGE, 'wine', 'wine64', 'wine32:i386', 'bubblewrap', 'libseccomp2',
-            'python3', 'python3-gi', 'gir1.2-gtk-3.0', 'xdg-utils'}
+            'python3', 'python3-gi', 'python3-pil', 'gir1.2-gtk-3.0', 'xdg-utils', 'xdg-user-dirs'}
 
 
 def verify(manifest, removal, enabled):
@@ -19,7 +19,7 @@ def verify(manifest, removal, enabled):
     missing = REQUIRED - packages.keys()
     if missing:
         raise ValueError(f'Missing Bridge dependencies {sorted(missing)}')
-    if packages[BRIDGE] != '0.1~lab10':
+    if packages[BRIDGE] != '0.1~lab11':
         raise ValueError('Wrong Bridge version')
     removed = {line.split()[0] for line in removal.splitlines() if line.strip()}
     for name in REQUIRED:

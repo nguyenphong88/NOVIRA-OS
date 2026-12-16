@@ -5,6 +5,15 @@ import os
 from pathlib import Path
 
 MENU = {}
+SCALING = ('scale-monitor-framebuffer', 'x11-randr-fractional-scaling')
+FEATURES = 'experimental-features'
+
+
+def scaling_plan(features, enabled):
+    """Match Cinnamon Display's paired options, preserving unrelated flags and order."""
+    if enabled:
+        return [*features, *(flag for flag in SCALING if flag not in features)]
+    return [flag for flag in features if flag not in SCALING]
 
 
 def vietnamese(languages):
@@ -17,11 +26,21 @@ def labels(vi):
         return dict(title='Giao diện NOVIRA', mode='Chế độ màu', light='Sáng', dark='Tối',
                     current='Giao diện hiện tại', start='Bố cục Start', apply='Áp dụng hoặc khôi phục…',
                     error='Không thể đổi giao diện', close='Đóng',
-                    keywords='giao diện, màu, sáng, tối, cá nhân hóa, Start, NOVIRA')
+                    scale='Tỷ lệ hiển thị', fractional='Cho phép tỷ lệ lẻ (thử nghiệm)',
+                    displays='Chọn tỷ lệ từng màn hình…',
+                    hint='Chọn màn hình trong Bố cục rồi thử 125%, 150% hoặc 175% nếu có. '
+                         'Tỷ lệ lẻ có thể làm mờ chữ hoặc tăng tải đồ họa.',
+                    display_error='Không thể đổi tùy chọn. Hãy kiểm tra Cài đặt màn hình.',
+                    keywords='giao diện, màu, sáng, tối, cá nhân hóa, Start, NOVIRA, tỷ lệ, màn hình, DPI')
     return dict(title='NOVIRA Appearance', mode='Color mode', light='Light', dark='Dark',
                 current='Current theme', start='Start menu layout', apply='Apply or restore…',
                 error='Cannot apply theme', close='Close',
-                keywords='appearance, color, light, dark, personalization, Start, NOVIRA')
+                scale='Display scaling', fractional='Allow fractional scaling (experimental)',
+                displays='Choose scale per display…',
+                hint='Select a display in Layout and try 125%, 150% or 175% if available. '
+                     'Fractional scaling can blur text or increase graphics load.',
+                display_error='Could not change this option. Check Display settings.',
+                keywords='appearance, color, light, dark, personalization, Start, NOVIRA, display, scaling, DPI')
 
 
 def menu_plan(data, saved=None):
@@ -143,7 +162,7 @@ class Module:
         from SettingsWidgets import SidePage
         self.vi = vietnamese(GLib.get_language_names())
         self.text = labels(self.vi)
-        self.comment = self.text['mode'] + ' · ' + self.text['start']
+        self.comment = ' · '.join(self.text[k] for k in ('mode', 'scale', 'start'))
         self.window = None
         self.sidePage = SidePage(self.text['title'], 'preferences-desktop-theme',
                                  self.text['keywords'], content_box, module=self)
@@ -174,6 +193,29 @@ class Module:
             modes.pack_start(button, True, True, 0)
         section.add_row(modes)
 
+        section = page.add_section(self.text['scale'])
+        row = SettingsWidget()
+        row.pack_start(Gtk.Label(label=self.text['fractional']), False, False, 0)
+        self.scaling = Gtk.Switch()
+        self.scaling.set_valign(Gtk.Align.CENTER)
+        row.pack_end(self.scaling, False, False, 0)
+        section.add_row(row)
+        self.muffin = Gio.Settings.new('org.cinnamon.muffin')
+        self.muffin.connect('changed::' + FEATURES, self._sync_scaling)
+        self.muffin.connect('writable-changed::' + FEATURES, self._sync_scaling)
+        self._sync_scaling()
+        self.scaling.connect('notify::active', self._toggle_scaling)
+        row = SettingsWidget()
+        hint = Gtk.Label(label=self.text['hint'], xalign=0)
+        hint.set_line_wrap(True)
+        hint.set_max_width_chars(40)
+        row.pack_start(hint, True, True, 0)
+        button = Gtk.Button(label=self.text['displays'])
+        button.set_valign(Gtk.Align.CENTER)
+        button.connect('clicked', self._open_display)
+        row.pack_end(button, False, False, 0)
+        section.add_row(row)
+
         if MENU:
             section = page.add_section(self.text['start'])
             row = SettingsWidget()
@@ -182,6 +224,32 @@ class Module:
             row.pack_end(action, False, False, 0)
             section.add_row(row)
         self.sidePage.add_widget(page)
+
+    def _sync_scaling(self, *args):
+        self.scaling.set_sensitive(self.muffin.is_writable(FEATURES))
+        self.scaling.set_active(set(SCALING).issubset(self.muffin.get_strv(FEATURES)))
+
+    def _toggle_scaling(self, switch, pspec):
+        from gi.repository import GLib
+        features = self.muffin.get_strv(FEATURES)
+        enabled = switch.get_active()
+        if enabled == set(SCALING).issubset(features):
+            return
+        try:
+            if self.muffin.is_writable(FEATURES) and self.muffin.set_strv(
+                    FEATURES, scaling_plan(features, enabled)):
+                return
+        except GLib.Error:
+            pass
+        self._sync_scaling()
+        self._notice(self.text['display_error'])
+
+    def _open_display(self, button):
+        import subprocess
+        try:
+            subprocess.Popen(['/usr/bin/cinnamon-settings', 'display'])
+        except OSError:
+            self._notice(self.text['display_error'])
 
     def _notice(self, message):
         from gi.repository import Gtk

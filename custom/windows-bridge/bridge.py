@@ -7,6 +7,9 @@ import re
 import stat
 import subprocess
 import sys
+if __name__ == '__main__':
+    sys.path.insert(0, '/usr/lib/novira-windows-bridge')
+from native_icon import extract_icon
 
 VC14 = {
     '067b997e8e2d444eda6f5adce816fcab23154192c4c04f8eebb24b01a757f4bf': 'x86',
@@ -144,7 +147,11 @@ def initialize(prefix, display, auth, dialog, progress=None):
         loader, mode = '/usr/lib/wine/wine64', '--update'
     else:
         loader, mode = '/usr/bin/wine', '--init'
-    (progress or execute)(runner(prefix, display, auth) + ['/usr/bin/python3', '-I', '-S', '-c', BOOT, loader, mode])
+    init = runner(prefix, display, auth)
+    if mode == '--init':
+        # Only the empty prefix is prepared headlessly. Installer UI still uses X11.
+        init += ['--unsetenv', 'DISPLAY']
+    (progress or execute)(init + ['/usr/bin/python3', '-I', '-S', '-c', BOOT, loader, mode])
     if not ready(prefix):
         raise ValueError('Khởi tạo Windows 32/64 bit chưa hoàn tất. Chưa chạy bộ cài. '
                          'Dữ liệu hiện có được giữ lại.')
@@ -285,6 +292,20 @@ def detected_launcher(prefix):
                 if path.resolve() == path and path.is_file():
                     matches.append(path)
         if len(matches) == 1:
+            if matches[0].name == 'Zalo.exe':
+                directory = matches[0].parent
+                children = []
+                for index, child in enumerate(directory.iterdir()):
+                    if index >= 256:
+                        return None
+                    if re.fullmatch(r'Zalo-\d+(?:\.\d+){1,4}', child.name):
+                        main = child / 'Zalo.exe'
+                        if main.resolve() == main and main.is_file():
+                            children.append(main)
+                if len(children) > 1:
+                    return None
+                if children:
+                    matches = children
             with matches[0].open('rb') as stream:
                 identify(matches[0], stream.read(1048576))
             return matches[0]
@@ -293,13 +314,32 @@ def detected_launcher(prefix):
     return None
 
 
-def add_start_entry(prefix, chosen, home, dialog):
+def desktop_dir(home):
     try:
-        shortcut(prefix, chosen, home / '.local/share/applications')
+        folder = Path(subprocess.check_output(['/usr/bin/xdg-user-dir', 'DESKTOP'],
+                                              text=True, timeout=5).rstrip('\n'))
+        if (folder.is_relative_to(home) and folder != home and folder.is_dir()
+                and folder.resolve(strict=True) == folder):
+            return folder
+    except (OSError, RuntimeError, subprocess.SubprocessError):
+        pass
+    return None
+
+
+def add_start_entry(prefix, chosen, home, dialog):
+    desktop = desktop_dir(home)
+    digest = installed_file(prefix, chosen)[2]
+    icon = extract_icon(chosen, home, digest)
+    try:
+        shortcut(prefix, chosen, home / '.local/share/applications', icon, digest)
     except FileExistsError:
         dialog('Lối tắt đã tồn tại. Không ghi đè.')
         return
-    dialog('Đã thêm lối tắt vào Start.\n' + chosen.relative_to(prefix / 'drive_c').as_posix())
+    if desktop:
+        try:
+            shortcut(prefix, chosen, desktop, icon, digest, desktop=True)
+        except OSError:
+            dialog('Đã thêm vào Start. Không ghi đè lối tắt trên màn hình.')
 
 
 def maintain(prefix, home, display, auth, dialog):
@@ -381,16 +421,22 @@ def manage_once(Gtk, home, uid, display, auth, dialog):
     return 0
 
 
-def entry_data(key, relative, digest):
+def entry_data(key, relative, digest, icon='application-x-executable', legacy=False):
     if not re.fullmatch('[0-9a-f]{64}', key):
         raise ValueError('Mã ứng dụng không hợp lệ.')
     label = Path(relative).stem.strip()
     if not label or len(label) > 128:
         raise ValueError('Tên ứng dụng không hợp lệ.')
+    if not legacy:
+        label = {'7zfm': '7-Zip File Manager', 'zalo': 'Zalo'}.get(label.lower(), label)
+    else:
+        label += ' (NOVIRA)'
+    if not icon.isprintable() or '\\' in icon:
+        raise ValueError('Icon không hợp lệ.')
     # Desktop Exec accepts only fixed code and hexadecimal data. No shell or remote arguments.
     command = f'/usr/bin/novira-windows-bridge --installed {key} {relative.encode().hex()} {digest}'
     entry = ('[Desktop Entry]\nType=Application\nTerminal=false\nCategories=Utility;\n'
-             f'Name={label} (NOVIRA)\nIcon=application-x-executable\nExec={command}\n')
+             f'Name={label}\nIcon={icon}\nExec={command}\n')
     return 'novira-win-' + hashlib.sha256(command.encode()).hexdigest() + '.desktop', entry
 
 
@@ -407,8 +453,12 @@ def stale_entry(prefix, path):
             or '..' in Path(relative).parts or Path(relative).is_absolute()
             or Path(relative).suffix.lower() != '.exe'):
         return None
-    name, entry = entry_data(prefix.name, relative, match[3].decode())
-    if name != path.name or raw != entry.encode():
+    digest = match[3].decode()
+    name, entry = entry_data(prefix.name, relative, digest)
+    variants = [entry, entry_data(prefix.name, relative, digest, legacy=True)[1]]
+    icon = prefix.parent.parent.parent / 'icons/novira-bridge' / (digest + '.png')
+    variants.append(entry_data(prefix.name, relative, digest, icon.as_posix())[1])
+    if name != path.name or raw not in [item.encode() for item in variants]:
         return None
     exe = prefix / 'drive_c' / relative
     if exe.resolve() != exe:
@@ -422,7 +472,12 @@ def stale_entry(prefix, path):
 
 
 def review_shortcuts(prefix, home, dialog):
-    folder = home / '.local/share/applications'
+    for folder in (home / '.local/share/applications', desktop_dir(home)):
+        if folder:
+            review_folder(prefix, folder, dialog)
+
+
+def review_folder(prefix, folder, dialog):
     if not folder.is_dir() or folder.resolve() != folder:
         return
     for path in folder.glob('novira-win-*.desktop'):
@@ -431,7 +486,7 @@ def review_shortcuts(prefix, home, dialog):
             if not stale:
                 continue
             relative, reason = stale
-            if dialog(f'{reason}\n{relative}\nChuyển riêng lối tắt Start cũ vào Thùng rác? '
+            if dialog(f'{reason}\n{relative}\n{folder.name} · Chuyển riêng lối tắt cũ vào Thùng rác? '
                       'Không xóa dữ liệu ứng dụng.', True):
                 if stale != stale_entry(prefix, path):
                     dialog('Trạng thái đã thay đổi. Giữ nguyên lối tắt.')
@@ -445,16 +500,29 @@ def review_shortcuts(prefix, home, dialog):
             dialog('Không kiểm tra được lối tắt. Giữ nguyên tệp.')
 
 
-def shortcut(prefix, path, folder):
+def shortcut(prefix, path, folder, icon='application-x-executable', expected=None, desktop=False):
     relative, _, digest = installed_file(prefix, path)
-    name, entry = entry_data(prefix.name, relative, digest)
+    if expected is not None and digest != expected:
+        raise ValueError('Tệp đã thay đổi khi tạo lối tắt.')
+    name, entry = entry_data(prefix.name, relative, digest, icon)
     folder.mkdir(parents=True, exist_ok=True)
     if folder.resolve(strict=True) != folder:
         raise ValueError('Thư mục ứng dụng không hợp lệ.')
     target = folder / name
     with target.open('x', encoding='utf-8', newline='\n') as stream:
         stream.write(entry)
+        stream.flush()
+        if desktop and os.name == 'posix':
+            os.fchmod(stream.fileno(), 0o700)
     return target
+
+
+ZALO_RUN = """import subprocess, sys, time
+started = time.monotonic()
+rc = subprocess.call(sys.argv[1:])
+wait = subprocess.call(['/usr/lib/wine/wineserver64', '-w'])
+sys.exit(rc or wait or (1 if time.monotonic() - started < 4 else 0))
+"""
 
 
 def installed_command(prefix, encoded, expected, display, auth):
@@ -470,6 +538,10 @@ def installed_command(prefix, encoded, expected, display, auth):
     args = runner(prefix, display, auth)
     guest_path = '/home/user/prefix/drive_c/' + relative
     args.extend(['--chdir', guest_path.rsplit('/', 1)[0], '/usr/bin/wine', guest_path])
+    if path.name.lower() == 'zalo.exe':
+        # Keep the namespace alive if the initial launcher hands off to a child.
+        args[-2:] = ['/usr/bin/python3', '-I', '-S', '-c', ZALO_RUN,
+                     '/usr/bin/wine', guest_path, '--disable-gpu']
     return args, relative, arch
 
 
@@ -606,7 +678,7 @@ def main():
             action = 'Cài đặt' if kind == 'MSI' else 'Chạy'
             detail = arch if arch != '?' else 'chưa rõ kiến trúc'
             if not dialog(f'{action} {path.name} ({kind}, {detail})?\nSHA-256: {key}\n'
-                          'Tự thêm lối tắt Start nếu nhận diện được 7-Zip hoặc Zalo.\n'
+                          'Tự thêm lối tắt Start và màn hình nếu nhận diện được 7-Zip hoặc Zalo.\n'
                           'Chưa xác minh chữ ký, nhà phát hành hay tương thích.\n'
                           'Chỉ tiếp tục nếu bạn tin nguồn tệp. Chế độ thử ngoại tuyến, '
                           'dùng chung màn hình X11. Wine không bảo đảm an toàn.\n' + RUNTIMES, True):

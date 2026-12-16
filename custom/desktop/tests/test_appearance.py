@@ -50,10 +50,11 @@ class AppearanceTests(unittest.TestCase):
         ns = {'__name__': 'cs_novira'}
         exec(desktop['appearance_source'](), ns)
         for locale, title, buttons in (
-                ('en_US.UTF-8', 'NOVIRA Appearance', ['Light', 'Dark', 'Apply or restore…']),
-                ('vi_VN.UTF-8', 'Giao diện NOVIRA', ['Sáng', 'Tối', 'Áp dụng hoặc khôi phục…'])):
+                ('en_US.UTF-8', 'NOVIRA Appearance', ['Light', 'Dark', 'Choose scale per display…', 'Apply or restore…']),
+                ('vi_VN.UTF-8', 'Giao diện NOVIRA', ['Sáng', 'Tối', 'Chọn tỷ lệ từng màn hình…', 'Áp dụng hoặc khôi phục…'])):
             widgets, gi, side = Mock(), Mock(), Mock()
             gi.GLib.get_language_names.return_value = [locale, 'vi']
+            gi.Gio.Settings.new.return_value.get_strv.return_value = []
             with patch.dict('sys.modules', {'SettingsWidgets': side, 'gi.repository': gi,
                                              'xapp.GSettingsWidgets': widgets}):
                 module = ns['Module'](Mock())
@@ -66,6 +67,36 @@ class AppearanceTests(unittest.TestCase):
                 module.sidePage.add_widget.assert_called_once_with(widgets.SettingsPage.return_value)
                 self.assertEqual([c.kwargs['label'] for c in gi.Gtk.Button.call_args_list], buttons)
                 gi.Gio.Settings.new.return_value.set_string.assert_not_called()
+                gi.Gio.Settings.new.return_value.set_strv.assert_not_called()
+                module.scaling.set_active.assert_called_with(False)
+
+    def test_scaling_preserves_other_features_and_never_forces_scale(self):
+        plan = appearance['scaling_plan']
+        first, second = appearance['SCALING']
+        flags = ['a', first, 'b']
+        self.assertEqual(plan([], True), [first, second])
+        self.assertEqual(plan(flags, True), ['a', first, 'b', second])
+        self.assertEqual(plan(plan(flags, True), False), ['a', 'b'])
+        self.assertEqual(plan(plan(flags, True), True), plan(flags, True))
+        self.assertEqual(flags, ['a', first, 'b'])
+        with patch('subprocess.Popen') as run:
+            appearance['Module']._open_display(Mock(), None)
+            run.assert_called_once_with(['/usr/bin/cinnamon-settings', 'display'])
+
+    def test_locked_or_failed_toggle_reverts(self):
+        module = Mock()
+        module.muffin.get_strv.return_value = ['other']
+        module.scaling.get_active.return_value = True
+        module.text = appearance['labels'](False)
+        with patch.dict('sys.modules', {'gi.repository': Mock()}):
+            for writable in (False, True):
+                module.muffin.is_writable.return_value = writable
+                module.muffin.set_strv.return_value = False
+                appearance['Module']._toggle_scaling(module, module.scaling, None)
+        module.muffin.set_strv.assert_called_once_with('experimental-features',
+                                                      ['other', *appearance['SCALING']])
+        self.assertEqual(module._sync_scaling.call_count, 2)
+        self.assertEqual(module._notice.call_count, 2)
 
     def test_modes(self):
         with tempfile.TemporaryDirectory() as folder:

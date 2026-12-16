@@ -1,9 +1,16 @@
-NOVIRA Windows Bridge lab10 · Chỉ dùng trên máy thử đã cài Preview 5
+NOVIRA Windows Bridge lab11 · Chỉ dùng trên máy thử đã cài Preview 5
 
-Lab10 đã kiểm thử mã và đóng gói trên Linux. Chưa thử cài lab10 trên Preview 5
+Lab11 đã kiểm thử mã và đóng gói trên Linux. Chưa thử cài lab11 trên Preview 5
 hoặc phần cứng thật. Chưa duyệt bảo mật. Chưa xác nhận Zalo chạy được.
 Không dùng trên máy làm việc hoặc với dữ liệu thật. X11 dùng chung với Wine.
 Chỉ thử tệp tin cậy. Không chạy Wine hoặc Bridge bằng quyền quản trị.
+
+Nếu đã cài Bridge lab9.1, hãy sao lưu trước khi thử. Chỉ nâng riêng gói
+novira-windows-bridge.deb nếu trình quản lý gói xác nhận đủ phụ thuộc.
+Lối tắt cũ giữ nguyên. Trong Quản lý, chọn môi trường Zalo rồi Mở để thử
+tệp chính. Chọn Thêm vào Start để tạo lối tắt mới khi có thể. Lab11 tạo
+cả lối tắt màn hình nếu thư mục màn hình cục bộ khả dụng. Không ghi đè
+lối tắt sẵn có. Không đăng nhập Zalo hoặc dùng dữ liệu thật.
 
 1. Sao lưu dữ liệu và tạo điểm khôi phục hệ thống đã kiểm tra. Cắm nguồn.
    Giải nén toàn bộ ZIP vào thư mục riêng trong Home. Cần mạng để tải Wine.

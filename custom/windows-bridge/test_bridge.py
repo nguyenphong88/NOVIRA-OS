@@ -135,7 +135,8 @@ class Tests(unittest.TestCase):
                 bridge.prepare_vc14(None, None)
 
     def test_known_launchers_only_and_no_execution(self):
-        with TemporaryDirectory() as tmp, patch.object(bridge.subprocess, 'run', side_effect=AssertionError):
+        with TemporaryDirectory() as tmp, patch.object(bridge.subprocess, 'run', side_effect=AssertionError), \
+                patch.object(bridge, 'desktop_dir', return_value=None):
             home = Path(tmp).resolve()
             prefix = home / ('a' * 64)
             drive = prefix / 'drive_c'
