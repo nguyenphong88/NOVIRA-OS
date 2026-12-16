@@ -1,6 +1,14 @@
 # Windows Bridge after Preview 7
 
-The Preview 7 kit pins lab11.2 (DEB SHA-256 644e7872b710c23b596befb6aa3a5a252fe37b94e8f5715dd5313b10cd5c3c1a). Zalo 26.11.12 launch FAILED with Wine 9 on lab11.1. Lab11.2 corrects the icon and flushes the progress window before setup. The launch failure remains open. See [dev23 QA](../../docs/compatibility/novira-dev23.md). For existing installations, `bash preview7.sh --upgrade` requires a single-package APT simulation, explicit confirmation and a backup. Old user shortcuts are retained. Select the Zalo environment in Manage to regenerate shortcuts. Upgrade from lab9.1 has not been tested.
+## Lab12 for installed Preview 7 and 8
+
+Build with SOURCE_DATE_EPOCH=1797206400. The local DEB SHA-256 is 87d7a573723d6d1a3e99b0d4250f5a9e12e0211ac90f6a178f4d72058e64c922. Use package_preview6.py with 7 or 8. The two ZIPs check different installed package versions. Run the matching script with --verify before using it. The --upgrade path only permits an in-place upgrade of Bridge.
+
+The GTK library picker pairs a verified local VC14 installer with the original application installer hash. DirectX and .NET are recognition-only. No Microsoft runtime is redistributed. The experimental offline Wine 11 comparison is separate from this package. Neither UltraViewer nor Zalo has passed compatibility testing.
+
+## Lab11.2 history
+
+The previous Preview 7 kit pins lab11.2 (DEB SHA-256 644e7872b710c23b596befb6aa3a5a252fe37b94e8f5715dd5313b10cd5c3c1a). Zalo 26.11.12 launch FAILED with Wine 9 on lab11.1. Lab11.2 corrects the icon and flushes the progress window before setup. The launch failure remains open. See [dev23 QA](../../docs/compatibility/novira-dev23.md). For existing installations, `bash preview7.sh --upgrade` requires a single-package APT simulation, explicit confirmation and a backup. Old user shortcuts are retained. Select the Zalo environment in Manage to regenerate shortcuts. Upgrade from lab9.1 has not been tested.
 
 The generic Start and Desktop launcher checks the chosen executable on every run. Native icon extraction reads bounded resources and sends an ICO to a separate offline decoder. If extraction fails the generic executable icon is used. A matching icon does not authenticate the publisher. App data, shortcuts and any icon cache are distinct from the software package.
 

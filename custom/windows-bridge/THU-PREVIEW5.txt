@@ -1,6 +1,6 @@
-NOVIRA Windows Bridge lab11.2 · Chỉ dùng trên máy thử đã cài Preview 5
+NOVIRA Windows Bridge lab12 · Chỉ dùng trên máy thử đã cài Preview 5
 
-Lab11.2 đã kiểm thử mã và đóng gói trên Linux. Chưa thử cài lab11.2 trên Preview 5
+Lab12 đã kiểm thử mã và đóng gói trên Linux. Chưa thử cài lab12 trên Preview 5
 hoặc phần cứng thật. Chưa duyệt bảo mật. Chưa xác nhận Zalo chạy được.
 Không dùng trên máy làm việc hoặc với dữ liệu thật. X11 dùng chung với Wine.
 Chỉ thử tệp tin cậy. Không chạy Wine hoặc Bridge bằng quyền quản trị.
@@ -9,7 +9,7 @@ Nếu đã cài Bridge lab9.1, hãy sao lưu trước khi thử. Chỉ nâng ri�
 novira-windows-bridge.deb bằng bash preview5.sh --upgrade từ thư mục đã giải nén.
 Chế độ này sẽ dừng nếu APT yêu cầu thêm gói khác.
 Lối tắt cũ giữ nguyên. Trong Quản lý, chọn môi trường Zalo rồi Mở để thử
-tệp chính. Chọn Thêm vào Start để tạo lối tắt mới khi có thể. Lab11.2 tạo
+tệp chính. Chọn Thêm vào Start để tạo lối tắt mới khi có thể. Lab12 tạo
 cả lối tắt màn hình nếu thư mục màn hình cục bộ khả dụng. Không ghi đè
 lối tắt sẵn có. Không đăng nhập Zalo hoặc dùng dữ liệu thật.
 
@@ -30,6 +30,13 @@ lối tắt sẵn có. Không đăng nhập Zalo hoặc dùng dữ liệu thật
    hoặc users/<tên>/AppData/Local/Programs. Lần đầu tránh mở lặp.
    Mỗi bộ cài có mã khác tạo môi trường riêng, khoảng 1,3 GiB với 7-Zip.
    Ứng dụng chạy ngoại tuyến. Không kèm bộ cài Microsoft hoặc 7-Zip.
+
+Thư viện
+   Mở NOVIRA Windows Bridge → Thư viện. Chọn Visual C++ 14.52.37025 x86 hoặc x64
+   theo ứng dụng. Chọn bộ cài Microsoft đã tải và bộ cài gốc của ứng dụng.
+   Chỉ xác nhận nếu đúng hai tệp. DirectX và .NET chỉ hỗ trợ kiểm tra SHA-256.
+   UltraViewer 6.6.133 cần kiểm thử .NET 2.0 SP2 và kết nối mạng, chưa hỗ trợ.
+   Zalo chưa xác nhận mở được. Lab12 vẫn dùng Wine hệ thống, chạy ngoại tuyến.
 
 Hoàn tác
    Trong Quản lý, gỡ ứng dụng Windows nếu muốn. Sao lưu trước khi gỡ.

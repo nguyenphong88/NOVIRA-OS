@@ -10,11 +10,9 @@ import sys
 if __name__ == '__main__':
     sys.path.insert(0, '/usr/lib/novira-windows-bridge')
 from native_icon import extract_icon
+from runtime_catalog import RUNTIMES as CATALOG, identify_runtime
 
-VC14 = {
-    '067b997e8e2d444eda6f5adce816fcab23154192c4c04f8eebb24b01a757f4bf': 'x86',
-    '7aca0477c32519e54d888102ecf02495c8c05f83d61858a73bf75958ddc29835': 'x64',
-}
+VC14 = {r.sha256: r.architecture for r in CATALOG if r.id.startswith('vc14-') and r.executable}
 RUNTIMES = ('Có thể chọn Visual C++ v14 trong NOVIRA Windows Bridge. '
             'Chưa kiểm chứng DirectX bổ sung. '
             '.NET Framework bị tắt trong bản thử nghiệm. Không tự tải thư viện.')
@@ -568,6 +566,48 @@ def choose_file(Gtk, drive=None, title=None):
     return Path(name) if name else None
 
 
+def runtime_picker(Gtk):
+    window = Gtk.Dialog(title='Thư viện Windows')
+    window.add_button('Đóng', Gtk.ResponseType.CANCEL)
+    window.add_button('Chọn bộ cài thư viện…', Gtk.ResponseType.OK)
+    box = window.get_content_area()
+    box.set_border_width(16)
+    box.set_spacing(12)
+    combo = Gtk.ComboBoxText()
+    for item in CATALOG:
+        combo.append_text(item.title)
+    box.add(combo)
+    info = Gtk.Label(xalign=0)
+    info.set_line_wrap(True)
+    info.set_max_width_chars(55)
+    box.add(info)
+    source = Gtk.LinkButton.new_with_label(CATALOG[0].url, 'Nguồn Microsoft (mở trình duyệt)')
+    box.add(source)
+
+    def refresh(widget):
+        item = CATALOG[widget.get_active()]
+        status = 'Có thể cài riêng cho ứng dụng' if item.executable else 'Chỉ kiểm tra SHA-256'
+        info.set_text(f'{status}\n{item.filename}\n\n{item.caution}')
+        source.set_uri(item.url)
+        source.set_visited(False)
+
+    combo.connect('changed', refresh)
+    combo.set_active(0)
+    window.show_all()
+    try:
+        if window.run() == Gtk.ResponseType.OK:
+            return CATALOG[combo.get_active()]
+    finally:
+        window.destroy()
+
+
+def verify_library(item, path, payload):
+    kind, _, digest = snapshot(path, payload)
+    if kind != 'EXE' or identify_runtime(digest) != item:
+        raise ValueError('Bộ cài không khớp thư viện hoặc kiến trúc đã chọn.')
+    return digest
+
+
 def prepare_vc14(path, payload):
     kind, _, digest = snapshot(path, payload)
     # The bootstrapper PE machine is not necessarily the runtime architecture.
@@ -616,7 +656,7 @@ def main():
             start.add_button('Đóng', Gtk.ResponseType.CLOSE)
             start.format_secondary_text('Chỉ mở tệp từ nguồn bạn tin cậy.\n' + RUNTIMES)
             start.add_button('Nhấp đúp EXE/MSI', 1)
-            start.add_button('Visual C++…', 3)
+            start.add_button('Thư viện…', 3)
             start.add_button('Quản lý…', 4)
             start.add_button('Mở tệp…', 2)
             result = start.run()
@@ -627,6 +667,18 @@ def main():
                 return 0
             manager = result == 4
             runtime = result == 3
+            if runtime:
+                item = runtime_picker(Gtk)
+                if not item:
+                    return 0
+                lib = choose_file(Gtk, title='Chọn ' + item.filename)
+                if not lib:
+                    return 0
+                if not item.executable:
+                    with tempfile.TemporaryDirectory() as tmp:
+                        verify_library(item, lib, Path(tmp) / 'library.exe')
+                    dialog(item.title + '\nSHA-256 khớp. Chưa chạy bộ cài.\n' + item.caution)
+                    return 0
             if not manager:
                 path = choose_file(Gtk, title='Chọn tệp EXE/MSI gốc của ứng dụng cần Visual C++' if runtime else None)
                 if not path:
@@ -661,13 +713,12 @@ def main():
             payload = Path(tmp) / 'payload'
             kind, arch, key = snapshot(path, payload)
             if runtime:
-                if key in VC14:
-                    raise ValueError('Chọn ứng dụng trước rồi chọn gói thư viện.')
-                lib = choose_file(Gtk, title='Chọn vc_redist.x86.exe hoặc vc_redist.x64.exe (14.52.37025)')
-                if not lib:
-                    return 0
+                if any(key == r.sha256 for r in CATALOG):
+                    raise ValueError('Chọn bộ cài gốc của ứng dụng cần thư viện.')
                 vc = Path(tmp) / 'vc.exe'
                 target, digest = prepare_vc14(lib, vc)
+                if digest != item.sha256:
+                    raise ValueError('Bộ cài không khớp kiến trúc đã chọn.')
                 if not dialog(f'Cài Visual C++ v14 14.52.37025 ({target}) cho {path.name}?\n'
                               f'SHA-256 thư viện: {digest}\nSHA-256 ứng dụng: {key}\n'
                               'Chỉ chạy bộ cài thư viện. Chưa xác nhận tương thích. '
@@ -680,6 +731,12 @@ def main():
                     return 0
                 execute(command('EXE', prefix, vc, display, auth))
                 return 0
+            if any(key == r.sha256 for r in CATALOG):
+                dialog('Mở NOVIRA Windows Bridge → Thư viện để chọn đúng môi trường ứng dụng.')
+                return 0
+            if re.match(r'ultraviewer(?:_setup|setup)', path.name, re.I):
+                dialog('Nếu bộ cài yêu cầu tải .NET 2.0 SP2, quá trình có thể dừng ở bước '
+                       'ExtractTemporaryFile. Bridge đang chạy ngoại tuyến. Chưa hỗ trợ điều khiển từ xa.')
             action = 'Cài đặt' if kind == 'MSI' else 'Chạy'
             detail = arch if arch != '?' else 'chưa rõ kiến trúc'
             if not dialog(f'{action} {path.name} ({kind}, {detail})?\nSHA-256: {key}\n'

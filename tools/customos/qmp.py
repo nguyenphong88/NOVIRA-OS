@@ -47,7 +47,7 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=10) as sock:
             parser.error('Only project QA package ISO media may be changed')
         blocks = request('query-block')
         matches = [b for b in blocks if b.get('removable') and 'customos-packages-' in b.get('inserted', {}).get('file', '')]
-        if len(matches) == 2 and media.name == 'customos-packages-lab11.iso':
+        if len(matches) == 2 and media.name in ('customos-packages-lab11.iso', 'customos-packages-wine11.iso'):
             matches = [b for b in matches if Path(b['inserted']['file']).name == 'customos-packages-bridge32.iso']
         if len(matches) != 1:
             raise SystemExit('Expected exactly one existing package CD; original boot media is never changed')

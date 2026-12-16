@@ -19,7 +19,7 @@ def verify(manifest, removal, enabled):
     missing = REQUIRED - packages.keys()
     if missing:
         raise ValueError(f'Missing Bridge dependencies {sorted(missing)}')
-    if packages[BRIDGE] != '0.1~lab11.2':
+    if packages[BRIDGE] != '0.1~lab12':
         raise ValueError('Wrong Bridge version')
     removed = {line.split()[0] for line in removal.splitlines() if line.strip()}
     for name in REQUIRED:
