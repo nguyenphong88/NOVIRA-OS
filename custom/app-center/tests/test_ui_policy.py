@@ -66,6 +66,19 @@ class WindowsPrivacy(unittest.TestCase):
 
 
 class AppIcon(unittest.TestCase):
+    def test_feedback_disabled_even_if_helper_installed(self):
+        source = (UPSTREAM/build_ui.BASE/'problem.py').read_text(encoding='utf8')
+        tree = ast.parse(build_ui.patched('problem.py', source))
+        env = {}
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and node.name in ('ask_for_help', 'help_available'):
+                node.decorator_list = []
+                exec(compile(ast.Module(body=[node], type_ignores=[]), 'feedback', 'exec'), env)
+        self.assertIs(env['help_available'](), False)
+        self.assertIs(env['ask_for_help']('install', [], {}, {}, 'synthetic'), False)
+        page = (UPSTREAM/build_ui.BASE/'ui/windowspage.py').read_text(encoding='utf8')
+        self.assertNotIn('vietnamlinuxfamily.net', build_ui.patched('ui/windowspage.py', page))
+
     def test_icon_payload_and_all_staged_ui_references(self):
         with tempfile.TemporaryDirectory() as temp:
             tree = Path(temp) / 'upstream'
@@ -118,16 +131,16 @@ class BrandPolicy(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             file = Path(temp) / 'brand.json'
             with patch.object(policy, 'BRAND_FILE', file):
-                self.assertEqual(policy.product_name(), 'CustomOS')  # Missing file.
+                self.assertEqual(policy.product_name(), 'NOVIRA')  # Missing file.
                 for data in invalid:
                     with self.subTest(data=repr(data)):
                         file.write_text(json.dumps(data), encoding='utf-8')
-                        self.assertEqual(policy.product_name(), 'CustomOS')
+                        self.assertEqual(policy.product_name(), 'NOVIRA')
                 for malformed in ('invalid json', '{', '\ufeff{}'):
                     file.write_text(malformed, encoding='utf-8')
-                    self.assertEqual(policy.product_name(), 'CustomOS')
+                    self.assertEqual(policy.product_name(), 'NOVIRA')
                 file.write_bytes(b'\xff\xfe')
-                self.assertEqual(policy.product_name(), 'CustomOS')
+                self.assertEqual(policy.product_name(), 'NOVIRA')
 
     def test_metacharacters_are_literal_in_plain_text_ui_not_double_escaped(self):
         # The patched title, About fields and Live warning use plain-text GTK
@@ -182,8 +195,10 @@ class OfflineCatalogGate(unittest.TestCase):
         original = json.loads((UPSTREAM / build.ENTRY.lstrip('/')).read_text(encoding='utf-8'))
         ids = {item['id'] for item in original['apps']}
         self.assertEqual(len(ids), 51)
-        expected = (ids - hidden) | {'artcraft-launcher', 'misterdownloadmanager'}
-        self.assertEqual(len(expected), 44)
+        self.assertEqual(policy.OWNER_HIDDEN, hidden)
+        pending = {'caramos-ky-so', 'vgca-xeonline', 'veyon-4-11', 'veyon-4-7'}
+        expected = (ids - hidden - pending) | {'artcraft-launcher', 'misterdownloadmanager'}
+        self.assertEqual(len(expected), 40)
         with patch.object(socket.socket, 'connect', side_effect=AssertionError('network forbidden')), \
                 patch.object(socket, 'getaddrinfo', side_effect=AssertionError('DNS forbidden')):
             catalog = policy.load_packaged_catalog()
@@ -274,9 +289,9 @@ class UIPolicy(unittest.TestCase):
                 self.assertIn('Renamed OS', policy.app_name())
                 self.assertIn('Vietnam Linux Family', policy.developer_credit())
                 file.write_text(json.dumps({'schema_version': 1, 'product_name': 'Unsafe\nTitle'}))
-                self.assertEqual(policy.product_name(), 'CustomOS')
+                self.assertEqual(policy.product_name(), 'NOVIRA')
                 file.write_text('invalid json')
-                self.assertEqual(policy.product_name(), 'CustomOS')
+                self.assertEqual(policy.product_name(), 'NOVIRA')
 
     def test_local_provider_matches_actual_search_contract_without_any_connection(self):
         with patch.object(socket.socket, 'connect', side_effect=AssertionError('network forbidden')), \

@@ -3,12 +3,15 @@ set -euo pipefail
 cd "$(dirname "$0")"
 d=$(mktemp -d)
 trap 'rm -rf -- "$d"' EXIT
+for f in bridge.py associations.py; do
+    [[ $(head -n1 "$f") == '#!/usr/bin/python3 -I' ]] || { echo "Invalid launcher header: $f" >&2; exit 1; }
+done
 install -Dm755 bridge.py "$d/usr/bin/novira-windows-bridge"
 install -Dm755 associations.py "$d/usr/bin/novira-bridge-associations"
 mkdir -p "$d/DEBIAN" "$d/usr/share/applications"
 cat > "$d/DEBIAN/control" <<'EOF'
 Package: novira-windows-bridge
-Version: 0.1~lab9
+Version: 0.1~lab9.1
 Architecture: amd64
 Maintainer: NOVIRA <novira@localhost>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, bubblewrap, libseccomp2, wine, wine64, wine32:i386, xdg-utils

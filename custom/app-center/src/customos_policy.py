@@ -14,7 +14,10 @@ from .i18n import prefers_vietnamese
 
 BRAND_FILE = Path('/usr/share/customos/branding/brand.json')
 LOGO_FILE = Path('/usr/share/customos/branding/logo.svg')
-HIDDEN_BROWSE = frozenset(('caramos-business', 'chitup-office', 'ky-so-da-nang', 'libreoffice', 'obsidian', 'onlyoffice', 'teams', 'wps-office', 'zalo-full'))
+OWNER_HIDDEN = frozenset(('caramos-business', 'chitup-office', 'ky-so-da-nang', 'libreoffice', 'obsidian', 'onlyoffice', 'teams', 'wps-office', 'zalo-full'))
+# P7 quarantine is separate from owner preferences. Keep installed apps manageable.
+PENDING_INDEPENDENT_SOURCE = frozenset(('caramos-ky-so', 'vgca-xeonline', 'veyon-4-11', 'veyon-4-7'))
+HIDDEN_BROWSE = OWNER_HIDDEN | PENDING_INDEPENDENT_SOURCE
 # Reviewed bytes emitted by customos-app-catalog 0.1.3~dev1, including the final LF.
 # Pin the actual helper path, never the UI's development data-dir override.
 PACKAGED_SHA256 = '26bcb6f5d050ca4a690cbdc4f35c30b9cc3d8727513f1d890c0a843e192e1a43'
@@ -40,7 +43,7 @@ def product_name():
     try:
         data = json.loads(BRAND_FILE.read_text(encoding='utf-8'))
         if not isinstance(data, dict):
-            return 'CustomOS'
+            return 'NOVIRA'
         name = data.get('product_name')
         version = data.get('schema_version')
         # Both schemas carry the same plain-text product field. Do not coerce
@@ -50,7 +53,7 @@ def product_name():
             return name
     except (OSError, ValueError, TypeError):
         pass
-    return 'CustomOS'
+    return 'NOVIRA'
 
 def app_name():
     name = product_name()

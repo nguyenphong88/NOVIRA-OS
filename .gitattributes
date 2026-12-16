@@ -5,6 +5,7 @@
 /custom/branding/**/*.py text eol=lf
 /custom/branding/debian/** text eol=lf
 /custom/windows-bridge/*.sh text eol=lf
+/custom/windows-bridge/*.py text eol=lf
 /custom/branding/*.sh text eol=lf
 /custom/branding/sources/*.svg text eol=lf
 /custom/branding/sources/*.gif binary

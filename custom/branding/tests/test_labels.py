@@ -14,17 +14,13 @@ class OfflineLabels(unittest.TestCase):
         source = Path(os.environ['CUSTOMOS_TEST_ROOTFS'])
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            for name in (labels.REPORT, labels.DRIVER):
-                (root/name).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(source/name, root/name)
-            report, driver = root/labels.REPORT, root/labels.DRIVER
-            original = report.read_bytes()
-            driver.write_bytes(b'local')
+            report = root/labels.REPORT
+            report.parent.mkdir(parents=True)
+            report.write_bytes(b'local')
             with self.assertRaises(ValueError):
                 labels.stage(root)
-            self.assertEqual(report.read_bytes(), original)
-            shutil.copyfile(source/labels.DRIVER, driver)
+            self.assertEqual(report.read_bytes(), b'local')
+            shutil.copyfile(source/labels.REPORT, report)
             labels.stage(root)
             labels.stage(root)
             self.assertIn(b'distribution = "NOVIRA"', report.read_bytes())
-            self.assertIn(b'Keywords=NOVIRA;', driver.read_bytes())

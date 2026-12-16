@@ -8,13 +8,14 @@ import subprocess
 from build import write
 
 PACKAGE = 'customos-app-center-ui'
-VERSION = '0.1.5~dev1'
+VERSION = '0.1.6~dev1'
 ICON = 'usr/share/icons/hicolor/scalable/apps/customos-app-center.svg'
 BASE = 'usr/lib/python3/dist-packages/caramos_app_center'
 DESKTOP = 'usr/share/applications/caramos-app-center.desktop'
 # Only actual unprivileged UI modules and the launcher are diverted.
 # Populated from the pinned source, never from an untrusted downloaded catalog.
 HASHES = {
+    'problem.py': 'b50a520b9b0bccc55481310da27c818fc19e7c86942c338e77a3847aec0b05c2',
     'ui/windowspage.py': 'b4c8042b6bab7ed3228e21550a363810d492c947434239b42db9e8e8ba887965',
     'ui/app.py': '71c68b40c39fe02c9d1294ed19b98aa836959b5ed7269a5b3e74b270bd1de20e',
     'ui/common.py': '06cea4eadf006260e78a8e5cb8b3d00e7de75b2a519e49b6a5263e23c29b2d1c',
@@ -39,7 +40,21 @@ def section(text, start, end, replacement):
 
 
 def patched(name, text):
+    if name == 'problem.py':
+        # All job entry points use this shared gate. No diagnostic
+        # file or external feedback process even on a direct call.
+        text = section(text, 'def help_available()', 'def failure_log_path(',
+                       'def help_available() -> bool:\n    return False\n\n\n')
+        return section(text, 'def ask_for_help(', 'def failure_text(',
+                       'def ask_for_help(*args, **kwargs) -> bool:\n    return False\n\n\n')
     if name == 'ui/windowspage.py':
+        text = section(text, 'TYPING_HELP = ', 'ICON_SIZE = ',
+                       'from ..customos_policy import product_name\n'
+                       'from ..i18n import _ as translate, ngettext as plural\n'
+                       'def _(msg):\n    return translate(msg).replace("CaramOS", product_name())\n'
+                       'def ngettext(one, many, count):\n    return plural(one, many, count).replace("CaramOS", product_name())\n')
+        text = section(text, '        column.append(_link_row(_("How to type Vietnamese on CaramOS")',
+                       '    elif choices:\n        column.append(paragraph(label(intro(', '')
         return section(text, '    if look.installer and not look.vietnamese_input and look.software is not None:',
                        '    view = Adw.ToolbarView()\n    view.add_top_bar(_header(on_back))\n    view.set_content(scrolled(clamp(column)))', '')
     if name == 'ui/wizard.py':

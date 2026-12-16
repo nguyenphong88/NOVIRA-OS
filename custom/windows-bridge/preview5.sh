@@ -8,7 +8,7 @@ deb=novira-windows-bridge.deb
 stop() { echo "$1" >&2; exit 1; }
 verify() {
     [[ -f $deb && ! -L $deb ]] || stop "Không tìm thấy gói."
-    echo "dd0276786ba2af26bce1069461d6aaa09403b680120fbdb90e5b7857c17c525f  $deb" | sha256sum -c -
+    echo "8cb2ea6f9333f559daef7cf5df933ae86ad0c5732e7b2b707c1daecdf69f98b5  $deb" | sha256sum -c -
 }
 verify
 [[ ${1:-} == --verify ]] && exit 0
@@ -36,7 +36,7 @@ read -r -p "Kiểm tra danh sách trên. Gõ CAI để tiếp tục hoặc Enter
 verify
 sudo apt-get "${args[@]}"
 dpkg-query -W novira-windows-bridge wine wine64 wine32:i386
-[[ $(dpkg-query -W -f='${db:Status-Status}=${Version}' novira-windows-bridge) == installed=0.1~lab9 ]] || stop "Chưa cài đúng Bridge lab9."
+[[ $(dpkg-query -W -f='${db:Status-Status}=${Version}' novira-windows-bridge) == installed=0.1~lab9.1 ]] || stop "Chưa cài đúng Bridge lab9.1."
 echo "Trong Start → NOVIRA Windows Bridge → Nhấp đúp EXE/MSI, bạn có thể đổi lại liên kết."
 if [[ -n ${DISPLAY:-} ]]; then
     /usr/bin/novira-bridge-associations --offer || echo "Đã cài Bridge. Kiểm tra liên kết trong Start."

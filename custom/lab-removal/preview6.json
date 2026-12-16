@@ -1,0 +1,17 @@
+{
+  "etc/xdg/autostart/caramos-lab-session.desktop": "0553b30966ad6420fcc997310f828152743cb6f3c3c4f6fd5407b439e68d104a",
+  "usr/bin/caramos-lab": "925a0b137d486958ac06623f4a0c454291db9c6e58e2095426e9e032b058ce2d",
+  "usr/lib/systemd/system/caramos-lab-veyon-check.service": "ee0a3708f97aebc83cc84257a47fd829590b5ac2c5606e2b841dd8a7dc737ed9",
+  "usr/lib/systemd/system/caramos-lab-veyon-check.timer": "0002dbb490d24f66ee05151344a0006f6e87f99507e41b4c124fa9ceeff4e35b",
+  "usr/share/applications/caramos-lab.desktop": "68503ba2115d7af28992b40b87c691f905493e88e2a45e25a466bccbf4fdf9c5",
+  "usr/share/caramos-ota/lab/caramos-lab-helper": "d82931aef295b649f189014b0f3b19cfcfdeba61877f31f760f167f0e072231d",
+  "usr/share/caramos-ota/lab/caramos-lab-veyon-check": "dbdba8c8913374ba0134396888e0527d8e63180f18eb53a1a443cd196cc17524",
+  "usr/share/caramos-ota/lab/caramos_lab/__init__.py": "a7a52af3c931049407c8fdb7692751f84c92642e13e03a0af32b56f92601aa27",
+  "usr/share/caramos-ota/lab/caramos_lab/addresses.py": "8652dbb5586149e5ad1003eb43bb17e163bbd3f5a55630c8dececdd13c8af335",
+  "usr/share/caramos-ota/lab/caramos_lab/app.py": "59e89788e82b2e5fd14786162441e1bd52d7c754197d0440d96df940d1beb927",
+  "usr/share/caramos-ota/lab/caramos_lab/awake.py": "f4d09b2127e8ed307eec6259ceab1b10c1470787006c08d164ef98df18d27723",
+  "usr/share/caramos-ota/lab/caramos_lab/helper.py": "71b64812dc03922597b3fa2521f66b2183bc9faeaab4e99834ac721a4159da9a",
+  "usr/share/caramos-ota/lab/caramos_lab/pairing.py": "93a7ddbdb9f72ae3a9cb81203198c8cefa9190da7a861a186e82a554c1f13c98",
+  "usr/share/caramos-ota/lab/caramos_lab/system.py": "884de0bc52f726bca6d2bbc6f8352682f41cd049c7aad6a1605baa97e3c59058",
+  "usr/share/caramos-ota/lab/caramos_lab/watchdog.py": "8ae124fa9a450d2eb7c8547011c7ab370fd954c24242ec02b7967e4779547063"
+}

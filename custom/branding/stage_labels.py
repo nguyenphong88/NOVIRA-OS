@@ -7,7 +7,6 @@ import sys
 import tempfile
 
 REPORT = 'usr/lib/linuxmint/mintreport/app.py'
-DRIVER = 'usr/share/applications/caramos-driver-check.desktop'
 
 
 def stage(root):
@@ -20,8 +19,6 @@ def stage(root):
         REPORT: ('d0557a7fd96fff8b9f9ce7ad99658e4aadcef8eee624ee9008cd1e55c14a8024', [
             ('distribution = "CaramOS"', 'distribution = ' + json.dumps(product)),
             ("release = config['RELEASE']", 'release = ' + json.dumps(brand['display_version']))]),
-        DRIVER: ('9503ac5bbbdf46aab87b3b6ddc4011575125aaa95e1b85889fd8afd15df6914e', [
-            ('Keywords=CaramOS;', 'Keywords=' + product + ';')]),
     }
     pending = {}
     for name, (digest, pairs) in changes.items():
