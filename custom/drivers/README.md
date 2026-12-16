@@ -15,3 +15,13 @@ Dùng Driver Manager và APT trên bản phân phối hiện có. Giữ firmware
 ## Kiểm tra
 
 `NOVIRA_P6_ROOT=/path/to/p6 python3 -B -m unittest discover -s custom/drivers` thử trên cây sao chép tạm với lệnh Mint giả lập. Cần thử riêng trên VM sau cài đặt với cả tiếng Anh và tiếng Việt. Xác nhận có đúng một Driver Manager, trợ giúp mở ngoại tuyến và không có hộp thoại gửi ticket. Kiểm tra lại hoạt động khi thiếu mạng, sau cập nhật và khi khởi động lại. VM không xác nhận khả năng hoạt động của driver Wi-Fi, GPU hoặc máy in thật.
+
+## Quản lý thiết bị thử nghiệm • 17/12/2026
+
+Trình cài /usr/bin/driver-manager do Mint cung cấp vẫn xử lý cài đặt và xác thực. Preview 9 có mintdrivers 1.8.7 và ubuntu-drivers-common 1:0.9.7.6ubuntu3.5, kernel, firmware và tiện ích từ bản phân phối. Không cần kho riêng của Caram. Không giới thiệu kho nhị phân tự tải hoặc tự cài mô-đun.
+
+Cây thiết bị là tiện ích GTK3 cục bộ riêng, nằm ngoài ISO Preview 9 đã đóng. Trên Linux, tài khoản thường chạy python3 custom/drivers/build_device_manager.py từ thư mục xuất trống. Mở DEB qua trình cài gói, tìm Quản lý thiết bị trong Settings. Có thể gỡ riêng novira-device-manager. Không sửa gói, driver hoặc cấu hình phần cứng khi xem. Nút cài driver bổ sung mở Mint Driver Manager riêng. Không gửi ticket. Kiểm tra bằng python3 -B -m unittest discover -s custom/drivers -p test_inventory.py.
+
+PCI, giao diện USB, ổ đĩa và thiết bị nhập lấy từ pyudev. Đang dùng nghĩa là có liên kết đến driver kernel, chưa chứng minh phần cứng hoạt động đầy đủ. Tìm mô-đun cục bộ qua modprobe --resolve-alias chỉ đọc, không nạp. Thiếu kết quả tra cứu không đồng nghĩa phải cài thêm. Chưa xác định khi thiếu thông tin hoặc không thể tra cứu. Không xuất serial, MAC hay báo cáo lên mạng. Chưa liệt kê đủ CPU, màn hình, hàng đợi máy in, thiết bị ảo, lỗi firmware hoặc mọi loại thiết bị chuyên dụng.
+
+4 phép thử mô hình đã chạy trên host. Phiên Live dev25 (không mạng) trả 17 dòng, 16 gắn driver và cầu nối PCI 00:00.0 không khớp mô-đun, bộ điều khiển đồ họa bochs-drm. Cửa sổ Quản lý thiết bị có trạng thái IsViewable. Việc này không xác nhận ảnh hiển thị hoặc bấm nút. DEB thử SHA-256 df84f3c9690d0624f9c39a8fbdfa389771191ed1d00abf1b9c3f8da9877d9432. Cần thử cài/gỡ gói và xác minh UI trên hệ đã cài. Không dùng thử nghiệm này để chứng nhận máy thật.

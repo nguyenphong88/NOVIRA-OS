@@ -636,3 +636,7 @@ APT và smoke kết thúc. Tệp chính là apply.log, desktop-tests5.log, bridg
 ### 2026-12-17 • Preview 9 đóng gói lần hai
 
 Tại ~/p9-check, lần đầu có /tmp/.cache/dconf/user 2 byte từ lớp nền. Kiểm tra từ ISO đã dừng đúng yêu cầu. Giữ log và ảnh bị loại riêng trong rejected1, không dùng cho dev25. Trên overlay riêng dọn cả mục ẩn của tmp và var/tmp, chuẩn hóa quyền desktop entry chuyển dữ liệu, kiểm tra lại cả hai thư mục từ ảnh. smoke3.log có GTK_CANCEL_OK cho cả EXE và MSI, PREVIEW9_HANDLERS_OK. Theo dõi PID 48449, build9b.log, repack.log và qa9.log. Dùng mã SHA mới nếu có MEDIA_CHECK_OK. Chưa thử VM từ ISO này.
+
+### 2026-12-17 • dev25 và quản lý thiết bị
+
+Đã dựng lại, kiểm tra ISO và log nhận từ builder tại artifacts/customos/novira-preview9-meta, builder tắt. Đọc docs/compatibility/novira-preview9.md. dev25 PID 20336 đang cài chỉ trên đĩa riêng /dev/vda, mã Ubiquity 2713. TTY nối tiếp 58224 caram, cwd /tmp/customos-qa. Kiểm tra bằng python -B tools/customos/vm-console.py --port 58224 --send "ls /dev/vda*;df -h /target; cat /tmp/customos-qa/installer-exit-code" --enter --wait 8. Không chạy lại khi còn hoạt động. Cửa sổ live đen sau khi chuyển TTY, kiểm tra lại sau khởi động lại Cinnamon thử nghiệm. Mã gói quản lý thiết bị và kết quả kiểm tra trong custom/drivers/README.md. Preview 9 cục bộ chưa qua cài/reboot. Đĩa QA office chỉ gắn sau cài đặt. Không merge hoặc xuất bản.
