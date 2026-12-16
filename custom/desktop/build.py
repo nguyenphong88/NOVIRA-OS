@@ -12,7 +12,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 PACKAGE = 'customos-desktop-defaults'
-VERSION = '0.1.8~dev2'
+VERSION = '0.1.9~dev1'
 PROFILE = 'user-db:user\nsystem-db:customos\nsystem-db:local\n'
 
 
@@ -253,7 +253,10 @@ Description: NOVIRA Windows-inspired Cinnamon desktop defaults
         subprocess.run([str(dconf), 'compile', str(database), tmp], check=True)
     database.chmod(0o644)
     write(root, 'usr/share/customos/desktop/00-customos-desktop', defaults)
-    write(root, 'usr/bin/novira-appearance', appearance_source(), 0o755)
+    # Register a native page without changing Cinnamon's own modules. Keep the
+    # command and desktop ID available for users with existing launchers.
+    write(root, 'usr/share/cinnamon/cinnamon-settings/modules/cs_novira.py', appearance_source())
+    write(root, 'usr/bin/novira-appearance', '#!/bin/sh\nexec /usr/bin/cinnamon-settings novira\n', 0o755)
     extension = 'usr/share/cinnamon/extensions/panel-menu@novira/'
     for name in ('metadata.json', 'extension.js'):
         write(root, extension + name, (data / 'panel-menu' / name).read_text(encoding='utf-8'))
@@ -261,8 +264,10 @@ Description: NOVIRA Windows-inspired Cinnamon desktop defaults
     write(root, 'usr/share/applications/novira-get-zalo.desktop', '''[Desktop Entry]
 Type=Application
 Name=Download Zalo PC for Windows
+Name[en]=Download Zalo PC for Windows
 Name[vi]=Tải Zalo PC cho Windows
 Comment=Download the verified installer only
+Comment[en]=Download the verified installer only
 Comment[vi]=Chỉ tải và kiểm tra bộ cài từ máy chủ chính thức
 Icon=folder-download
 Exec=/usr/bin/novira-get-zalo
@@ -272,10 +277,13 @@ Categories=Utility;
     write(root, 'usr/share/applications/novira-appearance.desktop', '''[Desktop Entry]
 Type=Application
 Name=NOVIRA Appearance
+Name[en]=NOVIRA Appearance
 Name[vi]=Giao diện NOVIRA
 Comment=Choose light or dark mode
+Comment[en]=Choose light or dark mode
 Comment[vi]=Chọn chế độ sáng hoặc tối
 Exec=novira-appearance
+NoDisplay=true
 Icon=preferences-desktop-theme
 Categories=Settings;DesktopSettings;
 OnlyShowIn=X-Cinnamon;

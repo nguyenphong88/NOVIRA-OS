@@ -49,6 +49,22 @@ def stage(root):
         if previous != script and hashlib.sha256(previous).hexdigest() != PREVIEW2_WRAPPER:
             raise ValueError('Unknown wrapper')
     files = {wrapper: (script, 0o755)}
+    # Preserve the default locale without forcing Vietnamese after a session change.
+    locale = root / 'etc/locale.conf'
+    if locale.resolve() == locale and locale.is_file() and locale.read_bytes() == b'LANG=vi_VN.UTF-8\nLANGUAGE=vi_VN:vi\n':
+        files[locale] = (b'LANG=vi_VN.UTF-8\n', 0o644)
+    # Live already has a branded ubiquity.desktop. Keep the helper callable.
+    helper = root / 'usr/share/applications/customos-installer.desktop'
+    if helper.resolve() != helper:
+        raise ValueError('Unexpected installer launcher path')
+    if helper.is_file():
+        data = helper.read_bytes()
+        if hashlib.sha256(data).hexdigest() == '1c0ede8088eeb0b233876988da12bb20bbbec23e5918a89cbf131f4d2db90c27':
+            files[helper] = (data.replace(b'[Desktop Entry]', b'[Desktop Entry]\nNoDisplay=true')
+                             .replace(b'Install CustomOS', b'System Installer')
+                             .replace('Cài đặt CustomOS'.encode(), 'Trình cài đặt hệ thống'.encode()), 0o644)
+        elif b'\nNoDisplay=true\n' not in data:
+            raise ValueError('Unrecognized installer launcher')
     for name in PINS:
         path = root / 'etc/xdg/autostart' / name
         if path.resolve(strict=True) != path or not path.is_file():

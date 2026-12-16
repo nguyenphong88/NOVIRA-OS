@@ -78,6 +78,24 @@ class DesktopTests(unittest.TestCase):
         self.assertTrue(prefs.getboolean('confirm-trash'))
         self.assertTrue(config.getboolean('org/nemo/preferences/menu-config', 'selection-menu-move-to-trash'))
 
+    def test_native_appearance_page_and_hidden_compatibility_entry(self):
+        module = self.stage / 'usr/share/cinnamon/cinnamon-settings/modules/cs_novira.py'
+        page = {'__name__': 'cs_novira'}
+        exec(module.read_text(encoding='utf-8'), page)
+        self.assertEqual(page['Module'].name, 'novira')
+        self.assertEqual(page['Module'].category, 'appear')
+        self.assertTrue(page['MENU'])
+        launcher = self.stage / 'usr/bin/novira-appearance'
+        self.assertTrue(os.access(launcher, os.X_OK))
+        self.assertIn('exec /usr/bin/cinnamon-settings novira', launcher.read_text())
+        self.assertTrue((SCHEMAS.parents[3] / 'usr/bin/cinnamon-settings').is_file())
+        config = configparser.ConfigParser(interpolation=None)
+        config.read(self.stage / 'usr/share/applications/novira-appearance.desktop', encoding='utf-8')
+        entry = config['Desktop Entry']
+        self.assertTrue(entry.getboolean('NoDisplay'))
+        self.assertEqual(entry['Exec'], 'novira-appearance')
+        self.assertEqual(entry['Name[en]'], 'NOVIRA Appearance')
+
     def test_launch_targets_and_applet_metadata_exist_in_reference_rootfs(self):
         # A valid GVariant can still name an unavailable applet or application.
         # Check the real pinned rootfs rather than asserting a copy of our list.

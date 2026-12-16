@@ -4,7 +4,7 @@ import os
 import runpy
 import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 import xml.etree.ElementTree as ET
 
 BASE = Path(__file__).resolve().parents[1]
@@ -13,6 +13,17 @@ appearance = runpy.run_path(str(BASE / 'appearance.py'))
 
 
 class AppearanceTests(unittest.TestCase):
+    def test_session_language_precedes_fallback(self):
+        for names in (['en_US.UTF-8', 'vi_VN'], ['de_DE', 'vi'], ['C'], []):
+            strings = appearance['labels'](appearance['vietnamese'](names))
+            self.assertTrue(all(text.replace('…', '').isascii() for text in strings.values()))
+            self.assertEqual(strings['title'], 'NOVIRA Appearance')
+            self.assertEqual(strings['start'], 'Start menu layout')
+        for name in ('vi_VN.UTF-8', 'vi', 'vi-VN'):
+            strings = appearance['labels'](appearance['vietnamese']([name, 'en_US']))
+            self.assertEqual(strings['title'], 'Giao diện NOVIRA')
+            self.assertEqual((strings['light'], strings['dark']), ('Sáng', 'Tối'))
+
     def test_packaged_menu_round_trip_and_conflicts(self):
         ns = {'__name__': 'test'}
         exec(desktop['appearance_source'](), ns)
@@ -34,6 +45,27 @@ class AppearanceTests(unittest.TestCase):
         self.assertEqual(json.dumps(values), original)
         with self.assertRaises(ValueError):
             ns['menu_plan'](values, list(plan))
+
+    def test_settings_page_is_lazy_and_localized(self):
+        ns = {'__name__': 'cs_novira'}
+        exec(desktop['appearance_source'](), ns)
+        for locale, title, buttons in (
+                ('en_US.UTF-8', 'NOVIRA Appearance', ['Light', 'Dark', 'Apply or restore…']),
+                ('vi_VN.UTF-8', 'Giao diện NOVIRA', ['Sáng', 'Tối', 'Áp dụng hoặc khôi phục…'])):
+            widgets, gi, side = Mock(), Mock(), Mock()
+            gi.GLib.get_language_names.return_value = [locale, 'vi']
+            with patch.dict('sys.modules', {'SettingsWidgets': side, 'gi.repository': gi,
+                                             'xapp.GSettingsWidgets': widgets}):
+                module = ns['Module'](Mock())
+                self.assertEqual(side.SidePage.call_args.args[0], title)
+                widgets.SettingsPage.assert_not_called()
+                module.loaded = False
+                module.on_module_selected()
+                module.loaded = True
+                module.on_module_selected()
+                module.sidePage.add_widget.assert_called_once_with(widgets.SettingsPage.return_value)
+                self.assertEqual([c.kwargs['label'] for c in gi.Gtk.Button.call_args_list], buttons)
+                gi.Gio.Settings.new.return_value.set_string.assert_not_called()
 
     def test_modes(self):
         with tempfile.TemporaryDirectory() as folder:

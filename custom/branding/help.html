@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@PRODUCT@@ · Help / Trợ giúp</title>
+<style>
+body{margin:5vh auto;padding:0 6%;max-width:44rem;font:1.1rem/1.6 system-ui;color:#17294b;background:#f6faff}
+h1{border-bottom:3px solid #008799}a{color:#00667d}kbd{border:1px solid;padding:.1em .4em;border-radius:.3em}
+@media(prefers-color-scheme:dark){body{background:#091830;color:#edfaff}a{color:#60deef}}
+</style>
+<nav><a href="#en">English</a> · <a href="#vi" lang="vi">Tiếng Việt</a></nav>
+<section id="en">
+<h1>@@PRODUCT@@ Help</h1>
+<p>Press <kbd>Super</kbd> and type an application name to search. Press <kbd>Super + E</kbd> to open files.</p>
+<p>Open System Settings → @@PRODUCT@@ Appearance to choose light or dark mode and adjust Start.</p>
+<p>To change the display language, open Languages, choose a language, then sign out and back in. Save your work first.</p>
+<p>For updates open Update Manager. Back up your files before upgrading.</p>
+</section>
+<section id="vi" lang="vi">
+<h1>Trợ giúp @@PRODUCT@@</h1>
+<p>Nhấn <kbd>Super</kbd> rồi gõ tên ứng dụng để tìm kiếm. Nhấn <kbd>Super + E</kbd> để mở trình quản lý tệp.</p>
+<p>Vào Cài đặt hệ thống → Giao diện @@PRODUCT@@ để chọn chế độ sáng hoặc tối và điều chỉnh menu Start.</p>
+<p>Để đổi ngôn ngữ hiển thị, mở Ngôn ngữ và chọn ngôn ngữ muốn dùng. Lưu công việc rồi đăng xuất và đăng nhập lại.</p>
+<p>Mở Trình quản lý cập nhật để cập nhật hệ thống. Sao lưu tệp trước khi nâng cấp.</p>
+</section>
+<script>
+function selectLanguage(){
+  const vi=location.hash ? location.hash==='#vi' : navigator.language.startsWith('vi')
+  document.getElementById('en').hidden=vi
+  document.getElementById('vi').hidden=!vi
+}
+selectLanguage()
+window.addEventListener('hashchange',selectLanguage)
+</script>
+</html>

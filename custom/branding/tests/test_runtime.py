@@ -42,6 +42,21 @@ class RuntimeTests(unittest.TestCase):
         for version in ('4.0','5.8'):
             data=json.loads((self.root/m.MENU/version/'settings-schema.json').read_text())
             self.assertEqual(data['menu-icon']['default'],'/usr/share/customos/branding/runtime/logo.png')
+            self.assertIn(f'{m.MENU}/{version}/utils.js',original)
+        for kind in ('control-center','printers','help'):
+            folder=f'usr/share/cinnamon/applets/caramos-{kind}@caramos'
+            self.assertIn(folder+'/metadata.json',original)
+            self.assertIn(folder+'/applet.js',original)
+            self.assertTrue(json.loads((self.root/folder/'metadata.json').read_text())['name'].startswith('NOVIRA '))
+        help_js=(self.root/'usr/share/cinnamon/applets/caramos-help@caramos/applet.js').read_text()
+        self.assertIn(m.GUIDE,help_js)
+        guide=(self.root/'usr/share/doc/novira/help.html').read_text()
+        self.assertIn('NOVIRA Help',guide)
+        self.assertIn('Trợ giúp NOVIRA',guide)
+        self.assertIn(m.GUIDE,(self.root/'usr/share/applications/mintwelcome.desktop').read_text())
+        self.assertIn('Hidden=true',(self.root/'etc/xdg/autostart/mintwelcome.desktop').read_text())
+        self.assertNotIn('CaramOS',(self.root/'usr/share/cinnamon/styles.d/30_caramos.styles').read_text())
+        self.assertNotIn('--refresh',help_js)
         self.assertNotIn('Theme=',(self.root/m.PLYMOUTH).read_text())
         first_login=self.root/'usr/bin/caramos-theme-apply'
         self.assertNotIn('gsettings set org.cinnamon.desktop.background',first_login.read_text())
@@ -60,9 +75,14 @@ class RuntimeTests(unittest.TestCase):
         for key in ('ID=','ID_LIKE=','VERSION_ID=','VERSION_CODENAME=','UBUNTU_CODENAME=','CARAMOS_BASE='):
             self.assertEqual([line for line in old if line.startswith(key)],[line for line in new if line.startswith(key)])
         self.assertIn('PRETTY_NAME="NOVIRA 0.1 Preview"',new)
+        for key in ('HOME_URL','SUPPORT_URL'):
+            self.assertIn(key+'="'+m.GUIDE+'"',new)
+        self.assertFalse(any('caramos' in line.lower() for line in new if '_URL=' in line))
         original_info=(SOURCE/'etc/linuxmint/info').read_text().splitlines()
         updated_info=(self.root/'etc/linuxmint/info').read_text().splitlines()
-        for key in ('RELEASE=','CODENAME=','EDITION=','DESKTOP=','TOOLKIT=','NEW_FEATURES_URL=','RELEASE_NOTES_URL=','USER_GUIDE_URL='):
+        for key in ('NEW_FEATURES_URL=','RELEASE_NOTES_URL=','USER_GUIDE_URL='):
+            self.assertIn(key+m.GUIDE,updated_info)
+        for key in ('RELEASE=','CODENAME=','EDITION=','DESKTOP=','TOOLKIT='):
             self.assertEqual([line for line in original_info if line.startswith(key)],[line for line in updated_info if line.startswith(key)])
         self.assertIn('GRUB_TITLE=NOVIRA 0.1 Preview Cinnamon',updated_info)
         self.assertTrue((self.root/'etc/issue').read_text().startswith('NOVIRA 0.1 Preview'))
@@ -81,6 +101,8 @@ class RuntimeTests(unittest.TestCase):
         self.assertIn('Exec=/usr/bin/customos-installer\n',text)
         self.assertNotIn('Exec=sudo ',text)
         self.assertIn('Name[vi]=Cài đặt NOVIRA',text)
+        self.assertIn('Name[en]=Install NOVIRA',text)
+        self.assertNotIn('caramos',text.lower())
         self.assertFalse((self.root/'usr/share/doc/customos-branding-runtime').exists())
         hook=self.root/m.LABEL_HOOK
         self.assertTrue(hook.stat().st_mode & 0o111)

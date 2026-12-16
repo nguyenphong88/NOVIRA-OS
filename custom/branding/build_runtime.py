@@ -14,8 +14,9 @@ from generate import read_brand
 from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
-VERSION='0.1.10~dev1'
-LIVE_VERSION='0.1.5~dev1'
+VERSION='0.1.11~dev1'
+LIVE_VERSION='0.1.6~dev1'
+GUIDE='file:///usr/share/doc/novira/help.html'
 LIVE_PRELOAD='usr/lib/customos/preload-live-shutdown'
 LIVE_CACHE='usr/lib/systemd/system/casper.service.d/50-novira-preload.conf'
 DRIVER='usr/share/caramos-ota/driver-check/caramos_driver_check'
@@ -63,10 +64,34 @@ def stage(root,source):
         data=path.read_bytes()
         originals[name]=hashlib.sha256(data).hexdigest()
         return data.decode('utf-8')
+    from html import escape
+    product=brand['product_name']
+    guide=Path(__file__).with_name('help.html').read_text(encoding='utf-8')
+    write(root,'usr/share/doc/novira/help.html',guide.replace('@@PRODUCT@@',escape(product)))
+    welcome='usr/share/applications/mintwelcome.desktop'
+    original(welcome)
+    write(root,welcome,f"""[Desktop Entry]
+Type=Application
+Name={product} Help
+Name[vi]=Trợ giúp {product}
+Exec=/usr/bin/xdg-open {GUIDE}
+Icon=help-browser
+Categories=Utility;
+""")
+    autostart='etc/xdg/autostart/mintwelcome.desktop'
+    original(autostart)
+    write(root,autostart,'[Desktop Entry]\nType=Application\nName=Welcome\nHidden=true\n')
+    style='usr/share/cinnamon/styles.d/30_caramos.styles'
+    styles=json.loads(original(style))
+    if [item['name'] for item in styles['styles']] != ['CaramOS']:
+        raise ValueError('Unexpected theme list')
+    styles['styles'][0]['name']=product
+    write(root,style,json.dumps(styles,indent=2)+'\n')
     schemas=list((source/MENU).glob('*/settings-schema.json'))
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'desktop'))
     try:
-        from start_menu import configure as configure_start_menu, local_search
+        from start_menu import (configure as configure_start_menu, local_search,
+                                menu_translation, panel_translation, panel_metadata, help_applet)
     finally:
         sys.path.pop(0)
     if {path.parent.name for path in schemas}!={'4.0','5.8'}:
@@ -80,8 +105,23 @@ def stage(root,source):
         menu['menu-icon']['default_icon']='/usr/share/customos/branding/runtime/logo.png'
         configure_start_menu(menu, path.parent.name)
         write(root,name,json.dumps(menu,ensure_ascii=False,indent=2)+'\n')
-    from desktop_adapters import adapt
-    adapt(root, source, brand, original, write, local_search)
+        utils=f'{MENU}/{path.parent.name}/utils.js'
+        write(root,utils,menu_translation(original(utils)))
+    from desktop_adapters import adapt, CONTROL
+    def write_applet(root,name,text):
+        write(root,name,panel_translation(text) if name==CONTROL else text)
+    adapt(root, source, brand, original, write_applet, local_search)
+    for uuid,label in [('caramos-control-center@caramos','Control Center'),
+                       ('caramos-printers@caramos','Print Queue'),
+                       ('caramos-help@caramos','Feedback & Help')]:
+        base=f'usr/share/cinnamon/applets/{uuid}'
+        meta=base+'/metadata.json'
+        write(root,meta,panel_metadata(original(meta),uuid,label,brand['product_name']))
+        js=base+'/applet.js'
+        if uuid=='caramos-printers@caramos':
+            write(root,js,panel_translation(original(js)))
+        elif uuid=='caramos-help@caramos':
+            write(root,js,help_applet(original(js),brand['product_name'],GUIDE))
     landscapes = 'NOVIRA_UHD_DIR' in os.environ
     write(root,GREETER,configure(original(GREETER), landscapes))
     first_login='usr/bin/caramos-theme-apply'
@@ -137,15 +177,24 @@ esac
         values={key:brand['product_name']+' '+brand['display_version']}
         if path.endswith('/os-release'):
             values['NAME']=brand['product_name']
+            for link in ('HOME_URL','SUPPORT_URL'):
+                if sum(line.startswith(link+'=') for line in lines)!=1:
+                    raise ValueError('Unknown release URL: '+link)
+                values[link]=GUIDE
+            # Upstream's issue tracker and policy do not cover this fork.
+            lines=[line for line in lines if not (
+                line.startswith(('BUG_REPORT_URL=', 'PRIVACY_POLICY_URL=')) and 'caramos' in line.lower())]
         updated=[line.split('=',1)[0]+'='+json.dumps(values[line.split('=',1)[0]],ensure_ascii=False) if line.split('=',1)[0] in values else line for line in lines]
         if path.endswith('/os-release'): updated.append('CUSTOMOS_VERSION='+json.dumps(brand['display_version'],ensure_ascii=False))
         write(root,path,'\n'.join(updated)+'\n')
     info='etc/linuxmint/info'
     lines=original(info).splitlines()
-    for key in ('DESCRIPTION','GRUB_TITLE'):
+    links=('NEW_FEATURES_URL','RELEASE_NOTES_URL','USER_GUIDE_URL')
+    for key in ('DESCRIPTION','GRUB_TITLE',*links):
         if sum(line.startswith(key+'=') for line in lines)!=1: raise ValueError('Unknown Mint display metadata: '+key)
     title=brand['product_name']+' '+brand['display_version']+' Cinnamon'
     lines=[('DESCRIPTION='+json.dumps(title,ensure_ascii=False)) if line.startswith('DESCRIPTION=') else
+           (line.split('=',1)[0]+'='+GUIDE) if line.split('=',1)[0] in links else
            ('GRUB_TITLE='+title) if line.startswith('GRUB_TITLE=') else line for line in lines]
     write(root,info,'\n'.join(lines)+'\n')
     issue='etc/issue'
@@ -209,7 +258,7 @@ UseEndAnimation=false
 Version: {VERSION}
 Architecture: all
 Maintainer: CustomOS Project <customos@localhost>
-Depends: customos-branding (>= 0.1.2~dev1), customos-branding-plymouth (>= 0.1.0~dev1), customos-desktop-defaults (>= 0.1.6~dev1), dpkg (>= 1.19.0), plymouth, python3
+Depends: customos-branding (>= 0.1.2~dev1), customos-branding-plymouth (>= 0.1.0~dev1), customos-desktop-defaults (>= 0.1.6~dev1), dpkg (>= 1.19.0), plymouth, python3, xdg-utils
 Section: x11
 Priority: optional
 Description: Checked CustomOS desktop login splash and driver presentation
@@ -224,6 +273,7 @@ def stage_live(root,source):
     original=(source/path).read_bytes()
     text=original.decode('utf-8')
     if 'Name=Install CaramOS\n' not in text or 'Exec=sudo --preserve-env=' not in text: raise ValueError('Unknown vendor installer entry')
+    text=once(text,'Keywords=ubiquity;installer;caramos;', 'Keywords=ubiquity;installer;'+brand['product_name']+';')
     lines=[]
     for line in text.splitlines():
         if line.startswith('Exec='): line='Exec=/usr/bin/customos-installer'
@@ -232,6 +282,8 @@ def stage_live(root,source):
         elif line.startswith('Icon='): line='Icon=/usr/share/customos/branding/runtime/logo.png'
         elif line.startswith('Comment'): line=line.replace('CaramOS',brand['product_name'])
         lines.append(line)
+        if line.startswith(('Name=', 'Comment=')):
+            lines.append(line.replace('=', '[en]=', 1))
     write(root,path,'\n'.join(lines)+'\n')
     write(root,LABEL_HOOK,label_hook(brand,source),0o755)
     write(root,LIVE_PRELOAD,Path(__file__).with_name('preload-live-shutdown.sh').read_text(),0o755)

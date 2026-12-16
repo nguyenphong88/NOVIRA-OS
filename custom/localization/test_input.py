@@ -17,8 +17,18 @@ class InputSession(unittest.TestCase):
             folder.mkdir(parents=True)
             for name in stage.PINS:
                 shutil.copyfile(source/'etc/xdg/autostart'/name, folder/name)
+            locale = root/'etc/locale.conf'
+            locale.write_bytes(b'LANG=vi_VN.UTF-8\nLANGUAGE=vi_VN:vi\n')
+            helper = root/'usr/share/applications/customos-installer.desktop'
+            helper.parent.mkdir(parents=True)
+            shutil.copyfile(Path(__file__).resolve().parents[1]/'installer/data'/helper.name, helper)
             stage.stage(root)
+            self.assertEqual(locale.read_bytes(), b'LANG=vi_VN.UTF-8\n')
+            locale.write_bytes(b'LANG=en_US.UTF-8\n')
             stage.stage(root)
+            self.assertEqual(locale.read_bytes(), b'LANG=en_US.UTF-8\n')
+            self.assertEqual(helper.read_text().count('NoDisplay=true'), 1)
+            self.assertNotIn('CustomOS', helper.read_text())
             self.assertFalse((root/'home').exists())
             self.assertNotIn('X-Cinnamon', (folder/'caramos-fcitx5-lotus-enable.desktop').read_text())
             self.assertIn('Exec=/' + stage.WRAPPER + ' --vendor', (folder/stage.VENDOR).read_text())
