@@ -324,10 +324,60 @@ def runtime_file(path, digest=None):
     """Names can suppress suggestions, never authorize execution."""
     stem = re.sub(r'[\s._+()\-]', '', path.stem.casefold())
     return (any(r.sha256 == digest for r in CATALOG) or bool(re.match(
-        r'^(?:vc(?:runtime|redist|minimumruntime|additionalruntime)|(?:microsoft)?visualc(?:pp)?(?:redist|runtime|\d|$)'
+        r'^(?:(?:microsoft)?vc(?:runtime|redist|minimumruntime|additionalruntime|(?:\d+)?(?:x86|x64|aio|$))|(?:microsoft)?visualc(?:pp)?(?:redist|runtime|\d|$)'
         r'|dxsetup|dxwebsetup|(?:microsoft)?directx(?:jun|enduser|redist|setup|runtime|\d|$)'
         r'|(?:microsoft)?(?:dotnet|net)(?:fx|framework|runtime|desktop|hosting|\d|$)|ndp\d'
         r'|windowsdesktopruntime)', stem)))
+
+
+def portable_copy(prefix, payload, name, expected):
+    """Persist just the confirmed EXE. Never import adjacent files or replace local state."""
+    import shutil
+    import tempfile
+    if (not name.isprintable() or re.search(r'[<>:"/\\|?*]', name)
+            or not name.lower().endswith('.exe') or not Path(name).stem.strip()
+            or runtime_file(Path(name), expected)):
+        raise ValueError('Tên tệp không phù hợp để chạy portable.')
+    drive = prefix / 'drive_c'
+    if drive.resolve(strict=True) != drive:
+        raise ValueError('Ổ C không hợp lệ.')
+    folder = drive / 'NOVIRA Portable'
+    folder.mkdir(mode=0o700, exist_ok=True)
+    if folder.resolve(strict=True) != folder:
+        raise ValueError('Thư mục portable không hợp lệ.')
+    target = folder / name
+    if not target.exists():
+        with tempfile.TemporaryDirectory(dir=folder) as scratch:
+            copy = Path(scratch) / name
+            shutil.copyfile(payload, copy)
+            if shortcut_file(prefix, copy)[1] != expected:
+                raise ValueError('Bản sao không khớp tệp đã xác nhận.')
+            os.link(copy, target)
+    if shortcut_file(prefix, target)[1] != expected:
+        raise ValueError('Bản portable đã thay đổi. Giữ nguyên tệp và dữ liệu.')
+    return target
+
+
+def confirm_payload(Gtk, message, portable):
+    window = Gtk.MessageDialog(text='NOVIRA Windows Bridge')
+    window.add_button('Hủy', Gtk.ResponseType.CANCEL)
+    if portable:
+        message += ('\n\nNếu đây là ứng dụng portable một tệp, chọn “Chạy portable”. '
+                    'Bridge giữ bản sao EXE trong ổ C riêng, không chép tệp bên cạnh. '
+                    'Dữ liệu lưu trong đó không nằm cạnh bản gốc.')
+        window.add_button('Chạy portable', 1)
+    window.add_button('Cài đặt / chạy' if portable else 'Tiếp tục', Gtk.ResponseType.OK)
+    window.format_secondary_text(message)
+    window.set_default_response(Gtk.ResponseType.CANCEL)
+    response = window.run()
+    window.destroy()
+    while Gtk.events_pending():
+        Gtk.main_iteration()
+    if response == Gtk.ResponseType.OK:
+        return 'setup'
+    if portable and response == 1:
+        return 'portable'
+    return None
 
 
 def shortcut_file(prefix, path):
@@ -504,7 +554,7 @@ def manage_once(Gtk, home, uid, display, auth, dialog):
     window = Gtk.Dialog(title='Ứng dụng Windows')
     window.set_border_width(12)
     window.add_buttons('Đóng', Gtk.ResponseType.CLOSE, 'Gỡ hoặc sửa…', 1,
-                       'Thêm vào Start và màn hình…', 2, 'Mở…', 3)
+                       'Thư viện…', 4, 'Thêm lối tắt…', 2, 'Mở…', 3)
     box = window.get_content_area()
     box.set_spacing(10)
     box.add(Gtk.Label(label='Môi trường được giữ lại sau khi gỡ. Chọn theo tên bộ cài và mã rút gọn.'))
@@ -517,9 +567,12 @@ def manage_once(Gtk, home, uid, display, auth, dialog):
     action = window.run()
     key = picker.get_active_id()
     window.destroy()
-    if not key or action not in (1, 2, 3):
+    if key not in dict(rows) or action not in (1, 2, 3, 4):
         return 0
     prefix = prepare_prefix(home, key, uid, create=False)
+    if action == 4:
+        library_for_prefix(Gtk, prefix, dict(rows)[key], home, uid, display, auth, dialog)
+        return True
     if action == 1:
         if not dialog(f'Mở danh sách gỡ hoặc sửa của {key[:12]}?\n'
                       'Trình gỡ có thể xóa dữ liệu của phần mềm. Hãy sao lưu trước. '
@@ -738,6 +791,33 @@ def verify_library(item, path, payload):
     return digest
 
 
+def library_for_prefix(Gtk, prefix, label, home, uid, display, auth, dialog):
+    """Target a retained environment even when the original installer is gone."""
+    import tempfile
+    item = runtime_picker(Gtk)
+    if not item:
+        return
+    path = choose_file(Gtk, title='Chọn ' + item.filename)
+    if not path:
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        payload = Path(tmp) / 'library.exe'
+        digest = verify_library(item, path, payload)
+        if not item.executable or digest not in VC14:
+            dialog(item.title + '\nSHA-256 khớp. Chưa chạy bộ cài.\n' + item.caution)
+            return
+        if not dialog(f'Cài {item.title} cho {label[:64]}?\n'
+                      f'Môi trường: {prefix.name}\nSHA-256 thư viện: {digest}\n'
+                      'Chỉ cài nếu ứng dụng cần đúng kiến trúc này. Chạy ngoại tuyến, '
+                      'dùng chung màn hình X11. Hãy sao lưu dữ liệu trước.', True):
+            return
+        private_authority(home, auth, uid)
+        current = prepare_prefix(home, prefix.name, uid, create=False)
+        if current != prefix or not ready(current):
+            raise ValueError('Môi trường chưa sẵn sàng. Chưa chạy bộ cài thư viện.')
+        execute(command('EXE', current, payload, display, auth))
+
+
 def prepare_vc14(path, payload):
     kind, _, digest = snapshot(path, payload)
     # The bootstrapper PE machine is not necessarily the runtime architecture.
@@ -872,17 +952,29 @@ def main():
             detail = arch if arch != '?' else 'chưa rõ kiến trúc'
             skip_links = runtime_file(path, key)
             links = ('Không tạo lối tắt cho thư viện.\n' if skip_links else
-                     'Tự thêm lối tắt Start và màn hình nếu nhận diện được ứng dụng.\n')
-            if not dialog(f'{action} {path.name} ({kind}, {detail})?\nSHA-256: {key}\n'
+                     'Tạo lối tắt Start và màn hình cho bản portable hoặc ứng dụng nhận diện được.\n')
+            mode = confirm_payload(Gtk, f'{action} {path.name} ({kind}, {detail})?\nSHA-256: {key}\n'
                           f'{links}' + ''.join(notices) +
                           'Chưa xác minh chữ ký, nhà phát hành hay tương thích.\n'
                           'Chỉ tiếp tục nếu bạn tin nguồn tệp. Chế độ thử ngoại tuyến, '
-                          'dùng chung màn hình X11. Wine không bảo đảm an toàn.\n' + RUNTIMES, True):
+                          'dùng chung màn hình X11. Wine không bảo đảm an toàn.\n' + RUNTIMES,
+                          kind == 'EXE' and not skip_links)
+            if not mode:
                 return 0
             private_authority(home, auth, uid)
             prefix = prepare_prefix(home, key, uid)
             remember_name(prefix, path.name)
             if not initialize(prefix, display, auth, dialog, prepare_with_progress):
+                return 0
+            if mode == 'portable':
+                with exclusive_prefix(prefix):
+                    chosen = portable_copy(prefix, payload, path.name, key)
+                    relative = chosen.relative_to(prefix / 'drive_c').as_posix()
+                    args, _, _ = installed_command(prefix, relative.encode().hex(), key, display, auth)
+                execute(args)
+                if shortcut_file(prefix, chosen)[1] != key:
+                    raise ValueError('Bản portable đã thay đổi. Chưa tạo lối tắt.')
+                add_start_entry(prefix, chosen, home, dialog)
                 return 0
             before = None if skip_links else program_candidates(prefix)
             execute(command(kind, prefix, payload, display, auth))
