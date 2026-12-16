@@ -1,6 +1,6 @@
-NOVIRA Windows Bridge lab9.1 · Chỉ dùng trên máy thử đã cài Preview 5
+NOVIRA Windows Bridge lab10 · Chỉ dùng trên máy thử đã cài Preview 5
 
-Lab9.1 đã kiểm thử mã và đóng gói trên Linux. Chưa thử cài lab9.1 trên Preview 5
+Lab10 đã kiểm thử mã và đóng gói trên Linux. Chưa thử cài lab10 trên Preview 5
 hoặc phần cứng thật. Chưa duyệt bảo mật. Chưa xác nhận Zalo chạy được.
 Không dùng trên máy làm việc hoặc với dữ liệu thật. X11 dùng chung với Wine.
 Chỉ thử tệp tin cậy. Không chạy Wine hoặc Bridge bằng quyền quản trị.

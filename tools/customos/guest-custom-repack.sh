@@ -26,6 +26,11 @@ ISO_VOLUME_LABEL=$(python3 -c 'import json,unicodedata; b=json.load(open("custom
 [[ -n $ISO_VOLUME_LABEL ]]
 SQUASHFS_COMP=lz4
 SQUASHFS_OPTS='-noappend -processors 2 -mem 1G'
+variant=standard
+if [[ $OUTPUT_ISO == NOVIRA-0.1-preview8-bridge-cinnamon-amd64.iso ]]; then
+    variant=bridge
+    bash custom/windows-bridge/stage.sh
+fi
 if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
     python3 custom/localization/stage.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/branding/stage_labels.py "$WORK_DIR/squashfs"
@@ -39,6 +44,7 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
         --backup "$WORK_DIR/boot-before-$OUTPUT_ISO"
 fi
 python3 custom/build-metadata/manifest.py --rootfs "$WORK_DIR/squashfs" --casper "$WORK_DIR/custom/casper"
+python3 custom/windows-bridge/check_iso.py "$WORK_DIR/custom/casper" "$variant"
 step_repack
 sha256sum "$OUTPUT_ISO" > "$OUTPUT_ISO.sha256"
 xorriso -indev "$OUTPUT_ISO" -report_el_torito plain > "$WORK_DIR/boot-records.txt" 2>&1

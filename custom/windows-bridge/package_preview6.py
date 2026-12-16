@@ -1,4 +1,4 @@
-"""Build a lab9.1 kit for one reviewed preview manifest."""
+"""Build a lab10 kit for one reviewed preview manifest."""
 import sys
 from hashlib import sha256
 from pathlib import Path
@@ -6,14 +6,14 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
 ART = HERE.parents[1] / 'artifacts'
-PIN = '8cb2ea6f9333f559daef7cf5df933ae86ad0c5732e7b2b707c1daecdf69f98b5'
+PIN = 'dca11f4e251ec6550035f92600a4cba524aead3dbd401f341d074f2dd4de92cf'
 MANIFEST = {'6': 'c8bce3b7e9f1e540e7610952087c8c81efa4f5b390a1aa7f307987b0204133ee',
             '7': '4392543df7c2e771b648c537f62178e20d8f059ffa64aeb243a06040471ef7df'}
 
 
-def package(target='6'):
+def package(target='7'):
     expected = MANIFEST[target]
-    deb = (ART / 'qa/lab9.1/novira-windows-bridge.deb').read_bytes()
+    deb = (ART / 'qa/lab10/novira-windows-bridge.deb').read_bytes()
     manifest = (ART / f'customos/novira-preview{target}-meta/filesystem.manifest').read_bytes()
     if sha256(deb).hexdigest() != PIN or sha256(manifest).hexdigest() != expected:
         raise ValueError('Unexpected package or target manifest')
@@ -29,7 +29,7 @@ def package(target='6'):
     guide = guide.replace('Preview 5', 'Preview ' + target).replace('preview5.sh', f'preview{target}.sh')
     files = {'novira-windows-bridge.deb': deb, f'preview{target}.sh': script.encode(),
              f'THU-PREVIEW{target}.txt': guide.encode()}
-    zip_path = ART / f'customos/NOVIRA-Bridge-lab9.1-Preview{target}.zip'
+    zip_path = ART / f'customos/NOVIRA-Bridge-lab10-Preview{target}.zip'
     with ZipFile(zip_path, 'x') as output:
         for name, data in files.items():
             entry = ZipInfo(name, (2026, 12, 16, 0, 0, 0))
