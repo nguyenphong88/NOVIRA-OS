@@ -594,3 +594,8 @@ dev23 Live apply.rc=0 post.rc=0. Lab11 installed in RAM. Lab11.1 built and expor
 ## 2026-12-16 • dev23 Live, checkpoint
 Scaling controls enabled and restored in Preview 7 Live. Appearance integration in source. Lab11.2 kit verified, actual Zalo icon and shortcut fixture succeeded. Zalo launch FAILED on lab11.1. See docs/compatibility/novira-dev23.md. No new ISO. Quota transport closed, both windows unavailable. Requested clean VM poweroff.
 Next run git status -sb, recheck live limits, review TASKS.md and dev23 evidence, then compare Wine runners on a dedicated disposable guest before any ISO integration. Do not reuse the Live APT upgrade list on installed systems.
+
+## 2026-12-16 • Preview 8 standard
+Owner disabled all quota checks until explicitly re-enabled. Supersedes earlier status and prompts.
+Host cleanup 59.35 GiB per artifacts/qa/cleanup-d072ab4.csv. Removed retired dev through dev5 and Preview 4 ISO duplicates in builder. Kept QA backing chains, baseline, recovery image and previews 6 and 7.
+Preview 8 standard built on private overlay from d072ab4 custom/, guest-p8.sh, SOURCE_DATE_EPOCH=1797206400 and NOVIRA_UHD_DIR pointing to p7-lf/out/desktop/package-root/usr/share/novira/landscapes. First stage without UHD stopped prior to repack. 2078 packages. SHA-256 3b5907994ae963ace365a095e2f65e3830725f1e6f3aca850222a4142b14287e. Exact media check and Windows verifier succeeded, evidence artifacts/customos/novira-preview8-meta. dev24 UEFI Live in progress. No Bridge bundled. No install/reboot or hardware acceptance.

@@ -9,10 +9,17 @@ import sys
 root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root / 'artifacts/toolchain/python'))
 import pycdlib
+sys.path.insert(0, str(root / 'custom/windows-bridge'))
+import check_iso
+if not __debug__:
+    raise SystemExit('Verification requires Python assertions enabled')
 p = argparse.ArgumentParser()
 p.add_argument('--iso-name', default='CustomOS-0.1-dev-cinnamon-amd64.iso')
 p.add_argument('--expected-meta', type=Path)
 a = p.parse_args()
+preview = {f'NOVIRA-0.1-preview{v}-cinnamon-amd64.iso': v for v in range(1, 9)}
+bridge = a.iso_name == 'NOVIRA-0.1-preview8-bridge-cinnamon-amd64.iso'
+revision = 8 if bridge else preview.get(a.iso_name, 0)
 if Path(a.iso_name).name != a.iso_name or not a.iso_name.startswith(('CustomOS-', 'NOVIRA-')) or not a.iso_name.endswith('.iso'):
     p.error('Require a CustomOS ISO basename')
 path = root / 'artifacts/customos' / a.iso_name
@@ -34,7 +41,12 @@ if a.expected_meta:
     metadata = a.expected_meta.resolve(strict=True)
     assert metadata.is_relative_to(root / 'artifacts/customos')
     assert manifest == (metadata / 'filesystem.manifest').read_bytes()
-    assert removal == (metadata / 'filesystem.manifest-remove').read_bytes()
+    policy = metadata / 'filesystem.manifest-remove'
+    if revision == 7 and not policy.exists():
+        # P7 exported only its manifest. Independently matched against the P6 policy.
+        policy = path.parent / 'novira-preview6-meta/filesystem.manifest-remove'
+        assert hashlib.sha256(removal).hexdigest() == '0aa6db2b8b47d9c64f752397f7684d0079ac5e2dc632154760f0b311851a161b'
+    assert removal == policy.read_bytes()
 else:
     assert a.iso_name == 'CustomOS-0.1-dev-cinnamon-amd64.iso'
     assert len(manifest.splitlines()) == 2074
@@ -45,32 +57,44 @@ if a.iso_name.startswith('NOVIRA-'):
                 'branding':'0.1.2~dev1', 'branding-ubiquity':'0.1.2~dev1',
                 'branding-live':'0.1.3~dev1', 'branding-runtime':'0.1.7~dev1',
                 'branding-plymouth':'0.1.0~dev2'}
-    if a.iso_name in ('NOVIRA-0.1-preview2-cinnamon-amd64.iso',
-                      'NOVIRA-0.1-preview3-cinnamon-amd64.iso',
-                      'NOVIRA-0.1-preview4-cinnamon-amd64.iso',
-                      'NOVIRA-0.1-preview5-cinnamon-amd64.iso',
-                      'NOVIRA-0.1-preview6-cinnamon-amd64.iso'):
+    if revision >= 2:
         versions.update({'app-center-ui':'0.1.3~dev1', 'app-catalog':'0.1.1~dev1',
                          'branding-plymouth':'0.1.0~dev3','branding-live':'0.1.4~dev1'})
-        if a.iso_name != 'NOVIRA-0.1-preview2-cinnamon-amd64.iso':
+        if revision >= 3:
             versions['branding-live']='0.1.5~dev1'
-        if a.iso_name in ('NOVIRA-0.1-preview4-cinnamon-amd64.iso',
-                          'NOVIRA-0.1-preview5-cinnamon-amd64.iso',
-                          'NOVIRA-0.1-preview6-cinnamon-amd64.iso'):
+        if revision >= 4:
             versions.update({'branding':'0.1.3~dev1', 'branding-ubiquity':'0.1.3~dev1',
                              'app-center-ui':'0.1.4~dev2', 'app-catalog':'0.1.2~dev1',
                              'desktop-defaults':'0.1.5~dev1', 'branding-runtime':'0.1.8~dev1'})
-            if a.iso_name == 'NOVIRA-0.1-preview5-cinnamon-amd64.iso':
+            if revision == 5:
                 versions.update({'desktop-defaults':'0.1.7~dev1', 'branding-runtime':'0.1.10~dev1'})
-            if a.iso_name == 'NOVIRA-0.1-preview6-cinnamon-amd64.iso':
+            if revision >= 6:
                 versions.update({'desktop-defaults':'0.1.8~dev2', 'branding-runtime':'0.1.10~dev1',
                                  'app-center-ui':'0.1.5~dev1', 'app-catalog':'0.1.3~dev1'})
+                if revision >= 7:
+                    versions.update({'desktop-defaults':'0.1.9~dev1', 'branding-runtime':'0.1.11~dev1',
+                                     'app-center-ui':'0.1.6~dev1', 'branding-live':'0.1.6~dev1'})
+                if revision == 8:
+                    versions['desktop-defaults'] = '0.1.9~dev2'
+                    assert b'novira-windows-transfer 0.1~lab1' in manifest.splitlines()
+                    assert not any(line.split()[0].split(b':')[0] in
+                                   (b'novira-windows-transfer', b'customos-desktop-defaults')
+                                   for line in removal.splitlines() if line.strip())
                 previous = path.parent / 'novira-preview5-meta'
                 before = dict(line.split() for line in (previous / 'filesystem.manifest').read_bytes().splitlines())
-                for key in ('desktop-defaults', 'app-center-ui', 'app-catalog'):
+                for key in ('desktop-defaults', 'app-center-ui', 'app-catalog', 'branding-live', 'branding-runtime'):
                     before[('customos-' + key).encode()] = versions[key].encode()
-                assert len(manifest.splitlines()) == len(before) == 2077
-                assert dict(line.split() for line in manifest.splitlines()) == before
+                assert len(before) == 2077
+                if revision == 8:
+                    before[b'novira-windows-transfer'] = b'0.1~lab1'
+                packages = dict(line.split() for line in manifest.splitlines())
+                assert len(manifest.splitlines()) == len(packages)
+                if bridge:
+                    # Runtime installation adds packages and may upgrade the base.
+                    assert before.keys() <= packages.keys()
+                else:
+                    assert packages == before
+                check_iso.verify(manifest.decode(), removal.decode(), bridge)
                 assert removal == (previous / 'filesystem.manifest-remove').read_bytes()
                 boot = iso.eltorito_boot_catalog
                 assert boot.initial_entry.boot_indicator == 0x88
@@ -82,8 +106,9 @@ if a.iso_name.startswith('NOVIRA-'):
                         while chunk := stream.read(4 * 1024 * 1024):
                             md5.update(chunk)
                     assert f'{md5.hexdigest()}  ./casper/{filename}' in sums.splitlines(), filename
-            assert not any(row.startswith((b'novira-windows-bridge ', b'wine32:', b'wine64 '))
-                           for row in manifest.splitlines())
+            if not bridge:
+                assert not any(row.split()[0].split(b':')[0] in (b'novira-windows-bridge', b'wine32', b'wine64')
+                               for row in manifest.splitlines())
         assert b'menuentry "NOVIRA (compatibility mode)"' in read('/boot/grub/grub.cfg')
     elif a.iso_name != 'NOVIRA-0.1-preview1-cinnamon-amd64.iso':
         p.error('Review version requirements for this NOVIRA image')

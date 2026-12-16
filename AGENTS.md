@@ -17,9 +17,9 @@
 
 ## Tổng quan dự án
 
-### Quota stop rule — owner's latest instruction
+### Quota checks disabled by owner (2026-12-16)
 
-Use the live `mcp__codex_app__get_usage_limits` tool at work milestones, before long operations/new agent batches, and periodically during sustained work. Prefer `rateLimitsByLimitId`; remaining = 100 - usedPercent for the 300-minute and 10080-minute windows. These quotas are shared account-wide. If either 5-hour remaining is below 5% or weekly remaining is below 2%, save evidence and project status, create a local checkpoint, stop agents and safely stop/checkpoint project VMs/jobs, then end work. This replaces the original 10% five-hour threshold. Missing/null data is unavailable, never an estimated percentage; checkpoint conservatively and report the missing observation. Do not claim continuous background monitoring. No scheduled automation is needed for this active task.
+Do not query quota, schedule usage checks or stop based on old quota records. Only resume quota checks if the owner explicitly requests it. Continue saving Git checkpoints at milestones.
 
 ### CustomOS update, backup and recovery rules (2026-12-09 addendum)
 

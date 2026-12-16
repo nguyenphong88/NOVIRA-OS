@@ -1,4 +1,5 @@
 param([switch]$VirtualClock,
+    [switch]$Preview8QA,
     [switch]$BridgeLiveLab,
     [ValidateSet('bios','uefi')][string]$Firmware='bios',
     [ValidateSet('live','installed')][string]$Boot='live',
@@ -17,7 +18,16 @@ $qaPath=Join-Path $projectRoot 'artifacts/qa'
 if ([IO.Path]::GetFileName($IsoName) -ne $IsoName -or $IsoName -notmatch '^(CustomOS|NOVIRA)-[A-Za-z0-9._-]+\.iso$') { throw 'Require a project ISO basename' }
 $isoPath=Join-Path $projectRoot "artifacts/customos/$IsoName"
 $sumPath=Join-Path $projectRoot 'artifacts/customos/SHA256SUMS'
-if (Get-NetTCPConnection -LocalPort 58243 -ErrorAction SilentlyContinue) { throw 'QA QMP58243 occupied' }
+$qmpPort=58243
+$serialPort=58225
+$logPrefix='customos-dev'
+if ($Preview8QA) {
+    if ($IsoName -ne 'NOVIRA-0.1-preview8-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev24-install.qcow2' -or $BridgeLiveLab -or $DebugConsole -or $ReviewMedia) { throw 'Require separate dev24 Preview 8 disk and media' }
+    $qmpPort=58242
+    $serialPort=58224
+    $logPrefix='novira-dev24'
+}
+if (Get-NetTCPConnection -LocalPort $qmpPort -ErrorAction SilentlyContinue) { throw 'QA QMP occupied' }
 $checksumPattern='^[a-f0-9]{64}  '+[regex]::Escape($IsoName)+'$'
 $checksumLine=(Get-Content -LiteralPath $sumPath | Where-Object { $_ -match $checksumPattern })
 if (@($checksumLine).Count -ne 1) { throw 'Expected exactly one development ISO hash' }
@@ -34,8 +44,8 @@ if (!(Test-Path -LiteralPath $disk)) {
 }
 $machineOption=if ($DisableHpet) { 'q35,hpet=off' } else { 'q35' }
 $vmArgs=@('-name','customos-development-qa','-machine',$machineOption,'-accel','tcg,thread=multi','-cpu','qemu64','-m','4096','-smp','2',
-    '-display','none','-vga','std','-monitor','none','-nic','none','-qmp','tcp:127.0.0.1:58243,server=on,wait=off',
-    '-serial','file:customos-dev-serial.log','-device','qemu-xhci','-device','usb-tablet',
+    '-display','none','-vga','std','-monitor','none','-nic','none','-qmp',"tcp:127.0.0.1:$qmpPort,server=on,wait=off",
+    '-serial',"file:$logPrefix-serial.log",'-device','qemu-xhci','-device','usb-tablet',
     '-drive',"file=$DiskName,if=virtio,format=qcow2")
 if ($BridgeLiveLab) {
     if ($Boot -ne 'live' -or $IsoName -ne 'NOVIRA-0.1-preview7-cinnamon-amd64.iso' -or
@@ -69,7 +79,7 @@ if ($DebugConsole -and ($Firmware -ne 'bios' -or $Boot -ne 'live')) { throw 'Dir
 if ($SerialSocket -or $DebugConsole) {
     $serialIndex=[array]::IndexOf($vmArgs,'-serial')
     $vmArgs[$serialIndex+1]='chardev:con'
-    $vmArgs+=@('-chardev','socket,id=con,host=127.0.0.1,port=58225,server=on,wait=off,logfile=customos-dev-serial.log')
+    $vmArgs+=@('-chardev',"socket,id=con,host=127.0.0.1,port=$serialPort,server=on,wait=off,logfile=$logPrefix-serial.log")
 }
 if ($DebugConsole) {
     $inputDir=Join-Path $qaPath ('customos-boot-inputs/'+$checksumLine.Substring(0,16))
@@ -87,7 +97,7 @@ if ($Firmware -eq 'uefi') {
         '-drive',"if=pflash,format=raw,unit=1,file=$varsName")
 }
 if ($Paused) { $vmArgs+='-S' }
-foreach ($logName in @('customos-dev-serial.log','customos-dev-stderr.log','customos-dev-config.json')) {
+foreach ($logName in @("$logPrefix-serial.log","$logPrefix-stderr.log","$logPrefix-config.json")) {
     $logPath=Join-Path $qaPath $logName
     if (Test-Path -LiteralPath $logPath) { Copy-Item -LiteralPath $logPath -Destination "$logPath.$(Get-Date -Format yyyyMMddTHHmmss).prior" }
 }
@@ -97,6 +107,6 @@ if ($VirtualClock) {
     $vmArgs[$index] = 'tcg,thread=single'
     $vmArgs += @('-icount','shift=auto,sleep=on')
 }
-$vmProcess=Start-Process -FilePath (Join-Path $toolPath 'qemu-system-x86_64.exe') -ArgumentList $vmArgs -WorkingDirectory $qaPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $qaPath 'customos-dev-stderr.log')
-@{reviewMedia=$ReviewMedia;reviewSHA256=$ReviewSHA256;bootIsoAttached=($Boot -eq 'live');virtualClock=[bool]$VirtualClock;pid=$vmProcess.Id;machine=$machineOption;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=58243;network='none';memoryMiB=[int]$vmArgs[[array]::IndexOf($vmArgs,'-m')+1];bridgeLabMedia=$labMedia;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath 'customos-dev-config.json')
-Write-Output "Development QA started PID $($vmProcess.Id), QMP58243, $Firmware; no release acceptance implied"
+$vmProcess=Start-Process -FilePath (Join-Path $toolPath 'qemu-system-x86_64.exe') -ArgumentList $vmArgs -WorkingDirectory $qaPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $qaPath "$logPrefix-stderr.log")
+@{reviewMedia=$ReviewMedia;reviewSHA256=$ReviewSHA256;bootIsoAttached=($Boot -eq 'live');virtualClock=[bool]$VirtualClock;pid=$vmProcess.Id;machine=$machineOption;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=$qmpPort;network='none';memoryMiB=[int]$vmArgs[[array]::IndexOf($vmArgs,'-m')+1];bridgeLabMedia=$labMedia;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath "$logPrefix-config.json")
+Write-Output "Development QA started PID $($vmProcess.Id), QMP$qmpPort, $Firmware; no release acceptance implied"
