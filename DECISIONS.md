@@ -60,3 +60,7 @@ A valid desktop entry and icon do not establish application compatibility. Keep 
 
 ### 2026-12-16 • Calendar, search and Nemo
 Reuse the installed calendar calculation when present, the notification applet's live list and Cinnamenu's search field. Keep the original calendar and full notifications available. A Nemo location widget preserves native mount and context actions. Show the filesystem root and mounted volumes without auto-mounting or inventing Windows drive letters. Scope the Preview 8 overlay to one account and keep its undo separate from the optional v1 tray. New images use the desktop defaults package.
+
+### 2026-12-17 • Preview 9 Bridge trial
+
+Owner now prioritizes an integrated local Bridge test image. Use the distro runtime and lab12.4 with confirmation before execution and the original handler available for undo. Make this the default only in the new account template, never overwrite existing user preferences. Keep the WineHQ Devel comparison on a separate private QA disc. This overrides the earlier separate-kit preference for the test image only. It does not establish Zalo support or public release acceptance.

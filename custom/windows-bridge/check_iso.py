@@ -7,22 +7,34 @@ REQUIRED = {BRIDGE, 'wine', 'wine64', 'wine32:i386', 'bubblewrap', 'libseccomp2'
             'python3', 'python3-gi', 'python3-pil', 'gir1.2-gtk-3.0', 'xdg-utils', 'xdg-user-dirs'}
 
 
-def verify(manifest, removal, enabled):
+P9_GRAPHICS = {'libgl1:i386', 'libegl1:i386', 'libgl1-mesa-dri:i386', 'libvulkan1:i386'}
+
+
+def verify(manifest, removal, enabled, preview9=False):
+    if preview9 and not enabled:
+        raise ValueError('Preview 9 must include Bridge')
     packages = {}
     for line in manifest.splitlines():
         name, version = line.split()
-        packages[name.removesuffix(':amd64')] = version
+        key = name.removesuffix(':amd64')
+        if key in packages:
+            raise ValueError('Duplicate package ' + key)
+        packages[key] = version
     if not enabled:
         if BRIDGE in packages:
             raise ValueError('Unexpected Bridge in standard build. Restage clean rootfs.')
         return
-    missing = REQUIRED - packages.keys()
+    required = REQUIRED | P9_GRAPHICS if preview9 else REQUIRED
+    missing = required - packages.keys()
     if missing:
         raise ValueError(f'Missing Bridge dependencies {sorted(missing)}')
-    if packages[BRIDGE] != '0.1~lab12.1':
+    if packages[BRIDGE] != ('0.1~lab12.4' if preview9 else '0.1~lab12.1'):
         raise ValueError('Wrong Bridge version')
+    if preview9 and any(packages[p] != '9.0~repack-4build3'
+                        for p in ('wine', 'wine64', 'wine32:i386')):
+        raise ValueError('Unexpected Wine version')
     removed = {line.split()[0] for line in removal.splitlines() if line.strip()}
-    for name in REQUIRED:
+    for name in required:
         if {name, name.split(':')[0], name + ':amd64'} & removed:
             raise ValueError(f'Installer would remove {name}')
 
@@ -30,4 +42,5 @@ def verify(manifest, removal, enabled):
 if __name__ == '__main__':
     folder = Path(sys.argv[1])
     verify((folder / 'filesystem.manifest').read_text(),
-           (folder / 'filesystem.manifest-remove').read_text(), sys.argv[2] == 'bridge')
+           (folder / 'filesystem.manifest-remove').read_text(),
+           sys.argv[2] in ('bridge', 'preview9'), sys.argv[2] == 'preview9')

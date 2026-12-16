@@ -1,5 +1,6 @@
 param([switch]$VirtualClock,
     [switch]$Preview8QA,
+    [switch]$Preview9QA,
     [switch]$BridgeLiveLab,
     [ValidateSet('bios','uefi')][string]$Firmware='bios',
     [ValidateSet('live','installed')][string]$Boot='live',
@@ -21,6 +22,12 @@ $sumPath=Join-Path $projectRoot 'artifacts/customos/SHA256SUMS'
 $qmpPort=58243
 $serialPort=58225
 $logPrefix='customos-dev'
+if ($Preview9QA) {
+    if ($IsoName -ne 'NOVIRA-0.1-preview9-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev25-install.qcow2' -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or $ReviewMedia) { throw 'Require separate dev25 Preview 9 disk and media' }
+    $qmpPort=58242
+    $serialPort=58224
+    $logPrefix='novira-dev25'
+}
 if ($Preview8QA) {
     if ($IsoName -ne 'NOVIRA-0.1-preview8-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev24-install.qcow2' -or $BridgeLiveLab -or $DebugConsole -or $ReviewMedia) { throw 'Require separate dev24 Preview 8 disk and media' }
     $qmpPort=58242

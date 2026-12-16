@@ -1,8 +1,12 @@
-"""Check the isolated Preview 8 installation after reboot. No privilege required."""
+"""Check dev24 Preview 8 or dev25 --preview9 after installed boot."""
 from pathlib import Path
 import re
 import subprocess
 import sys
+
+if sys.argv[1:] not in ([], ['--preview9']):
+    sys.exit('Use --preview9 for dev25')
+preview9 = bool(sys.argv[1:])
 
 
 def output(*args):
@@ -13,7 +17,7 @@ if ('QEMU' not in Path('/proc/cpuinfo').read_text() or
         'boot=casper' in Path('/proc/cmdline').read_text().split() or
         output('findmnt', '-n', '-o', 'SOURCE', '/') != '/dev/vda2' or
         Path('/sys/block/vda/size').read_text().strip() != '134217728'):
-    sys.exit('Not dev24 installed QEMU')
+    sys.exit('Require installed QEMU')
 
 versions = {}
 for row in output('dpkg-query', '-W', r'-f=${Package} ${Version} ${db:Status-Status}\n').splitlines():
@@ -26,11 +30,29 @@ required = {'customos-desktop-defaults': '0.1.9~dev2',
             'customos-update-isolation': '0.1.1~dev1',
             'novira-windows-transfer': '0.1~lab1',
             'fcitx5-lotus': '7.1.0-1'}
+if preview9:
+    required.update({'novira-windows-bridge': '0.1~lab12.4',
+                     'customos-desktop-defaults': '0.1.10~dev1',
+                     'wine': '9.0~repack-4build3', 'wine64': '9.0~repack-4build3',
+                     'wine32': '9.0~repack-4build3'})
 checks = {name: versions.get(name) == value for name, value in required.items()}
 checks['UEFI'] = Path('/sys/firmware/efi').is_dir()
 checks['EXT4'] = output('findmnt', '-n', '-o', 'FSTYPE', '/') == 'ext4'
 checks['System'] = 'PRETTY_NAME="NOVIRA 0.1 Preview"' in Path('/etc/os-release').read_text()
-checks['Bridge optional'] = 'novira-windows-bridge' not in versions
+if preview9:
+    from gi.repository import Gio
+    checks['Offline'] = {p.name for p in Path('/sys/class/net').iterdir()} == {'lo'}
+    checks['i386'] = 'i386' in output('dpkg', '--print-foreign-architectures').splitlines()
+    for package in ('wine32', 'libgl1', 'libegl1', 'libgl1-mesa-dri', 'libvulkan1'):
+        checks[package + ':i386'] = output('dpkg-query', '-W', '-f=${Status}', package + ':i386') == 'install ok installed'
+    checks['Nemo extension'] = Path('/usr/share/nemo-python/extensions/novira_drives.py').is_file()
+    extensions = Gio.Settings.new('org.cinnamon').get_strv('enabled-extensions')
+    checks['Panel'] = {'panel-menu@novira', 'notification-center@novira'} <= set(extensions)
+    for mime in ('application/vnd.microsoft.portable-executable', 'application/x-msi'):
+        app = Gio.AppInfo.get_default_for_type(mime, False)
+        checks[mime] = bool(app and app.get_id() == 'novira-windows-bridge.desktop')
+else:
+    checks['Bridge optional'] = 'novira-windows-bridge' not in versions
 checks['Lab absent'] = not Path('/usr/bin/caramos-lab').exists()
 checks['system icon'] = (Path('/usr/share/icons/hicolor/256x256/apps/novira-system.png').read_bytes()
                          == Path('/usr/share/customos/branding/runtime/logo.png').read_bytes())

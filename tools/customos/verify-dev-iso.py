@@ -17,9 +17,10 @@ p = argparse.ArgumentParser()
 p.add_argument('--iso-name', default='CustomOS-0.1-dev-cinnamon-amd64.iso')
 p.add_argument('--expected-meta', type=Path)
 a = p.parse_args()
-preview = {f'NOVIRA-0.1-preview{v}-cinnamon-amd64.iso': v for v in range(1, 9)}
-bridge = a.iso_name == 'NOVIRA-0.1-preview8-bridge-cinnamon-amd64.iso'
-revision = 8 if bridge else preview.get(a.iso_name, 0)
+preview = {f'NOVIRA-0.1-preview{v}-cinnamon-amd64.iso': v for v in range(1, 10)}
+legacy_bridge = a.iso_name == 'NOVIRA-0.1-preview8-bridge-cinnamon-amd64.iso'
+revision = 8 if legacy_bridge else preview.get(a.iso_name, 0)
+bridge = legacy_bridge or revision == 9
 if Path(a.iso_name).name != a.iso_name or not a.iso_name.startswith(('CustomOS-', 'NOVIRA-')) or not a.iso_name.endswith('.iso'):
     p.error('Require a CustomOS ISO basename')
 path = root / 'artifacts/customos' / a.iso_name
@@ -74,8 +75,8 @@ if a.iso_name.startswith('NOVIRA-'):
                 if revision >= 7:
                     versions.update({'desktop-defaults':'0.1.9~dev1', 'branding-runtime':'0.1.11~dev1',
                                      'app-center-ui':'0.1.6~dev1', 'branding-live':'0.1.6~dev1'})
-                if revision == 8:
-                    versions['desktop-defaults'] = '0.1.9~dev2'
+                if revision >= 8:
+                    versions['desktop-defaults'] = '0.1.10~dev1' if revision == 9 else '0.1.9~dev2'
                     assert b'novira-windows-transfer 0.1~lab1' in manifest.splitlines()
                     assert not any(line.split()[0].split(b':')[0] in
                                    (b'novira-windows-transfer', b'customos-desktop-defaults')
@@ -85,7 +86,7 @@ if a.iso_name.startswith('NOVIRA-'):
                 for key in ('desktop-defaults', 'app-center-ui', 'app-catalog', 'branding-live', 'branding-runtime'):
                     before[('customos-' + key).encode()] = versions[key].encode()
                 assert len(before) == 2077
-                if revision == 8:
+                if revision >= 8:
                     before[b'novira-windows-transfer'] = b'0.1~lab1'
                 packages = dict(line.split() for line in manifest.splitlines())
                 assert len(manifest.splitlines()) == len(packages)
@@ -94,7 +95,7 @@ if a.iso_name.startswith('NOVIRA-'):
                     assert before.keys() <= packages.keys()
                 else:
                     assert packages == before
-                check_iso.verify(manifest.decode(), removal.decode(), bridge)
+                check_iso.verify(manifest.decode(), removal.decode(), bridge, revision == 9)
                 assert removal == (previous / 'filesystem.manifest-remove').read_bytes()
                 boot = iso.eltorito_boot_catalog
                 assert boot.initial_entry.boot_indicator == 0x88

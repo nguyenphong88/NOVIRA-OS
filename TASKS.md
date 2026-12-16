@@ -175,3 +175,6 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 ### NOVIRA Desktop • bổ sung cho Preview 8
 - Đã thử trên dev24 với gói người dùng. Chi tiết và giới hạn trong docs/compatibility/novira-preview8.md.
 - Chờ kiểm tra đăng nhập mới, nhiều ổ, 2 ngôn ngữ, tiêu điểm lúc hết giờ, màn hình nhỏ và nâng cấp từ bản thử. Dựng lại với UHD, thử DEB và ISO mới trước khi nghiệm thu. Không gộp nhánh Bridge đang thử riêng.
+
+### Preview 9 • desktop + Bridge
+- 63 Bridge and 36 desktop tests executed on Linux. Check APT completion, installed MIME and Cancel in the staging VM, exact ISO contents, dev25 Live, install, reboot and real application launch. See docs/compatibility/novira-preview9.md. No automatic Windows execution or user sign-in.
