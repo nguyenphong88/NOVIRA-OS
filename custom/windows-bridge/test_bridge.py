@@ -323,6 +323,22 @@ class Tests(unittest.TestCase):
                 bridge.prepare_prefix(home, 'f' * 64, os.geteuid())
             self.assertFalse((redirect / 'share').exists())
 
+    def test_fcitx_xim_only_on_selected_session(self):
+        for value in ('@im=fcitx', '', '@im=ibus', '@im=fcitx extra', None):
+            env = {'DBUS_SESSION_BUS_ADDRESS': 'unrelated'}
+            if value is not None:
+                env['XMODIFIERS'] = value
+            with patch.dict(os.environ, env, clear=True):
+                args = bridge.runner(Path('prefix'), ':0', 'auth')
+            self.assertIn('--clearenv', args)
+            self.assertIn('--unshare-all', args)
+            self.assertNotIn('DBUS_SESSION_BUS_ADDRESS', args)
+            self.assertNotIn('unrelated', args)
+            self.assertEqual('XMODIFIERS' in args, value == '@im=fcitx')
+            if value == '@im=fcitx':
+                i = args.index('XMODIFIERS')
+                self.assertEqual(args[i-1:i+2], ['--setenv', 'XMODIFIERS', value])
+
     def test_fail_closed(self):
         for kind, display in [('BAT', ':0'), ('EXE', 'remote:1'), ('MSI', '')]:
             with self.assertRaises(ValueError):

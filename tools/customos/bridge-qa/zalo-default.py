@@ -1,4 +1,4 @@
-"""Only for offline Live dev23, after qa-wine11-stage.sh and stage-gl.sh."""
+"""Offline dev23 only."""
 import hashlib
 import os
 from pathlib import Path
@@ -38,7 +38,7 @@ def control(api, prefix, auth):
         if probe.resolve(strict=True) != probe or not probe.is_file():
             sys.exit('Compile dev23 probe first')
         return base + ['--ro-bind', str(probe), '/opt/graphics32', '/opt/graphics32'], 'ELF32', 'readback'
-    arch = 'x86' if sys.argv[1] == '--confirm-x86' else 'x64'
+    arch = 'x86' if sys.argv[1] in ('--confirm-x86', '--confirm-x86-xim') else 'x64'
     folder = 'syswow64' if arch == 'x86' else 'system32'
     target = prefix / 'drive_c/windows' / folder / 'notepad.exe'
     name, machine, digest = api['installed_file'](prefix, target)
@@ -62,7 +62,8 @@ def launch():
             or hashlib.sha256(manifest.read_bytes()).hexdigest()
             != '4392543df7c2e771b648c537f62178e20d8f059ffa64aeb243a06040471ef7df'
             or sys.argv[1:] not in (['--confirm-local-test'], ['--confirm-install-gl'],
-                                    ['--confirm-gl32'], ['--confirm-x86'], ['--confirm-x64'])):
+                                    ['--confirm-gl32'], ['--confirm-x86'], ['--confirm-x64'],
+                                    ['--confirm-x86-xim'], ['--confirm-install-xim'])):
         sys.exit('Require explicit confirmation and offline dev23 Live')
 
     lib = 'usr/lib/i386-linux-gnu'
@@ -72,6 +73,12 @@ def launch():
             sys.exit('Missing ' + file)
     graphics = sys.argv[1] == '--confirm-gl32'
     bridge = home / 'lab/pkg' if graphics else root
+    if sys.argv[1] == '--confirm-install-xim':
+        bridge = home / 'lab124/pkg'
+        if (os.getenv('XMODIFIERS') != '@im=fcitx'
+                or hashlib.sha256((bridge.parent / 'novira-windows-bridge.deb').read_bytes()).hexdigest()
+                != '6900114d8b624f9a33ae99beb892d3f630ebb1124df76818ca5b1599f5061c46'):
+            sys.exit('Require reviewed lab12.4 and Fcitx XIM')
     if graphics:
         prefix = home / 'graphics-only'
         prefix.mkdir(mode=0o700, exist_ok=True)
@@ -84,7 +91,8 @@ def launch():
     if sys.argv[1] != '--confirm-gl32' and not api['ready'](prefix):
         sys.exit('Require initialized dev23 fixture')
     api['execute'](api['runner'](prefix, ':0', auth) + ['/usr/bin/xwininfo', '-root'])
-    mode = {'--confirm-install-gl': setup, '--confirm-local-test': installed}.get(sys.argv[1], control)
+    mode = {'--confirm-install-gl': setup, '--confirm-install-xim': setup,
+            '--confirm-local-test': installed}.get(sys.argv[1], control)
     args, arch, digest = mode(api, prefix, auth)
     opt = '/opt/wine-stable'
     pos = args.index('/lib') - 2
@@ -102,6 +110,9 @@ def launch():
         '--setenv', 'PATH', opt + '/bin:/usr/bin:/bin']
     if not graphics:
         args[pos:pos] = ['--ro-bind', str(root / 'opt/wine-stable'), opt]
+    if sys.argv[1] in ('--confirm-x64', '--confirm-x86-xim'):
+        args[pos:pos] = ['--setenv', 'XMODIFIERS', '@im=fcitx']
+        print('XIM control @im=fcitx', flush=True)
     mapped = [v.replace('/usr/lib/wine/wineserver64', opt + '/bin/wineserver')
               .replace('/usr/bin/wine', opt + '/bin/wine') for v in args]
     print(arch, digest, 'default GPU, software Mesa, offline', flush=True)

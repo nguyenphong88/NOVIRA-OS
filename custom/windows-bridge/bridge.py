@@ -68,6 +68,10 @@ def runner(prefix, display, auth):
             '--tmpfs', '/tmp', '--ro-bind', sock, sock,
             '--ro-bind', str(auth), '/home/user/.Xauthority',
             '--bind', str(prefix), '/home/user/prefix']
+    # NOVIRA's Lotus profile uses the XIM server on this same X display.
+    # Keep --clearenv and never forward arbitrary modifiers or a session bus.
+    if os.environ.get('XMODIFIERS') == '@im=fcitx':
+        args.extend(['--setenv', 'XMODIFIERS', '@im=fcitx'])
     for name in ('bin', 'lib', 'lib64', 'sbin'):
         args.extend(['--symlink', 'usr/' + name, '/' + name])
     for name in ('fonts', 'ld.so.cache', 'alternatives', 'wine'):

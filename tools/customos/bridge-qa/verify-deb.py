@@ -41,7 +41,7 @@ if list(parts) != [b'debian-binary', b'control', b'data'] or parts[b'debian-bina
 control = members(parts[b'control'])
 fields = control['control'].decode().splitlines()
 if list(control) != ['control'] or fields[:3] != [
-        'Package: novira-windows-bridge', 'Version: 0.1~lab12.3', 'Architecture: amd64']:
+        'Package: novira-windows-bridge', 'Version: 0.1~lab12.4', 'Architecture: amd64']:
     sys.exit('Unexpected control archive')
 files = members(parts[b'data'])
 sources = {'usr/bin/novira-windows-bridge': 'bridge.py',
