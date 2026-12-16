@@ -34,9 +34,15 @@ fi
 if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
     python3 custom/localization/stage.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/branding/stage_labels.py "$WORK_DIR/squashfs"
+    python3 custom/branding/stage_report.py "$WORK_DIR/squashfs"
+    chroot "$WORK_DIR/squashfs" /usr/bin/gtk-update-icon-cache -f -t /usr/share/icons/hicolor
+    python3 custom/installer/novira_labels.py "$WORK_DIR/squashfs"
+    python3 custom/transfer/stage.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/lab-removal/stage.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/drivers/stage.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/app-center/sync_skel.py --rootfs "$WORK_DIR/squashfs"
+    chroot "$WORK_DIR/squashfs" /usr/bin/update-desktop-database /usr/share/applications
+    python3 custom/branding/stage_session.py "$WORK_DIR/squashfs"
     python3 custom/localization/english_entries.py "$WORK_DIR/squashfs"
     python3 custom/desktop/sync_nemo.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/branding/apply_boot.py --iso-tree "$WORK_DIR/custom" \

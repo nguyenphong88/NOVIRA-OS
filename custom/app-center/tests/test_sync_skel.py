@@ -35,6 +35,12 @@ class DesktopTemplate(unittest.TestCase):
             def preserved(content):
                 return [line for line in content.splitlines()
                         if not line.startswith((b'Name=', b'Name[vi]=', b'Icon='))]
+            if path.name.endswith('-link.desktop'):
+                self.assertNotIn(b'vietnamlinuxfamily', new)
+                self.assertNotIn(b'MimeType=', new)
+                self.assertNotIn(b'%u', new)
+                self.assertIn(b'Hidden=true', new)
+                continue
             if path.name.endswith('-windows.desktop'):
                 self.assertNotIn(b'CaramOS', new)
                 path.write_bytes(new.replace(b'program\n', b'program on CaramOS\n')

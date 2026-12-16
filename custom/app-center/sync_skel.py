@@ -37,6 +37,11 @@ def sync_extra(root, upstream):
                    .replace(b'Name[vi]=App Center CaramOS\n', 'Name[vi]=Kho ứng dụng\n'.encode())
                    .replace(b'Icon=caramos-logo\n', b'Icon=customos-app-center\n'))
         previous = updated
+        if name.endswith('-link.desktop'):
+            # Retire the vendor site's URI handler. Do not accept a URL by argument.
+            updated = b''.join(line for line in previous.splitlines(keepends=True)
+                               if not line.startswith((b'Comment', b'Exec=', b'MimeType=')))
+            updated += b'Hidden=true\nExec=/usr/bin/caramos-app-center\n'
         if name.endswith('-windows.desktop'):
             updated = previous.replace(b' on CaramOS\n', b'\n').replace(' trên CaramOS\n'.encode(), b'\n')
         current = target.read_bytes()

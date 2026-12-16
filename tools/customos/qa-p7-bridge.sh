@@ -28,7 +28,8 @@ plan)
 apply) [[ ${2:-} =~ ^[0-9a-f]{64}$ ]] ;;
 *) exit 2 ;;
 esac
-args=(--no-download --no-install-recommends --no-remove install "$PWD/novira-windows-bridge.deb")
+# APT treats local CD .debs as acquisitions too. The lo-only guard keeps this offline.
+args=(--no-install-recommends --no-remove install "$PWD/novira-windows-bridge.deb")
 for f in /run/NOVIRA_BRIDGE/*.deb;do
     if [[ ${f##*/} != novira-windows-bridge.deb ]];then args+=("$f");fi
 done
