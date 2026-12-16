@@ -35,6 +35,37 @@ def read(name):
     buffer = io.BytesIO()
     iso.get_file_from_iso_fp(buffer, rr_path=name)
     return buffer.getvalue()
+
+
+class ChecksumSink:
+    def __init__(self):
+        self.digest = hashlib.md5()
+        self.size = 0
+
+    def write(self, data):
+        self.digest.update(data)
+        self.size += len(data)
+        return len(data)
+
+
+def casper_digest(name):
+    # On a multi-extent ISO the Rock Ridge name lookup can select only the
+    # last extent. Resolve the first ISO9660 record and stream the full chain.
+    record, = (entry for entry in iso.list_children(rr_path='/casper')
+               if entry.rock_ridge and entry.rock_ridge.name() == name.encode())
+    key = '/' + record.parent.file_identifier().decode() + '/' + record.file_identifier().decode()
+    assert iso.get_record(iso_path=key) is record
+    size = 0
+    while record:
+        assert bool(record.file_flags & 0x80) == (record.data_continuation is not None)
+        size += record.data_length
+        record = record.data_continuation
+    sink = ChecksumSink()
+    iso.get_file_from_iso_fp(sink, iso_path=key, blocksize=4 * 1024 * 1024)
+    assert sink.size == size > 0
+    return sink.digest.hexdigest()
+
+
 manifest = read('/casper/filesystem.manifest')
 removal = read('/casper/filesystem.manifest-remove')
 sums = read('/md5sum.txt').decode()
@@ -102,11 +133,7 @@ if a.iso_name.startswith('NOVIRA-'):
                 assert any(section.platform_id == 0xef and entry.boot_indicator == 0x88
                            for section in boot.sections for entry in section.section_entries)
                 for filename in ('filesystem.squashfs', 'initrd.lz', 'vmlinuz', 'filesystem.size'):
-                    md5 = hashlib.md5()
-                    with iso.open_file_from_iso(rr_path='/casper/' + filename) as stream:
-                        while chunk := stream.read(4 * 1024 * 1024):
-                            md5.update(chunk)
-                    assert f'{md5.hexdigest()}  ./casper/{filename}' in sums.splitlines(), filename
+                    assert f'{casper_digest(filename)}  ./casper/{filename}' in sums.splitlines(), filename
             if not bridge:
                 assert not any(row.split()[0].split(b':')[0] in (b'novira-windows-bridge', b'wine32', b'wine64')
                                for row in manifest.splitlines())

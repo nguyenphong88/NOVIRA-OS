@@ -8,6 +8,7 @@ import sys
 
 MEDIA = Path('/mnt')
 SUMS = 'cdc03f5f25eb87a0c6683d1da8868e91e3a68ce30eccfc14602ea0c17ba5f5f6'
+OFFICE_SUMS = '1b0ed83113352708ef445af22ffb6bc2bc21c24d2d82bea35c87d5e4e346140f'
 FUN = Path('/usr/bin/novira-windows-bridge')
 HOME = Path.home()
 TEST = HOME / 'dev25-wine-devel'
@@ -26,7 +27,7 @@ def check():
             or Path('/sys/block/vda/size').read_text().strip() != '134217728'
             or subprocess.check_output(['findmnt', '-no', 'SOURCE', '/']).strip() != b'/dev/vda2'
             or subprocess.check_output(['findmnt', '-no', 'FSTYPE', '/mnt']).strip() != b'iso9660'
-            or digest(MEDIA / 'SHA256SUMS') != SUMS or TEST.resolve() != TEST
+            or digest(MEDIA / 'SHA256SUMS') not in (SUMS, OFFICE_SUMS) or TEST.resolve() != TEST
             or digest(FUN) != 'f2b4229f0ec9fae0cffbf323b17567dd0227365fafd3606e2af148b70bfd5aac'):
         sys.exit('Require installed offline QA VM with original lab12.4 and read-only test CD')
 

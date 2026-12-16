@@ -20,12 +20,23 @@ FILES = {
 }
 
 
+OFFICE = {
+    'p9/UltraViewer_setup_6.6.133_vi.exe': 'f11024f029b9cdf398b799aaf0c8b436d185ed4432c0a8f6e3086920beccb93b',
+    'p9/tax/iTaxViewer2.9.3.exe': 'fa6aeb62809a4a0bbf8c844a459ead9fbfaad1d81505c33b24a86d2509b977c1',
+    'p9/tax/HTKK_v5.8.6_signed/HTKK.msi': '1c16df104b8e55358960e727e29b0c69a65ee613a57c631f35d774c990a8fc21',
+    'p9/tax/HTKK_v5.8.6_signed/Data1.cab': 'e471432fc2d60825924420ad24d73fde025fec38893cf5eeef95f313d1b959f1',
+}
+
+
 def main():
-    output = QA / 'customos-packages-dev25.iso'
+    if sys.argv[1:] not in ([], ['--office']):
+        sys.exit('Use --office to include isolated office fixtures')
+    office = bool(sys.argv[1:])
+    output = QA / ('customos-packages-dev25-office.iso' if office else 'customos-packages-dev25.iso')
     iso = pycdlib.PyCdlib()
     iso.new(interchange_level=3, rock_ridge='1.09', vol_ident='NOVIRA_QA25')
     sums = ''
-    for i, (relative, digest) in enumerate(FILES.items()):
+    for i, (relative, digest) in enumerate((FILES | (OFFICE if office else {})).items()):
         f = QA / relative
         if f.resolve(strict=True) != f:
             raise ValueError('Link')
