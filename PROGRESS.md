@@ -615,3 +615,7 @@ Preview 8 UEFI installation returned 0. Reboot without CD, graphical sign-in, Ci
 
 ## 2026-12-16 • 22:41
 Bridge task returned lab12.2 dev package and tests, no ISO integration. dev23 shut down after multi-CD unmount warning. Both QA VMs off. See docs/compatibility/novira-bridge-next.md and TASKS.md. Next run python -B -m unittest discover -s custom/windows-bridge and compare X11 test control against Zalo guest before any integration. No publication.
+
+## 2026-12-16 • 22:49 • Independent Bridge task
+
+Codex Desktop management connection reported Transport closed. Started a separate local Codex CLI thread on a linked worktree, confirmed model, effort and working directory. See TASKS.md for ownership. The local runner in ignored artifacts/bridge-task/ records status.log and writes RESULT.md at turn end. It queues a one-time completion or interruption notice to the ISO conversation and requests resume. Check queue.log for delivery warnings, especially when desktop transport is unavailable. A zero-byte report does not signal completion. No automatic merge, ISO repack or publication. The Bridge worktree may be active even when the ISO thread is idle.

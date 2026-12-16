@@ -1,5 +1,11 @@
 # Tasks
 
+## NV-BRIDGE-APPS — phiên Codex độc lập từ 2026-12-16
+
+- Theo yêu cầu mới nhất, ngừng điều phối Bridge bằng sub-agent. Phiên Codex riêng chạy GPT-6.3 Astra High trên nhánh `codex/novira-bridge` từ ce10c55. Mã phiên trong `artifacts/bridge-task/status.log` cục bộ. Thay thế phân công /root/bridge_apps trước đây. Không khởi chạy thêm phiên trùng.
+- Dành riêng dev23 Live (QMP 58243, serial 58225) cho Bridge đến khi xác nhận đóng VM. Task ISO giữ dev24 và builder. Không chỉnh cùng lúc mã Bridge, không dùng chung VM, không tự gộp nhánh.
+- Khi nhận báo cáo, đối chiếu `git log ce10c55..codex/novira-bridge`, tài liệu `docs/compatibility/novira-bridge-independent.md` trên nhánh đó, tệp thử và mã băm. Đánh giá riêng khả năng mở lại Zalo, HTKK, iTaxViewer, MISA SME và lưu dữ liệu giả. Chỉ tích hợp sau khi kiểm thử độc lập trên nền ISO đích.
+
 - NV-SEC release gate [security and privacy review](docs/security/novira-release-review.md). Final artifacts NOT RUN. Repeat after package changes.
 
 ## 2026-12-13 · sau Preview 3
