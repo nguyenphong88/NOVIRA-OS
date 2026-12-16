@@ -1,0 +1,20 @@
+# NOVIRA Preview 8 • Thử nghiệm nội bộ 16/12/2026
+
+## Vật phẩm
+
+- ISO tiêu chuẩn NOVIRA-0.1-preview8-cinnamon-amd64.iso, 4.049.776.640 byte, SHA-256 `3b5907994ae963ace365a095e2f65e3830725f1e6f3aca850222a4142b14287e`. Không phát hành công khai. Không có Wine hoặc Bridge cài sẵn.
+- Thư mục artifacts/customos/novira-preview8-meta có repack8.log, boot-records.txt, qa8.log, manifest, danh sách gói bỏ khi cài và SHA-256 từ máy dựng. Tệp JSON kiểm tra trên host chỉ phản ánh kiểm tra tĩnh.
+- Nguồn custom/ tại d072ab4, bộ đóng gói c037e01. Dùng thư mục p8-check trên VM dựng với nguồn LF. Chạy `SOURCE_DATE_EPOCH=1797206400 NOVIRA_UHD_DIR=$HOME/p7-lf/out/desktop/package-root/usr/share/novira/landscapes python3 custom/desktop/build.py --output out/uhd`. Dựng trên bản sao tạm trong mount namespace riêng bằng `sudo unshare --mount --net --propagation private bash guest-p8.sh iso` sau khi kiểm tra đủ năm DEB đúng mã trong script. Giữ nguyên cây cũ. Lần thử đầu thiếu biến UHD đã dừng trước đóng ISO. Không ghi đè ISO có sẵn.
+- Kiểm tra trong VM dựng bằng `sudo unshare --mount --net --propagation private bash guest-p8-media.sh`. Xác minh độc lập sau khi xuất bằng `python -B tools/customos/verify-dev-iso.py --iso-name NOVIRA-0.1-preview8-cinnamon-amd64.iso --expected-meta artifacts/customos/novira-preview8-meta`.
+
+## Kết quả
+
+- SHA-256 hai bản trùng nhau. Manifest 2.078 gói. Trình kiểm tra xác nhận chính sách gỡ gói, MD5 tệp Casper và bản ghi El Torito BIOS/UEFI. Chưa thử boot BIOS.
+- Đã gắn ISO và SquashFS chỉ đọc. MEDIA_CHECK_OK gồm initrd, Help cục bộ, Driver Manager, không còn giao diện Phòng Máy, logo trình cài và Thông tin hệ thống, nhãn NOVIRA trong Ubiquity, tám PNG 4K đúng SHA-256, cs_novira.py có tỷ lệ lẻ. Mục Chuyển dữ liệu dùng gói novira-windows-transfer 0.1~lab1 độc lập. Ẩn launcher cũ, giữ mã nguồn và thông báo bản quyền. Chưa thử sao chép dữ liệu.
+- dev24 là VM QEMU UEFI không có NIC, 2 vCPU TCG, RAM 4 GiB, đĩa ảo mới customos-dev24-install.qcow2 64 GiB. Live mở được Cinnamon, Kho ứng dụng và Giao diện NOVIRA, ảnh artifacts/qa/dev24-appearance2.png. Dùng nút cho phép tỷ lệ lẻ rồi chọn tỷ lệ theo màn hình. Chưa đo hiệu năng hoặc thử trên laptop. Không dùng tốc độ TCG để suy ra tốc độ máy thật.
+- Quét Name, GenericName, Comment, Keywords trong /usr/share/applications và /etc/xdg/autostart trên Live không thấy tên cũ với mẫu CaramOS, CustomOS, Caram kèm khoảng trắng. Tên gói, ID, thư mục caramos-ota và các chi tiết kỹ thuật vẫn còn. Không suy ra hết dấu vết hay an toàn phát hành từ kết quả đó.
+- Thử cài UEFI ngoại tuyến tự động đã tạo ESP 512 MiB và phân vùng hệ thống trên đĩa thử. Đã bỏ qua codec tải trực tuyến. Không dùng dữ liệu thật. Chưa nghiệm thu hồi quy Back ở trang chia đĩa, dual boot, bảo mật, mạng hoặc tương thích máy thật.
+
+## Dùng thử
+
+Đối chiếu SHA-256 trước khi tạo USB thử. Sao lưu dữ liệu và ưu tiên chạy Live. Nếu thử cài hãy dùng máy riêng và đĩa thử trống. Không dùng lựa chọn xóa đĩa trên máy có dữ liệu cần giữ. Preview này chưa đạt điều kiện phát hành ổn định.

@@ -8,7 +8,7 @@ deb=novira-windows-bridge.deb
 stop() { echo "$1" >&2; exit 1; }
 verify() {
     [[ -f $deb && ! -L $deb ]] || stop "Không tìm thấy gói."
-    echo "87d7a573723d6d1a3e99b0d4250f5a9e12e0211ac90f6a178f4d72058e64c922  $deb" | sha256sum -c -
+    echo "54f160e96bf6f21df263e853a1aec38465ba945bcf81d20badbb05776eaa5701  $deb" | sha256sum -c -
 }
 verify
 [[ ${1:-} == --verify ]] && exit 0
@@ -29,7 +29,7 @@ if [[ ${1:-} == --upgrade ]]; then
     [[ $answer == CAI ]] || exit 0
     verify
     sudo dpkg -i "./$deb"
-    [[ $(dpkg-query -W -f='${db:Status-Status}=${Version}' novira-windows-bridge) == installed=0.1~lab12 ]]
+    [[ $(dpkg-query -W -f='${db:Status-Status}=${Version}' novira-windows-bridge) == installed=0.1~lab12.1 ]]
     exit
 fi
 [[ $# == 0 ]] || stop "Chỉ dùng --verify, --upgrade hoặc không thêm tham số."
@@ -50,7 +50,7 @@ read -r -p "Kiểm tra danh sách trên. Gõ CAI để tiếp tục hoặc Enter
 verify
 sudo apt-get "${args[@]}"
 dpkg-query -W novira-windows-bridge wine wine64 wine32:i386
-[[ $(dpkg-query -W -f='${db:Status-Status}=${Version}' novira-windows-bridge) == installed=0.1~lab12 ]] || stop "Chưa cài đúng Bridge lab12."
+[[ $(dpkg-query -W -f='${db:Status-Status}=${Version}' novira-windows-bridge) == installed=0.1~lab12.1 ]] || stop "Chưa cài đúng Bridge lab12.1."
 echo "Trong Start → NOVIRA Windows Bridge → Nhấp đúp EXE/MSI, bạn có thể đổi lại liên kết."
 if [[ -n ${DISPLAY:-} ]]; then
     /usr/bin/novira-bridge-associations --offer || echo "Đã cài Bridge. Kiểm tra liên kết trong Start."

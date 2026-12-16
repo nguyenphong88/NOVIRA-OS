@@ -602,3 +602,7 @@ Preview 8 standard built on private overlay from d072ab4 custom/, guest-p8.sh, S
 
 ## Bridge lab12
 Offline GTK library picker with five verified pins. VC14 installation only. .NET 3.5 SP1, 4.8 and DirectX legacy checks identify files. UltraViewer 6.6.133 vi lab9.1 physical install FAILED, ExtractTemporaryFile empty name at 117:206 while dependencies list .NET 2.0 and SP2. Root cause unknown. Lab12 built on builder with 46 Linux tests before final manifest pin update and 41 Windows passes plus 5 skips after. Both ZIPs passed Linux bash -n and --verify. Not installed on user machines. Wine 11 separate QA.
+
+## 2026-12-16 • lab12.1, dev24
+Owner requests library installers never get shortcuts. Added hash and name exclusions, bounded new app discovery plus manual fallback when ambiguous. Lab12.1 SHA-256 54f160e96bf6f21df263e853a1aec38465ba945bcf81d20badbb05776eaa5701. Both local ZIPs verified. 50/50 Linux unit tests. Exact packaged GTK picker passed on Preview 7 Live. See docs/compatibility/novira-bridge-lab121.md.
+dev23 offline Wine 11 initial Zalo launch remained invisible, trying i386 Mesa. dev24 Live booted UEFI, Appearance seen, installation to its own blank virtual disk in progress. Keep VM sockets separate, QMP/serial dev23=58243/58225, dev24=58242/58224. No quota monitoring.

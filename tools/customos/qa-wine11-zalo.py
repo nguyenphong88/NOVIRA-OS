@@ -31,6 +31,14 @@ def run(args):
                      '--setenv', 'LIBGL_ALWAYS_SOFTWARE', '1',
                      '--setenv', 'LD_LIBRARY_PATH', '/lib/i386-linux-gnu:/lib/i386-linux-gnu/pulseaudio',
                      '--setenv', 'PATH', opt + '/bin:/usr/bin:/bin']
+    if phase == 'launch-gl':
+        gl = Path.home() / 'gl32/usr/lib/i386-linux-gnu'
+        if not (gl / 'libGL.so.1').is_file() or not (gl / 'dri/swrast_dri.so').exists():
+            sys.exit('Require the verified i386 Mesa test tree')
+        args[args.index('LD_LIBRARY_PATH') + 1] += ':/opt/gl32'
+        args[pos:pos] = ['--ro-bind', str(gl), '/opt/gl32',
+                         '--setenv', 'LIBGL_DRIVERS_PATH', '/opt/gl32/dri:/usr/lib/x86_64-linux-gnu/dri',
+                         '--setenv', 'LIBGL_DEBUG', 'verbose']
     mapped = [v.replace('/usr/lib/wine/wineserver64', opt + '/bin/wineserver')
               .replace('/usr/lib/wine/wine64', opt + '/bin/wine')
               .replace('/usr/bin/wine', opt + '/bin/wine') for v in args]
@@ -43,7 +51,7 @@ if phase == 'init':
         sys.exit('Require a new prefix')
     run(api['runner'](prefix, display, auth) + ['/usr/bin/wine', '--version'])
     api['initialize'](prefix, display, auth, sys.exit, run)
-elif phase in ('install', 'launch') and api['ready'](prefix):
+elif phase in ('install', 'launch', 'launch-gl') and api['ready'](prefix):
     if phase == 'install':
         with exe.open('rb') as file:
             if hashlib.file_digest(file, 'sha256').hexdigest() != key:

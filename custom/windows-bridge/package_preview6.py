@@ -1,4 +1,4 @@
-"""Build a lab12 kit for one reviewed preview manifest."""
+"""Build a lab12.1 kit for one reviewed preview manifest."""
 import sys
 from hashlib import sha256
 from pathlib import Path
@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
 ART = HERE.parents[1] / 'artifacts'
-PIN = '87d7a573723d6d1a3e99b0d4250f5a9e12e0211ac90f6a178f4d72058e64c922'
+PIN = '54f160e96bf6f21df263e853a1aec38465ba945bcf81d20badbb05776eaa5701'
 MANIFEST = {'8': '7d48ab7a674fcaf1a7628b79eb43c26a9f264194861c588dd5e5ea96d0c75d3a',
             '6': 'c8bce3b7e9f1e540e7610952087c8c81efa4f5b390a1aa7f307987b0204133ee',
             '7': '4392543df7c2e771b648c537f62178e20d8f059ffa64aeb243a06040471ef7df'}
@@ -14,7 +14,7 @@ MANIFEST = {'8': '7d48ab7a674fcaf1a7628b79eb43c26a9f264194861c588dd5e5ea96d0c75d
 
 def package(target='8'):
     expected = MANIFEST[target]
-    deb = (ART / 'qa/lab12/novira-windows-bridge.deb').read_bytes()
+    deb = (ART / 'qa/lab12.1/novira-windows-bridge.deb').read_bytes()
     manifest = (ART / f'customos/novira-preview{target}-meta/filesystem.manifest').read_bytes()
     if sha256(deb).hexdigest() != PIN or sha256(manifest).hexdigest() != expected:
         raise ValueError('Unexpected package or target manifest')
@@ -30,7 +30,7 @@ def package(target='8'):
     guide = guide.replace('Preview 5', 'Preview ' + target).replace('preview5.sh', f'preview{target}.sh')
     files = {'novira-windows-bridge.deb': deb, f'preview{target}.sh': script.encode(),
              f'THU-PREVIEW{target}.txt': guide.encode()}
-    zip_path = ART / f'customos/NOVIRA-Bridge-lab12-Preview{target}.zip'
+    zip_path = ART / f'customos/NOVIRA-Bridge-lab12.1-Preview{target}.zip'
     with ZipFile(zip_path, 'x') as output:
         for name, data in files.items():
             entry = ZipInfo(name, (2026, 12, 16, 0, 0, 0))

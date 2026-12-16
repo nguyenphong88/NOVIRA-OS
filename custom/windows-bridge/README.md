@@ -1,8 +1,8 @@
 # Windows Bridge after Preview 7
 
-## Lab12 for installed Preview 7 and 8
+## Lab12.1 for installed Preview 7 and 8
 
-Build with SOURCE_DATE_EPOCH=1797206400. The local DEB SHA-256 is 87d7a573723d6d1a3e99b0d4250f5a9e12e0211ac90f6a178f4d72058e64c922. Use package_preview6.py with 7 or 8. The two ZIPs check different installed package versions. Run the matching script with --verify before using it. The --upgrade path only permits an in-place upgrade of Bridge.
+Build with SOURCE_DATE_EPOCH=1797206400. The local DEB SHA-256 is 54f160e96bf6f21df263e853a1aec38465ba945bcf81d20badbb05776eaa5701. Use package_preview6.py with 7 or 8. The two ZIPs check different installed package versions. Run the matching script with --verify before using it. The --upgrade path only permits an in-place upgrade of Bridge.
 
 The GTK library picker pairs a verified local VC14 installer with the original application installer hash. DirectX and .NET are recognition-only. No Microsoft runtime is redistributed. The experimental offline Wine 11 comparison is separate from this package. Neither UltraViewer nor Zalo has passed compatibility testing.
 

@@ -9,8 +9,15 @@ root = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('action', choices=['create', 'type', 'serial'])
 parser.add_argument('--port', type=int, choices=[58242, 58243], default=58242)
-parser.add_argument('--profile', choices=['baseline', 'preview5', 'bridge20'], default='baseline')
+parser.add_argument('--profile', choices=['baseline', 'preview5', 'bridge20', 'preview8'], default='baseline')
 args = parser.parse_args()
+if args.profile == 'preview8':
+    import json
+    vm = json.loads((root / 'artifacts/qa/novira-dev24-config.json').read_text(encoding='utf-8-sig'))
+    if (args.port != 58242 or vm['qmpPort'] != args.port or vm['network'] != 'none'
+            or Path(vm['disk']) != root / 'artifacts/qa/customos-dev24-install.qcow2'
+            or vm['isoSHA256'] != '3b5907994ae963ace365a095e2f65e3830725f1e6f3aca850222a4142b14287e'):
+        parser.error('Preview 8 requires the isolated dev24 VM')
 sealed_file = root / 'artifacts/qa' / f'{args.profile}-qa-password.dpapi'
 shell = r'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
 def powershell(code, value):

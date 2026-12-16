@@ -8,7 +8,7 @@ deb=/home/builder/customos-packages/novira-windows-bridge.deb
 stage=$(mktemp -d "$root/tmp/novira-bridge.XXXXXXXX")
 trap 'rm -f -- "$stage/bridge.deb"; rmdir -- "$stage"' EXIT
 install -m644 "$deb" "$stage/bridge.deb"
-echo "87d7a573723d6d1a3e99b0d4250f5a9e12e0211ac90f6a178f4d72058e64c922  $stage/bridge.deb" | sha256sum -c -
+echo "54f160e96bf6f21df263e853a1aec38465ba945bcf81d20badbb05776eaa5701  $stage/bridge.deb" | sha256sum -c -
 chroot "$root" /usr/bin/env LC_ALL=C DEBIAN_FRONTEND=noninteractive /bin/bash -eu -c '
     for p in wine wine64 wine32:i386 bubblewrap libseccomp2 python3 python3-gi python3-pil gir1.2-gtk-3.0 xdg-utils xdg-user-dirs;do
         dpkg-query -W -f="\${Status}\\n" "$p" | grep -Fx "install ok installed" || exit 1

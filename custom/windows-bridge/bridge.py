@@ -274,6 +274,80 @@ def maintenance_command(prefix, display, auth):
     return runner(prefix, display, auth) + ['/usr/bin/wine', 'uninstaller']
 
 
+def runtime_file(path, digest=None):
+    """Names can suppress suggestions, never authorize execution."""
+    stem = re.sub(r'[\s._+()\-]', '', path.stem.casefold())
+    return (any(r.sha256 == digest for r in CATALOG) or bool(re.match(
+        r'^(?:vc(?:runtime|redist|minimumruntime|additionalruntime)|(?:microsoft)?visualc(?:pp)?(?:redist|runtime|\d|$)'
+        r'|dxsetup|dxwebsetup|(?:microsoft)?directx(?:jun|enduser|redist|setup|runtime|\d|$)'
+        r'|(?:microsoft)?(?:dotnet|net)(?:fx|framework|runtime|desktop|hosting|\d|$)|ndp\d'
+        r'|windowsdesktopruntime)', stem)))
+
+
+def shortcut_file(prefix, path):
+    relative, _, digest = installed_file(prefix, path)
+    if runtime_file(path, digest):
+        raise ValueError('Không tạo lối tắt cho thư viện Windows.')
+    return relative, digest
+
+
+def program_candidates(prefix):
+    """Bounded scan before and after setup. Any incomplete scan requires manual choice."""
+    drive = prefix / 'drive_c'
+    roots = [drive / name for name in ('Program Files', 'Program Files (x86)')]
+    ignored = {'windows', 'windows nt', 'windows media player', 'common files',
+               'internet explorer', 'windows mail', 'windows defender', 'windows photo viewer',
+               'microsoft.net', 'microsoft shared', 'windows powershell', 'microsoft visual studio',
+               'wine', 'redist', 'redistributables', 'temp', 'cache'}
+    try:
+        users = drive / 'users'
+        if users.is_dir() and users.resolve() == users:
+            for index, user in enumerate(users.iterdir()):
+                if index >= 32:
+                    return None
+                if user.is_dir() and user.resolve() == user:
+                    roots.append(user / 'AppData/Local/Programs')
+        pending = [(p, 0) for p in roots if p.is_dir() and p.resolve() == p]
+        found = set()
+        remaining = 4096
+        while pending:
+            folder, depth = pending.pop()
+            for child in folder.iterdir():
+                remaining -= 1
+                if remaining < 0:
+                    return None
+                if child.is_symlink():
+                    continue
+                if child.is_dir():
+                    if depth < 3 and child.name.casefold() not in ignored:
+                        pending.append((child, depth + 1))
+                    continue
+                if (not depth or child.suffix.lower() != '.exe' or not child.is_file()
+                        or runtime_file(child) or re.search(
+                            r'unins|uninst|setup|installer|updat|helper|service|daemon|crash|'
+                            r'report|repair|driver|patch|elevat|redist|bootstrap|regsvr|msiexec',
+                            child.stem, re.I)):
+                    continue
+                found.add(child)
+        return found
+    except (OSError, RuntimeError):
+        return None
+
+
+def new_program(prefix, before):
+    if before is None:
+        return None
+    after = program_candidates(prefix)
+    if after is None or len(after - before) != 1:
+        return None
+    path, = after - before
+    try:
+        shortcut_file(prefix, path)
+        return path
+    except (OSError, RuntimeError, ValueError):
+        return None
+
+
 def detected_launcher(prefix):
     """Match known main programs only. A name never establishes trust."""
     drive = prefix / 'drive_c'
@@ -331,18 +405,22 @@ def desktop_dir(home):
 
 def add_start_entry(prefix, chosen, home, dialog):
     desktop = desktop_dir(home)
-    digest = installed_file(prefix, chosen)[2]
+    _, digest = shortcut_file(prefix, chosen)
     icon = extract_icon(chosen, home, digest)
+    existing = []
     try:
         shortcut(prefix, chosen, home / '.local/share/applications', icon, digest)
     except FileExistsError:
-        dialog('Lối tắt đã tồn tại. Không ghi đè.')
-        return
+        existing.append('Start')
     if desktop:
         try:
             shortcut(prefix, chosen, desktop, icon, digest, desktop=True)
+        except FileExistsError:
+            existing.append('màn hình')
         except OSError:
-            dialog('Đã thêm vào Start. Không ghi đè lối tắt trên màn hình.')
+            dialog('Không thể tạo lối tắt trên màn hình.')
+    if existing:
+        dialog('Không ghi đè lối tắt đã tồn tại trong ' + ', '.join(existing) + '.')
 
 
 def maintain(prefix, home, display, auth, dialog):
@@ -380,7 +458,7 @@ def manage_once(Gtk, home, uid, display, auth, dialog):
     window = Gtk.Dialog(title='Ứng dụng Windows')
     window.set_border_width(12)
     window.add_buttons('Đóng', Gtk.ResponseType.CLOSE, 'Gỡ hoặc sửa…', 1,
-                       'Thêm vào Start…', 2, 'Mở…', 3)
+                       'Thêm vào Start và màn hình…', 2, 'Mở…', 3)
     box = window.get_content_area()
     box.set_spacing(10)
     box.add(Gtk.Label(label='Môi trường được giữ lại sau khi gỡ. Chọn theo tên bộ cài và mã rút gọn.'))
@@ -504,7 +582,7 @@ def review_folder(prefix, folder, dialog):
 
 
 def shortcut(prefix, path, folder, icon='application-x-executable', expected=None, desktop=False):
-    relative, _, digest = installed_file(prefix, path)
+    relative, digest = shortcut_file(prefix, path)
     if expected is not None and digest != expected:
         raise ValueError('Tệp đã thay đổi khi tạo lối tắt.')
     name, entry = entry_data(prefix.name, relative, digest, icon)
@@ -739,8 +817,11 @@ def main():
                        'ExtractTemporaryFile. Bridge đang chạy ngoại tuyến. Chưa hỗ trợ điều khiển từ xa.')
             action = 'Cài đặt' if kind == 'MSI' else 'Chạy'
             detail = arch if arch != '?' else 'chưa rõ kiến trúc'
+            skip_links = runtime_file(path, key)
+            links = ('Không tạo lối tắt cho thư viện.\n' if skip_links else
+                     'Tự thêm lối tắt Start và màn hình nếu nhận diện được ứng dụng.\n')
             if not dialog(f'{action} {path.name} ({kind}, {detail})?\nSHA-256: {key}\n'
-                          'Tự thêm lối tắt Start và màn hình nếu nhận diện được 7-Zip hoặc Zalo.\n'
+                          f'{links}'
                           'Chưa xác minh chữ ký, nhà phát hành hay tương thích.\n'
                           'Chỉ tiếp tục nếu bạn tin nguồn tệp. Chế độ thử ngoại tuyến, '
                           'dùng chung màn hình X11. Wine không bảo đảm an toàn.\n' + RUNTIMES, True):
@@ -750,13 +831,16 @@ def main():
             remember_name(prefix, path.name)
             if not initialize(prefix, display, auth, dialog, prepare_with_progress):
                 return 0
+            before = None if skip_links else program_candidates(prefix)
             execute(command(kind, prefix, payload, display, auth))
+            if skip_links:
+                return 0
             drive = prefix / 'drive_c'
-            chosen = detected_launcher(prefix)
+            chosen = detected_launcher(prefix) or new_program(prefix, before)
             if chosen:
                 add_start_entry(prefix, chosen, home, dialog)
             elif drive.is_dir() and drive.resolve() == drive and dialog(
-                    'Nếu đã cài xong ứng dụng, bạn có muốn chọn tệp EXE để tạo lối tắt trong Start? '
+                    'Nếu đã cài xong ứng dụng, bạn có muốn chọn tệp EXE để tạo lối tắt trong Start và màn hình? '
                     'Bấm Hủy để bỏ qua.', True):
                 chosen = choose_file(Gtk, drive)
                 if chosen:
