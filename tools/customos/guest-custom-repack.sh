@@ -32,6 +32,7 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
     python3 custom/lab-removal/stage.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/drivers/stage.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/app-center/sync_skel.py --rootfs "$WORK_DIR/squashfs"
+    python3 custom/localization/english_entries.py "$WORK_DIR/squashfs"
     python3 custom/desktop/sync_nemo.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/branding/apply_boot.py --iso-tree "$WORK_DIR/custom" \
         --assets "$WORK_DIR/squashfs/usr/share/customos/branding/runtime" \

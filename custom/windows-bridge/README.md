@@ -1,4 +1,6 @@
-# Windows Bridge 0.1~lab9
+# Windows Bridge 0.1~lab9.1
+
+Retire the original lab9 ZIPs. The Linux kernel passed a carriage return to Python in the shebang option. The fixed DEB has SHA-256 8cb2ea6f9333f559daef7cf5df933ae86ad0c5732e7b2b707c1daecdf69f98b5. Build from LF sources with SOURCE_DATE_EPOCH=1797206400. After checking the DEB, use `python3 package_preview6.py 6` or `python3 package_preview6.py 7` with the matching manifest. See [Preview 7 QA](../../docs/compatibility/novira-preview7.md) for the scope of the GTK cancellation test and installation limits.
 
 Lab9 looks for a single 7-Zip File Manager or Zalo launcher under known Program Files and per-user AppData locations. Successful installer exit can add a Start entry without another file picker. Multiple matches or missing files retain manual selection. These names do not verify a publisher. Launch still needs confirmation and a matching digest. The Preview 5 helper offers MIME opt-in after installation. It never changes associations from a root maintainer script. Existing opt-in state is preserved.
 

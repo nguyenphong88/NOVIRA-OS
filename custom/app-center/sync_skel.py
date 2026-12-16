@@ -8,6 +8,7 @@ import tempfile
 LAUNCHER = 'caramos-app-center.desktop'
 OLD = '12ebd01cd5db59cd3efc551176865cc3d755ba0221a2faaa2d1a657991ee1708'
 NEW = 'c8780357c20a7dc7abefba91eb55c2fabfaf177b4787faafe6b852d9bcb5a233'
+LOCALIZED = '37a23e11869ebd5cb914fd5656f13499dc6ff2a781e319d195a45d579b06fb95'
 EXTRA = {
     'etc/xdg/autostart/caramos-app-center-first-run.desktop':
         '01567ff0e3ab5317482d3e93d344388c4a1a07eb0a22b5210b78355bb48da016',
@@ -64,11 +65,11 @@ def sync(root):
             raise ValueError('Expected a regular staged launcher')
     current = target.read_bytes()
     data = source.read_bytes()
-    if hashlib.sha256(data).hexdigest() != NEW:
+    if hashlib.sha256(data).hexdigest() not in (NEW, LOCALIZED):
         raise ValueError('Unknown App Center UI version')
     if current == data and (os.name == 'nt' or target.stat().st_mode & 0o7777 == 0o755):
         return False
-    if current != data and hashlib.sha256(current).hexdigest() != OLD:
+    if current != data and hashlib.sha256(current).hexdigest() not in (OLD, NEW, LOCALIZED):
         raise ValueError('Preserving modified desktop template')
     with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as f:
         temp = Path(f.name)

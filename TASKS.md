@@ -143,3 +143,7 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 ### 2026-12-16 · Sau Preview 6
 - DONE gói thử Bridge lab9 riêng cho P6. OPEN cài trên VM P6, nhấp đúp EXE/MSI, xác nhận và shortcut, gỡ giữ dữ liệu.
 - DONE mã và thử gói Settings, Start, trợ giúp offline, nhãn. OPEN dựng ISO mới trên bản sao, thử Live và cài lại, đăng nhập vi → en_US → vi, kiểm tra F1, menu, tìm kiếm, Settings, Nemo, báo cáo, lối tắt cũ và các ứng dụng còn sót. Không đổi thư viện nền hoặc khoảng cách icon đã duyệt.
+
+### 2026-12-16 · Preview 7
+- DONE UEFI Live, local media verification, remove lab, isolate ticket, Driver Manager launch, EN/VI settings, dark mode and App Center browsing. See docs/compatibility/novira-preview7.md.
+- OPEN installed VM and reboot, user language change and re-login, preview label fixes on next media, PPA alternatives for Fcitx and Fastfetch, network observations, offline driver inventory, app links and signed middleware, Bridge lab9.1 full installation QA. No public release.
