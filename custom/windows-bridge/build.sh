@@ -12,7 +12,7 @@ install -Dm644 native_icon.py "$d/usr/lib/novira-windows-bridge/native_icon.py"
 mkdir -p "$d/DEBIAN" "$d/usr/share/applications"
 cat > "$d/DEBIAN/control" <<'EOF'
 Package: novira-windows-bridge
-Version: 0.1~lab11.1
+Version: 0.1~lab11.2
 Architecture: amd64
 Maintainer: NOVIRA <novira@localhost>
 Depends: python3, python3-gi, python3-pil, gir1.2-gtk-3.0, bubblewrap, libseccomp2, wine, wine64, wine32:i386, xdg-utils, xdg-user-dirs

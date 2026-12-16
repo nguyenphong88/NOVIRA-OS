@@ -54,3 +54,6 @@
 
 - 16 Dec 2026. Keep MintReport, Ubiquity and Windows Transfer with pinned presentation patches. Preserve original package identity and upstream copyrights. Do not relabel a Linux Mint distribution upgrade as NOVIRA. Retire vendor app URI and redundant autostarts. Prefer separate packaging of local transfer components before removing shared OTA code.
 - Bridge is limited to a dedicated development output. Do not merge 138 upgrades into the standard image implicitly. Treat the live APT plan and builder APT plan separately.
+
+## 2026-12-16 • Keep Bridge optional
+A valid desktop entry and icon do not establish application compatibility. Keep lab11.2 separate while the Wine 9 launch failure is unresolved. Keep fractional scaling opt-in with Cinnamon handling mode application and rollback.

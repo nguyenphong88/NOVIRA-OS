@@ -134,7 +134,12 @@ def prepare_with_progress(args):
             loop.run()
             task.result()
     finally:
+        # The next call waits synchronously for the installer. Flush the X11
+        # unmap now so the progress window cannot remain behind its wizard.
+        display = window.get_display()
+        window.hide()
         window.destroy()
+        display.sync()
 
 
 def initialize(prefix, display, auth, dialog, progress=None):

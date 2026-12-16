@@ -1,6 +1,6 @@
-NOVIRA Windows Bridge lab11.1 · Chỉ dùng trên máy thử đã cài Preview 5
+NOVIRA Windows Bridge lab11.2 · Chỉ dùng trên máy thử đã cài Preview 5
 
-Lab11.1 đã kiểm thử mã và đóng gói trên Linux. Chưa thử cài lab11.1 trên Preview 5
+Lab11.2 đã kiểm thử mã và đóng gói trên Linux. Chưa thử cài lab11.2 trên Preview 5
 hoặc phần cứng thật. Chưa duyệt bảo mật. Chưa xác nhận Zalo chạy được.
 Không dùng trên máy làm việc hoặc với dữ liệu thật. X11 dùng chung với Wine.
 Chỉ thử tệp tin cậy. Không chạy Wine hoặc Bridge bằng quyền quản trị.
@@ -9,7 +9,7 @@ Nếu đã cài Bridge lab9.1, hãy sao lưu trước khi thử. Chỉ nâng ri�
 novira-windows-bridge.deb bằng bash preview5.sh --upgrade từ thư mục đã giải nén.
 Chế độ này sẽ dừng nếu APT yêu cầu thêm gói khác.
 Lối tắt cũ giữ nguyên. Trong Quản lý, chọn môi trường Zalo rồi Mở để thử
-tệp chính. Chọn Thêm vào Start để tạo lối tắt mới khi có thể. Lab11.1 tạo
+tệp chính. Chọn Thêm vào Start để tạo lối tắt mới khi có thể. Lab11.2 tạo
 cả lối tắt màn hình nếu thư mục màn hình cục bộ khả dụng. Không ghi đè
 lối tắt sẵn có. Không đăng nhập Zalo hoặc dùng dữ liệu thật.
 

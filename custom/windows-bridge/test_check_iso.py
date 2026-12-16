@@ -4,7 +4,7 @@ from check_iso import BRIDGE, REQUIRED, verify
 
 class ManifestTests(unittest.TestCase):
     def setUp(self):
-        self.full = ''.join(f'{pkg} 1\n' for pkg in sorted(REQUIRED - {BRIDGE})) + BRIDGE + ' 0.1~lab11.1\n'
+        self.full = ''.join(f'{pkg} 1\n' for pkg in sorted(REQUIRED - {BRIDGE})) + BRIDGE + ' 0.1~lab11.2\n'
 
     def test_installed(self):
         verify(self.full.replace('wine64 ', 'wine64:amd64 '), 'ubiquity\n', True)
@@ -22,6 +22,6 @@ class ManifestTests(unittest.TestCase):
 
     def test_lab_mismatch(self):
         with self.assertRaises(ValueError):
-            verify(self.full.replace('lab11.1', 'lab9'), '', True)
+            verify(self.full.replace('lab11.2', 'lab9'), '', True)
         with self.assertRaises(ValueError):
             verify(self.full, '', False)

@@ -1,4 +1,10 @@
-# Windows Bridge 0.1~lab10
+# Windows Bridge after Preview 7
+
+The Preview 7 kit pins lab11.2 (DEB SHA-256 644e7872b710c23b596befb6aa3a5a252fe37b94e8f5715dd5313b10cd5c3c1a). Zalo 26.11.12 launch FAILED with Wine 9 on lab11.1. Lab11.2 corrects the icon and flushes the progress window before setup. The launch failure remains open. See [dev23 QA](../../docs/compatibility/novira-dev23.md). For existing installations, `bash preview7.sh --upgrade` requires a single-package APT simulation, explicit confirmation and a backup. Old user shortcuts are retained. Select the Zalo environment in Manage to regenerate shortcuts. Upgrade from lab9.1 has not been tested.
+
+The generic Start and Desktop launcher checks the chosen executable on every run. Native icon extraction reads bounded resources and sends an ICO to a separate offline decoder. If extraction fails the generic executable icon is used. A matching icon does not authenticate the publisher. App data, shortcuts and any icon cache are distinct from the software package.
+
+## Historical lab10
 
 Preview 7 lab10 SHA-256 is dca11f4e251ec6550035f92600a4cba524aead3dbd401f341d074f2dd4de92cf. Use SOURCE_DATE_EPOCH=1797206400 and `python3 package_preview6.py 7`. Keep Windows installers out of the DEB and ISO. [dev23 verification](../../docs/compatibility/novira-dev23.md) tracks Linux tests, the offline VM transaction and pending checks. The ZIP and ISO paths are separate.
 

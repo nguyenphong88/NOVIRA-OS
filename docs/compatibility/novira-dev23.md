@@ -33,3 +33,11 @@ Nine host appearance tests passed. In dev23, temporary per-process override with
 On TCG the decoder returned 137. Just loading Pillow and codecs used 5.842 s user CPU and 0.814 s system CPU, exceeding the 3 CPU seconds for parsing. Load trusted codecs before metering the untrusted icon. Keep 256 MiB cap and 3 CPU seconds for decoding. The isolated substitute module returned a 214-byte PNG for 7-Zip. The running lab11 installer still uses its original build.
 
 Live VM Linux 40/40 tests before DEB, ace8aa806ee5050785a8c52cb8bf074a3cb2d7fdf540e510bd2064e15c31c716, local ZIP NOVIRA-Bridge-lab11.1-Preview7.zip SHA-256 7031dc644142d2ef08e63ba607232135e06f9e7308ee8f21123906de9c4a18d2. Script --verify passed with the DEB. APT simulation lab11 to lab11.1 indicated one upgrade, zero added and zero removed. --upgrade itself requires a real installed Preview 7. No on-disk upgrade test from lab9.1.
+
+## 2026-12-16 • Zalo launch FAILED and lab11.2
+
+Preview 7 offline Live, 2 vCPU, 8 GiB. Lab11 produced matching Desktop and Start entries for Zalo-26.11.12/Zalo.exe. After upgrading to lab11.1, gio launch of the Start entry with confirmation and --disable-gpu yielded Wine 9 virtual_setup_exception stack overflow, CrBrowserMain Zl after 6m51 and an unmapped 420x644 window. No usable UI. No login attempted. This reproduces the symptom without proving the cause on the owner's laptop. Local filtered evidence in artifacts/qa/dev23-results.log.
+
+The group size for the 256px DIB was 8232 instead of 270376 bytes. Lab11.2 accepts this truncated length only for a matching checked layout. The new module with the unchanged installed decoder extracted a 256px PNG from the installed Zalo.exe. tools/customos/qa-zalo-shortcut.py used a temporary destination and substituted Desktop directory, compared both entries and validated the executable Desktop file, name and PNG reference. Exit 0, 14809 bytes, PNG SHA-256 0857c8226a4a35e7caa8fcc0874200a02d18fa6e41b20443f731eb07f1c15b7d.
+
+Linux tests 41/41 before final pin, Windows 36 passed and 5 skipped after pin. Preview 7 kit --verify passed in Live. ZIP SHA-256 3242bd1db65e663f0830fdbfd390923e273751b046ac86e6d69c82f761f40a1f. Lab11.2 full setup, GTK dismissal, installed OS upgrade and launch NOT RUN. No default ISO integration.

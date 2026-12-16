@@ -44,3 +44,6 @@
 ## Unreleased after Preview 7
 - Bridge lab10 kit, progress during initialization, reversible per-user associations and stale launcher handling.
 - Stage NOVIRA installer labels, MintReport logo, Windows Transfer branding and retirement of third-party URI and obsolete startup entries.
+
+## 2026-12-16 • Bridge lab11.2 for Preview 7
+Handle the large Zalo icon resource, validate both shortcuts and flush GTK progress before setup. Zalo launch remains unresolved. No new ISO.

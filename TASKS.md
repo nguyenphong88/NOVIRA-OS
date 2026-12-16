@@ -150,3 +150,7 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 
 - Preview 7 owner feedback, 16 Dec. Installer and branding patches staged in code. Verify on the next built ISO in both languages. Recheck MintReport locale and Cinnamon version, desktop and app handlers, OOBE, no legacy app URI, printer and input dependencies. See docs/compatibility/novira-p7-apps.md.
 - Bridge lab10 dev23 in progress. Require clean DPKG, both handlers, confirmation, cancel, install, Start, remove and restore on actual target. Fresh builder overlay needs space and separate runtime review. Standard Preview 7 remains unchanged.
+
+## 2026-12-16 • dev23 follow-up
+- FAILED Zalo 26.11.12 launch. Compare a reviewed maintained runner with 32-bit graphics against Wine 9 in a disposable offline guest, verify software rendering and visible UI. No accounts or weakened sandbox.
+- NOT RUN lab9.1 upgrade on installed Preview 7, lab11.2 fresh install and launch, native laptop scaling and multi-monitor regression. Check builder free space and Wine runtime prerequisites before opt-in staging.

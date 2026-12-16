@@ -590,3 +590,7 @@ Checkpoints b2aecd4, a57d433 and d04e361. See docs/architecture/novira-progress-
 
 ## 16 Dec 2026 · b18199e follow-up
 dev23 Live apply.rc=0 post.rc=0. Lab11 installed in RAM. Lab11.1 built and exported, code tests passed. Read docs/compatibility/novira-dev23.md. dev23 setup.exe running from verified Zalo fixture. Last available weekly usedPercent=4, 300-minute null, then limits transport closed. Preserve offline VM checkpoint if needed. No public artifacts.
+
+## 2026-12-16 • dev23 Live, checkpoint
+Scaling controls enabled and restored in Preview 7 Live. Appearance integration in source. Lab11.2 kit verified, actual Zalo icon and shortcut fixture succeeded. Zalo launch FAILED on lab11.1. See docs/compatibility/novira-dev23.md. No new ISO. Quota transport closed, both windows unavailable. Requested clean VM poweroff.
+Next run git status -sb, recheck live limits, review TASKS.md and dev23 evidence, then compare Wine runners on a dedicated disposable guest before any ISO integration. Do not reuse the Live APT upgrade list on installed systems.

@@ -66,7 +66,16 @@ def _icon(stream):
     w, h, colors, zero, planes, bits, length, icon = max(
         variants, key=lambda item: ((item[0] or 256) * (item[1] or 256), item[5]))
     data = first_language(icons[icon])
-    _require(length == len(data) and zero == 0)
+    _require(zero == 0)
+    if length != len(data):
+        # Zalo 26.11.12 stores only the low 16 bits in its group table.
+        # Accept it only for a complete uncompressed 32-bit DIB and AND mask.
+        width, height = w or 256, h or 256
+        expected = 40 + height * (4 * width + 4 * ((width + 31) // 32))
+        _require(len(data) == expected and length == expected % 65536
+                 and (planes, bits) == (1, 32)
+                 and struct.unpack_from('<IiiHHI', data) == (40, width, height * 2, 1, 32, 0))
+        length = expected
     if data.startswith(b'\x89PNG\r\n\x1a\n'):
         _require(struct.unpack_from('>II', data, 16) == (w or 256, h or 256))
     else:

@@ -36,6 +36,22 @@ def fixture():
 
 
 class Icons(unittest.TestCase):
+    def test_large_dib_truncated_group_size(self):
+        pe = bytearray(fixture()[:768])
+        size = 270376
+        struct.pack_into('<I', pe, 88 + 116, size + 256)
+        struct.pack_into('<I', pe, 88 + 224 + 16, size + 256)
+        struct.pack_into('<I', pe, 676, size)
+        struct.pack_into('<HHHBBBBHHIH', pe, 704, 0, 1, 1, 0, 0, 0, 0, 1, 32, 8232, 9)
+        pe += bytes(size)
+        struct.pack_into('<IiiHHI', pe, 768, 40, 256, 512, 1, 32, 0)
+        self.assertEqual(len(icon._icon(io.BytesIO(pe))), size + 22)
+        for offset in (718, 716, 784, 676):
+            damaged = pe.copy()
+            damaged[offset] ^= 1
+            with self.assertRaises(ValueError):
+                icon._icon(io.BytesIO(damaged))
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
