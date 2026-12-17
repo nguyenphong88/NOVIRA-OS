@@ -1,5 +1,9 @@
 # Boot and installer display branding: bounded handoff
 
+Historical results below. For the post-Preview 9 EFI and Casper changes see
+[dev27 validation](../../docs/compatibility/novira-efi.md). No existing boot
+entry is migrated by the image builder.
+
 Runtime `0.1.4~dev1` and Live `0.1.1~dev1` are built and statically tested;
 they are **not integrated into a tested ISO** at this checkpoint. Preserve the
 runtime 0.1.3 first-login wallpaper fix and its reversible diversion.

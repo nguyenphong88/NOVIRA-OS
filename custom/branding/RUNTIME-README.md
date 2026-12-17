@@ -75,11 +75,16 @@ baseline/staged rootfs or host was modified by this agent's package build/tests.
 
 `apply_boot.py --iso-tree STAGED_ISO_TREE --assets RUNTIME_ASSET_DIRECTORY
 --backup NEW_OUTSIDE_DIRECTORY` changes display labels/countdown and original
-PNG artwork in actual BIOS/UEFI configs. It checks that every linux/initrd/append/
-kernel command is byte-identical before writing, keeps `.disk/info` and technical
-boot arguments, records before/after hashes and saves originals outside the ISO.
-Apply **only to a project-local copy**, before md5sum/xorriso. It was tested against
-the actual staged file layout but not applied by this agent. Keep existing fonts
-and source/license notices; no Microsoft assets/fonts are used.
+PNG artwork in BIOS/UEFI configs. The default keeps all boot commands intact.
+The NOVIRA repacker opts into `--novira-live` for the Casper username and host
+in the three GRUB and three ISOLINUX entries. It keeps `.disk/info`, the UUID
+and other arguments, records before/after hashes and saves originals outside
+the ISO. Apply only to a staged copy before md5sum/xorriso. Preserve fonts
+and source/license notices.
+
+For new NOVIRA images, run `stage_efi.py --live ROOTFS` after the runtime
+branding is present, then `stage_mint_ui.py ROOTFS`. The former changes
+the installer defaults that determine the EFI identity. Neither command
+installs GRUB or edits firmware. See [dev27 evidence and limits](../../docs/compatibility/novira-efi.md).
 
 Final artifacts/tests/hashes and runtime gates: RUNTIME-VALIDATION.md.

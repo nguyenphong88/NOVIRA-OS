@@ -11,6 +11,11 @@ from pathlib import Path
 import subprocess
 
 assert 'boot=casper' in Path('/proc/cmdline').read_text().split()
+live_users = [field.split('=', 1)[1] for field in Path('/proc/cmdline').read_text().split()
+              if field.startswith('username=')]
+if live_users not in (['caram'], ['novira']):
+    raise SystemExit('Require a known Live QA account')
+authority = '/home/' + live_users[0] + '/.Xauthority'
 assert subprocess.check_output(['findmnt', '-n', '-o', 'FSTYPE', '/'], text=True).strip() == 'overlay'
 assert subprocess.check_output(['findmnt', '-n', '-o', 'FSTYPE', '/rofs'], text=True).strip() == 'squashfs'
 assert Path('/sys/block/vda/size').read_text().strip() == '134217728'
@@ -51,7 +56,7 @@ seed += 'ubiquity ubiquity/reboot boolean false\nubiquity ubiquity/download_upda
 subprocess.run(['sudo','-n','debconf-set-selections'], input=seed, text=True, check=True)
 del seed, hashed, values
 log = Path('/tmp/customos-qa/autoinstall.log').open('w')
-command = ['sudo','-n','env','DISPLAY=:0','XAUTHORITY=/home/caram/.Xauthority',
+command = ['sudo','-n','env','DISPLAY=:0','XAUTHORITY=' + authority,
  'LANG=vi_VN.UTF-8','LANGUAGE=vi:en','WEBKIT_DISABLE_COMPOSITING_MODE=1',
  '/usr/bin/ubiquity','--automatic','gtk_ui']
 # A detached, unprivileged waiter records the real backend exit code. No shell,

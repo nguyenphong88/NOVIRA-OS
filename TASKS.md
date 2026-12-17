@@ -184,3 +184,9 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 - DONE riêng build, SHA-256, Casper, UEFI, cài và boot đĩa dev25, 34 kiểm tra, 7-Zip 26.06 x64 EXE/MSI mở lại. Xem docs/compatibility/novira-preview9.md.
 - FAILED độ ổn định Live, thử lại không chuyển TTY. Sửa kết quả Calculator NaN, phân biệt ứng dụng trùng, nhãn EFI mà không phá đường dẫn boot. Kiểm tra consent Core Fonts và thông báo OFL. Kiểm thử cài/gỡ quản lý thiết bị và độ bền qua cập nhật. Chưa xác nhận bảo mật, máy thật hoặc phát hành.
 - IN PROGRESS nhiệm vụ độc lập Bridge. Không merge tự động. Kiểm chứng Zalo, UltraViewer, HTKK và iTaxViewer trước khi nâng bản trong ISO. Không dùng dữ liệu thật hoặc kết nối điều khiển từ xa.
+
+### 2026-12-17 • Bản sửa nhận diện sau Preview 9
+
+- DONE trên bản sao dev27 cho nhãn UEFI, shim, CSV, tên menu GRUB và banner terminal. Đã khởi động đến LightDM khi tháo ISO. Xem [bằng chứng](docs/compatibility/novira-efi.md).
+- DONE kiểm tra cấu hình 6 mục Live và khôi phục 9 tệp Mint. Giữ ghi công, nguồn gói và mã định danh kỹ thuật.
+- NOT RUN trên ISO tiếp theo. Kiểm tra check_media.py với ảnh đã đóng gói, khởi động Live không chuyển TTY, kiểm tra tài khoản novira, cài mới vào đĩa trắng, tháo ISO, chạy qa-efi-identity.py và kiểm tra lại sau cập nhật GRUB. Kiểm tra trực quan các công cụ Mint bằng tiếng Anh và tiếng Việt. Không di chuyển mục EFI của máy đã cài.

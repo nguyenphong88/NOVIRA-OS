@@ -1,5 +1,9 @@
 # CustomOS changelog
 
+## 2026-12-17 • Sau Preview 9, chưa xuất ISO
+
+Sửa nguồn tên EFI và GRUB cho bản cài mới, tài khoản Live, banner terminal và logo neofetch. Khôi phục tên nguồn cập nhật, trình quản lý driver và các nhãn Mint bị đổi sai. Bổ sung kiểm tra trước khi đóng gói và thử nghiệm UEFI dev27. Giữ nguyên ảnh Preview 9 đã giao.
+
 ## 2026-12-11 — NOVIRA scope and owner-approved ordering
 
 - Recorded official NOVIRA name/credit/palette and layered source/animation requirements; preserved historical identifiers/notices and unverified-material caveat.

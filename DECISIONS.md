@@ -1,5 +1,9 @@
 # Decisions
 
+### 2026-12-17 • Định danh NOVIRA cho lần cài mới
+
+Đặt GRUB_DISTRIBUTOR từ brand.json trong cả hai tệp gốc mà bộ cài nhận được. Chỉ đổi tài khoản và tên máy Live trong cặp tham số Casper đã xác minh. Giữ ID hệ điều hành, tên gói và nhận diện chính xác của nhà cung cấp cập nhật. Khôi phục nội dung tệp Mint khớp danh mục dpkg thay vì nhận các kho gói và diễn đàn đó là của NOVIRA. Không thêm tác vụ đổi NVRAM, tên người dùng hay hostname của máy đã cài. Xem docs/compatibility/novira-efi.md.
+
 ## 2026-12-11 NOVIRA owner additions and ordering
 
 - Later owner instruction authorizes uploading source to their own GitHub after this work, creating a public repository if absent. This is a narrow override of earlier no-push/no-public-repository rules, not permission to publish ISO/VM/artifacts/secrets or contact/push upstream. Root owns destination/auth/publication. Audit full reachable history and inherited release/scheduled/upload workflows; resolve/exclude unclear material rights from the actual published history. Preserve component licenses/attribution; free/open-source intent does not permit blanket relicensing of upstream or third-party assets. Audit: docs/security/public-source-audit.md.
