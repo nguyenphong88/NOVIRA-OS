@@ -40,10 +40,12 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
     python3 custom/branding/stage_report.py "$WORK_DIR/squashfs"
     chroot "$WORK_DIR/squashfs" /usr/bin/gtk-update-icon-cache -f -t /usr/share/icons/hicolor
     python3 custom/installer/novira_labels.py "$WORK_DIR/squashfs"
+    python3 custom/installer/live_poweroff.py "$WORK_DIR/squashfs"
     python3 custom/transfer/stage.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/lab-removal/stage.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/drivers/stage.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/app-center/sync_skel.py --rootfs "$WORK_DIR/squashfs"
+    python3 custom/app-center/stage_fonts.py "$WORK_DIR/squashfs"
     chroot "$WORK_DIR/squashfs" /usr/bin/update-desktop-database /usr/share/applications
     python3 custom/branding/stage_session.py "$WORK_DIR/squashfs"
     python3 custom/branding/stage_efi.py --live "$WORK_DIR/squashfs"
@@ -52,6 +54,7 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
     python3 custom/localization/english_entries.py "$WORK_DIR/squashfs"
     python3 custom/desktop/sync_nemo.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/desktop/notifications.py --rootfs "$WORK_DIR/squashfs"
+    python3 custom/desktop/stage_search.py "$WORK_DIR/squashfs"
     if [[ $variant == preview9 ]]; then
         python3 custom/windows-bridge/preview9.py "$WORK_DIR/squashfs"
     fi

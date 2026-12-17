@@ -18,4 +18,8 @@
 /custom/desktop/data/notification-center@novira/* text eol=lf
 /custom/desktop/NOVIRA-Desktop.sh text eol=lf
 /custom/desktop/tests/*.js text eol=lf
+/custom/desktop/search_helpers.js text eol=lf
+/custom/installer/live_poweroff.py text eol=lf
+/custom/app-center/BeVietnamPro-OFL.txt text eol=lf
+/custom/app-center/stage_fonts.py text eol=lf
 /custom/desktop/landscapes.sha256 text eol=lf
