@@ -1,5 +1,27 @@
 # CustomOS progress — 2026-12-10
 
+### 2026-12-17 • dev27 sau Preview 9
+
+Checkpoint e469dda trên codex/novira-desktop. Đã thử bản sửa trên bản sao
+dev25, OVMF riêng. Cài lại GRUB không tạo mục NOVIRA trùng. Boot đĩa duy nhất
+từ EFI/novira/shimx64.efi đến LightDM. Thử riêng tham số Casper trên kernel
+và initrd của Preview 9 cho kết quả novira@novira, Cinnamon và App Center hiện
+sau màn đen dài trên TCG. Có lỗi D-Bus sớm cũng thấy trên baseline. 10 kiểm thử
+tự động đạt. Bằng chứng và giới hạn ở docs/compatibility/novira-efi.md.
+Không cập nhật máy đã cài, không thay đổi ISO Preview 9 đã giao. Chưa xác nhận
+độ ổn định Live, cập nhật GRUB, Secure Boot hoặc cài mới từ ISO tiếp theo.
+
+FAILED khi thoát Live chẩn đoán. Sau yêu cầu tháo đĩa, lỗi sr0, loop0, squashfs
+và tháo /cdrom. Ảnh artifacts/qa/dev27-exit5.png. Đã đóng riêng phiên Live
+không đĩa ghi bằng QMP quit vì không tự thoát. Cả ba lượt dev27 đã dừng.
+
+Tiếp tục bằng git log -5 --oneline codex/novira-bridge và đối chiếu báo cáo task
+riêng trước khi chọn phiên bản thử. Không tự merge. Khi dựng ảnh tiếp theo phải
+đưa đủ custom/branding và guest-custom-repack.sh vào stage. Dành VM, cổng và
+đĩa trắng mới cho lượt cài. Giữ công cụ dev23/dev25 ghim vào ảnh cũ, đổi quy
+trình thử Live mới sang tên novira. Kiểm tra lại bằng check_media.py và
+qa-efi-identity.py như tài liệu dev27. Không tái sử dụng đĩa dev25 để cài mới.
+
 ## Current milestone
 
 ### Resumed work (2026-12-10 afternoon; supersedes older running state below)

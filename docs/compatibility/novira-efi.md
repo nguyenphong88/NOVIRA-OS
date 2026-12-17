@@ -42,6 +42,31 @@ trong artifacts/qa, lưu cục bộ. Không phát hành đĩa, ảnh thử hoặ
 | Terminal | Chạy neofetch --stdout bằng UID không đặc quyền trong chroot của bản sao, thấy OS: NOVIRA 0.1 Preview x86_64. Banner issue.net là NOVIRA 0.1 Preview. |
 | Cài lại GRUB | Chuyển thư mục EFI cũ ra ngoài EFI trên lớp ghi thử nghiệm. Chạy grub-install --force --target x86_64-efi /dev/vdb trong chroot của bản sao. So khớp shim, grub, mm và grub.cfg với bản cũ. CSV dự phòng ghi NOVIRA. Chạy lặp vẫn chỉ một mục NOVIRA, đứng đầu BootOrder. update-grub sinh NOVIRA GNU/Linux. Xem dev27-rehearsal.log. |
 | Khởi động lại | OVMF riêng, chỉ gắn đĩa dev27, không ISO, không nạp thẳng kernel. Boot0004 "NOVIRA" chạy \EFI\novira\shimx64.efi. Đã thấy Plymouth và màn hình đăng nhập. CustomOS QA là tên tài khoản thử đã đặt trên dev25. Xem dev27-boot.json, dev27-boot.log, dev27-boot1.png và dev27-boot3.png. |
+| Casper Live thử riêng | Dùng kernel và initrd Preview 9 với hai tham số mới. Sau giai đoạn màn đen dài trên TCG, tự vào Cinnamon, App Center hiện tiếng Việt, mở Terminal thấy novira@novira. Không chuyển TTY hay thay tiến trình Cinnamon. Xem dev27-live.json, dev27-live.log, dev27-live5.png và dev27-desktop.png. |
+
+Trong lần thử Live, lúc Casper thêm tài khoản có lỗi mở /dev/null khi chạy
+dbus-daemon, giống baseline-bios-serial.log dòng 531. Dịch vụ D-Bus hệ thống
+sau đó khởi động thành công. Chưa xác định nguyên nhân màn đen. Khoảng 10 phút
+từ lúc mở QEMU tới khi quan sát được giao diện là thời gian trên máy giả lập
+TCG có icount, không dùng làm benchmark. Không kết luận đã sửa lỗi ổn định Live.
+Máy thử này vẫn dùng squashfs Preview 9 gốc, chỉ kiểm chứng thay đổi tham số
+Casper. Không dùng ảnh chụp Live này làm bằng chứng cho giao diện Mint đã sửa.
+
+**FAILED khi thoát Live thử riêng.** Sau lời nhắc tháo đĩa, console ghi
+I/O error dev sr0 và loop0, SQUASHFS không đọc được trang, rồi Failed
+unmounting cdrom.mount. Bằng chứng dev27-exit4.png và dev27-exit5.png.
+Phần cuối được quan sát qua bộ đệm nối tiếp QEMU sau khi chuyển đầu ra khỏi
+dev27-live.log. Lần thử này nạp thẳng kernel với console nối tiếp và dùng CD
+ảo Preview 9 chỉ đọc. Sau hơn hai phút máy ảo vẫn chưa tự thoát. Đã xác nhận
+lại qua QMP máy novira-casper-dev27 chỉ có ổ CD tháo rời, không có đĩa ghi
+rồi kết thúc bằng QMP quit. Không tính là tắt nguồn thành công.
+Chưa suy ra nguyên nhân trên USB thật hoặc máy Latitude.
+Kiểm tra lại khi thoát từ menu UEFI tiêu chuẩn trên ISO tiếp theo, ghi lại
+thứ tự dừng dịch vụ, tháo squashfs, eject CD và tắt nguồn.
+
+Đã chạy 7 kiểm thử trong test_efi.py và 3 trong test_efi_identity.py, tất cả
+đều đạt. Đã chạy bộ đọc nhật ký với dev27-boot.json và dev27-boot.log, cả
+label_matches và loader_matches đều đúng.
 
 ## Quy trình kiểm tra lại
 

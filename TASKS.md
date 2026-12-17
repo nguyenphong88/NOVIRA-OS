@@ -189,4 +189,5 @@ Follow [the ordered QA matrix](docs/compatibility/novira-v01-matrix.md) and [Pre
 
 - DONE trên bản sao dev27 cho nhãn UEFI, shim, CSV, tên menu GRUB và banner terminal. Đã khởi động đến LightDM khi tháo ISO. Xem [bằng chứng](docs/compatibility/novira-efi.md).
 - DONE kiểm tra cấu hình 6 mục Live và khôi phục 9 tệp Mint. Giữ ghi công, nguồn gói và mã định danh kỹ thuật.
+- FAILED thoát Live chẩn đoán dev27 với Preview 9. Lỗi đọc sr0, loop0, squashfs và tháo /cdrom sau yêu cầu lấy đĩa ra. Kiểm tra lại với UEFI tiêu chuẩn trước khi kết luận về USB thật.
 - NOT RUN trên ISO tiếp theo. Kiểm tra check_media.py với ảnh đã đóng gói, khởi động Live không chuyển TTY, kiểm tra tài khoản novira, cài mới vào đĩa trắng, tháo ISO, chạy qa-efi-identity.py và kiểm tra lại sau cập nhật GRUB. Kiểm tra trực quan các công cụ Mint bằng tiếng Anh và tiếng Việt. Không di chuyển mục EFI của máy đã cài.
