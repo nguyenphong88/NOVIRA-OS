@@ -32,13 +32,15 @@ class TestShutdown(unittest.TestCase):
                       b'ConditionPathIsMountPoint=/cdrom', b'DefaultDependencies=no', b'LazyUnmount=yes'):
             self.assertIn(guard, script)
 
-    def test_snapshot_preserved_reboot_unchanged(self):
+    def test_snapshot_preserved_reboot_reuses_active_vt(self):
         before = b'    snapshot\n'
-        after = live.ANCHOR + b'    eject "$device"\n'
+        after = live.ANCHOR + live.SWITCH + b'    eject "$device"\n'
         fake = before + after
         with patch.object(live, 'STOP_HASH', sha256(fake).hexdigest()):
             once = live.patch(fake)
-            self.assertEqual(once, before + live.GUARD + after)
+            old = before + live.GUARD + after
+            self.assertEqual(once, old.replace(live.SWITCH, live.REUSE_VT))
+            self.assertEqual(live.patch(old), once)
             self.assertEqual(live.patch(once), once)
             self.assertIn(b'if [ -f /run/novira-live-poweroff ]; then\n        return 0', once)
             for invalid in (live.GUARD + fake, once + live.GUARD, fake + b'new'):
@@ -53,6 +55,9 @@ class TestShutdown(unittest.TestCase):
         result = live.patch(original)
         self.assertLess(result.index(b'$DO_SNAPSHOT --resync'), result.index(live.GUARD))
         self.assertLess(result.index(live.GUARD), result.index(b'eject -p -m'))
+        self.assertIn(live.REUSE_VT + b'            plymouth message', result)
+        self.assertIn(b'plymouth watch-keystroke', result)
+        self.assertEqual(result.replace(live.REUSE_VT, live.SWITCH).replace(live.GUARD, b''), original)
         self.assertEqual(live.patch(result), result)
 
 

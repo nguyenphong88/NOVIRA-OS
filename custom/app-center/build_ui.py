@@ -8,7 +8,7 @@ import subprocess
 from build import write
 
 PACKAGE = 'customos-app-center-ui'
-VERSION = '0.1.6~dev1'
+VERSION = '0.1.7~dev1'
 ICON = 'usr/share/icons/hicolor/scalable/apps/customos-app-center.svg'
 BASE = 'usr/lib/python3/dist-packages/caramos_app_center'
 DESKTOP = 'usr/share/applications/caramos-app-center.desktop'
@@ -23,6 +23,7 @@ HASHES = {
     'ui/shell.py': 'bbeaaf61be06916430b492c78caabe762b8311773443fc6db4a8e7e033b8d9e7',
     'ui/window.py': 'ff14146ec9726850cbab803c6798ebe6450e44bc59077cfabcabb0aebeb6a264',
     'ui/wizard.py': '45253afa51367ca35a67a26fb07fb0eac4436d46590f931f4d62a8126a3916e3',
+    'ui/search.py': 'a722010a833b199de37cdf83723a6c3603f9e474b212f289c9d7513bda7c5814',
     'desktop': '12ebd01cd5db59cd3efc551176865cc3d755ba0221a2faaa2d1a657991ee1708',
 }
 
@@ -59,9 +60,25 @@ def patched(name, text):
                        '    view = Adw.ToolbarView()\n    view.add_top_bar(_header(on_back))\n    view.set_content(scrolled(clamp(column)))', '')
     if name == 'ui/wizard.py':
         text = once(text, 'from .. import firstrun\n',
-                    'from .. import firstrun\nfrom ..customos_policy import live_session_notice\n')
+                    'from .. import firstrun\nfrom ..customos_policy import live_session_notice\n'
+                    'from .novira_craft import picker_rows\n')
+        text = once(text, '        self._sync_group(step)\n        return group',
+                    '        for row in picker_rows(self, step.id):\n'
+                    '            group.add_row(row)\n'
+                    '        self._sync_group(step)\n        return group')
         return once(text, '''_("You are trying CaramOS from the USB: apps installed now are lost when the "
                                      "computer turns off. Install CaramOS to keep them.")''', 'live_session_notice()')
+    if name == 'ui/search.py':
+        text = once(text, 'from ..i18n import _\n',
+                    'from ..i18n import _\nfrom .novira_craft import search_group\n')
+        return once(text, '''        if not catalog_apps and not site_apps:
+            return None
+        box = page_box()''', '''        craft = search_group(self, self.query, self.category)
+        if not catalog_apps and not site_apps and craft is None:
+            return None
+        box = page_box()
+        if craft is not None:
+            box.append(section("ArtCraft Launcher", craft))''')
     if name == 'ui/app.py':
         text = once(text, 'from ..catalog import CatalogError, data_dir, load_catalog',
                     'from ..catalog import CatalogError\nfrom ..customos_policy import app_name, load_packaged_catalog')
@@ -177,6 +194,7 @@ Description: Checked CustomOS branding and local catalog UI adapter
         write(root, DESKTOP if name == 'desktop' else f'{BASE}/{name}', text)
     src = Path(__file__).with_name('src')
     write(root, f'{BASE}/customos_policy.py', (src / 'customos_policy.py').read_text(encoding='utf-8'))
+    write(root, f'{BASE}/ui/novira_craft.py', (src / 'novira_craft.py').read_text(encoding='utf-8'))
     write(root, ICON, (src / 'app-center.svg').read_text(encoding='utf-8'))
     paths = [('/' + DESKTOP) if name == 'desktop' else f'/{BASE}/{name}' for name in HASHES]
     path_list = ' '.join(paths)

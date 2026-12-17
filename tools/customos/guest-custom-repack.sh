@@ -51,6 +51,7 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
     python3 custom/app-center/stage_fonts.py "$WORK_DIR/squashfs"
     chroot "$WORK_DIR/squashfs" /usr/bin/update-desktop-database /usr/share/applications
     python3 custom/branding/stage_session.py "$WORK_DIR/squashfs"
+    python3 custom/update-isolation/stage_session_helpers.py "$WORK_DIR/squashfs"
     python3 custom/branding/stage_efi.py --live "$WORK_DIR/squashfs"
     python3 custom/branding/stage_mint_ui.py "$WORK_DIR/squashfs"
     python3 custom/branding/greeter.py "$WORK_DIR/squashfs"
@@ -61,10 +62,10 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
     if [[ $variant == preview9 || $variant == preview10 ]]; then
         python3 custom/windows-bridge/preview9.py "$WORK_DIR/squashfs"
     fi
-    python3 custom/branding/apply_boot.py --novira-live --iso-tree "$WORK_DIR/custom" \
+    python3 custom/branding/apply_boot.py --novira-live --hide-oem --iso-tree "$WORK_DIR/custom" \
         --assets "$WORK_DIR/squashfs/usr/share/customos/branding/runtime" \
         --backup "${NOVIRA_BACKUP_DIR:-$WORK_DIR/boot-before-$OUTPUT_ISO}"
-    python3 custom/branding/check_media.py "$WORK_DIR/custom" "$WORK_DIR/squashfs"
+    python3 custom/branding/check_media.py --hide-oem "$WORK_DIR/custom" "$WORK_DIR/squashfs"
 fi
 python3 custom/build-metadata/manifest.py --rootfs "$WORK_DIR/squashfs" --casper "$WORK_DIR/custom/casper"
 python3 custom/windows-bridge/check_iso.py "$WORK_DIR/custom/casper" "$variant"

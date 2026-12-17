@@ -2,6 +2,14 @@
 
 Cập nhật ngày 17/12/2026. Các mục dưới đây còn mở. Khi hoàn tất một mục, hãy ghi rõ phiên bản và kết quả vào [tiến độ](PROGRESS.md), rồi cập nhật [nhật ký thay đổi](CHANGELOG.md) nếu người dùng thấy được sự khác biệt.
 
+## Sau phản hồi Preview 10 R2
+
+- [x] Thử trên dev30 các thay đổi ở màn hình đăng nhập, Máy tính, Start, tìm kiếm, lịch chung, thông tin hệ thống và tiến trình âm thanh. Xem [kết quả từng mục](docs/compatibility/novira-preview10-r2-feedback.md).
+- [x] Kiểm tra bộ lọc OEM trên cấu hình GRUB và ISOLINUX lấy từ R2. Dọn các ISO, ổ thử cũ đã xác minh.
+- [ ] Dựng lại gói giao diện và Kho ứng dụng, kiểm thử sáu mục ArtCraft với Launcher thật bằng cả hai ngôn ngữ.
+- [ ] Thử gõ trong WordCraft trên tài liệu trắng, so sánh với Firefox trước khi thay mặc định Lotus.
+- [ ] Kiểm tra menu trên ISO mới bằng UEFI và BIOS. Cài lại, đăng nhập, cập nhật MintReport, khởi động lại và kiểm tra thoát Live, rút USB, tắt máy. Đối chiếu trên Latitude sau VM.
+
 ## Kiểm tra Preview 10
 
 - [x] Đối chiếu gói Bridge lab12.13 của R2 với nguồn trên nhánh riêng. Kiểm tra thao tác hủy với EXE và MSI trong GTK.

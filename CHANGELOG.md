@@ -2,6 +2,14 @@
 
 Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem lỗi nào còn ảnh hưởng đến công việc của bạn, đọc [tiến độ hiện tại](PROGRESS.md).
 
+## Sau Preview 10 R2 · chưa đóng ISO
+
+- Tạm ẩn cài đặt OEM trên USB. Màn hình đăng nhập chỉ liệt kê Cinnamon X11.
+- Trong Máy tính, bấm một lần để chọn ổ, bấm đúp để mở. Nút gắn và tháo ổ giữ các thao tác của Nemo.
+- Có thể gõ ngay trên thanh tác vụ. Khi mở Start bằng nút logo, ô nhập nằm phía trên. Đồng hồ và chuông mở cùng bảng có tùy chọn âm lịch.
+- Dùng logo NOVIRA trong Thông tin hệ thống. Tách tiến trình âm thanh và nhắc lịch khỏi đường dẫn cũ.
+- Thêm sáu mục ArtCraft trong Kho ứng dụng. Xem [giới hạn thử nghiệm](docs/compatibility/novira-preview10-r2-feedback.md).
+
 ## Preview 10 R2 · đang thử nội bộ
 
 - Để hệ thống tạo mã máy khi khởi động. Bản đầu có sẵn mã của máy dựng nên đã bị loại khỏi danh sách chia sẻ.

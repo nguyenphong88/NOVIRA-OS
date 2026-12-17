@@ -13,6 +13,29 @@ let lunar = null, search = null;
 const settingsPath = GLib.build_filenamev([GLib.get_user_config_dir(), 'novira-panel.json']);
 let prefs = { lunar: false, search: 'box' };
 
+// Keep the stock clock, its format and timezone, but use the same flyout
+// and lunar preference for clicks on the clock and the notification bell.
+function routeClock(center, clock) {
+    if (center.clockMenu === clock?.menu) return;
+    if (center.clockMenu && center.clockMenu.toggle === center.openClock)
+        center.clockMenu.toggle = center.clockToggle;
+    center.clockMenu = clock?.menu;
+    if (center.clockMenu) {
+        center.clockToggle = center.clockMenu.toggle;
+        center.openClock = (...args) => {
+            // Cinnamon opens on press. The corresponding release must be
+            // inside the current source actor or the popup closes immediately.
+            if (!center.menu.isOpen) center.menu.sourceActor = clock.actor;
+            try { center.openCenter(...args); }
+            finally {
+                if (!center.menu.isOpen) center.menu.sourceActor = center.app.actor;
+            }
+        };
+        center.clockMenu.toggle = center.openClock;
+    }
+    else center.openClock = null;
+}
+
 function loadPrefs() {
     if (!GLib.file_test(settingsPath, GLib.FileTest.EXISTS)) return;
     try {
@@ -35,17 +58,21 @@ class TaskSearch {
         const title = tr('Tìm kiếm','Search');
         this.control = new St.Button({can_focus:true, track_hover:true, accessible_name:title,
                                       style_class:'nv-search'});
-        this.control.connect('clicked', () => {
-            if (!start.menu.isOpen) start.on_applet_clicked();
-            const entry = start.display?.searchView?.searchEntry;
-            if (entry) global.stage.set_key_focus(entry);
-        });
+        this.control.connect('clicked', () => this.openSearch());
         this.row = box(false, 'nv-search-row');
         this.row.add_actor(new St.Icon({icon_name:'edit-find-symbolic', icon_type:St.IconType.SYMBOLIC, icon_size:16}));
         this.text = label(title, 'nv-search-text');
         this.row.add_actor(this.text);
         this.control.set_child(this.row);
-        start.actor.get_parent().insert_child_above(this.control, start.actor);
+        // The popup manager keeps keyboard focus only in the menu and its
+        // source actor. The real Cinnamenu input can move between the two.
+        this.slot = box(false, 'nv-search-slot');
+        this.slot.add_actor(this.control);
+        start.actor.add_actor(this.slot);
+        this.changed = start.menu.connect('open-state-changed', (_, open) => {
+            if (open) this.layoutStart();
+            else this.restoreEntry();
+        });
         this.menu = new PopupMenu.PopupSubMenuMenuItem(title);
         this.choices = [];
         for (const [mode, name] of [['box',tr('Khung tìm kiếm','Search box')],
@@ -69,7 +96,68 @@ class TaskSearch {
         this.render();
     }
 
+    layoutStart() {
+        const d = this.start.display;
+        if (!d?.mainBox || !d.bottomPane || !d.middlePane) return;
+        d.mainBox.set_child_below_sibling(d.bottomPane, d.middlePane);
+        const captions = {
+            'system-lock-screen': tr('Khóa', 'Lock'),
+            'system-log-out': tr('Đăng xuất', 'Sign out'),
+            'system-shutdown': tr('Nguồn', 'Power')
+        };
+        for (const item of d.sidebar?.items || []) {
+            const name = item.icon?.icon_name;
+            if (item.app || !captions[name] || item.actor.has_style_class_name('nv-session')) continue;
+            item.actor.add_style_class_name('nv-session');
+            item.actor.accessible_name = captions[name];
+            item.icon.icon_size = 18;
+            item.icon.icon_type = St.IconType.SYMBOLIC;
+            item.actor.add_actor(label(captions[name], 'nv-session-label'));
+        }
+    }
+
+    openSearch() {
+        const start = this.start;
+        const d = start.display;
+        const entry = d?.searchView?.searchEntry;
+        // Move before opening. Removing an already focused entry closes
+        // Cinnamon's popup synchronously and sends typing to the previous app.
+        if (prefs.search === 'box' && !start.menu.isOpen && entry &&
+            !this.moved && entry.get_parent() === d.searchView.searchBox) {
+            this.moved = d;
+            this.panelWidth = this.control.width;
+            d.searchView.searchBox.remove_child(entry);
+            d.searchView.searchBox.hide();
+            this.control.hide();
+            entry.add_style_class_name('nv-panel-entry');
+            this.slot.width = this.panelWidth;
+            this.slot.add(entry, {expand:true, y_fill:false, y_align:St.Align.MIDDLE});
+        }
+        if (!start.menu.isOpen) start.on_applet_clicked();
+        if (!start.menu.isOpen || !entry) return this.restoreEntry();
+        // Cinnamenu sets width to 5px during updateMenuSize().
+        if (this.moved) entry.width = -1;
+        global.stage.set_key_focus(entry.clutter_text);
+    }
+
+    restoreEntry() {
+        const d = this.moved;
+        if (!d) return;
+        this.moved = null;
+        this.slot.width = -1;
+        const entry = d.searchView?.searchEntry;
+        if (entry && !entry.is_finalized() && entry.get_parent() === this.slot) {
+            this.slot.remove_child(entry);
+            entry.remove_style_class_name('nv-panel-entry');
+            entry.width = 5;
+            d.searchView.searchBox.add(entry, {expand:true});
+            d.searchView.searchBox.show();
+        }
+        this.render();
+    }
+
     render() {
+        this.slot.visible = prefs.search !== 'hide';
         this.control.visible = prefs.search !== 'hide';
         this.text.visible = prefs.search === 'box';
         for (const {item, mode, name} of this.choices)
@@ -77,8 +165,11 @@ class TaskSearch {
     }
 
     dispose() {
+        if (this.changed) this.start.menu.disconnect(this.changed);
+        this.changed = 0;
+        this.restoreEntry();
         if (this.destroyed) this.start.actor.disconnect(this.destroyed);
-        if (!this.control.is_finalized()) this.control.destroy();
+        if (!this.slot.is_finalized()) this.slot.destroy();
         if (!this.menu.actor.is_finalized()) this.menu.destroy();
         search = null;
     }
@@ -185,6 +276,7 @@ class Center {
         applet.menuManager.addMenu(menu);
         menu.connect('open-state-changed', (_, open) => {
             if (!open) {
+                menu.sourceActor = this.app.actor;
                 this.expanded.clear();
                 this.details.clear();
             }
@@ -222,6 +314,7 @@ class Center {
 
     dispose() {
         if (active === this) active = null;
+        routeClock(this, null);
         if (this.source.toggle === this.openCenter) this.source.toggle = this.nativeToggle;
         if (this.destroyed) this.source.disconnect(this.destroyed);
         if (this.drawId) GLib.source_remove(this.drawId);
@@ -422,11 +515,13 @@ function attach() {
     if (active && (active.source !== app?.menu)) active.dispose();
     if (!active && app?.menu && app.menuManager && Array.isArray(app.notifications)
         && app._orientation === St.Side.BOTTOM) active = new Center(app);
+    const clock = AppletManager.filterDefinitionsByUUID('calendar@cinnamon.org')[0]?.applet;
+    if (active) routeClock(active, clock);
     const start = AppletManager.filterDefinitionsByUUID('Cinnamenu@json')[0]?.applet;
     if (search && search.start !== start) search.dispose();
     if (!search && start?.panel?._context_menu && start.actor.get_parent() &&
         start._orientation === St.Side.BOTTOM) search = new TaskSearch(start);
-    return !!active && !!search;
+    return !!active && !!search && !!clock?.menu;
 }
 
 function schedule() {

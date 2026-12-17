@@ -2,11 +2,13 @@
 
 **Ngày 17/12/2026 · Đang kiểm tra Preview 10 R2**
 
+Đã thử [các sửa đổi sau phản hồi trên Dell Latitude 7480](docs/compatibility/novira-preview10-r2-feedback.md) trong máy ảo dev30 cài từ R2. Đồng hồ và chuông đã dùng chung lịch, ô tìm kiếm trên thanh tác vụ đã nhận chữ và Máy tính chỉ hiện một danh sách ổ. Các sửa đổi chưa có trong ISO R2. Vẫn còn khung nhập WordCraft và hiện tượng nháy màn hình cần kiểm tra tiếp.
+
 [Preview 10](docs/compatibility/novira-preview10.md) đã được đóng gói. Bản đầu chứa mã máy cố định nên chúng tôi chuyển sang R2. Bản này đưa các sửa đổi về tắt Live, tên khởi động UEFI, tìm kiếm, phông chữ, trình quản lý thiết bị và Bridge vào cùng một ISO. Những kết quả trên Preview 9 dưới đây chỉ dùng để đối chiếu.
 
 R2 đã cài xong trên máy ảo UEFI 2 CPU, 4 GiB RAM. Cả hai lần bật máy sau khi tháo ISO đều vào được màn hình đăng nhập. Lần đầu đã vào Cinnamon và mở App Center, Bridge lab12.13 và Quản lý thiết bị. Đã giải nén thử bộ ba phần, kiểm tra SHA-256 và đối chiếu năm tệp tải lên. Giữ bản GitHub ở dạng nháp đến khi [đủ kiểm tra trước phát hành](docs/security/novira-release-review.md).
 
-**Bridge · chờ bắt đầu.** Đã gửi [yêu cầu về mạng và cập nhật ứng dụng](docs/architecture/novira-bridge-updates.md) vào hàng đợi của task Bridge. Lúc 19:30 ngày 17/12, lượt trước bị gián đoạn và chưa thấy lượt mới bắt đầu. Mốc đối chiếu của nhánh riêng là `84280d1`. Chưa có kết quả kiểm thử cho sáu ca mới. R2 vẫn chạy ứng dụng Windows ngoại tuyến.
+**Bridge.** Nhánh riêng đã có mã thử giới hạn kết nối đăng nhập Zalo trong dev26 tại `8b841ca`. Cần đọc kết quả cho [các ca mạng và cập nhật ứng dụng](docs/architecture/novira-bridge-updates.md) trước khi tích hợp. R2 vẫn chạy ứng dụng Windows ngoại tuyến.
 
 Preview 9 đã cài được trên máy ảo UEFI và vào lại Cinnamon từ ổ vừa cài. Câu hỏi còn lớn nhất với người dùng văn phòng là ứng dụng họ cần có thực sự làm việc được trên NOVIRA hay không. Đến nay, chúng tôi có thể xác nhận 7-Zip mở lại được. Với Zalo và phần mềm thuế, vẫn còn những bước chưa chạy được.
 

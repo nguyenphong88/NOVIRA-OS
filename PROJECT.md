@@ -10,7 +10,7 @@ NOVIRA là dự án Linux miễn phí, mã nguồn mở của Dong Duong Tech. N
 | --- | --- |
 | Tìm lại công cụ quen thuộc | Dùng Cinnamon, thanh tác vụ phía dưới, Start, tìm kiếm, Nemo và các phím tắt quen thuộc. Hỗ trợ giao diện sáng, tối và tỷ lệ hiển thị phù hợp màn hình nhỏ. |
 | Dùng tiếng Việt ngay sau cài đặt | Tích hợp Fcitx5 và Lotus. Kiểm tra Telex, VNI, chuyển Anh/Việt, phông chữ và định dạng ngày giờ. Ngôn ngữ giao diện và bộ gõ là hai lựa chọn riêng. |
-| Cài phần mềm | Ưu tiên ứng dụng Linux. Dùng Kho ứng dụng với danh mục chọn lọc. Hai mục bổ sung dự kiến cho 0.1 là ArtCraft Launcher và Mister Download Manager. |
+| Cài phần mềm | Ưu tiên ứng dụng Linux và danh mục chọn lọc. Tìm từng ứng dụng ArtCraft trong Văn phòng hoặc Đồ họa, cài và quản lý qua ArtCraft Launcher. Mister Download Manager vẫn nằm trong kế hoạch 0.1. |
 | Dùng một ứng dụng chỉ có bản Windows | Bridge mở bộ cài sau khi người dùng xác nhận. Chỉ đề xuất thư viện đã thử với từng ứng dụng. Không tự chạy tệp vừa tải về. |
 | Biết máy còn thiếu gì | Hiển thị thiết bị, trình điều khiển đang dùng và những trường hợp chưa xác định. Ưu tiên nguồn gói có sẵn của hệ điều hành. |
 | Cập nhật mà vẫn có đường quay lại | Giữ cập nhật bảo mật của hệ nền. Kiểm tra bản chụp hệ thống và thử phục hồi trước khi đưa thay đổi rủi ro cao tới người dùng. |

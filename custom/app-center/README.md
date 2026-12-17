@@ -1,3 +1,7 @@
+## After Preview 10 R2
+
+UI 0.1.7~dev1 adds six bilingual [ArtCraft discovery rows](../../docs/compatibility/novira-craft-r2.md) to the picker and category search. The adapter now checks and diverts upstream `ui/search.py` as well. The only installable Craft package remains the existing Launcher in catalog 0.1.3~dev1. WordCraft's input help does not edit any Lotus configuration or permissions. Older packaging notes below describe their own builds.
+
 ## Preview 2 development pins
 
 The current 0.1.1~dev1 catalog supersedes the single-app development record below. The UI 0.1.3~dev1 requires this exact catalog and checks its bytes before parsing. The two opt-in recipes select their reviewed pin from their package-owned file name. Neither is installed by default. See [Mister audit](../../docs/upstream/mister-download-manager.md). A signed external catalog and last-known-good recovery remain open.

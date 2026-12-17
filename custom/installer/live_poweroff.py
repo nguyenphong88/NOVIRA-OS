@@ -24,7 +24,11 @@ Type=oneshot
 ExecStart=/usr/bin/touch /run/novira-live-poweroff
 """
 ANCHOR = b'    prompt=1\n'
-# After Casper snapshot handling and network exceptions. Reboot stays upstream.
+# After Casper snapshot handling and network exceptions.
+SWITCH = b'            chvt 63\n'
+# Reuse Plymouth's active terminal for the removal prompt if possible.
+# Keep Casper's fallback for older Plymouth and inactive terminals.
+REUSE_VT = b'            plymouth --has-active-vt || chvt 63\n'
 GUARD = b"""    # NOVIRA: poweroff does not need the boot medium removed in advance.
     # Let finalrd and the kernel finish without pulling the squashfs backing.
     if [ -f /run/novira-live-poweroff ]; then
@@ -35,11 +39,13 @@ GUARD = b"""    # NOVIRA: poweroff does not need the boot medium removed in adva
 
 
 def patch(data):
-    original = data.replace(GUARD, b'', 1)
-    if hashlib.sha256(original).hexdigest() != STOP_HASH or original.count(ANCHOR) != 1:
+    original = data.replace(GUARD, b'', 1).replace(REUSE_VT, SWITCH, 1)
+    if (hashlib.sha256(original).hexdigest() != STOP_HASH or original.count(ANCHOR) != 1
+            or original.count(SWITCH) != 1):
         raise ValueError('Review casper-stop before changing its shutdown behavior')
-    result = original.replace(ANCHOR, GUARD + ANCHOR)
-    if data not in (original, result):
+    previous = original.replace(ANCHOR, GUARD + ANCHOR)
+    result = previous.replace(SWITCH, REUSE_VT)
+    if data not in (original, previous, result):
         raise ValueError('Unexpected poweroff guard placement')
     return result
 

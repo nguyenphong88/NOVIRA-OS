@@ -1,5 +1,6 @@
 # Native Cinnamon defaults; user DB has higher priority. No preference locks.
 [org/cinnamon]
+startup-animation=false
 enabled-extensions=['panel-menu@novira','notification-center@novira']
 panels-enabled=['1:0:bottom']
 panels-autohide=['1:false']

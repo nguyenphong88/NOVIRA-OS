@@ -24,6 +24,10 @@ from caramos_app_center.catalog import parse_catalog
 spec = importlib.util.spec_from_file_location('caramos_app_center.customos_policy', HERE / 'src/customos_policy.py')
 policy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(policy)
+craft_spec = importlib.util.spec_from_file_location(
+    'caramos_app_center.ui.novira_craft', HERE / 'src/novira_craft.py')
+craft = importlib.util.module_from_spec(craft_spec)
+craft_spec.loader.exec_module(craft)
 
 class WindowsPrivacy(unittest.TestCase):
     def patched(self, module):
@@ -89,6 +93,12 @@ class AppIcon(unittest.TestCase):
                 (tree / rel).parent.mkdir(parents=True, exist_ok=True)
                 (tree / rel).write_bytes((UPSTREAM / rel).read_bytes().replace(b'\r\n', b'\n'))
             build_ui.stage(root, tree)
+            child = root / build_ui.BASE / 'ui/novira_craft.py'
+            compile(child.read_text(encoding='utf8'), str(child), 'exec')
+            self.assertIn('search_group(self, self.query, self.category)',
+                          (child.parent / 'search.py').read_text(encoding='utf8'))
+            self.assertIn('picker_rows(self, step.id)',
+                          (child.parent / 'wizard.py').read_text(encoding='utf8'))
             icon = root / build_ui.ICON
             self.assertFalse(icon.is_symlink())
             self.assertEqual(ElementTree.parse(icon).getroot().get('viewBox'), '0 0 64 64')
@@ -187,6 +197,64 @@ class OfflineCatalogGate(unittest.TestCase):
             linux_paths = patch('caramos_app_center.catalog.os', types.SimpleNamespace(path=posixpath, environ=os.environ))
             linux_paths.start()
             self.addCleanup(linux_paths.stop)
+
+    def test_craft_discovery_requires_a_visible_launcher_and_no_child_packages(self):
+        original = policy.load_packaged_catalog()
+        catalog = policy.browse_catalog(original)
+        def names(query='', category=''):
+            return [entry[1] for entry in craft.matches(catalog, query, category)]
+        self.assertEqual(names('', 'office'), ['WordCraft', 'GridCraft', 'DeckCraft', 'PdfCraft'])
+        self.assertEqual(names('', 'graphics'), ['PhotoCraft', 'VectorCraft'])
+        self.assertEqual(names('bang tinh'), ['GridCraft'])
+        self.assertEqual(names('đồ họa'), ['VectorCraft'])
+        self.assertEqual(names('PHOTO CRAFT'), ['PhotoCraft'])
+        self.assertEqual(names('word', 'graphics'), [])
+        self.assertEqual(names('ArtCraft', 'tools'), [])
+        self.assertEqual(len(names('ArtCraft')), 6)
+        self.assertTrue(all(name.lower() not in original.apps for name in names()))
+        with patch.object(policy, 'HIDDEN_BROWSE', policy.HIDDEN_BROWSE | {'artcraft-launcher'}):
+            catalog = policy.browse_catalog(original)
+            self.assertEqual(names('WordCraft'), [])
+
+    def test_craft_rows_use_only_launcher_even_after_installation_changes(self):
+        window = Mock(installed=set(), catalog=policy.browse_catalog(policy.load_packaged_catalog()))
+        view = Mock(catalog=window.catalog)
+        view.get_root.return_value = window
+        gi = types.ModuleType('gi')
+        gi.repository = Mock()
+        button = gi.repository.Gtk.Button.return_value
+        with patch.dict(sys.modules, {'gi': gi, 'gi.repository': gi.repository}), \
+                patch.object(craft, 'prefers_vietnamese', return_value=True):
+            for step in view.catalog.steps:
+                rows = list(craft.picker_rows(view, step.id))
+                self.assertEqual(len(rows), {'office': 4, 'media': 2}.get(step.id, 0))
+            self.assertEqual(gi.repository.Adw.ActionRow.call_count, 6)
+            self.assertIsNone(craft.search_group(view, 'WordCraft', 'graphics'))
+            self.assertIsNotNone(craft.search_group(view, 'WordCraft', 'office'))
+            self.assertEqual(gi.repository.Adw.ActionRow.call_args.kwargs['subtitle'], 'Soạn thảo văn bản')
+            help_callback = button.connect.call_args_list[-2].args[1]
+            help_callback(button)
+            help_dialog = gi.repository.Adw.AlertDialog
+            self.assertIn('tài liệu trống', help_dialog.call_args.kwargs['body'])
+            self.assertIn('Default Typing', help_dialog.call_args.kwargs['body'])
+            help_dialog.return_value.present.assert_called_once_with(window)
+            window._launch.assert_not_called()
+            window.show_section.assert_not_called()
+            with patch.object(craft, 'prefers_vietnamese', return_value=False):
+                craft.search_group(view, 'GridCraft', '')
+                self.assertEqual(gi.repository.Adw.ActionRow.call_args.kwargs['subtitle'], 'Spreadsheets')
+                craft.wordcraft_input_help(window)
+                self.assertIn('blank document', help_dialog.call_args.kwargs['body'])
+                self.assertIn('if available', help_dialog.call_args.kwargs['body'])
+            clicked = button.connect.call_args.args[1]
+            clicked(button)
+            window._launch.assert_not_called()
+            window.show_section.assert_called_once_with('search')
+            window.search_view.open_catalog_app.assert_called_once_with(window.catalog.app('artcraft-launcher'))
+            window.installed.add('artcraft-launcher')
+            clicked(button)
+            window._launch.assert_called_once_with('ai.storyteller.artcraft-launcher.desktop')
+            window._store_action.assert_not_called()
 
     def test_selection_matches_picker_search_categories_and_detail(self):
         # Keep the owner's selection independent of both build.py and UI constants.

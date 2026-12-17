@@ -63,4 +63,7 @@ def stage(root):
 
 
 if __name__ == '__main__':
-    stage(Path(sys.argv[1]))
+    from stage_login import stage as stage_login
+    image = Path(sys.argv[1])
+    stage(image)
+    stage_login(image)
