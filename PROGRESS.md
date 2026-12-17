@@ -1,8 +1,10 @@
 # NOVIRA đang ở đâu?
 
-**Ngày 17/12/2026 · Đang kiểm tra Preview 10 R2**
+**Ngày 18/12/2026 · Đang kiểm tra Preview 10 R2**
 
-Đã thử [các sửa đổi sau phản hồi trên Dell Latitude 7480](docs/compatibility/novira-preview10-r2-feedback.md) trong máy ảo dev30 cài từ R2. Đồng hồ và chuông đã dùng chung lịch, ô tìm kiếm trên thanh tác vụ đã nhận chữ và Máy tính chỉ hiện một danh sách ổ. Các sửa đổi chưa có trong ISO R2. Vẫn còn khung nhập WordCraft và hiện tượng nháy màn hình cần kiểm tra tiếp.
+Đã [cài và thử gõ trong WordCraft 0.21.0](docs/compatibility/wordcraft-xim.md) trên dev30. Tái hiện được ô nổi từ Fcitx5. Khi bật kiểu nhập tại chỗ của XIM và chạy riêng WordCraft với `LANG=vi_VN.UTF-8`, lần gõ lại hiện đúng “ăn cơm ăn uống” và “á” trên dòng. Lần đầu còn chữ thô. Không đổi XIM mặc định. Mã dựng đã sửa phím mở menu Lotus cho tài khoản mới. Chưa dựng lại ISO.
+
+Đã thử [các sửa đổi sau phản hồi trên Dell Latitude 7480](docs/compatibility/novira-preview10-r2-feedback.md) trong máy ảo dev30 cài từ R2. Đồng hồ và chuông đã dùng chung lịch, ô tìm kiếm trên thanh tác vụ đã nhận chữ và Máy tính chỉ hiện một danh sách ổ. Các sửa đổi chưa có trong ISO R2. Vẫn cần kiểm tra hiện tượng nháy màn hình và độ ổn định khi gõ trong WordCraft.
 
 [Preview 10](docs/compatibility/novira-preview10.md) đã được đóng gói. Bản đầu chứa mã máy cố định nên chúng tôi chuyển sang R2. Bản này đưa các sửa đổi về tắt Live, tên khởi động UEFI, tìm kiếm, phông chữ, trình quản lý thiết bị và Bridge vào cùng một ISO. Những kết quả trên Preview 9 dưới đây chỉ dùng để đối chiếu.
 

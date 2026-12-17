@@ -8,6 +8,7 @@ Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem 
 - Trong Máy tính, bấm một lần để chọn ổ, bấm đúp để mở. Nút gắn và tháo ổ giữ các thao tác của Nemo.
 - Có thể gõ ngay trên thanh tác vụ. Khi mở Start bằng nút logo, ô nhập nằm phía trên. Đồng hồ và chuông mở cùng bảng có tùy chọn âm lịch.
 - Dùng logo NOVIRA trong Thông tin hệ thống. Tách tiến trình âm thanh và nhắc lịch khỏi đường dẫn cũ.
+- Sửa phím mở menu Lotus dưới Esc cho tài khoản mới dùng mẫu R2. Cập nhật hướng dẫn WordCraft sau khi thử nhập tiếng Việt.
 - Thêm sáu mục ArtCraft trong Kho ứng dụng. Xem [giới hạn thử nghiệm](docs/compatibility/novira-preview10-r2-feedback.md).
 
 ## Preview 10 R2 · đang thử nội bộ

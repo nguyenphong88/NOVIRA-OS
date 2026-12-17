@@ -43,23 +43,23 @@ def activate(window):
 
 
 def wordcraft_input_help(window):
-    """Use Lotus's focused-app menu. A change here would target App Center itself."""
+    """Give reversible advice without changing the active input context."""
     from gi.repository import Adw
     vi = prefers_vietnamese()
     body = (
-        'Nếu chữ đang gõ hiện trong ô riêng, hãy thử trên tài liệu trống.\n\n'
-        '1. Đặt con trỏ trong WordCraft, bật Lotus và nhấn phím \u0060 (dưới Esc trên bàn phím US).\n'
-        '2. Chỉ khi tên ứng dụng đúng là WordCraft, ghi nhớ chế độ cũ rồi chọn Uinput (Smooth) nếu có.\n'
-        '3. Thử gõ “ăn cơm”, sửa dấu và xóa chữ. Nếu mất hoặc lặp chữ, mở lại menu và chọn chế độ cũ. '
-        'Chọn Default Typing nếu trước đây dùng mặc định.\n\n'
-        'Không thay đổi quyền thiết bị. Cần kiểm tra riêng theo phiên bản WordCraft.'
+        'Trong WordCraft 0.21.0 trên X11, Lotus có thể hiện từ đang ghép dấu trong ô nhỏ. '
+        'Thử gõ “ăn cơm ăn uống” trong tài liệu trống rồi nhấn cách. Kiểm tra đủ chữ và dấu trên dòng.\n\n'
+        'Nên giữ chế độ Gạch chân (Preedit). Khi thử Uinput (Mượt) trên máy ảo, một số chữ bị lặp hoặc mất.\n\n'
+        'Nếu đã đổi chế độ riêng, đặt con trỏ trên trang và nhấn phím dưới Esc. '
+        'Chỉ chọn Chế độ gõ mặc định khi menu hiện “App: wordcraft” và trước đây bạn dùng mặc định. '
+        'Nếu phím chỉ chèn ký tự, hãy xóa ký tự đó và kiểm tra phím tắt menu trong cài đặt Lotus.'
         if vi else
-        'If composing text appears in a separate box, try this in a blank document.\n\n'
-        '1. In WordCraft, place the cursor in the document, enable Lotus and press the grave key (below Esc on a US keyboard).\n'
-        '2. Only if the app shown is WordCraft, note the current mode and select Uinput (Smooth) if available.\n'
-        '3. Type “ăn cơm”, change accents and delete text. If text is missing or doubled, reopen the menu '
-        'and restore the previous mode. Choose Default Typing if you previously used the default.\n\n'
-        'Keep device permissions unchanged. Results may vary by WordCraft version.'
+        'In WordCraft 0.21.0 on X11, Lotus may show the current word in a small box. '
+        'Try typing “ăn cơm ăn uống” in a blank document and press Space. Check the text and accents.\n\n'
+        'Keep Preedit enabled. In a virtual machine, Uinput (Smooth) duplicated or dropped letters.\n\n'
+        'If you changed the mode for WordCraft, focus the document and press the grave key below Esc. '
+        'Choose Default Typing only if the menu shows “App: wordcraft” and you previously used the default. '
+        'If the key inserts a character, delete it and check the mode menu shortcut in Lotus settings.'
     )
     dialog = Adw.AlertDialog(heading='Gõ tiếng Việt trong WordCraft' if vi else 'Vietnamese input in WordCraft',
                              body=body)

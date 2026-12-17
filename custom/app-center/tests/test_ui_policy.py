@@ -236,7 +236,8 @@ class OfflineCatalogGate(unittest.TestCase):
             help_callback(button)
             help_dialog = gi.repository.Adw.AlertDialog
             self.assertIn('tài liệu trống', help_dialog.call_args.kwargs['body'])
-            self.assertIn('Default Typing', help_dialog.call_args.kwargs['body'])
+            self.assertIn('Chế độ gõ mặc định', help_dialog.call_args.kwargs['body'])
+            self.assertIn('lặp hoặc mất', help_dialog.call_args.kwargs['body'])
             help_dialog.return_value.present.assert_called_once_with(window)
             window._launch.assert_not_called()
             window.show_section.assert_not_called()
@@ -245,7 +246,8 @@ class OfflineCatalogGate(unittest.TestCase):
                 self.assertEqual(gi.repository.Adw.ActionRow.call_args.kwargs['subtitle'], 'Spreadsheets')
                 craft.wordcraft_input_help(window)
                 self.assertIn('blank document', help_dialog.call_args.kwargs['body'])
-                self.assertIn('if available', help_dialog.call_args.kwargs['body'])
+                self.assertIn('Default Typing', help_dialog.call_args.kwargs['body'])
+                self.assertIn('duplicated or dropped', help_dialog.call_args.kwargs['body'])
             clicked = button.connect.call_args.args[1]
             clicked(button)
             window._launch.assert_not_called()

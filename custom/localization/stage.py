@@ -9,6 +9,7 @@ PINS = {
     'caramos-fcitx5-lotus-enable.desktop': '43ea2a562e915557feab0a6480af334c0de5e4ef88e0eed87b48b539c692035c',
 }
 WRAPPER = 'usr/local/bin/novira-input-session'
+R2_LOTUS = 'fc0153998e087a1ab93b7e5dc73c1b2035c1c909da6cec83d78fcea80b8eb00e'
 PREVIEW2_WRAPPER = '36355c85bcdcc2417b004c7ea315ef5ec7f0b0d6dd5f1683c65a11776f22d3f8'
 VENDOR = 'caramos-fcitx5-lotus-enable.desktop'
 PREVIEW2_VENDOR = '1f2b8bc025edd5feb8d10951720772bded1c340bcb6236c109eb52009b8f39b0'
@@ -36,6 +37,13 @@ def plan(name, data):
                     if not line.startswith((b'X-GNOME-Autostart-Phase=', b'X-GNOME-Provides=')))
 
 
+def plan_lotus_menu(data):
+    # Lotus 7.1 exposes ModeMenuKey as List|Key. A scalar disables the menu.
+    if hashlib.sha256(data).hexdigest() != R2_LOTUS:
+        return data
+    return data.replace(b'ModeMenuKey="grave"\n', b'') + b'\n[ModeMenuKey]\n0=grave\n'
+
+
 def stage(root):
     root = root.resolve(strict=True)
     if root == Path(root.anchor):
@@ -49,6 +57,14 @@ def stage(root):
         if previous != script and hashlib.sha256(previous).hexdigest() != PREVIEW2_WRAPPER:
             raise ValueError('Unknown wrapper')
     files = {wrapper: (script, 0o755)}
+    lotus = root / 'etc/skel/.config/fcitx5/conf/lotus.conf'
+    if lotus.resolve() != lotus:
+        raise ValueError('Unexpected Lotus configuration path')
+    if lotus.is_file():
+        original = lotus.read_bytes()
+        updated = plan_lotus_menu(original)
+        if updated != original:
+            files[lotus] = (updated, 0o644)
     # Preserve the default locale without forcing Vietnamese after a session change.
     locale = root / 'etc/locale.conf'
     if locale.resolve() == locale and locale.is_file() and locale.read_bytes() == b'LANG=vi_VN.UTF-8\nLANGUAGE=vi_VN:vi\n':

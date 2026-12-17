@@ -26,7 +26,8 @@ $logPrefix='customos-dev'
 $r2=$IsoName -eq 'NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso'
 if ($r2 -and !$Preview10QA) { throw 'Require Preview10QA' }
 if ($Preview10QA -and $r2) {
-    if ($IsoName -ne 'NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev30-install.qcow2' -or $Preview9QA -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or $ReviewMedia -or $Firmware -ne 'uefi' -or !$SerialSocket) { throw 'Require separate dev30 Preview 10 UEFI QA' }
+    if ($IsoName -ne 'NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev30-install.qcow2' -or $Preview9QA -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or $Firmware -ne 'uefi' -or !$SerialSocket) { throw 'Require separate dev30 Preview 10 UEFI QA' }
+    if ($ReviewMedia -and ($Boot -ne 'installed' -or $ReviewMedia -ne 'customos-packages-dev30-wordcraft.iso')) { throw 'Only a verified WordCraft QA CD after installation' }
     if (Get-NetTCPConnection -LocalPort 58226 -State Listen -ErrorAction SilentlyContinue) { throw 'dev30 serial occupied' }
     $qmpPort=58244
     $serialPort=58226

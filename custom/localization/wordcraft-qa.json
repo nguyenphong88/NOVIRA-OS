@@ -1,0 +1,9 @@
+{
+  "output": "artifacts/qa/customos-packages-dev30-wordcraft.iso",
+  "packages": [
+    {
+      "path": "artifacts/qa/p10/wordcraft/wordcraft-0.21.0-linux-x86_64.deb",
+      "sha256": "139cc656e75fb1a4c945dece297877d0c24c09138f58e58a0431965ff4b7b356"
+    }
+  ]
+}

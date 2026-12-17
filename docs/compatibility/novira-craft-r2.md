@@ -4,21 +4,11 @@
 
 Trên máy thật, WordCraft hiện ký tự đang ghép dấu trong một khung nhỏ dưới dòng văn bản. Firefox trên cùng máy vẫn gõ bình thường. Ảnh chưa cho biết phiên bản WordCraft, ứng dụng mà Lotus nhận diện hoặc việc ký tự có bị mất sau khi kết thúc một từ.
 
-## Thử riêng trong WordCraft
+## Kết quả thử trên máy ảo
 
-1. Mở tài liệu **trắng**, đặt con trỏ vào trang, bật Lotus và thử gõ “ăn cơm”, “ăn uống” rồi thêm dấu cách. Ghi lại chế độ Telex hoặc VNI và xem con trỏ có nằm đúng dòng.
-2. Khi con trỏ vẫn ở trong WordCraft, nhấn phím dấu huyền ngược (phím dưới Esc trên bàn phím US). Xem tên ứng dụng trong menu Lotus. Nếu tên khác WordCraft, không xác định được ứng dụng hoặc không thấy menu, dừng ở đây.
-3. Ghi nhớ chế độ cũ. Nếu đã có **Uinput (Smooth)** trong menu, chọn chế độ này riêng cho WordCraft trên máy thử. Không cài thêm dịch vụ hoặc thay đổi quyền thiết bị để làm bước này.
-4. Gõ lại, đổi dấu, nhấn Backspace, di chuyển con trỏ, chuyển sang tiếng Anh rồi trở lại. Kiểm tra cả khi gõ nhanh. Dừng nếu chữ bị mất hoặc lặp. Thử lưu một bản mẫu và mở lại, kiểm tra Firefox vẫn dùng chế độ của nó.
-5. Quay lại menu trong WordCraft để khôi phục chế độ cũ. Nếu ban đầu không có thiết lập riêng, chọn **Default Typing**. Đóng rồi mở lại để xác nhận.
+Đã [cài WordCraft 0.21.0 và gõ trực tiếp](wordcraft-xim.md) trên dev30. Khi dùng cấu hình ban đầu, từ đang ghép hiện dưới con trỏ trong cửa sổ Fcitx5. Sau dấu cách, cả cụm “ăn cơm ăn uống” nằm đúng trên dòng. Firefox hiển thị ngay trong ô nhập. Kết hợp XIM tại chỗ và tên locale đầy đủ `vi_VN.UTF-8` đã hiển thị đúng trên dòng ở lần gõ lại. Lần đầu còn chữ thô. Tạm giữ chế độ Gạch chân (Preedit). Không tự đặt Uinput (Mượt) cho WordCraft vì đã thấy lặp và mất ký tự trên máy ảo.
 
-Đây là cách thử có thể hoàn tác. Chưa xác nhận khắc phục trên thiết bị của người báo lỗi. Không áp dụng cho toàn hệ thống hay sửa các tệp cấu hình cá nhân.
-
-## Căn cứ kỹ thuật
-
-- [Hook bộ gõ](../../config/hooks/live/0150-fcitx5-lotus.hook.chroot) đặt mặc định Preedit, Unicode và phím mở menu là grave. Danh sách gói R2 ghi Lotus 7.1.0 và Fcitx5 5.1.7-1build3+caramos1.
-- [Lotus 7.1.0](https://github.com/LotusInputMethod/fcitx5-lotus/blob/v7.1.0/src/lotus-engine.cpp) xác định ứng dụng đang nhận phím khi mở menu. Một số ngữ cảnh tạm chỉ giữ thiết lập trong phiên. [LotusState](https://github.com/LotusInputMethod/fcitx5-lotus/blob/v7.1.0/src/lotus-state.cpp) chuyển phần đang ghép cho ứng dụng khi ngữ cảnh hỗ trợ Preedit, nếu không sẽ dùng bảng nhập. Chế độ Smooth có cơ chế sửa ký tự đã gửi, nên phải kiểm tra mất hoặc lặp chữ trước khi dùng.
-- [WordCraft v0.21.0](https://github.com/storytold/wordcraft/blob/v0.21.0/crates/ui-egui/src/canvas/caret.rs) dùng egui và có logic vẽ phần đang ghép ngay trên dòng. Chưa biết phiên bản được cài trên máy thử hoặc ngữ cảnh thực tế có chuyển đủ sự kiện đó hay không. Với XIM, [Fcitx5 5.1.7](https://github.com/fcitx/fcitx5/blob/5.1.7/src/frontend/xim/xim.cpp) chỉ công bố khả năng Preedit cho một số kiểu ngữ cảnh và không thực hiện xóa văn bản xung quanh. Chưa đối chiếu các bản vá riêng trong gói CaramOS. Chưa có căn cứ để đổi GTK, Qt hay ép chế độ Surrounding Text toàn hệ thống.
+Phím dưới Esc trên R2 có thể chỉ chèn dấu huyền ngược. Nếu gặp trường hợp này, xóa ký tự vừa chèn. Bản sửa cấu hình cho tài khoản mới đã thử trên bản sao trong máy ảo. Khi phím tắt hoạt động, menu phải ghi “App: wordcraft”. Nếu trước đó dùng mặc định và đã đổi riêng ứng dụng, chọn “Chế độ gõ mặc định” trong menu đó để khôi phục.
 
 ## Sáu mục ứng dụng trong Kho ứng dụng
 
@@ -35,4 +25,4 @@ Chọn dòng hoặc nút ArtCraft Launcher để mở trang cài Launcher nếu 
 
 - Đã thử bộ kiểm tra Python trên Windows với mã App Center `2ff73bb`. Trong 42 bài, 23 đạt và 19 bỏ qua do cần Linux. Đã kiểm tra tên, lọc theo nhóm và từ không dấu, ẩn theo Launcher, đường dẫn hành động, hướng dẫn Việt và Anh. Tín hiệu GTK dùng đối tượng mô phỏng. Kiểm tra dựng cây tệp dùng nguồn LF để đối chiếu đúng mã băm Linux.
 - **Đã chạy trên dev30** với mô-đun mới trong bản sao tạm thư viện App Center. `python3 -B qa_craft_gtk.py` tạo hàng GTK thật, kiểm tra lọc và mô phỏng thao tác mở Launcher. **NOT RUN** với gói mới cài hoàn chỉnh. Vẫn cần thử chuyển trang, nút trợ giúp, cài, mở, cập nhật và gỡ thật trên VM. Kiểm tra riêng khi ngoại tuyến, khi đổi ngôn ngữ và ở độ phân giải nhỏ.
-- **NOT RUN** thử lại gõ trong WordCraft. Khi kiểm tra kho tệp cục bộ chỉ tìm thấy DEB Launcher và hình biểu tượng WordCraft. Cần bản WordCraft đã xác minh, tài liệu trắng và phiên X11 có Lotus. Không gửi tài liệu hoặc dữ liệu gõ cá nhân.
+- Đã thử nhập văn bản vào WordCraft qua DEB độc lập. Chưa thử lại trên máy Dell hoặc kiểm tra lưu và mở lại DOCX.

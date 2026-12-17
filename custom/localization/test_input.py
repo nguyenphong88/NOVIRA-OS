@@ -8,6 +8,15 @@ import stage
 
 
 class InputSession(unittest.TestCase):
+    def test_lotus_menu_key_list_for_r2_defaults_only(self):
+        hook = Path(__file__).resolve().parents[2] / 'config/hooks/live/0150-fcitx5-lotus.hook.chroot'
+        original = hook.read_text(encoding='utf-8').split("<<'LOTUSCONF'\n")[1].split("LOTUSCONF\n")[0].encode()
+        updated = stage.plan_lotus_menu(original)
+        self.assertEqual(updated, original.replace(b'ModeMenuKey="grave"\n', b'') + b'\n[ModeMenuKey]\n0=grave\n')
+        self.assertEqual(stage.plan_lotus_menu(updated), updated)
+        custom = original.replace(b'grave', b'F10')
+        self.assertEqual(stage.plan_lotus_menu(custom), custom)
+
     def test_real_two_entries(self):
         source = Path(os.environ['CUSTOMOS_TEST_ROOTFS'])
         with tempfile.TemporaryDirectory() as d:
