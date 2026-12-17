@@ -1,29 +1,31 @@
-# NOVIRA OS
+# NOVIRA OS phục vụ ai?
 
-Started 2026-12-09 as CustomOS; official product name is now NOVIRA, with credit `A project by Dong Duong Tech`. Owner brief in this chat is authoritative. Version 0.1 is an installable, Windows-10-inspired Vietnamese Cinnamon distribution based on CaramOS / Linux Mint / Ubuntu LTS. It must work without a private cloud service for basic desktop tasks. Existing CustomOS package/OS/EFI identifiers are implementation history and are preserved until migration impact is reviewed.
+Một người quen dùng Windows có thể sẵn sàng đổi hệ điều hành, nhưng họ vẫn cần mở tài liệu đồng nghiệp gửi, gõ tiếng Việt trong biểu mẫu và in báo cáo đúng hạn. Đó là những công việc chúng tôi dùng để đánh giá NOVIRA.
 
-Preserve Cinnamon, Muffin, Nemo, APT/DPKG, Fcitx5 and Lotus. Target x86-64 dual-core / 4 GiB; recommended quad-core / 8 GiB / SSD. Idle RAM below 1 GiB is a target requiring measurement, not an achieved result. Lite and Standard modes must preserve updates, security, drivers, input, logging and accessibility.
+NOVIRA là dự án Linux miễn phí, mã nguồn mở của Dong Duong Tech. Người dùng có thể làm việc trên máy cá nhân mà không phải tạo tài khoản NOVIRA hay kết nối với máy chủ riêng của dự án.
 
-v0.1 includes centralized replaceable branding, familiar taskbar/menu/shortcuts, minimal inherited App Center, official ArtCraft Launcher if compatible, Vietnamese input, measured performance, ISO and installation QA. Do not rewrite stable system components or use Electron for system UI. Craft document compatibility must be tested with copies and reported per application/format.
+## Những lựa chọn cho bản 0.1
 
-The [NOVIRA requirement ledger](docs/architecture/novira-requirements.md) records the owner's branding, Windows-like desktop, offline wallpaper and Windows Bridge additions. The desktop gate covers bottom taskbar/Start/pinning/window grouping/tray, searchable Start Menu, Nemo file management, familiar shortcuts, consistent Settings and light/dark themes, plus measured Lite/Standard profiles. Branding alone cannot satisfy this gate. Use a small local default wallpaper collection; optional live wallpapers are future App Center work.
+| Người dùng cần | Cách NOVIRA đáp ứng |
+| --- | --- |
+| Tìm lại công cụ quen thuộc | Dùng Cinnamon, thanh tác vụ phía dưới, Start, tìm kiếm, Nemo và các phím tắt quen thuộc. Hỗ trợ giao diện sáng, tối và tỷ lệ hiển thị phù hợp màn hình nhỏ. |
+| Dùng tiếng Việt ngay sau cài đặt | Tích hợp Fcitx5 và Lotus. Kiểm tra Telex, VNI, chuyển Anh/Việt, phông chữ và định dạng ngày giờ. Ngôn ngữ giao diện và bộ gõ là hai lựa chọn riêng. |
+| Cài phần mềm | Ưu tiên ứng dụng Linux. Dùng Kho ứng dụng với danh mục chọn lọc. Hai mục bổ sung dự kiến cho 0.1 là ArtCraft Launcher và Mister Download Manager. |
+| Dùng một ứng dụng chỉ có bản Windows | Bridge mở bộ cài sau khi người dùng xác nhận. Chỉ đề xuất thư viện đã thử với từng ứng dụng. Không tự chạy tệp vừa tải về. |
+| Biết máy còn thiếu gì | Hiển thị thiết bị, trình điều khiển đang dùng và những trường hợp chưa xác định. Ưu tiên nguồn gói có sẵn của hệ điều hành. |
+| Cập nhật mà vẫn có đường quay lại | Giữ cập nhật bảo mật của hệ nền. Kiểm tra bản chụp hệ thống và thử phục hồi trước khi đưa thay đổi rủi ro cao tới người dùng. |
 
-The Windows Bridge addition supersedes the previous research-only Wine restriction: implement an independent native GTK `novira-windows-bridge.deb` in stages, reusing audited EXE/MSI integration and Wine backends. Stabilize dev5 and the desktop first; integrate Bridge only after real Phase 1 validation. Advanced profiles/application management and backup/accounting integration are later phases, not blockers for the first stable ISO. USB tokens remain future research. No real token modification, PIN storage, private-key export or signing real documents. No physical disk, host bootloader/partition/BIOS changes.
+Đây là phạm vi sản phẩm. Xem [tiến độ](PROGRESS.md) để biết phần nào đã chạy được trên máy thử.
 
-The owner's later publication instruction authorizes uploading source to their GitHub after this work and creating a public project repository if absent. This supersedes earlier no-push/public-repository restrictions only for that source repository. [Public-source audit](docs/security/public-source-audit.md) must cover reachable history, credentials/artifacts, inherited workflow publication and component/material licensing. Preserve upstream attribution/licenses; no blanket third-party relicensing. No ISO/VM/artifact/secret publication or upstream messages/pushes are authorized. Root manages destination/authentication and the actual publication.
+## Cấu hình và giới hạn
 
-Baseline CaramOS must build successfully before deep customization. Preserve all upstream history, licenses and notices. Current static audits do not establish redistribution compliance or application acceptance.
+Máy tham chiếu có hai nhân x86-64 và RAM 4 GB. Mục tiêu là dùng dưới 1 GB RAM lúc nghỉ và giữ giao diện phản hồi tốt khi mở trình duyệt cùng ứng dụng văn phòng. Mỗi lần đo cần ghi rõ cấu hình, thời điểm, tác vụ, CPU, MemAvailable, swap và ZRAM.
 
-The [owner's update/backup/recovery addendum](docs/architecture/update-backup-recovery-addendum.md) extends this scope. [Traceable requirements and acceptance tests](docs/architecture/update-backup-recovery-requirements.md) are authoritative companion records; their addition is not implementation or acceptance evidence.
+Bản 0.1 tập trung vào một môi trường Cinnamon. Khả năng đọc và lưu tài liệu Office phải được thử với bản sao tệp. Khả năng ký số, hỗ trợ phần mềm kế toán và tương thích phần cứng cần có kết quả riêng trước khi giới thiệu cho người dùng.
 
-Three independent update sources are required: Mint/Ubuntu packages including official security updates, CustomOS system packages, and application/App Center updates. Reuse inspected upstream OTA code, APT/DPKG and migration ledger; isolate all CustomOS update identities, endpoints, timers, package names, channels and keys. Prefer signed APT/PPA/static distribution without a private backend. Support logged, locked, resumable, dry-run transactions and compatible small upgrades without ISO reinstall. Collect no user data by default and audit/remove unnecessary upstream telemetry.
+## Cách dự án được tổ chức
 
-System update safety follows preflight, package verification, a verified restore point for high-risk changes, install, migration, health validation and required reboot. APT/DPKG repair and system rollback are separate operations. Failed snapshots/space checks must block high-risk updates; rollback must suppress automatic retry of the failed release. Preserve personal data/settings.
-
-v0.1 additionally separates and validates signed App Center catalog metadata with an offline last-known-good cache, limits expansion to ArtCraft and the explicitly requested Mister Download Manager after upstream audit, integrates Timeshift subject to actual installer/source audit (prefer EXT4 + RSYNC), and tests update/restore in VM. Catalog removal never silently uninstalls apps and catalog metadata cannot run arbitrary commands. Snapshot controls cover creation/list/deletion confirmation, schedule/retention, space monitoring, pre-update snapshots and Live USB restore; system snapshots exclude personal documents by default and do not substitute for independent backups.
-
-v0.2 completes Update Center, Development/Beta/Stable release channels, automated package release, encrypted personal backups using Restic where suitable, and Recovery USB. Backup design includes local/external/NAS targets, scheduling, incremental deduplicated backups, integrity verification and selected file/application-configuration/application-list restore; accounting/database consistency and optional future Wine prefixes require explicit handling. No cloud upload without user selection, unnecessary plaintext secrets or mandatory private cloud.
-
-v0.3+ delivers the complete Recovery Center, Reset This PC, full system images, optional recovery partition and Btrfs rollback research. Recovery design distinguishes System Restore, package repair, startup repair, previous-kernel boot, personal-file restore and full-image restore; research Clonezilla for full disk/bare-metal recovery. No recovery partition is required for v0.1. Every destructive restore must identify source/target/capacity/overwrite scope and require confirmation; automated destructive tests use named virtual disks only.
-
-Entry point for continuation: [PROGRESS.md](PROGRESS.md), [TASKS.md](TASKS.md), [ROADMAP.md](ROADMAP.md), [DECISIONS.md](DECISIONS.md).
+- [Quyết định kỹ thuật](DECISIONS.md) giải thích những phần giữ lại từ hệ nền và những phần NOVIRA tự quản lý.
+- [Nguyên tắc giao diện](DESIGN.md) mô tả cách thiết kế một tính năng mới.
+- [Lộ trình](ROADMAP.md) phân biệt công việc của 0.1 với sao lưu cá nhân và phục hồi toàn máy ở các phiên bản sau.
+- [Điều kiện phát hành](docs/security/novira-release-review.md) áp dụng cho đúng ISO sẽ được cung cấp cho người dùng.

@@ -1,22 +1,34 @@
-# NOVIRA roadmap
+# Lộ trình NOVIRA OS
 
-Current status and priorities: [Preview 7 review](docs/architecture/novira-progress-review.md). dev5 installed checks and reboot verified on dev6 overlay. Preview 7 Live reached Cinnamon, pending disk installation. Bridge lab10 under test. The following table is an archived plan, superseded for current status.
+Điều chúng tôi muốn biết trước khi phát hành 0.1 là liệu một người quen dùng Windows có thể tự cài NOVIRA, làm xong một ngày công việc và lấy lại dữ liệu khi gặp sự cố hay không.
 
-## Historical order, 2026-12-11. Historical evidence remains CustomOS-named; requirements recorded are not implementation acceptance. Read PROGRESS.md and exact artifact reports before resuming a VM.
+[Preview 9](docs/preview-9.md) đã đi qua bước cài và khởi động từ đĩa trên máy ảo. Việc tiếp theo là kiểm tra những tình huống dễ gặp khi dùng máy hằng ngày. Chưa có ngày phát hành ổn định.
 
-| Order | Work and gate | Current evidence / state |
-|---|---|---|
-| 0 | Preserve unchanged-source CaramOS baseline, pinned source/history and audits | Build complete; BIOS/UEFI Live and BIOS installed boot evidence recorded; 4 GiB idle sample recorded in TASKS. Full license/dependency inventory and stability limits remain open. Baseline build gate is met. |
-| 1 | Close exact dev5 regression: Live/checksum/install/GPT/cleanup/cold boot/reboot; diagnose shutdown reads | Dev4 UEFI install/reboot/GRUB visual passed but GPT name failed. Live0.1.2 fix has 25 Linux tests; dev5 build/hash/metadata/UEFI Live passed. Exact dev5 install/reboot/GPT runtime NOT RUN. Post-ejection sr0/loop0/SQUASHFS errors OPEN, not proven benign or corruption. |
-| 2 | Windows-10-inspired Cinnamon desktop and NOVIRA identity together | Existing CustomOS adapters/partial runtime evidence reusable. Full taskbar/Start/Nemo/Settings/shortcuts/light-dark/profile acceptance OPEN. Reconstruct layered assets from documented references; supplied raster concept is not historically verified. Small packaged offline wallpapers; preserve personal choices. |
-| 3 | VM desktop/branding validation: 2 vCPU/4 GiB, 1024x768 and 1920x1080 | New NOVIRA functional/visual/animation/performance checks NOT RUN. Verify static fallback and no boot wait for animation. |
-| 4 | NOVIRA Plymouth/installer integration and next ISO, then exact install/reboot | NOT RUN; preserve earlier fixtures/logs, create distinct artifact. No release based only on assets/static tests. |
-| 5 | Complete v0.1 applications/input/performance/update/recovery gates | Catalog/UI/recipe foundations and scoped input tests exist. Full ArtCraft lifecycle/Craft format tests, audited Mister Download Manager, signed catalog/LKG, channel isolation, Timeshift update/restore and workload measurements OPEN. |
-| 6 | Windows Bridge Phase 1 independent DEB, then validated ISO integration | Real implementation authorized after base stabilizes: upstream audit, MIME/Nemo double-click, native confirmation, Wine/per-app prefixes/menu shortcuts. New acceptance NOT RUN. Phase 2/3 must not delay first stable ISO. |
-| 7 | Bridge Phase 2 | Tested allowlisted/versioned profiles, dependency management, application manager/repair/diagnostics and signed profile updates. NOT RUN. |
-| 8 | v0.2 and Bridge Phase 3 | Complete Update Center/channels/release pipeline, encrypted Restic personal backups, Recovery USB; application-data backup/restore, advanced accounting compatibility and token research. PLANNED. |
-| 9 | v0.3+ and other desktop styles | Recovery Center/Reset/full images, optional recovery partition/Btrfs research; Windows 7/11 styles later. DEFERRED. |
+## Bản thử kế tiếp
 
-Detailed new scope and acceptance IDs: [NOVIRA requirements](docs/architecture/novira-requirements.md). Existing [update/backup/recovery ledger](docs/architecture/update-backup-recovery-requirements.md) remains applicable; newer ArtCraft + Mister exception supersedes older ArtCraft-only wording. Live wallpaper via App Center is future optional work, not a v0.1 cloud dependency or daemon.
+1. **Cài xong, khởi động lại và tắt máy.** Đưa các thay đổi về EFI, màn hình khởi động và cách thoát USB Live vào cùng một ảnh cài đặt. Thử từ lúc bật máy đến khi tháo USB, sau đó khởi động từ ổ vừa cài. Đối chiếu riêng hiện tượng nháy màn hình trên laptop.
+2. **Mở lại ứng dụng Windows.** Chọn một bản Bridge có kết quả thử rõ ràng. Ưu tiên Zalo PC, HTKK, iTaxViewer và UltraViewer. Kiểm tra cả lối tắt sau khi đăng xuất hoặc khởi động lại. Giữ 7-Zip làm ứng dụng đối chiếu cho EXE và MSI.
+3. **Hoàn thiện màn hình làm việc.** Kiểm tra Start, tìm kiếm, thông báo, lịch âm, thẻ ổ đĩa, phím tắt và tỷ lệ hiển thị trên màn hình nhỏ. Chuyển qua lại giữa tiếng Việt và tiếng Anh để phát hiện chỗ còn lẫn ngôn ngữ.
+4. **Kiểm tra phần mềm đi kèm.** Xác minh nguồn tải, quyền truy cập và kết nối mạng của từng thành phần. Thử quản lý thiết bị trên máy có phần cứng khác nhau và kiểm tra lựa chọn cài phông chữ.
 
-No phase is accepted solely by source inspection or fixture tests. Exact-artifact VM evidence, physical hardware validation and Secure Boot are distinct claims. v0.1 is not complete. Keep Mint/Ubuntu security updates, preserve original release criteria and checkpoint at milestones under the live quota stop rule.
+## Khi nào 0.1 đủ dùng?
+
+| Công việc | Kết quả cần có |
+| --- | --- |
+| Cài đặt | Có ISO kèm SHA-256 và nhật ký dựng. Thử Live, cài mới, tháo bộ cài, khởi động lại từ đĩa và kiểm tra phiên làm việc trên đúng bản đó. |
+| Soạn thảo | Gõ Telex và VNI trong ứng dụng thực tế. Kiểm tra mở, sửa, lưu bản sao, in và xuất PDF. Công bố rõ những định dạng còn lỗi. |
+| Quản lý ứng dụng | Kiểm tra cài, mở, cập nhật, gỡ và giữ dữ liệu. Danh mục phải dùng được khi mất mạng và từ chối bản cập nhật sai chữ ký. |
+| Ứng dụng Windows | Bridge hỏi trước khi chạy, mở lại đúng ứng dụng và có cách gỡ an toàn. Công bố kết quả theo phiên bản và tính năng đã thử. |
+| Máy 4 GB | Đo CPU, bộ nhớ và khả năng phản hồi của chế độ Nhẹ và Tiêu chuẩn trên cùng một tác vụ. |
+| Cập nhật và phục hồi | Duy trì bản vá của hệ nền, kiểm tra cập nhật không ghi đè tùy chỉnh NOVIRA. Thử tạo và khôi phục bản chụp Timeshift trên đĩa ảo. |
+| Quyền riêng tư | Rà soát ảnh cài đặt, hệ thống sau cài và các ứng dụng đi kèm. Hoàn thành hướng dẫn cài, danh sách lỗi đã biết và hồ sơ giấy phép. |
+
+## Sau 0.1
+
+**0.2** tập trung vào trình cập nhật, các kênh phát hành, sao lưu tệp cá nhân có mã hóa và USB cứu hộ. Người dùng quyết định nơi lưu bản sao.
+
+**Từ 0.3** dự kiến có công cụ đặt lại máy và phục hồi từ ảnh toàn ổ. Phân vùng cứu hộ và khả năng quay lại trạng thái trước đó bằng Btrfs vẫn đang được cân nhắc.
+
+Hỗ trợ MISA SME, USB Token và chữ ký số cần các đợt kiểm thử riêng. Chưa có cam kết về phiên bản hỗ trợ. Hình nền động sẽ là lựa chọn cài thêm qua Kho ứng dụng.
+
+[Việc đang làm](TASKS.md) · [Kết quả thực tế](PROGRESS.md) · [Yêu cầu sao lưu và phục hồi](docs/architecture/update-backup-recovery-requirements.md)

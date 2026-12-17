@@ -1,48 +1,16 @@
-# Code of Conduct — CaramOS
+# NOVIRA community code of conduct
 
-## Our Pledge
+[Tiếng Việt](CODE_OF_CONDUCT.md)
 
-CaramOS is an open-source project by the [Vietnam Linux Family (VNLF)](https://vietnamlinuxfamily.net) community. We are committed to creating an open, friendly, and respectful environment for everyone, regardless of experience, gender, gender identity, sexual orientation, disability, appearance, race, ethnicity, age, religion, or nationality.
+First-time Linux users and experienced developers are equally welcome. Treat everyone with respect, regardless of age, gender, background, origin, disability, beliefs or experience.
 
-> [Tiếng Việt](CODE_OF_CONDUCT.md)
+- If you cannot reproduce a problem, ask about the build and the steps that led to it. Avoid blaming the reporter.
+- Discuss ideas, code and their impact on users. Credit other people's work.
+- Harassment, threats, personal attacks, discrimination and inappropriate sexual content are unacceptable.
+- Never publish another person's private messages, personal information, documents or screenshots without permission.
 
-## Standards
+These expectations apply in the repository, in project discussions and when representing NOVIRA. Report concerns privately to a NOVIRA maintainer. Share only what is necessary to review the incident.
 
-**Encouraged behavior:**
+Maintainers may request changes, remove inappropriate material or restrict participation depending on the situation. Respect the privacy of everyone involved.
 
-- Use welcoming and inclusive language
-- Respect differing viewpoints and experiences
-- Accept constructive criticism gracefully
-- Focus on what is best for the community
-- Show empathy towards other members
-- Help newcomers get started
-
-**Unacceptable behavior:**
-
-- Sexualized language or imagery, harassment of any kind
-- Insulting or derogatory comments, personal attacks
-- Public or private harassment
-- Publishing others' private information without permission
-- Spam or unrelated advertising
-- Disruptive or destructive behavior toward the project
-
-## Scope
-
-This Code of Conduct applies in all project spaces: GitHub (Issues, Pull Requests, Discussions), chat channels, events, and anywhere a member represents the CaramOS project.
-
-## Enforcement
-
-Violations may be reported via [Issues](https://github.com/VN-Linux-Family/CaramOS/issues) or by contacting the project maintainers directly. All reports will be reviewed and handled appropriately.
-
-Project maintainers have the right to remove, edit, or reject comments, commits, code, issues, and other contributions that do not align with this Code of Conduct.
-
-## Attribution
-
-This Code of Conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1.
-
----
-
-<p align="center">
-  <strong>CaramOS</strong> — Sweet & Simple Linux<br>
-  <a href="https://github.com/VN-Linux-Family/CaramOS">github.com/VN-Linux-Family/CaramOS</a>
-</p>
+Adapted for NOVIRA from the CaramOS code of conduct, based on [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).

@@ -1,33 +1,42 @@
+<div align="center">
+
+<img src="docs/novira.svg" alt="" width="112" height="112">
+
 # NOVIRA OS
 
-**A project by Dong Duong Tech.**
+A project by Dong Duong Tech
 
-NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở hướng tới người dùng Windows tại Việt Nam: Cinnamon, trải nghiệm lấy cảm hứng Windows 10, Fcitx5 + Lotus, Nemo và App Center. Máy mục tiêu: CPU x86-64 hai nhân, RAM 4 GB trở lên.
+[English](README_EN.md) · [Tiến độ](PROGRESS.md) · [Lộ trình](ROADMAP.md) · [Đóng góp](CONTRIBUTING.md)
 
-**Đang phát triển; chưa phát hành v0.1 ổn định.** Source công khai không chứng minh mọi kiểm thử ISO đã đạt. Xem [PROGRESS.md](PROGRESS.md) và [ROADMAP.md](ROADMAP.md) để biết kết quả thực tế. Windows Bridge chưa được nghiệm thu.
+</div>
 
-## Nguồn fork và tác giả
+NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho người Việt đã quen dùng Windows. Chúng tôi muốn bạn có thể bật máy, gõ tiếng Việt, tìm tài liệu và cài ứng dụng mà không cần mở Terminal.
 
-NOVIRA kế thừa [CaramOS của Vietnam Linux Family](https://github.com/VN-Linux-Family/CaramOS), giữ lịch sử Git và thông báo tác quyền. Pin upstream/submodule nằm trong [customos-pin.json](docs/upstream/customos-pin.json). [README CaramOS gốc](docs/upstream/README-CaramOS.md) được giữ lại để tham khảo.
+**NOVIRA 0.1 đang được phát triển.** Preview 9 là bản thử nội bộ. Kho này chia sẻ mã nguồn và tài liệu. Hiện chưa có ISO công khai để tải về.
 
-- Linux Mint / Ubuntu LTS: hệ thống nền.
-- Linux Mint Cinnamon / Muffin / Nemo: desktop, cửa sổ và tệp.
-- Fcitx5 và Lotus: bộ gõ tiếng Việt.
-- [CaramOS App Center](https://github.com/VN-Linux-Family/CaramOS-app-center): submodule App Center.
-- Cinnamon-Delight (DrMcC0y), Tela Circle (vinceliuice), Bibata (ful1e5), các font/theme và thư viện: giữ license và attribution riêng.
-- ArtCraft và Mister Download Manager: tích hợp từ upstream chính thức sau audit/kiểm thử, giữ giấy phép riêng.
+## Một vòng quanh màn hình làm việc
 
-## Giấy phép và miễn phí sử dụng
+- **Tìm ứng dụng** ngay cạnh nút Start. Bạn có thể để ô tìm kiếm trên thanh tác vụ, thu gọn thành biểu tượng hoặc ẩn đi.
+- **Mở thư mục** bằng `Super + E` (phím có biểu tượng Windows trên nhiều bàn phím). Trong mục Máy tính, thanh dung lượng cho biết mỗi ổ còn trống bao nhiêu.
+- **Xem lại thông báo** và bật âm lịch nếu cần. Bộ hình nền Việt Nam nằm sẵn trên máy, dùng được khi không có mạng.
+- **Gõ tiếng Việt** với Fcitx5 và Lotus. Chúng tôi đang kiểm tra riêng từng ứng dụng vì bộ gõ có thể hoạt động khác nhau giữa trình duyệt, trình soạn thảo và ứng dụng Windows.
 
-Source kế thừa CaramOS giữ [GNU GPL v3](LICENSE). Phần mã và artwork nguyên bản mới của NOVIRA được cấp **GPL-3.0-or-later**, trừ thông báo khác trong file. Mọi người có thể dùng, nghiên cứu, sửa đổi và phân phối theo giấy phép áp dụng, không cần mua license NOVIRA.
+## Phần mềm Windows có chạy được không?
 
-License gốc không đổi giấy phép của dependency, ứng dụng, font, ảnh, logo hay nhãn hiệu bên thứ ba. Xem [LICENSES.md](LICENSES.md); giữ thông báo tác quyền và cung cấp source tương ứng khi license yêu cầu. Không dùng asset Microsoft làm nhận diện NOVIRA.
+Tùy ứng dụng. Khi bạn nhấp đúp một tệp EXE hoặc MSI, **NOVIRA Windows Bridge** sẽ hỏi trước khi chạy. Bridge dùng Wine và mặc định dành một thư mục cấu hình riêng cho mỗi ứng dụng. Thư mục này không cách ly ứng dụng khỏi dữ liệu cá nhân.
 
-## Phát triển
+Trên máy ảo cài Preview 9, chúng tôi đã cài và mở lại 7-Zip bằng cả hai loại bộ cài. Nếu bạn cần Zalo PC, HTKK, iTaxViewer, UltraViewer hoặc MISA SME để làm việc hằng ngày, hãy xem [kết quả theo ứng dụng](docs/preview-9.md) trước khi quyết định chuyển máy.
 
-Clone kèm submodule: `git clone --recurse-submodules https://github.com/nguyenphong88/NOVIRA-OS.git`.
-Đọc [AGENTS.md](AGENTS.md), [PROJECT.md](PROJECT.md), [TASKS.md](TASKS.md), [PROGRESS.md](PROGRESS.md) và [DECISIONS.md](DECISIONS.md).
-Builder/installer QA chạy trong Linux guest cô lập, không gắn ổ vật lý. Package/path `customos-*` đang được giữ cho tương thích; tên NOVIRA quản lý tại [brand.json](custom/branding/brand.json).
+## Máy nào phù hợp?
 
-Workflow phát hành/upload kế thừa CaramOS bị chặn trong repo NOVIRA. Chưa có ISO/binary release công khai. ISO, VM, khóa, credential và log riêng không thuộc source repo.
-Wallpaper mặc định đóng gói local, không cần server CaramOS; live wallpaper sẽ là lựa chọn qua App Center trong tương lai.
+Chúng tôi đang tối ưu cho máy x86-64 hai nhân, RAM 4 GB. Nếu thường mở trình duyệt và tài liệu cùng lúc, cấu hình khuyến nghị là CPU bốn nhân, RAM 8 GB và SSD. Đây là mục tiêu thiết kế. [Nhật ký thử nghiệm](PROGRESS.md) ghi rõ cấu hình nào đã được kiểm tra.
+
+## Cùng phát triển NOVIRA
+
+Bạn có thể góp một bản dịch, mô tả cách tái hiện lỗi hoặc sửa một tính năng. [Danh sách công việc](TASKS.md) cho biết từng mục cần kiểm tra đến đâu. [Hướng dẫn đóng góp](CONTRIBUTING.md) chỉ cách lấy mã nguồn và gửi thay đổi về đúng kho NOVIRA.
+
+## Nguồn gốc và giấy phép
+
+NOVIRA kế thừa [CaramOS](https://github.com/VN-Linux-Family/CaramOS) của Vietnam Linux Family và [App Center](https://github.com/VN-Linux-Family/CaramOS-app-center). Hệ thống sử dụng Linux Mint 22.3, Ubuntu 24.04 LTS và Cinnamon. Chúng tôi lưu [phiên bản mã nguồn đã chọn](docs/upstream/customos-pin.json) để đối chiếu khi nâng cấp.
+
+Bạn không phải trả phí bản quyền NOVIRA. Mã mới của dự án và phần đồ họa nguyên gốc được phát hành theo GPL-3.0-or-later, trừ khi tệp ghi khác. Xem [giấy phép](LICENSE) và [ghi công từng thành phần](LICENSES.md) khi sửa đổi hoặc phân phối lại.
