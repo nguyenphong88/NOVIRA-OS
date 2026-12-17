@@ -1,12 +1,14 @@
 # Export only the local dev29 candidate and its verification records.
-param([Parameter(Mandatory=$true)][string]$Python)
+param([Parameter(Mandatory=$true)][string]$Python,[ValidateSet('r2','r3')][string]$Revision='r2')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 Push-Location $root
 try {
-    $name='NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso'
+    $Revision=$Revision.ToLowerInvariant()
+    $name="NOVIRA-0.1-preview10-$Revision-cinnamon-amd64.iso"
+    $stage=if ($Revision -eq 'r3') {'p10-r3-check'} else {'p10-check'}
     $dest="artifacts/customos/$name"
-    $meta='artifacts/customos/novira-preview10-r2-meta'
+    $meta="artifacts/customos/novira-preview10-$Revision-meta"
     $sums='artifacts/customos/SHA256SUMS'
     if ((Test-Path $dest) -or (Test-Path "$dest.part") -or (Test-Path $meta) -or (Select-String -LiteralPath $sums -SimpleMatch $name)) { throw 'Existing candidate or partial export preserved' }
     $builder=Get-Content artifacts/qa/dev29-builder2.json -Raw | ConvertFrom-Json
@@ -15,7 +17,7 @@ try {
     $opts=@('-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile=artifacts/vm/known_hosts','-o','IdentitiesOnly=yes','-o','ServerAliveInterval=20','-i','artifacts/vm/build_ed25519','-P','58222')
     $vm='builder@127.0.0.1:'
     New-Item -ItemType Directory -Path $meta | Out-Null
-    $sources=@("${vm}src/CustomOS/$name.sha256","${vm}src/CustomOS/build/customos/boot-records.txt","${vm}p10-check/meta/filesystem.manifest*","${vm}p10-check/*.log","${vm}p10-check/smoke.ready")
+    $sources=@("${vm}src/CustomOS/$name.sha256","${vm}src/CustomOS/build/customos/boot-records.txt","${vm}$stage/meta/filesystem.manifest*","${vm}$stage/*.log","${vm}$stage/smoke.ready")
     & scp @opts @sources "$meta/"
     if ($LASTEXITCODE -or (Get-Content "$meta/media.log" -Tail 1) -ne 'MEDIA_CHECK_OK') {throw 'Media validation required'}
     $sum=(Get-Content "$meta/$name.sha256" -Raw).Trim()

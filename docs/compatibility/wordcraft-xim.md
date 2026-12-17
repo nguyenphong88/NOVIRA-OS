@@ -63,4 +63,26 @@ Sau khi đóng WordCraft, nạp lại bản sao cấu hình có `UseOnTheSpot=Tr
 
 **Kết quả một phần ngày 18/12/2026.** Ở dòng đầu có “awn” chưa chuyển. Trong lúc chờ xử lý, có bấm vào trang và gửi thêm `as`, nên không dùng dòng này để kết luận độ chính xác. Dòng thứ hai gõ `awn`, chờ thấy “ăn”, rồi gõ ` cowm awn uoongs`. “ăn cơm ăn uống” hiện đúng trên dòng, gạch chân từ cuối trước dấu cách. Sau dấu cách, gạch chân mất và chữ giữ nguyên. Gõ tiếp `as`, thấy “á” gạch chân đúng vị trí. Cửa sổ nhập Fcitx5 ẩn. Không còn cảnh báo xkbcommon hay `invalid chg range` trong nhật ký lần này. Ảnh đầy đủ gồm `wc-d-preedit.png`, `wc-d-committed.png` và `wc-d-acute2.png`. Hàng đầu là lần chưa đạt.
 
-Tổ hợp trên là phương án thử nghiệm. Không kết luận đổi LANG riêng lẻ đủ sửa lỗi. Chưa thử XIM tại chỗ với các ứng dụng khác, gõ nhanh ổn định, VNI, sửa dấu, lưu và mở lại DOCX hay thiết bị thật. Giữ nguyên XIM và locale mặc định. Phiên sau cần mở mới WordCraft, chờ phông tải xong, xác nhận vị trí nhập, gõ lại từ đầu nhiều lần và so sánh với trường hợp chỉ đổi LANG. Dùng tài liệu trắng và cấu hình Fcitx5 tạm như trên.
+## Thử lại từ đầu sau đăng nhập ngày 18/12/2026
+
+Trên dev30, áp dụng ba tệp thử cho riêng tài khoản QA rồi đăng nhập Cinnamon. Mở WordCraft từ hộp Chạy của Cinnamon, không truyền biến môi trường trên dòng lệnh. Cả Cinnamon, Nemo Desktop, Fcitx5 và WordCraft đều nhận `LANG=vi_VN.UTF-8` và `XMODIFIERS=@im=fcitx`. XIM có kiểu 0x402, bộ gõ đang dùng là Lotus.
+
+Chờ ô phông chữ hiện Inter trên trang trắng, rồi gửi phím bằng QMP, không dán văn bản. Ảnh gốc lưu cục bộ trong `artifacts/qa/p10/`.
+
+| Phím gửi | Quan sát trên trang | Ảnh |
+| --- | --- | --- |
+| `awn` | “ăn” gạch chân ở từ đầu tiên, không có ô nổi | `wc-e-first3.png` |
+| Dấu cách rồi `cowm awn uoongs` | “ăn cơm ăn uống”, từ cuối gạch chân trên dòng | `wc-e-phrase3.png` |
+| Dấu cách | Giữ đúng cả cụm, hết gạch chân | `wc-e-commit.png` |
+
+Nhật ký WordCraft của lần mở này không có `invalid chg range` hay cảnh báo xkbcommon. Có lúc Cinnamon báo ứng dụng không phản hồi khi mở trang. QEMU dùng TCG và WordCraft kết xuất bằng llvmpipe, mất nhiều thời gian mới vẽ hết các phím đã gửi. Kết quả chỉ xác nhận nội dung hiển thị của một lượt thử sau khi tải xong phông. Chưa xác nhận lúc đang tải phông, độ trễ trên máy thật, gõ nhanh nhiều lần, VNI, sửa dấu, lưu và mở lại DOCX, ứng dụng XIM khác hoặc cài qua Launcher. Chưa tách riêng tác dụng của việc chỉ đổi LANG.
+
+## Chuẩn bị ISO tiếp theo
+
+Chọn R3 để thử trên tài khoản tạo mới. `custom/localization/stage.py --wordcraft-preview` kiểm tra mẫu Lotus, tạo `/etc/skel/.xsessionrc` và `/etc/skel/.config/fcitx5/conf/xim.conf` khi chưa có. Nếu gặp tệp khác dự kiến, dừng để kiểm tra. Tên locale chỉ đổi khi X11 dùng `vi_VN` và chưa đặt LC_ALL hay LC_CTYPE. Nhập tại chỗ áp dụng cho các ứng dụng dùng XIM của tài khoản mới, kể cả khi đổi ngôn ngữ giao diện. Không cài sẵn WordCraft.
+
+Đã chạy đủ bốn ca `python3 -B -m unittest test_wordcraft` trên Linux. Trên bản sao tạm của các tệp đầu vào R2, chạy tạo cấu hình hai lần, chạy `--verify-wordcraft` và dùng `cmp` đối chiếu cả ba tệp với tài khoản QA. Không có khác biệt. Đã hoàn nguyên ba tệp thử của tài khoản này sau khi kiểm tra nội dung và bản sao gốc.
+
+Trước khi dựng, cần đưa nguồn cùng các gói đã duyệt vào `/home/builder/p10-r3-check` trên dev29, cập nhật đường dẫn và mã băm cho gói giao diện và Kho ứng dụng mới. Giữ riêng thư mục R2. Trong môi trường dựng đã tách mạng và điểm gắn kết, lần lượt chạy `bash guest-p10.sh smoke r3`, `bash guest-p10.sh iso r3`, `bash guest-p10-media.sh r3`. Bước cuối đối chiếu tệp trực tiếp trong SquashFS chỉ đọc. Sau đó dùng `export-p10.ps1` với `-Revision r3` và trình Python của dự án. Chưa thực hiện các bước này. Cần cài sạch lên đĩa ảo mới và lặp lại phép thử từ giao diện.
+
+Để hoàn tác trên bản thử, tắt tùy chọn nhập tại chỗ của XIM trong cấu hình Fcitx5 rồi đăng xuất và đăng nhập lại. Nếu cần khôi phục tên locale, chỉ bỏ đoạn thiết lập của NOVIRA trong `~/.xsessionrc` sau khi sao lưu và đối chiếu với `wordcraft-session.sh`. Không xóa cấu hình cá nhân.

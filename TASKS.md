@@ -8,7 +8,9 @@ Cập nhật ngày 18/12/2026. Các mục dưới đây còn mở. Khi hoàn t�
 - [x] Kiểm tra bộ lọc OEM trên cấu hình GRUB và ISOLINUX lấy từ R2. Dọn các ISO, ổ thử cũ đã xác minh.
 - [ ] Dựng lại gói giao diện và Kho ứng dụng, kiểm thử sáu mục ArtCraft với Launcher thật bằng cả hai ngôn ngữ.
 - [x] Cài WordCraft 0.21.0 trên dev30 và [so sánh với Firefox](docs/compatibility/wordcraft-xim.md). Đã thử XIM, tên locale và chế độ Uinput. Giữ nguyên mặc định Preedit.
-- [ ] Xác minh từ đầu tiên sau mở WordCraft, gõ nhanh, sửa dấu, VNI, lưu và mở DOCX, ứng dụng XIM khác và máy thật trước khi cân nhắc đổi mặc định.
+- [x] Thử lại từ đầu sau khi đăng nhập, mở WordCraft từ Cinnamon và chờ tải xong phông. Từ “ăn” hiện ngay trên dòng. Đối chiếu cấu hình máy thử với tệp do trình dựng tạo.
+- [ ] Kiểm tra khi đang tải phông, gõ nhanh, sửa dấu, VNI, lưu và mở DOCX, ứng dụng XIM khác và máy thật trước khi chọn mặc định ổn định.
+- [ ] Trên dev29, đưa gói giao diện và Kho ứng dụng mới vào bộ dựng riêng R3, đối chiếu phiên bản và SHA-256, chạy thử rồi dựng và kiểm tra nội dung ISO theo [hướng dẫn](docs/compatibility/wordcraft-xim.md).
 - [ ] Kiểm tra menu trên ISO mới bằng UEFI và BIOS. Cài lại, đăng nhập, cập nhật MintReport, khởi động lại và kiểm tra thoát Live, rút USB, tắt máy. Đối chiếu trên Latitude sau VM.
 
 ## Kiểm tra Preview 10

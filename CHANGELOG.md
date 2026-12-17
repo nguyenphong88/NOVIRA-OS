@@ -4,6 +4,7 @@ Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem 
 
 ## Sau Preview 10 R2 · chưa đóng ISO
 
+- Chuẩn bị cấu hình thử để WordCraft hiển thị chữ đang ghép dấu ngay trên dòng. Đã thử với Telex khi đăng nhập lại trên máy ảo.
 - Tạm ẩn cài đặt OEM trên USB. Màn hình đăng nhập chỉ liệt kê Cinnamon X11.
 - Trong Máy tính, bấm một lần để chọn ổ, bấm đúp để mở. Nút gắn và tháo ổ giữ các thao tác của Nemo.
 - Có thể gõ ngay trên thanh tác vụ. Khi mở Start bằng nút logo, ô nhập nằm phía trên. Đồng hồ và chuông mở cùng bảng có tùy chọn âm lịch.

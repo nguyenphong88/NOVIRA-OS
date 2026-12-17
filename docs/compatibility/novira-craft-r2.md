@@ -8,6 +8,8 @@ Trên máy thật, WordCraft hiện ký tự đang ghép dấu trong một khung
 
 Đã [cài WordCraft 0.21.0 và gõ trực tiếp](wordcraft-xim.md) trên dev30. Khi dùng cấu hình ban đầu, từ đang ghép hiện dưới con trỏ trong cửa sổ Fcitx5. Sau dấu cách, cả cụm “ăn cơm ăn uống” nằm đúng trên dòng. Firefox hiển thị ngay trong ô nhập. Kết hợp XIM tại chỗ và tên locale đầy đủ `vi_VN.UTF-8` đã hiển thị đúng trên dòng ở lần gõ lại. Lần đầu còn chữ thô. Tạm giữ chế độ Gạch chân (Preedit). Không tự đặt Uinput (Mượt) cho WordCraft vì đã thấy lặp và mất ký tự trên máy ảo.
 
+Trong lần [thử lại sau khi đăng nhập](wordcraft-xim.md), mở ứng dụng từ Cinnamon và chờ phông tải xong. Chữ “ăn” hiện trên dòng ngay từ đầu. Cấu hình này được chuẩn bị cho R3, chưa có trong ISO R2.
+
 Phím dưới Esc trên R2 có thể chỉ chèn dấu huyền ngược. Nếu gặp trường hợp này, xóa ký tự vừa chèn. Bản sửa cấu hình cho tài khoản mới đã thử trên bản sao trong máy ảo. Khi phím tắt hoạt động, menu phải ghi “App: wordcraft”. Nếu trước đó dùng mặc định và đã đổi riêng ứng dụng, chọn “Chế độ gõ mặc định” trong menu đó để khôi phục.
 
 ## Sáu mục ứng dụng trong Kho ứng dụng

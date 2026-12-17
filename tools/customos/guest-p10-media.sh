@@ -4,7 +4,9 @@ set -euo pipefail
 [[ $(hostname) == customos-builder && $EUID == 0 && $(findmnt -no PROPAGATION /) == private ]]
 for ns in mnt net;do [[ $(readlink /proc/self/ns/$ns) != "$(readlink /proc/1/ns/$ns)" ]];done
 cd /home/builder/src/CustomOS
-iso=NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso
+revision=${1:-r2}
+[[ $revision == r2 || $revision == r3 ]]
+iso=NOVIRA-0.1-preview10-$revision-cinnamon-amd64.iso
 [[ -s "$iso.sha256" && -s "$iso" ]]
 tmp=$(mktemp -d /tmp/novira-media.XXXXXXXX)
 trap 'rmdir "$tmp"' EXIT
@@ -15,6 +17,10 @@ mkdir "$tmp"/{media,root}
 mount -o loop,ro,nosuid,nodev,noexec "$iso" "$tmp/media"
 mount -o loop,ro,nosuid,nodev,noexec "$tmp/media/casper/filesystem.squashfs" "$tmp/root"
 src=/home/builder/p10-check
+if [[ $revision == r3 ]]; then
+    src=/home/builder/p10-r3-check
+    python3 "$src/custom/localization/stage.py" --verify-wordcraft --rootfs "$tmp/root"
+fi
 sha256sum -c "$iso.sha256"
 cmp "$src/meta/filesystem.manifest" "$tmp/media/casper/filesystem.manifest"
 cmp "$src/meta/filesystem.manifest-remove" "$tmp/media/casper/filesystem.manifest-remove"
@@ -47,7 +53,7 @@ cmp "$logo" usr/share/icons/hicolor/256x256/apps/novira-system.png
 grep -F 'novira-system' usr/share/linuxmint/mintreport/mintreport.ui
 grep -F "ReleaseInfo(name='NOVIRA'" usr/lib/ubiquity/ubiquity/misc.py
 if grep -En '^[[:space:]]*[^#[:space:]].*CaramOS' usr/lib/ubiquity/ubiquity/misc.py usr/lib/ubiquity/plugins/ubi-partman.py;then exit 1;fi
-(cd usr/share/novira/landscapes && sha256sum -c /home/builder/p10-check/custom/desktop/landscapes.sha256)
+(cd usr/share/novira/landscapes && sha256sum -c "$src/custom/desktop/landscapes.sha256")
 test ! -e usr/sbin/policy-rc.d
 test ! -e home/noviraqa
 test ! -e tmp/novira10

@@ -10,6 +10,7 @@ PINS = {
 }
 WRAPPER = 'usr/local/bin/novira-input-session'
 R2_LOTUS = 'fc0153998e087a1ab93b7e5dc73c1b2035c1c909da6cec83d78fcea80b8eb00e'
+MENU_LOTUS = 'ca3afe8a1eaed41d3ae7cf21e7d615d502214a0941ec5e115f6e687df0d59877'
 PREVIEW2_WRAPPER = '36355c85bcdcc2417b004c7ea315ef5ec7f0b0d6dd5f1683c65a11776f22d3f8'
 VENDOR = 'caramos-fcitx5-lotus-enable.desktop'
 PREVIEW2_VENDOR = '1f2b8bc025edd5feb8d10951720772bded1c340bcb6236c109eb52009b8f39b0'
@@ -44,7 +45,38 @@ def plan_lotus_menu(data):
     return data.replace(b'ModeMenuKey="grave"\n', b'') + b'\n[ModeMenuKey]\n0=grave\n'
 
 
-def stage(root):
+def wordcraft_defaults(root):
+    """Plan the preview files for new accounts. Never change a populated home."""
+    skel = root / 'etc/skel'
+    conf = skel / '.config/fcitx5/conf'
+    lotus = conf / 'lotus.conf'
+    if lotus.resolve(strict=True) != lotus or not lotus.is_file():
+        raise ValueError('Unexpected Lotus configuration path')
+    content = plan_lotus_menu(lotus.read_bytes())
+    if hashlib.sha256(content).hexdigest() != MENU_LOTUS:
+        raise ValueError('Review the Lotus template before enabling inline input')
+    defaults = {
+        skel / '.xsessionrc': Path(__file__).with_name('wordcraft-session.sh').read_bytes(),
+        conf / 'xim.conf': b'UseOnTheSpot=True\n',
+    }
+    for path, payload in defaults.items():
+        if path.resolve() != path or (path.exists() and (
+                not path.is_file() or path.read_bytes() != payload)):
+            raise ValueError(f'Existing or redirected session default: {path}')
+    return defaults
+
+
+def verify_wordcraft(root):
+    root = root.resolve(strict=True)
+    for path, payload in wordcraft_defaults(root).items():
+        if path.read_bytes() != payload:
+            raise ValueError(f'Incorrect preview setting: {path}')
+    lotus = root / 'etc/skel/.config/fcitx5/conf/lotus.conf'
+    if hashlib.sha256(lotus.read_bytes()).hexdigest() != MENU_LOTUS:
+        raise ValueError('Missing Lotus mode menu fix')
+
+
+def stage(root, *, wordcraft_preview=False):
     root = root.resolve(strict=True)
     if root == Path(root.anchor):
         raise ValueError('Offline staging only')
@@ -57,6 +89,10 @@ def stage(root):
         if previous != script and hashlib.sha256(previous).hexdigest() != PREVIEW2_WRAPPER:
             raise ValueError('Unknown wrapper')
     files = {wrapper: (script, 0o755)}
+    if wordcraft_preview:
+        for path, payload in wordcraft_defaults(root).items():
+            if not path.exists():
+                files[path] = (payload, 0o644)
     lotus = root / 'etc/skel/.config/fcitx5/conf/lotus.conf'
     if lotus.resolve() != lotus:
         raise ValueError('Unexpected Lotus configuration path')
@@ -99,4 +135,11 @@ def stage(root):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rootfs', type=Path, required=True)
-    stage(parser.parse_args().rootfs)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--wordcraft-preview', action='store_true')
+    mode.add_argument('--verify-wordcraft', action='store_true')
+    args = parser.parse_args()
+    if not args.verify_wordcraft:
+        stage(args.rootfs, wordcraft_preview=args.wordcraft_preview)
+    if args.verify_wordcraft or args.wordcraft_preview:
+        verify_wordcraft(args.rootfs)

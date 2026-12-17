@@ -19,7 +19,7 @@ Tên gói, tên unit âm thanh và một số lệnh tương thích như `/usr/b
 
 ## Chưa thể kết luận trên máy thật
 
-- **WordCraft.** Đã [tái hiện ô nổi và thử cách hiển thị ngay trên dòng](wordcraft-xim.md). Cần thử lại từ đầu tiên và máy thật. Đã thử tạo sáu hàng GTK và lọc theo danh mục. Lệnh gọi Launcher được mô phỏng. Xem [cách thử bộ gõ và danh sách ứng dụng](novira-craft-r2.md).
+- **WordCraft.** Đã [thử từ đầu tiên sau khi đăng nhập lại trên dev30](wordcraft-xim.md). Khi phông đã tải xong, “ăn cơm ăn uống” hiện ngay trên dòng. Cần thử trên máy thật. Đã thử tạo sáu hàng GTK và lọc theo danh mục. Lệnh gọi Launcher được mô phỏng. Xem [cách thử bộ gõ và danh sách ứng dụng](novira-craft-r2.md).
 - **Tắt máy và rút USB.** Với Live, Casper chỉ chuyển sang VT 63 khi Plymouth chưa có VT hoạt động hoặc phép kiểm tra không được hỗ trợ. Vẫn giữ thông báo rút USB, chờ phím và đường dự phòng. Đã kiểm tra biến đổi trên tệp Casper đã ghim. Chưa thử khởi động lại từ ISO mới. Tắt máy sau khi cài dùng đường khác, còn phải đo riêng.
 - **Đen màn hình khi vào phiên.** Đã tắt hiệu ứng mở phiên trong mặc định mới. VM vẫn có đoạn đen khi chuyển sang Cinnamon. Cần tách thời gian nạp hình nền, phiên X11 và hiệu ứng của trình quản lý cửa sổ.
 - **OEM.** [Cài đặt cho nhà sản xuất](https://linuxmint-installation-guide.readthedocs.io/en/latest/oem.html) dành cho máy bàn giao. Đã đọc 13 tệp cấu hình GRUB và ISOLINUX của R2. Chỉ hai tệp có mục OEM. Thử biến đổi trong bộ nhớ giữ cả Live và chế độ tương thích. Chưa thử khởi động từ ảnh mới. Muốn hiện lại thì bỏ cờ `--hide-oem` ở cả hai lệnh trong `guest-custom-repack.sh` rồi dựng từ cây ISO gốc. Công cụ cũng lưu bản trước khi sửa bên ngoài cây ISO.

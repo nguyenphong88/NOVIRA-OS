@@ -1,5 +1,11 @@
 # Vì sao NOVIRA chọn cách làm này?
 
+## Gõ tiếng Việt trong bản thử sau R2
+
+Giữ Lotus ở chế độ Gạch chân. Trên máy ảo, chế độ Mượt từng làm lặp hoặc mất chữ. Để chữ đang ghép dấu nằm trên dòng, bản dựng thử R3 bật nhập tại chỗ trong Fcitx5 cho ứng dụng dùng XIM và sửa tên ngôn ngữ `vi_VN` thành `vi_VN.UTF-8` khi đăng nhập X11. Tôn trọng `LC_ALL`, `LC_CTYPE` và các ngôn ngữ khác.
+
+Đây là cấu hình cho tài khoản mới. XIM dùng chung cho nhiều ứng dụng, nên phải kiểm tra thêm ngoài WordCraft trước khi chọn làm mặc định ổn định. Không thay đổi thư mục cá nhân trong quá trình dựng. Xem [phép thử và cách hoàn tác](docs/compatibility/wordcraft-xim.md).
+
 ## Quyền mạng và cập nhật ứng dụng Windows
 
 Người dùng có thể cần Internet để nhắn tin nhưng vẫn muốn tự chọn lúc cập nhật. Bridge sẽ quản lý hai lựa chọn riêng cho từng ứng dụng. Khi chưa giới hạn được mạng hoặc chưa bảo vệ được dữ liệu, giữ tính năng tương ứng ở trạng thái tắt.

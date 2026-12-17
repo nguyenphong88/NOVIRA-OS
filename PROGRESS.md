@@ -1,8 +1,8 @@
 # NOVIRA đang ở đâu?
 
-**Ngày 18/12/2026 · Đang kiểm tra Preview 10 R2**
+**Ngày 18/12/2026 · Đã thử trên R2, chuẩn bị Preview 10 R3**
 
-Đã [cài và thử gõ trong WordCraft 0.21.0](docs/compatibility/wordcraft-xim.md) trên dev30. Tái hiện được ô nổi từ Fcitx5. Khi bật kiểu nhập tại chỗ của XIM và chạy riêng WordCraft với `LANG=vi_VN.UTF-8`, lần gõ lại hiện đúng “ăn cơm ăn uống” và “á” trên dòng. Lần đầu còn chữ thô. Không đổi XIM mặc định. Mã dựng đã sửa phím mở menu Lotus cho tài khoản mới. Chưa dựng lại ISO.
+Trên dev30, sau khi đăng nhập lại và mở [WordCraft 0.21.0](docs/compatibility/wordcraft-xim.md) từ Cinnamon, từ đầu tiên “ăn” và cả cụm “ăn cơm ăn uống” hiện trên dòng. Đã kiểm tra cả trước và sau dấu cách. Cấu hình thử chỉ được bật khi chọn R3 trong trình dựng. Bước tạo tệp đã chạy hai lần trên bản sao thử và khớp phiên đăng nhập. Chưa dựng ISO R3. Việc tiếp theo là dựng lại các gói giao diện và Kho ứng dụng, kiểm tra mã băm rồi chạy thử trên dev29.
 
 Đã thử [các sửa đổi sau phản hồi trên Dell Latitude 7480](docs/compatibility/novira-preview10-r2-feedback.md) trong máy ảo dev30 cài từ R2. Đồng hồ và chuông đã dùng chung lịch, ô tìm kiếm trên thanh tác vụ đã nhận chữ và Máy tính chỉ hiện một danh sách ổ. Các sửa đổi chưa có trong ISO R2. Vẫn cần kiểm tra hiện tượng nháy màn hình và độ ổn định khi gõ trong WordCraft.
 
@@ -10,7 +10,7 @@
 
 R2 đã cài xong trên máy ảo UEFI 2 CPU, 4 GiB RAM. Cả hai lần bật máy sau khi tháo ISO đều vào được màn hình đăng nhập. Lần đầu đã vào Cinnamon và mở App Center, Bridge lab12.13 và Quản lý thiết bị. Đã giải nén thử bộ ba phần, kiểm tra SHA-256 và đối chiếu năm tệp tải lên. Giữ bản GitHub ở dạng nháp đến khi [đủ kiểm tra trước phát hành](docs/security/novira-release-review.md).
 
-**Bridge.** Nhánh riêng đã có mã thử giới hạn kết nối đăng nhập Zalo trong dev26 tại `8b841ca`. Cần đọc kết quả cho [các ca mạng và cập nhật ứng dụng](docs/architecture/novira-bridge-updates.md) trước khi tích hợp. R2 vẫn chạy ứng dụng Windows ngoại tuyến.
+**Bridge.** Tại mốc `9276649` của nhánh riêng, thử cài Zalo trực tiếp trên dev26 chưa tạo được Zalo.exe. Cách chạy qua màn hình ảo của Wine mở được bước chọn ngôn ngữ. Chưa xác nhận đăng nhập và dùng Zalo. Cần đọc kết quả cho [các ca mạng và cập nhật ứng dụng](docs/architecture/novira-bridge-updates.md) trước khi tích hợp. R2 vẫn chạy ứng dụng Windows ngoại tuyến.
 
 Preview 9 đã cài được trên máy ảo UEFI và vào lại Cinnamon từ ổ vừa cài. Câu hỏi còn lớn nhất với người dùng văn phòng là ứng dụng họ cần có thực sự làm việc được trên NOVIRA hay không. Đến nay, chúng tôi có thể xác nhận 7-Zip mở lại được. Với Zalo và phần mềm thuế, vẫn còn những bước chưa chạy được.
 

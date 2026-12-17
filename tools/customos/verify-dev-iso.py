@@ -19,6 +19,7 @@ p.add_argument('--expected-meta', type=Path)
 a = p.parse_args()
 preview = {f'NOVIRA-0.1-preview{v}-cinnamon-amd64.iso': v for v in range(1, 10)}
 preview["NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso"] = 10
+preview["NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso"] = 10
 legacy_bridge = a.iso_name == 'NOVIRA-0.1-preview8-bridge-cinnamon-amd64.iso'
 revision = 8 if legacy_bridge else preview.get(a.iso_name, 0)
 bridge = legacy_bridge or revision >= 9

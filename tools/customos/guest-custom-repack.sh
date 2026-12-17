@@ -27,18 +27,24 @@ ISO_VOLUME_LABEL=$(python3 -c 'import json,unicodedata; b=json.load(open("custom
 SQUASHFS_COMP=lz4
 SQUASHFS_OPTS='-noappend -processors 2 -mem 1G'
 variant=standard
+preview_dir=/home/builder/p10-check
+input_options=()
 if [[ $OUTPUT_ISO == NOVIRA-0.1-preview9-cinnamon-amd64.iso ]]; then
     variant=preview9
-elif [[ $OUTPUT_ISO == NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso ]]; then
+elif [[ $OUTPUT_ISO == NOVIRA-0.1-preview10-r[23]-cinnamon-amd64.iso ]]; then
     variant=preview10
     [[ $(cat /sys/block/vda/serial) == NVR29BUILD && $(findmnt -no FSTYPE -M "$WORK_DIR/squashfs") == overlay ]]
+    if [[ $OUTPUT_ISO == NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso ]]; then
+        preview_dir=/home/builder/p10-r3-check
+        input_options=(--wordcraft-preview)
+    fi
 fi
 if [[ $OUTPUT_ISO == NOVIRA-0.1-preview8-bridge-cinnamon-amd64.iso ]]; then
     variant=bridge
     bash custom/windows-bridge/stage.sh
 fi
 if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
-    python3 custom/localization/stage.py --rootfs "$WORK_DIR/squashfs"
+    python3 custom/localization/stage.py --rootfs "$WORK_DIR/squashfs" "${input_options[@]}"
     python3 custom/branding/stage_labels.py "$WORK_DIR/squashfs"
     python3 custom/branding/stage_report.py "$WORK_DIR/squashfs"
     chroot "$WORK_DIR/squashfs" /usr/bin/gtk-update-icon-cache -f -t /usr/share/icons/hicolor
@@ -85,7 +91,7 @@ if [[ $variant == preview10 ]]; then
     python3 custom/build-metadata/image_state.py "$stage"
 fi
 if [[ $variant == preview10 && ${2:-} == smoke ]]; then
-    cd /home/builder/p10-check
+    cd "$preview_dir"
     bash guest-p9-smoke.sh "$stage"
     exit
 fi

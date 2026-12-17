@@ -6,12 +6,16 @@ for ns in mnt net; do [[ $(readlink /proc/self/ns/$ns) != "$(readlink /proc/1/ns
 [[ $1 == iso || $1 == smoke ]]
 [[ $(cat /sys/block/vda/serial) == NVR29BUILD ]]
 src=/home/builder/p10-check
+revision=${2:-r2}
+[[ $revision == r2 || $revision == r3 ]]
+if [[ $revision == r3 ]]; then src=/home/builder/p10-r3-check; fi
 p9=/home/builder/p9-check
 repo=/home/builder/src/CustomOS
 base=$repo/build/customos
 root=$base/squashfs
 cd "$src"
-exec 9>runtime.lock
+# Both revisions use the same repack workspace and the same P9 runtime.
+exec 9>/home/builder/p10-check/runtime.lock
 flock -n 9
 [[ $(<"$p9/runtime.ready") == a52fb584de44af00c9d626ddeed679b4e5a1c820c2d3bcc6521b76297b08a8c5 ]]
 [[ $(df -Pk . | awk 'END{print $4}') -gt 11500000 ]]
@@ -63,11 +67,15 @@ test ! -L "$old"
 sed -i '/^\[Desktop Entry\]$/a Hidden=true' "$old"
 grep -F 'x11-randr-fractional-scaling' "$root/usr/share/cinnamon/cinnamon-settings/modules/cs_novira.py"
 export NOVIRA_BACKUP_DIR="$scratch/boot"
-iso=NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso
+iso=NOVIRA-0.1-preview10-$revision-cinnamon-amd64.iso
 if [[ $1 == smoke ]];then
     bash guest-custom-repack.sh "$iso" smoke
-    sha256sum guest-p10.sh guest-p9-smoke.sh "$p9/runtime.ready" *.deb guest-custom-repack.sh > smoke.ready
-    find custom -type f ! -path '*/__pycache__/*' -print0 | sort -z | xargs -0 sha256sum >> smoke.ready
+    if [[ $revision == r3 ]]; then
+        python3 custom/localization/stage.py --verify-wordcraft --rootfs "$root"
+    fi
+    sha256sum guest-p10.sh guest-p9-smoke.sh "$p9/runtime.ready" *.deb guest-custom-repack.sh > "$scratch/smoke.ready"
+    find custom -type f ! -path '*/__pycache__/*' -print0 | sort -z | xargs -0 sha256sum >> "$scratch/smoke.ready"
+    mv "$scratch/smoke.ready" smoke.ready
     exit
 fi
 sha256sum --quiet -c smoke.ready
