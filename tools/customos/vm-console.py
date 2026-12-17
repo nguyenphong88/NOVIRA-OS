@@ -22,7 +22,12 @@ parser.add_argument('--wait', type=float, default=3)
 parser.add_argument('--expect')
 parser.add_argument('--live-login', action='store_true', help='Only send the public Live username after a fresh serial login prompt')
 parser.add_argument('--preview9', action='store_true', help='Verify dev25 before contacting the Live console')
+parser.add_argument('--preview10', action='store_true', help='Verify dev29 before contacting its console')
 args = parser.parse_args()
+if args.preview10:
+    from qa_preview9 import checked_vm
+    if args.preview9 or args.port != 58224 or (checked_vm(preview10=True)['boot'] != 'live' and args.live_login):
+        parser.error('Require dev29 and the correct boot mode')
 if args.preview9:
     from qa_preview9 import checked_vm
     if args.port != 58224 or checked_vm()['boot'] != 'live':
@@ -34,13 +39,14 @@ if args.live_login:
         parser.error('Live login requires the dedicated development port and no payload')
     preview8 = args.port == 58224
     config = Path(__file__).resolve().parents[2] / 'artifacts/qa' / (
+        'novira-dev29-config.json' if args.preview10 else
         'novira-dev25-config.json' if args.preview9 else
         'novira-dev24-config.json' if preview8 else 'customos-dev-config.json')
     vm = json.loads(config.read_text(encoding='utf-8-sig'))
     if not (vm['boot'] == 'live' and vm['bootIsoAttached'] and vm['serialSocket']
             and vm['network'] == 'none' and vm['qmpPort'] == (58242 if preview8 else 58243)):
         parser.error('Require the offline development Live VM')
-    if preview8 and not args.preview9 and (Path(vm['disk']).name != 'customos-dev24-install.qcow2'
+    if preview8 and not args.preview10 and not args.preview9 and (Path(vm['disk']).name != 'customos-dev24-install.qcow2'
                      or vm['isoSHA256'] != '3b5907994ae963ace365a095e2f65e3830725f1e6f3aca850222a4142b14287e'):
         parser.error('Require the reviewed Preview 8 VM')
 if sum([args.send is not None, bool(args.send_file), bool(args.upload), args.send_stdin]) > 1:
@@ -77,7 +83,7 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=5) as sock:
             try:
                 block = sock.recv(1024)
             except socket.timeout:
-                if prompt.rstrip().splitlines()[-1:] == [b'caram login:']:
+                if prompt.rstrip().splitlines()[-1:] == [b'novira login:' if args.preview10 else b'caram login:']:
                     break
                 continue
             if not block or len(prompt) > 2048 or b'password' in block.lower():
@@ -85,7 +91,7 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=5) as sock:
             prompt.extend(block)
         else:
             parser.error('No fresh Live username prompt')
-        payload = 'caram\n'
+        payload = 'novira\n' if args.preview10 else 'caram\n'
     sock.sendall(payload.encode())
     deadline = time.monotonic() + args.wait
     while time.monotonic() < deadline:

@@ -10,7 +10,8 @@ REQUIRED = {BRIDGE, 'wine', 'wine64', 'wine32:i386', 'bubblewrap', 'libseccomp2'
 P9_GRAPHICS = {'libgl1:i386', 'libegl1:i386', 'libgl1-mesa-dri:i386', 'libvulkan1:i386'}
 
 
-def verify(manifest, removal, enabled, preview9=False):
+def verify(manifest, removal, enabled, preview9=False, *, preview10=False):
+    preview9 = preview9 or preview10
     if preview9 and not enabled:
         raise ValueError('Preview 9 must include Bridge')
     packages = {}
@@ -25,10 +26,14 @@ def verify(manifest, removal, enabled, preview9=False):
             raise ValueError('Unexpected Bridge in standard build. Restage clean rootfs.')
         return
     required = REQUIRED | P9_GRAPHICS if preview9 else REQUIRED
+    if preview10:
+        required |= {'novira-device-manager'}
+        if packages.get('novira-device-manager') != '0.1~lab1':
+            raise ValueError('Unexpected Device Manager version')
     missing = required - packages.keys()
     if missing:
         raise ValueError(f'Missing Bridge dependencies {sorted(missing)}')
-    if packages[BRIDGE] != ('0.1~lab12.4' if preview9 else '0.1~lab12.1'):
+    if packages[BRIDGE] != ('0.1~lab12.12' if preview10 else '0.1~lab12.4' if preview9 else '0.1~lab12.1'):
         raise ValueError('Wrong Bridge version')
     if preview9 and any(packages[p] != '9.0~repack-4build3'
                         for p in ('wine', 'wine64', 'wine32:i386')):
@@ -43,4 +48,5 @@ if __name__ == '__main__':
     folder = Path(sys.argv[1])
     verify((folder / 'filesystem.manifest').read_text(),
            (folder / 'filesystem.manifest-remove').read_text(),
-           sys.argv[2] in ('bridge', 'preview9'), sys.argv[2] == 'preview9')
+           sys.argv[2] in ('bridge', 'preview9', 'preview10'), sys.argv[2] == 'preview9',
+           preview10=sys.argv[2] == 'preview10')

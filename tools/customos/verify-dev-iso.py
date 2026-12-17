@@ -17,10 +17,10 @@ p = argparse.ArgumentParser()
 p.add_argument('--iso-name', default='CustomOS-0.1-dev-cinnamon-amd64.iso')
 p.add_argument('--expected-meta', type=Path)
 a = p.parse_args()
-preview = {f'NOVIRA-0.1-preview{v}-cinnamon-amd64.iso': v for v in range(1, 10)}
+preview = {f'NOVIRA-0.1-preview{v}-cinnamon-amd64.iso': v for v in range(1, 11)}
 legacy_bridge = a.iso_name == 'NOVIRA-0.1-preview8-bridge-cinnamon-amd64.iso'
 revision = 8 if legacy_bridge else preview.get(a.iso_name, 0)
-bridge = legacy_bridge or revision == 9
+bridge = legacy_bridge or revision >= 9
 if Path(a.iso_name).name != a.iso_name or not a.iso_name.startswith(('CustomOS-', 'NOVIRA-')) or not a.iso_name.endswith('.iso'):
     p.error('Require a CustomOS ISO basename')
 path = root / 'artifacts/customos' / a.iso_name
@@ -107,7 +107,7 @@ if a.iso_name.startswith('NOVIRA-'):
                     versions.update({'desktop-defaults':'0.1.9~dev1', 'branding-runtime':'0.1.11~dev1',
                                      'app-center-ui':'0.1.6~dev1', 'branding-live':'0.1.6~dev1'})
                 if revision >= 8:
-                    versions['desktop-defaults'] = '0.1.10~dev1' if revision == 9 else '0.1.9~dev2'
+                    versions['desktop-defaults'] = '0.1.10~dev1' if revision >= 9 else '0.1.9~dev2'
                     assert b'novira-windows-transfer 0.1~lab1' in manifest.splitlines()
                     assert not any(line.split()[0].split(b':')[0] in
                                    (b'novira-windows-transfer', b'customos-desktop-defaults')
@@ -126,7 +126,17 @@ if a.iso_name.startswith('NOVIRA-'):
                     assert before.keys() <= packages.keys()
                 else:
                     assert packages == before
-                check_iso.verify(manifest.decode(), removal.decode(), bridge, revision == 9)
+                check_iso.verify(manifest.decode(), removal.decode(), bridge, revision >= 9, preview10=revision == 10)
+                if revision == 10:
+                    prior = path.parent / 'novira-preview9-meta' / 'filesystem.manifest'
+                    allowed = dict(row.split() for row in prior.read_bytes().splitlines())
+                    allowed[b'novira-windows-bridge'] = b'0.1~lab12.12'
+                    allowed[b'novira-device-manager'] = b'0.1~lab1'
+                    assert packages == allowed
+                    for cfg in ('/boot/grub/grub.cfg', '/isolinux/live.cfg'):
+                        live = [row.split() for row in read(cfg).splitlines() if b'boot=casper' in row.split()]
+                        assert live and all([v for v in row if v.startswith((b'username=', b'hostname='))]
+                                            == [b'username=novira', b'hostname=novira'] for row in live)
                 assert removal == (previous / 'filesystem.manifest-remove').read_bytes()
                 boot = iso.eltorito_boot_catalog
                 assert boot.initial_entry.boot_indicator == 0x88

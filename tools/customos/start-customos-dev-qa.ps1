@@ -1,6 +1,8 @@
 param([switch]$VirtualClock,
     [switch]$Preview8QA,
     [switch]$Preview9QA,
+    [switch]$Preview10QA,
+    [switch]$WhpxQA,
     [switch]$BridgeLiveLab,
     [ValidateSet('bios','uefi')][string]$Firmware='bios',
     [ValidateSet('live','installed')][string]$Boot='live',
@@ -22,6 +24,14 @@ $sumPath=Join-Path $projectRoot 'artifacts/customos/SHA256SUMS'
 $qmpPort=58243
 $serialPort=58225
 $logPrefix='customos-dev'
+if ($WhpxQA -and (!$Preview10QA -or $VirtualClock)){throw 'WHPX requires isolated dev29 with real-time clock'}
+if ($Preview10QA) {
+    if ($IsoName -ne 'NOVIRA-0.1-preview10-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev29-install.qcow2' -or $Preview9QA -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or $ReviewMedia -or $Firmware -ne 'uefi' -or !$SerialSocket) { throw 'Require separate dev29 Preview 10 UEFI QA' }
+    if (Get-NetTCPConnection -LocalPort 58224 -State Listen -ErrorAction SilentlyContinue) { throw 'dev29 serial occupied' }
+    $qmpPort=58242
+    $serialPort=58224
+    $logPrefix='novira-dev29'
+}
 if ($Preview9QA) {
     if ($IsoName -ne 'NOVIRA-0.1-preview9-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev25-install.qcow2' -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole) { throw 'Require separate dev25 Preview 9 disk and media' }
     if ($ReviewMedia -and ($Boot -ne 'installed' -or $ReviewMedia -notin @('customos-packages-dev25.iso','customos-packages-dev25-office.iso'))) { throw 'Only dev25 QA CD after installation' }
@@ -51,15 +61,21 @@ if (!(Test-Path -LiteralPath $disk)) {
     & (Join-Path $toolPath 'qemu-img.exe') create -f qcow2 $disk 64G
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create named QA virtual disk' }
 }
-if ($Preview9QA) {
+if ($Preview9QA -or $Preview10QA) {
     $diskInfo = & (Join-Path $toolPath 'qemu-img.exe') info --output=json $disk | ConvertFrom-Json
-    if ($LASTEXITCODE -or $diskInfo.format -ne 'qcow2' -or $diskInfo.'virtual-size' -ne 64GB -or $diskInfo.'backing-filename' -or $diskInfo.'format-specific'.data.'data-file') { throw 'dev25 requires a stand-alone 64 GiB qcow2' }
+    if ($LASTEXITCODE -or $diskInfo.format -ne 'qcow2' -or $diskInfo.'virtual-size' -ne 64GB -or $diskInfo.'backing-filename' -or $diskInfo.'format-specific'.data.'data-file') { throw 'QA requires a stand-alone 64 GiB qcow2' }
 }
 $machineOption=if ($DisableHpet) { 'q35,hpet=off' } else { 'q35' }
 $vmArgs=@('-name','customos-development-qa','-machine',$machineOption,'-accel','tcg,thread=multi','-cpu','qemu64','-m','4096','-smp','2',
     '-display','none','-vga','std','-monitor','none','-nic','none','-qmp',"tcp:127.0.0.1:$qmpPort,server=on,wait=off",
     '-serial',"file:$logPrefix-serial.log",'-device','qemu-xhci','-device','usb-tablet',
     '-drive',"file=$DiskName,if=virtio,format=qcow2")
+if ($Preview10QA) {
+    $vmArgs[1]='novira-dev29'
+    if ($WhpxQA) { $vmArgs[[array]::IndexOf($vmArgs,'-accel')+1]='whpx' }
+    $vmArgs[-1]="file=$DiskName,if=none,id=qa,format=qcow2"
+    $vmArgs+=@('-device','virtio-blk-pci,drive=qa,serial=NVR29INSTALL')
+}
 if ($BridgeLiveLab) {
     if ($Boot -ne 'live' -or $IsoName -ne 'NOVIRA-0.1-preview7-cinnamon-amd64.iso' -or
         $DiskName -ne 'customos-dev23-install.qcow2' -or $ReviewMedia -or $ReviewSHA256 -or $DebugConsole -or
@@ -121,5 +137,5 @@ if ($VirtualClock) {
     $vmArgs += @('-icount','shift=auto,sleep=on')
 }
 $vmProcess=Start-Process -FilePath (Join-Path $toolPath 'qemu-system-x86_64.exe') -ArgumentList $vmArgs -WorkingDirectory $qaPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $qaPath "$logPrefix-stderr.log")
-@{reviewMedia=$ReviewMedia;reviewSHA256=$ReviewSHA256;bootIsoAttached=($Boot -eq 'live');virtualClock=[bool]$VirtualClock;pid=$vmProcess.Id;machine=$machineOption;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=$qmpPort;network='none';memoryMiB=[int]$vmArgs[[array]::IndexOf($vmArgs,'-m')+1];bridgeLabMedia=$labMedia;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath "$logPrefix-config.json")
+@{accelerator=$vmArgs[[array]::IndexOf($vmArgs,'-accel')+1];reviewMedia=$ReviewMedia;reviewSHA256=$ReviewSHA256;bootIsoAttached=($Boot -eq 'live');virtualClock=[bool]$VirtualClock;pid=$vmProcess.Id;machine=$machineOption;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=$qmpPort;network='none';memoryMiB=[int]$vmArgs[[array]::IndexOf($vmArgs,'-m')+1];bridgeLabMedia=$labMedia;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath "$logPrefix-config.json")
 Write-Output "Development QA started PID $($vmProcess.Id), QMP$qmpPort, $Firmware; no release acceptance implied"

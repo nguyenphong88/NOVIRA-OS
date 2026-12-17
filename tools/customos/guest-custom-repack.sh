@@ -29,6 +29,9 @@ SQUASHFS_OPTS='-noappend -processors 2 -mem 1G'
 variant=standard
 if [[ $OUTPUT_ISO == NOVIRA-0.1-preview9-cinnamon-amd64.iso ]]; then
     variant=preview9
+elif [[ $OUTPUT_ISO == NOVIRA-0.1-preview10-cinnamon-amd64.iso ]]; then
+    variant=preview10
+    [[ $(cat /sys/block/vda/serial) == NVR29BUILD && $(findmnt -no FSTYPE -M "$WORK_DIR/squashfs") == overlay ]]
 fi
 if [[ $OUTPUT_ISO == NOVIRA-0.1-preview8-bridge-cinnamon-amd64.iso ]]; then
     variant=bridge
@@ -55,17 +58,17 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
     python3 custom/desktop/sync_nemo.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/desktop/notifications.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/desktop/stage_search.py "$WORK_DIR/squashfs"
-    if [[ $variant == preview9 ]]; then
+    if [[ $variant == preview9 || $variant == preview10 ]]; then
         python3 custom/windows-bridge/preview9.py "$WORK_DIR/squashfs"
     fi
     python3 custom/branding/apply_boot.py --novira-live --iso-tree "$WORK_DIR/custom" \
         --assets "$WORK_DIR/squashfs/usr/share/customos/branding/runtime" \
-        --backup "$WORK_DIR/boot-before-$OUTPUT_ISO"
+        --backup "${NOVIRA_BACKUP_DIR:-$WORK_DIR/boot-before-$OUTPUT_ISO}"
     python3 custom/branding/check_media.py "$WORK_DIR/custom" "$WORK_DIR/squashfs"
 fi
 python3 custom/build-metadata/manifest.py --rootfs "$WORK_DIR/squashfs" --casper "$WORK_DIR/custom/casper"
 python3 custom/windows-bridge/check_iso.py "$WORK_DIR/custom/casper" "$variant"
-if [[ $variant == preview9 ]]; then
+if [[ $variant == preview9 || $variant == preview10 ]]; then
     # The inherited repacker's tmp/* glob leaves a hidden dconf cache behind.
     # Only clear the temporary content on this private, disposable stage.
     stage=$WORK_DIR/squashfs
@@ -76,6 +79,11 @@ if [[ $variant == preview9 ]]; then
         [[ -z $(find "$dir" -mindepth 1 -print -quit) ]]
     done
     chmod 0644 "$stage/usr/share/applications/novira-windows-transfer.desktop"
+fi
+if [[ $variant == preview10 && ${2:-} == smoke ]]; then
+    cd /home/builder/p10-check
+    bash guest-p9-smoke.sh "$stage"
+    exit
 fi
 step_repack
 sha256sum "$OUTPUT_ISO" > "$OUTPUT_ISO.sha256"

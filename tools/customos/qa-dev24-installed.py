@@ -1,11 +1,12 @@
-"""Check dev24 Preview 8 or dev25 --preview9 after installed boot."""
+"""Check dev24 Preview 8 or dev25 --preview9 or dev29 --preview10 after installed boot."""
 from pathlib import Path
 import re
 import subprocess
 import sys
 
-if sys.argv[1:] not in ([], ['--preview9']):
+if sys.argv[1:] not in ([], ['--preview9'], ['--preview10']):
     sys.exit('Use --preview9 for dev25')
+preview10 = sys.argv[1:] == ['--preview10']
 preview9 = bool(sys.argv[1:])
 
 
@@ -35,6 +36,10 @@ if preview9:
                      'customos-desktop-defaults': '0.1.10~dev1',
                      'wine': '9.0~repack-4build3', 'wine64': '9.0~repack-4build3',
                      'wine32': '9.0~repack-4build3'})
+if preview10:
+    required.update({'novira-windows-bridge': '0.1~lab12.12', 'novira-device-manager': '0.1~lab1'})
+    if Path('/sys/block/vda/serial').read_text().strip() != 'NVR29INSTALL':
+        sys.exit('Unexpected disk')
 checks = {name: versions.get(name) == value for name, value in required.items()}
 checks['UEFI'] = Path('/sys/firmware/efi').is_dir()
 checks['EXT4'] = output('findmnt', '-n', '-o', 'FSTYPE', '/') == 'ext4'

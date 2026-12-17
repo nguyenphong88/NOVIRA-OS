@@ -1,4 +1,4 @@
-"""Observe only the named dev28 diskless Live guest, with no input injection."""
+"""Observe only the named dev28 diskless Live guest or dev29 installer, with no input injection."""
 import argparse
 import json
 from pathlib import Path
@@ -6,11 +6,17 @@ import socket
 import time
 
 parser = argparse.ArgumentParser()
-parser.add_argument('mode', choices=('control', 'trial', 'diagnostic', 'ordering', 'usb', 'restart'))
+parser.add_argument('mode', choices=('control', 'trial', 'diagnostic', 'ordering', 'usb', 'restart', 'preview10'))
 parser.add_argument('--round', type=int, choices=range(3, 100), default=3)
 args = parser.parse_args()
 name = 'dev28-' + args.mode + str(args.round)
 port, device = (58241, 'usbboot') if args.mode == 'usb' else (58242, 'ide0-cd0')
+if args.mode == 'preview10':
+    from qa_preview9 import checked_vm
+    if checked_vm(preview10=True)['boot'] != 'live':
+        raise SystemExit('Require Preview 10 Live')
+    name = 'novira-dev29'
+prefix = f'{name}-{args.round}' if args.mode == 'preview10' else name
 dest = Path(__file__).resolve().parents[2] / 'artifacts/qa'
 start = time.monotonic()
 prev = None
@@ -46,7 +52,7 @@ while time.monotonic() - start < 300:
                 print(seconds, *values, flush=True)
                 prev = values
             if seconds >= capture:
-                call('screendump', filename=str(dest/f'{name}-off-{capture:03d}.png'), format='png')
+                call('screendump', filename=str(dest/f'{prefix}-off-{capture:03d}.png'), format='png')
                 capture += 8
             stream.close()
         time.sleep(1)
