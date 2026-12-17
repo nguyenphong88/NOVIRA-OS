@@ -1,4 +1,4 @@
-"""Check dev24 Preview 8 or dev25 --preview9 or dev29 --preview10 after installed boot."""
+"""Check dev24 Preview 8 or dev25 --preview9 or dev30 --preview10 after installed boot."""
 from pathlib import Path
 import re
 import subprocess
@@ -37,8 +37,8 @@ if preview9:
                      'wine': '9.0~repack-4build3', 'wine64': '9.0~repack-4build3',
                      'wine32': '9.0~repack-4build3'})
 if preview10:
-    required.update({'novira-windows-bridge': '0.1~lab12.12', 'novira-device-manager': '0.1~lab1'})
-    if Path('/sys/block/vda/serial').read_text().strip() != 'NVR29INSTALL':
+    required.update({'novira-windows-bridge': '0.1~lab12.13', 'novira-device-manager': '0.1~lab1'})
+    if Path('/sys/block/vda/serial').read_text().strip() != 'NVR30INSTALL':
         sys.exit('Unexpected disk')
 checks = {name: versions.get(name) == value for name, value in required.items()}
 checks['UEFI'] = Path('/sys/firmware/efi').is_dir()

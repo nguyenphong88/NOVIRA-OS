@@ -16,7 +16,7 @@ live_users = [field.split('=', 1)[1] for field in Path('/proc/cmdline').read_tex
 if live_users not in (['caram'], ['novira']):
     raise SystemExit('Require a known Live QA account')
 if live_users == ['novira']:
-    if Path('/sys/block/vda/serial').read_text().strip() != 'NVR29INSTALL' or not Path('/sys/firmware/efi').is_dir():
+    if Path('/sys/block/vda/serial').read_text().strip() != 'NVR30INSTALL' or not Path('/sys/firmware/efi').is_dir():
         raise SystemExit('Require the named Preview 10 UEFI QA disk')
 authority = '/home/' + live_users[0] + '/.Xauthority'
 assert subprocess.check_output(['findmnt', '-n', '-o', 'FSTYPE', '/'], text=True).strip() == 'overlay'

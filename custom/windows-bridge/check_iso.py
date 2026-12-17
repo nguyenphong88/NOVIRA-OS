@@ -33,7 +33,7 @@ def verify(manifest, removal, enabled, preview9=False, *, preview10=False):
     missing = required - packages.keys()
     if missing:
         raise ValueError(f'Missing Bridge dependencies {sorted(missing)}')
-    if packages[BRIDGE] != ('0.1~lab12.12' if preview10 else '0.1~lab12.4' if preview9 else '0.1~lab12.1'):
+    if packages[BRIDGE] != ('0.1~lab12.13' if preview10 else '0.1~lab12.4' if preview9 else '0.1~lab12.1'):
         raise ValueError('Wrong Bridge version')
     if preview9 and any(packages[p] != '9.0~repack-4build3'
                         for p in ('wine', 'wine64', 'wine32:i386')):

@@ -29,7 +29,7 @@ SQUASHFS_OPTS='-noappend -processors 2 -mem 1G'
 variant=standard
 if [[ $OUTPUT_ISO == NOVIRA-0.1-preview9-cinnamon-amd64.iso ]]; then
     variant=preview9
-elif [[ $OUTPUT_ISO == NOVIRA-0.1-preview10-cinnamon-amd64.iso ]]; then
+elif [[ $OUTPUT_ISO == NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso ]]; then
     variant=preview10
     [[ $(cat /sys/block/vda/serial) == NVR29BUILD && $(findmnt -no FSTYPE -M "$WORK_DIR/squashfs") == overlay ]]
 fi
@@ -79,6 +79,9 @@ if [[ $variant == preview9 || $variant == preview10 ]]; then
         [[ -z $(find "$dir" -mindepth 1 -print -quit) ]]
     done
     chmod 0644 "$stage/usr/share/applications/novira-windows-transfer.desktop"
+fi
+if [[ $variant == preview10 ]]; then
+    python3 custom/build-metadata/image_state.py "$stage"
 fi
 if [[ $variant == preview10 && ${2:-} == smoke ]]; then
     cd /home/builder/p10-check

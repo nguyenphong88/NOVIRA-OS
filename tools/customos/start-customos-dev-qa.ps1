@@ -2,7 +2,6 @@ param([switch]$VirtualClock,
     [switch]$Preview8QA,
     [switch]$Preview9QA,
     [switch]$Preview10QA,
-    [switch]$WhpxQA,
     [switch]$BridgeLiveLab,
     [ValidateSet('bios','uefi')][string]$Firmware='bios',
     [ValidateSet('live','installed')][string]$Boot='live',
@@ -24,8 +23,16 @@ $sumPath=Join-Path $projectRoot 'artifacts/customos/SHA256SUMS'
 $qmpPort=58243
 $serialPort=58225
 $logPrefix='customos-dev'
-if ($WhpxQA -and (!$Preview10QA -or $VirtualClock)){throw 'WHPX requires isolated dev29 with real-time clock'}
-if ($Preview10QA) {
+$r2=$IsoName -eq 'NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso'
+if ($r2 -and !$Preview10QA) { throw 'Require Preview10QA' }
+if ($Preview10QA -and $r2) {
+    if ($IsoName -ne 'NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev30-install.qcow2' -or $Preview9QA -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or $ReviewMedia -or $Firmware -ne 'uefi' -or !$SerialSocket) { throw 'Require separate dev30 Preview 10 UEFI QA' }
+    if (Get-NetTCPConnection -LocalPort 58226 -State Listen -ErrorAction SilentlyContinue) { throw 'dev30 serial occupied' }
+    $qmpPort=58244
+    $serialPort=58226
+    $logPrefix='novira-dev30'
+}
+elseif ($Preview10QA) {
     if ($IsoName -ne 'NOVIRA-0.1-preview10-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev29-install.qcow2' -or $Preview9QA -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or $ReviewMedia -or $Firmware -ne 'uefi' -or !$SerialSocket) { throw 'Require separate dev29 Preview 10 UEFI QA' }
     if (Get-NetTCPConnection -LocalPort 58224 -State Listen -ErrorAction SilentlyContinue) { throw 'dev29 serial occupied' }
     $qmpPort=58242
@@ -71,10 +78,10 @@ $vmArgs=@('-name','customos-development-qa','-machine',$machineOption,'-accel','
     '-serial',"file:$logPrefix-serial.log",'-device','qemu-xhci','-device','usb-tablet',
     '-drive',"file=$DiskName,if=virtio,format=qcow2")
 if ($Preview10QA) {
-    $vmArgs[1]='novira-dev29'
-    if ($WhpxQA) { $vmArgs[[array]::IndexOf($vmArgs,'-accel')+1]='whpx' }
+    $vmArgs[1]=$logPrefix
+    $diskSerial=if ($r2) { 'NVR30INSTALL' } else { 'NVR29INSTALL' }
     $vmArgs[-1]="file=$DiskName,if=none,id=qa,format=qcow2"
-    $vmArgs+=@('-device','virtio-blk-pci,drive=qa,serial=NVR29INSTALL')
+    $vmArgs+=@('-device',"virtio-blk-pci,drive=qa,serial=$diskSerial")
 }
 if ($BridgeLiveLab) {
     if ($Boot -ne 'live' -or $IsoName -ne 'NOVIRA-0.1-preview7-cinnamon-amd64.iso' -or

@@ -11,7 +11,7 @@ import hashlib
 import json
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--port', type=int, choices=[58224, 58225], default=58224)
+parser.add_argument('--port', type=int, choices=[58224, 58225, 58226], default=58224)
 parser.add_argument('--send')
 parser.add_argument('--send-file')
 parser.add_argument('--send-stdin', action='store_true', help='Read payload from stdin; redact it from returned text')
@@ -24,9 +24,12 @@ parser.add_argument('--live-login', action='store_true', help='Only send the pub
 parser.add_argument('--preview9', action='store_true', help='Verify dev25 before contacting the Live console')
 parser.add_argument('--preview10', action='store_true', help='Verify dev29 before contacting its console')
 args = parser.parse_args()
+r2 = args.port == 58226
+if r2 and not args.preview10:
+    parser.error('Require --preview10 for dev30')
 if args.preview10:
     from qa_preview9 import checked_vm
-    if args.preview9 or args.port != 58224 or (checked_vm(preview10=True)['boot'] != 'live' and args.live_login):
+    if args.preview9 or args.port not in (58224, 58226) or (checked_vm(preview10=True, r2=r2)['boot'] != 'live' and args.live_login):
         parser.error('Require dev29 and the correct boot mode')
 if args.preview9:
     from qa_preview9 import checked_vm
@@ -39,12 +42,13 @@ if args.live_login:
         parser.error('Live login requires the dedicated development port and no payload')
     preview8 = args.port == 58224
     config = Path(__file__).resolve().parents[2] / 'artifacts/qa' / (
+        'novira-dev30-config.json' if r2 else
         'novira-dev29-config.json' if args.preview10 else
         'novira-dev25-config.json' if args.preview9 else
         'novira-dev24-config.json' if preview8 else 'customos-dev-config.json')
     vm = json.loads(config.read_text(encoding='utf-8-sig'))
     if not (vm['boot'] == 'live' and vm['bootIsoAttached'] and vm['serialSocket']
-            and vm['network'] == 'none' and vm['qmpPort'] == (58242 if preview8 else 58243)):
+            and vm['network'] == 'none' and vm['qmpPort'] == (58244 if r2 else 58242 if preview8 else 58243)):
         parser.error('Require the offline development Live VM')
     if preview8 and not args.preview10 and not args.preview9 and (Path(vm['disk']).name != 'customos-dev24-install.qcow2'
                      or vm['isoSHA256'] != '3b5907994ae963ace365a095e2f65e3830725f1e6f3aca850222a4142b14287e'):

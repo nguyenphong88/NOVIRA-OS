@@ -1,11 +1,14 @@
 #!/bin/bash
 # Run as the unprivileged Live account, from the serial console. No system changes.
 set -eu
-test "$(cat /sys/block/vda/serial)" = NVR29INSTALL
+test "$(cat /sys/block/vda/serial)" = NVR30INSTALL
 test "$(id -un)" = novira
 test "$(hostname)" = novira
 test -d /sys/firmware/efi
 test -e /run/.casper-boot
+test -f /rofs/etc/machine-id
+test ! -s /rofs/etc/machine-id
+test "$(wc -c < /etc/machine-id)" = 33
 test "$(findmnt -n -o FSTYPE /)" = overlay
 test "$(findmnt -n -o FSTYPE /cdrom)" = iso9660
 test "$(findmnt -n -o FSTYPE /rofs)" = squashfs
@@ -22,10 +25,10 @@ test -f /usr/share/fonts/truetype/be-vietnam-pro/OFL.txt
 test -x /usr/bin/novira-device-manager
 grep -F 'noviraCalculate(pattern_raw)' /usr/share/cinnamon/applets/Cinnamenu@json/5.8/applet.js
 grep -F 'GRUB_DISTRIBUTOR="NOVIRA"' /etc/default/grub /etc/default/grub.d/50_linuxmint.cfg
-test "$(dpkg-query -W -f='${Version}' novira-windows-bridge)" = '0.1~lab12.12'
+test "$(dpkg-query -W -f='${Version}' novira-windows-bridge)" = '0.1~lab12.13'
 test "$(grep -c '=novira-windows-bridge\.desktop$' "$HOME/.config/mimeapps.list")" = 6
 test -s /usr/lib/novira-windows-bridge/office_bundle.py
 test ! -e /usr/bin/caramos-lab
 cat /proc/cmdline
 systemctl show -p ActiveState,SubState,Result casper-md5check.service
-echo DEV29_LIVE_CHECKS_OK
+echo DEV30_LIVE_CHECKS_OK

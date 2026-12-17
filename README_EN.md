@@ -12,7 +12,7 @@ A project by Dong Duong Tech
 
 NOVIRA is a free, open-source Linux distribution for people in Vietnam who are used to Windows. We want everyday tasks like typing in Vietnamese, finding a document or installing an app to feel familiar from the first boot.
 
-**Version 0.1 is in development.** Preview 9 is an internal test build. This repository contains source code and documentation. There is no public ISO download yet.
+**Version 0.1 is in development.** [Preview 10 R2](docs/compatibility/novira-preview10.md) is being tested. This repository contains source code and documentation. There is no public ISO download yet.
 
 ## Using the desktop
 

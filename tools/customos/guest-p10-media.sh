@@ -4,7 +4,7 @@ set -euo pipefail
 [[ $(hostname) == customos-builder && $EUID == 0 && $(findmnt -no PROPAGATION /) == private ]]
 for ns in mnt net;do [[ $(readlink /proc/self/ns/$ns) != "$(readlink /proc/1/ns/$ns)" ]];done
 cd /home/builder/src/CustomOS
-iso=NOVIRA-0.1-preview10-cinnamon-amd64.iso
+iso=NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso
 [[ -s "$iso.sha256" && -s "$iso" ]]
 tmp=$(mktemp -d /tmp/novira-media.XXXXXXXX)
 trap 'rmdir "$tmp"' EXIT
@@ -74,6 +74,9 @@ test -s usr/bin/novira-device-manager
 for f in device_manager.py device_inventory.py; do
     cmp "usr/lib/novira-device-manager/$f" "$src/custom/drivers/$f"
 done
+python3 "$src/custom/build-metadata/image_state.py" --verify "$tmp/root"
+lsinitramfs "$tmp/media/casper/initrd.lz" > "$src/initrd.list"
+if grep -E '(^|/)(machine-id|random-seed|ssh_host_.*key)$' "$src/initrd.list";then exit 1;fi
 echo MEDIA_CHECK_OK
 )
 )

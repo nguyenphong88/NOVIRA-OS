@@ -33,7 +33,7 @@ mkdir "$root/tmp/novira10"
 cp novira-windows-bridge.deb ../p7-lf/out/*/customos-branding-*.deb ../p7-check/out/ui/*.deb "$p9"/out/uhd/*.deb novira-device-manager_0.1~lab1_all.deb ../novira-windows-transfer-lab1.deb "$root/tmp/novira10/"
 (cd "$root/tmp/novira10";sha256sum -c - <<'EOF'
 df84f3c9690d0624f9c39a8fbdfa389771191ed1d00abf1b9c3f8da9877d9432  novira-device-manager_0.1~lab1_all.deb
-a49b0de9d17ba36e8a1e43dbc11d65f12d111300dc0c9b9f656063d4e1c157c6  novira-windows-bridge.deb
+a1f49c554baddbd6ff3418f405668169ed5c5c0cc986accfda50cbff85143864  novira-windows-bridge.deb
 664b50de4799f8e12589b9229aebcb3c0715b317022f9a2462c8bf642cad479c  customos-desktop-defaults_0.1.10~dev1_all.deb
 1fbd5774255fead9903b20fd07fc9f46ab13f1bb0bed3dbd0fc53617fffe5d4e  novira-windows-transfer-lab1.deb
 b936a458077099296b375220391ba2d8c8173f8b7a48d9ecdefe9704a4db556a  customos-branding-live_0.1.6~dev1_all.deb
@@ -63,7 +63,7 @@ test ! -L "$old"
 sed -i '/^\[Desktop Entry\]$/a Hidden=true' "$old"
 grep -F 'x11-randr-fractional-scaling' "$root/usr/share/cinnamon/cinnamon-settings/modules/cs_novira.py"
 export NOVIRA_BACKUP_DIR="$scratch/boot"
-iso=NOVIRA-0.1-preview10-cinnamon-amd64.iso
+iso=NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso
 if [[ $1 == smoke ]];then
     bash guest-custom-repack.sh "$iso" smoke
     sha256sum guest-p10.sh guest-p9-smoke.sh "$p9/runtime.ready" *.deb guest-custom-repack.sh > smoke.ready

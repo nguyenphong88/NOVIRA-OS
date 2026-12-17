@@ -10,13 +10,16 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
-parser.add_argument('--port', type=int, choices=[58241, 58242, 58243], required=True)
+parser.add_argument('--port', type=int, choices=[58241, 58242, 58243, 58244], required=True)
 parser.add_argument('action', choices=['status', 'screenshot', 'key', 'text', 'text-file', 'text-stdin', 'click', 'double-click', 'right-click', 'checkpoint', 'checkpoints', 'load-checkpoint', 'resume', 'powerdown', 'quit', 'package-media'])
 parser.add_argument('value', nargs='?')
 parser.add_argument('--timeout', type=int, default=55, help='QMP reply timeout in seconds (10..600); long saves may continue after client timeout')
 args = parser.parse_args()
 if not 10 <= args.timeout <= 600:
     parser.error('--timeout must be 10..600 seconds')
+if args.port == 58244:
+    from qa_preview9 import checked_vm
+    checked_vm(r2=True)
 with socket.create_connection(('127.0.0.1', args.port), timeout=10) as sock:
     sock.settimeout(args.timeout)
     stream = sock.makefile('rwb')

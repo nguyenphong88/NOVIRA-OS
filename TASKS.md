@@ -2,7 +2,13 @@
 
 Cập nhật ngày 17/12/2026. Các mục dưới đây còn mở. Khi hoàn tất một mục, hãy ghi rõ phiên bản và kết quả vào [tiến độ](PROGRESS.md), rồi cập nhật [nhật ký thay đổi](CHANGELOG.md) nếu người dùng thấy được sự khác biệt.
 
-## Ưu tiên cho bản thử kế tiếp
+## Kiểm tra Preview 10
+
+- [x] Đối chiếu gói Bridge lab12.12 với nguồn trên nhánh riêng. Kiểm tra thao tác hủy với EXE và MSI trong GTK.
+- [x] Đóng gói và đọc lại [ISO Preview 10](docs/compatibility/novira-preview10.md) trên máy dựng.
+- [ ] Khởi động UEFI từ ISO, kiểm tra Live, cài trên ổ ảo trống dev30 của R2, tắt Live và vào lại Cinnamon từ ổ đã cài.
+
+- [ ] Xác nhận mã máy của R2 được tạo riêng. Rà quyền phân phối, ứng dụng và lưu lượng của đúng ảnh thử trước khi công bố.
 
 ### Windows Bridge
 

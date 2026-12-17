@@ -1,5 +1,9 @@
 # Vì sao NOVIRA chọn cách làm này?
 
+## Tách thử nghiệm Wine khỏi ISO Preview 10
+
+Preview 10 R2 dùng Wine 9 và gói Bridge lab12.13 đã đối chiếu với mã nguồn của nhóm Bridge. Khi thay đồng thời cả Wine và Bridge, rất khó biết thay đổi nào làm ứng dụng mở được hoặc ngừng chạy. Thử nghiệm Wine 11.7 dùng máy ảo khác và bản sao môi trường riêng cho từng ứng dụng. Chỉ chuyển sang bản mới sau khi kiểm tra trên hệ thống đích và có cách giữ dữ liệu của người dùng.
+
 ## Giữ một màn hình làm việc
 
 Chúng tôi chọn Cinnamon để người dùng có một nơi thống nhất cho thanh tác vụ, cửa sổ, phím tắt và cài đặt. Nemo quản lý tệp và Muffin quản lý cửa sổ. Khi cần cải thiện mục Máy tính, chúng tôi thêm thông tin dung lượng vào Nemo để giữ các thao tác quen thuộc với ổ đĩa, thư mục mạng và Thùng rác.

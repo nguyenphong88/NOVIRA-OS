@@ -17,7 +17,8 @@ p = argparse.ArgumentParser()
 p.add_argument('--iso-name', default='CustomOS-0.1-dev-cinnamon-amd64.iso')
 p.add_argument('--expected-meta', type=Path)
 a = p.parse_args()
-preview = {f'NOVIRA-0.1-preview{v}-cinnamon-amd64.iso': v for v in range(1, 11)}
+preview = {f'NOVIRA-0.1-preview{v}-cinnamon-amd64.iso': v for v in range(1, 10)}
+preview["NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso"] = 10
 legacy_bridge = a.iso_name == 'NOVIRA-0.1-preview8-bridge-cinnamon-amd64.iso'
 revision = 8 if legacy_bridge else preview.get(a.iso_name, 0)
 bridge = legacy_bridge or revision >= 9
@@ -130,7 +131,7 @@ if a.iso_name.startswith('NOVIRA-'):
                 if revision == 10:
                     prior = path.parent / 'novira-preview9-meta' / 'filesystem.manifest'
                     allowed = dict(row.split() for row in prior.read_bytes().splitlines())
-                    allowed[b'novira-windows-bridge'] = b'0.1~lab12.12'
+                    allowed[b'novira-windows-bridge'] = b'0.1~lab12.13'
                     allowed[b'novira-device-manager'] = b'0.1~lab1'
                     assert packages == allowed
                     for cfg in ('/boot/grub/grub.cfg', '/isolinux/live.cfg'):

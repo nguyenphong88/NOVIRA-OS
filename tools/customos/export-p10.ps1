@@ -4,14 +4,14 @@ $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 Push-Location $root
 try {
-    $name='NOVIRA-0.1-preview10-cinnamon-amd64.iso'
+    $name='NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso'
     $dest="artifacts/customos/$name"
-    $meta='artifacts/customos/novira-preview10-meta'
+    $meta='artifacts/customos/novira-preview10-r2-meta'
     $sums='artifacts/customos/SHA256SUMS'
     if ((Test-Path $dest) -or (Test-Path "$dest.part") -or (Test-Path $meta) -or (Select-String -LiteralPath $sums -SimpleMatch $name)) { throw 'Existing candidate or partial export preserved' }
-    $builder=Get-Content artifacts/qa/dev29-builder1.json -Raw | ConvertFrom-Json
+    $builder=Get-Content artifacts/qa/dev29-builder2.json -Raw | ConvertFrom-Json
     $port=Get-NetTCPConnection -LocalPort 58222 -State Listen -LocalAddress 127.0.0.1
-    if ($port.OwningProcess -ne $builder.pid -or $builder.disk -ne 'dev29-builder1.qcow2') {throw 'Wrong builder'}
+    if ($port.OwningProcess -ne $builder.pid -or $builder.disk -ne 'dev29-builder2.qcow2') {throw 'Wrong builder'}
     $opts=@('-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile=artifacts/vm/known_hosts','-o','IdentitiesOnly=yes','-o','ServerAliveInterval=20','-i','artifacts/vm/build_ed25519','-P','58222')
     $vm='builder@127.0.0.1:'
     New-Item -ItemType Directory -Path $meta | Out-Null

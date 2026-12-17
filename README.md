@@ -12,7 +12,7 @@ A project by Dong Duong Tech
 
 NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho người Việt đã quen dùng Windows. Chúng tôi muốn bạn có thể bật máy, gõ tiếng Việt, tìm tài liệu và cài ứng dụng mà không cần mở Terminal.
 
-**NOVIRA 0.1 đang được phát triển.** Preview 9 là bản thử nội bộ. Kho này chia sẻ mã nguồn và tài liệu. Hiện chưa có ISO công khai để tải về.
+**NOVIRA 0.1 đang được phát triển.** [Preview 10 R2](docs/compatibility/novira-preview10.md) đang được kiểm tra. Kho này chia sẻ mã nguồn và tài liệu. Hiện chưa có ISO công khai để tải về.
 
 ## Một vòng quanh màn hình làm việc
 

@@ -2,7 +2,12 @@
 
 Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem lỗi nào còn ảnh hưởng đến công việc của bạn, đọc [tiến độ hiện tại](PROGRESS.md).
 
-## Sau Preview 9 · đang thử
+## Preview 10 · đang thử nội bộ
+
+- Để hệ thống tạo mã máy khi khởi động. Bản đầu có sẵn mã của máy dựng nên đã bị loại khỏi danh sách chia sẻ.
+
+- Thêm Quản lý thiết bị và nâng NOVIRA Windows Bridge lên lab12.13 trong R2. Khả năng chạy phần mềm văn phòng Windows vẫn cần kiểm tra theo từng ứng dụng.
+- Tên tài khoản và máy trong phiên Live đổi thành `novira`.
 
 - Tắt máy từ phiên Live không còn yêu cầu nhấn Enter. Khi khởi động lại, hệ thống vẫn nhắc tháo bộ cài.
 - Tìm `7-zip` trong Start không còn hiện kết quả máy tính vô nghĩa. Các bản cài Windows trùng tên đang được thử với nhãn phân biệt.

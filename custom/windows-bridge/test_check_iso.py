@@ -30,7 +30,7 @@ class ManifestTests(unittest.TestCase):
         pkgs = dict(line.split() for line in self.full.splitlines())
         pkgs.update({key: '1' for key in P9_GRAPHICS})
         pkgs.update({key: '9.0~repack-4build3' for key in ('wine', 'wine64', 'wine32:i386')})
-        pkgs.update({BRIDGE: '0.1~lab12.12', 'novira-device-manager': '0.1~lab1'})
+        pkgs.update({BRIDGE: '0.1~lab12.13', 'novira-device-manager': '0.1~lab1'})
         manifest = ''.join(f'{key} {value}\n' for key, value in pkgs.items())
         verify(manifest, '', True, preview10=True)
         for key in pkgs:
@@ -38,6 +38,6 @@ class ManifestTests(unittest.TestCase):
                 verify(manifest, key, True, preview10=True)
         for wrong in ('lab12.4', 'lab12.11'):
             with self.assertRaises(ValueError):
-                verify(manifest.replace('lab12.12', wrong), '', True, preview10=True)
+                verify(manifest.replace('lab12.13', wrong), '', True, preview10=True)
         with self.assertRaises(ValueError):
             verify(manifest, '', True, preview9=True)
