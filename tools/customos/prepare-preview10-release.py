@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 INPUT = ROOT / 'artifacts/customos'
-OUTPUT = ROOT / 'artifacts/releases/preview10-r2'
+OUTPUT = ROOT / 'artifacts/releases/preview10-r2-7z'
 NAME = 'NOVIRA-0.1-preview10-r2-cinnamon-amd64'
 BRIDGE = '327eb5b2867f210bb5da6f6b390f61b6125ae6f8'
 CHUNK = 1800 * 1024 * 1024
@@ -32,17 +32,9 @@ def prepare(seven):
     OUTPUT.mkdir(parents=True)
     if shutil.disk_usage(OUTPUT).free < 3 * check['bytes']:
         raise ValueError('Insufficient space')
-    parts = []
-    with src.open('rb') as stream:
-        while stream.tell() < check['bytes']:
-            part = OUTPUT / f'{src.name}.{len(parts)+1:03}'
-            with part.open('xb') as out:
-                for _ in range(CHUNK // (4 << 20)):
-                    block = stream.read(4 << 20)
-                    if not block:
-                        break
-                    out.write(block)
-            parts.append(part)
+    subprocess.run([seven, 'a', '-t7z', '-mx=0', f'-v{CHUNK}b', str(OUTPUT / (NAME + '.7z')), src.name],
+                   check=True, cwd=src.parent)
+    parts = sorted(OUTPUT.glob(NAME + '.7z.???'))
     if len(parts) != 3 or any(p.stat().st_size >= 2**31 for p in parts):
         raise ValueError('Review GitHub download sizes')
     reconstructed = OUTPUT / 'verify'

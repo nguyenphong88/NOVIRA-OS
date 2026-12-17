@@ -12,6 +12,20 @@ R2 dùng Bridge lab12.13 từ `327eb5b2867f210bb5da6f6b390f61b6125ae6f8`, SHA-25
 
 Để tái hiện bản thử cần các đầu vào riêng đã duyệt trong máy dựng, bao gồm bộ ảnh UHD, gói Bridge chính xác và lớp thư viện Wine. Thư mục custom/windows-bridge ở nhánh ISO có cả công cụ của Preview 9. Không dùng gói dựng từ phiên bản cũ đó để thay thế gói được ghim cho R2.
 
+### Kết quả R2
+
+- `NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso` — 4.812.855.296 byte, SHA-256 `460f678bdd9817dca682cc4e28d1b49fb3aa7965a867ff5b206254f8c47e4914`. Dựng bằng dev29-builder2. Kiểm tra lại ISO và squashfs ở chế độ chỉ đọc, cấu hình Live, initrd và các tệp trạng thái. Sau khi chép về, đã đối chiếu mã băm, nội dung Casper, danh sách gói và các mục khởi động.
+- Đối chiếu [2.218 gói nhị phân](../upstream/novira-p10r2-packages.tsv) của /rofs với manifest. Cả tên và phiên bản đều khớp, gồm 1.240 cặp tên và phiên bản gói nguồn do dpkg khai báo. Đây là chỉ mục, chưa chứng minh mọi gói nguồn đều tải lại được.
+- dev30 dùng QEMU TCG đa luồng, q35 không HPET, UEFI, hai CPU ảo, RAM 4 GiB, không NIC, ổ ảo độc lập 64 GiB NVR30INSTALL. Phiên Live tự vào Cinnamon, mở kho ứng dụng tiếng Việt, Casper kiểm tra dữ liệu đạt. Mã máy trong /rofs dài 0 byte và trong phiên Live dài 33 byte. Đã kiểm tra sáu liên kết của Bridge, cấu hình tắt máy, tên máy và trình quản lý thiết bị.
+- Dịch vụ kiểm tra OTA cũ, bộ hẹn giờ và dịch vụ cập nhật lúc khởi động đều không hoạt động trên Live. systemd báo ConditionResult=no với các tệp chặn của NOVIRA. Không có card mạng nên không thể kết luận hoạt động mạng.
+- GitHub giới hạn từng tệp dưới 2 GiB. Sau khi thử chia thẳng .iso.001, 7-Zip mở nội dung bên trong. Đã chuyển sang ba phần .7z.001–003. Giải nén phần .001 khi có đủ ba phần tạo đúng một ISO có SHA-256 như trên. Đã đối chiếu năm mã băm do GitHub trả về cho ba phần, mã nguồn Bridge và SHA256SUMS. Bản nháp số 486071266, chưa công bố.
+
+Lệnh chạy lại sau khi VM cũ tắt. Dùng `-Boot installed` thay `-Boot live` để tháo ISO và chỉ khởi động từ ổ đã cài.
+
+```powershell
+./tools/customos/start-customos-dev-qa.ps1 -Preview10QA -Firmware uefi -Boot live -IsoName NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso -DiskName customos-dev30-install.qcow2 -SerialSocket -DisableHpet
+```
+
 ## Đối chiếu bản đầu trên dev29
 
 Các kết quả bên dưới thuộc ISO đầu tiên, không chuyển kết quả khởi động hoặc cài đặt sang R2.

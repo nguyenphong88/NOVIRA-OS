@@ -4,6 +4,8 @@
 
 [Preview 10](docs/compatibility/novira-preview10.md) đã được đóng gói. Bản đầu chứa mã máy cố định nên chúng tôi chuyển sang R2. Bản này đưa các sửa đổi về tắt Live, tên khởi động UEFI, tìm kiếm, phông chữ, trình quản lý thiết bị và Bridge vào cùng một ISO. Những kết quả trên Preview 9 dưới đây chỉ dùng để đối chiếu.
 
+R2 đã qua kiểm tra dữ liệu và vào được phiên Live trên máy ảo UEFI. Đã ghép thử các phần tải xuống và kiểm tra lại SHA-256. Bản phát hành trên GitHub đang ở dạng nháp.
+
 Preview 9 đã cài được trên máy ảo UEFI và vào lại Cinnamon từ ổ vừa cài. Câu hỏi còn lớn nhất với người dùng văn phòng là ứng dụng họ cần có thực sự làm việc được trên NOVIRA hay không. Đến nay, chúng tôi có thể xác nhận 7-Zip mở lại được. Với Zalo và phần mềm thuế, vẫn còn những bước chưa chạy được.
 
 ## Những gì đã thử
