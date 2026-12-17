@@ -77,6 +77,10 @@ Chờ ô phông chữ hiện Inter trên trang trắng, rồi gửi phím bằng
 
 Nhật ký WordCraft của lần mở này không có `invalid chg range` hay cảnh báo xkbcommon. Có lúc Cinnamon báo ứng dụng không phản hồi khi mở trang. QEMU dùng TCG và WordCraft kết xuất bằng llvmpipe, mất nhiều thời gian mới vẽ hết các phím đã gửi. Kết quả chỉ xác nhận nội dung hiển thị của một lượt thử sau khi tải xong phông. Chưa xác nhận lúc đang tải phông, độ trễ trên máy thật, gõ nhanh nhiều lần, VNI, sửa dấu, lưu và mở lại DOCX, ứng dụng XIM khác hoặc cài qua Launcher. Chưa tách riêng tác dụng của việc chỉ đổi LANG.
 
+### Thoát phiên thử
+
+Đã đóng tài liệu trắng bằng “Không lưu” và xác nhận WordCraft đã thoát. Trong lúc tắt dev30, Cinnamon báo `at-spi-registryd.desktop` không phản hồi (ảnh `wc-e-state.png`). Đã chọn tiếp tục tắt máy và xác nhận tiến trình QEMU kết thúc. Cần kiểm tra lại trên bản cài mới, giữ dịch vụ trợ năng hoạt động. Chưa có bằng chứng liên hệ với hiện tượng nhấp nháy trên máy thật.
+
 ## Chuẩn bị ISO tiếp theo
 
 Chọn R3 để thử trên tài khoản tạo mới. `custom/localization/stage.py --wordcraft-preview` kiểm tra mẫu Lotus, tạo `/etc/skel/.xsessionrc` và `/etc/skel/.config/fcitx5/conf/xim.conf` khi chưa có. Nếu gặp tệp khác dự kiến, dừng để kiểm tra. Tên locale chỉ đổi khi X11 dùng `vi_VN` và chưa đặt LC_ALL hay LC_CTYPE. Nhập tại chỗ áp dụng cho các ứng dụng dùng XIM của tài khoản mới, kể cả khi đổi ngôn ngữ giao diện. Không cài sẵn WordCraft.
