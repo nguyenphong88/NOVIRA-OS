@@ -54,6 +54,8 @@ Audit [WineHQ](https://www.winehq.org/), [Winetricks](https://github.com/Winetri
 | NV-X08 | 3 | Data backup/restore with future Restic interfaces, advanced accounting compatibility and token research. Preserve consistency/privacy and explicit token/signing safeguards. | NOT RUN |
 | NV-X09 | All | No Electron/default Windows VM/unnecessary daemon. Measure CPU/RAM/disk/runtime duplication. Do not disable Linux security or hardcode secrets. | NOT RUN |
 | NV-X10 | All | Prioritize Zalo PC,HTKK,iTaxViewer,7-Zip; MISA SME advanced. Per version test launch/Vietnamese input/save/print/update/uninstall/business functions. Install alone is not compatible. Use test data/copies. | NOT RUN |
+| NV-X11 | P0 | [Per-app network policy](novira-bridge-updates.md). Offline by default, separate consent for connectivity and automatic updates, revocation, child process coverage and offline fallback. Test NET-01 and NET-02. | NOT RUN |
+| NV-X12 | P0 | Preserve installation identity, user data, settings, approved associations and shortcuts across in-app and manual EXE/MSI updates. Verify the replacement, test interruption and recovery. Test UPD-01 through UPD-04. | NOT RUN |
 
 ## Evidence policy
 

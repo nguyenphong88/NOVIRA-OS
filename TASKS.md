@@ -12,6 +12,14 @@ Cập nhật ngày 17/12/2026. Các mục dưới đây còn mở. Khi hoàn t�
 
 ### Windows Bridge
 
+Ưu tiên của task độc lập `codex/novira-bridge` được ghi trong [yêu cầu cập nhật và ca kiểm thử](docs/architecture/novira-bridge-updates.md).
+
+- [ ] **P0 · Mạng.** Cấp và thu hồi theo ứng dụng, tách quyền tự cập nhật, kiểm tra cả tiến trình con và trường hợp không áp dụng được chính sách.
+- [ ] **P0 · Nâng cấp.** Nhận diện bản đang cài bằng ID ổn định, xử lý tự cập nhật và bộ cài EXE/MSI mới. Kiểm tra nguồn, giữ dữ liệu và các lối tắt kể cả khi đổi đường dẫn.
+- [ ] **P0 · Khôi phục.** Thử sao lưu, cập nhật gián đoạn và phục hồi trước khi bật tự cập nhật cho từng hồ sơ. Đối chiếu dữ liệu mẫu và thử mở lại sau reboot.
+- [ ] **P1 · Ứng dụng thật.** Ưu tiên Zalo PC, 7-Zip đối chứng, rồi HTKK, iTaxViewer và UltraViewer. Ghi kết quả theo từng cặp phiên bản.
+- [ ] **P2 · Hệ thống.** Cài đặt, Trung tâm thông báo và sao lưu Restic theo lộ trình.
+
 - [ ] **Zalo PC.** Tái hiện trường hợp cài xong nhưng mở từ Start không thấy cửa sổ. Thử lại từ Desktop và sau khi khởi động lại. Kiểm tra hiển thị và nhập tiếng Việt riêng biệt.
 - [ ] **HTKK và iTaxViewer.** Xác minh nguồn bộ cài, thử đúng phiên bản thư viện cần thiết. Dùng tờ khai giả để kiểm tra nhập, lưu, mở lại, đọc XML và in.
 - [ ] **UltraViewer.** Kiểm tra bước yêu cầu .NET 2.0 và SP2. Ghi riêng lỗi giải nén của trình cài. Không tạo phiên điều khiển từ xa trong lần thử cài đặt.

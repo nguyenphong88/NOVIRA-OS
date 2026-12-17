@@ -1,5 +1,11 @@
 # Vì sao NOVIRA chọn cách làm này?
 
+## Quyền mạng và cập nhật ứng dụng Windows
+
+Người dùng có thể cần Internet để nhắn tin nhưng vẫn muốn tự chọn lúc cập nhật. Bridge sẽ quản lý hai lựa chọn riêng cho từng ứng dụng. Khi chưa giới hạn được mạng hoặc chưa bảo vệ được dữ liệu, giữ tính năng tương ứng ở trạng thái tắt.
+
+Mã băm thay đổi khi nâng phiên bản. Bridge cần ID ổn định để tìm lại đúng bản cài và giữ lối tắt. Vẫn kiểm tra tệp mới trước khi chạy. Xem [quy trình chuyển phiên bản và phục hồi](docs/architecture/novira-bridge-updates.md). Quyết định này áp dụng cho bản Bridge tiếp theo.
+
 ## Tách thử nghiệm Wine khỏi ISO Preview 10
 
 Preview 10 R2 dùng Wine 9 và gói Bridge lab12.13 đã đối chiếu với mã nguồn của nhóm Bridge. Khi thay đồng thời cả Wine và Bridge, rất khó biết thay đổi nào làm ứng dụng mở được hoặc ngừng chạy. Thử nghiệm Wine 11.7 dùng máy ảo khác và bản sao môi trường riêng cho từng ứng dụng. Chỉ chuyển sang bản mới sau khi kiểm tra trên hệ thống đích và có cách giữ dữ liệu của người dùng.

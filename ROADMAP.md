@@ -7,7 +7,7 @@
 ## Bản thử kế tiếp
 
 1. **Cài xong, khởi động lại và tắt máy.** Đưa các thay đổi về EFI, màn hình khởi động và cách thoát USB Live vào cùng một ảnh cài đặt. Thử từ lúc bật máy đến khi tháo USB, sau đó khởi động từ ổ vừa cài. Đối chiếu riêng hiện tượng nháy màn hình trên laptop.
-2. **Mở lại ứng dụng Windows.** Chọn một bản Bridge có kết quả thử rõ ràng. Ưu tiên Zalo PC, HTKK, iTaxViewer và UltraViewer. Kiểm tra cả lối tắt sau khi đăng xuất hoặc khởi động lại. Giữ 7-Zip làm ứng dụng đối chiếu cho EXE và MSI.
+2. **Ứng dụng Windows sau cập nhật.** Ưu tiên [quyền mạng và tự cập nhật theo ứng dụng](docs/architecture/novira-bridge-updates.md). Thử nâng cấp và khôi phục trên dữ liệu mẫu, kiểm tra lối tắt sau khi khởi động lại. Ưu tiên Zalo PC, dùng 7-Zip đối chiếu EXE và MSI, sau đó kiểm tra HTKK, iTaxViewer và UltraViewer.
 3. **Hoàn thiện màn hình làm việc.** Kiểm tra Start, tìm kiếm, thông báo, lịch âm, thẻ ổ đĩa, phím tắt và tỷ lệ hiển thị trên màn hình nhỏ. Chuyển qua lại giữa tiếng Việt và tiếng Anh để phát hiện chỗ còn lẫn ngôn ngữ.
 4. **Kiểm tra phần mềm đi kèm.** Xác minh nguồn tải, quyền truy cập và kết nối mạng của từng thành phần. Thử quản lý thiết bị trên máy có phần cứng khác nhau và kiểm tra lựa chọn cài phông chữ.
 
@@ -18,7 +18,7 @@
 | Cài đặt | Có ISO kèm SHA-256 và nhật ký dựng. Thử Live, cài mới, tháo bộ cài, khởi động lại từ đĩa và kiểm tra phiên làm việc trên đúng bản đó. |
 | Soạn thảo | Gõ Telex và VNI trong ứng dụng thực tế. Kiểm tra mở, sửa, lưu bản sao, in và xuất PDF. Công bố rõ những định dạng còn lỗi. |
 | Quản lý ứng dụng | Kiểm tra cài, mở, cập nhật, gỡ và giữ dữ liệu. Danh mục phải dùng được khi mất mạng và từ chối bản cập nhật sai chữ ký. |
-| Ứng dụng Windows | Bridge hỏi trước khi chạy, mở lại đúng ứng dụng và có cách gỡ an toàn. Công bố kết quả theo phiên bản và tính năng đã thử. |
+| Ứng dụng Windows | Bridge hỏi trước khi chạy và hỗ trợ gỡ an toàn. Chỉ công bố hỗ trợ cập nhật cho phiên bản đã thử quyền mạng, nâng cấp, mở lại từ lối tắt và phục hồi dữ liệu khi có lỗi. |
 | Máy 4 GB | Đo CPU, bộ nhớ và khả năng phản hồi của chế độ Nhẹ và Tiêu chuẩn trên cùng một tác vụ. |
 | Cập nhật và phục hồi | Duy trì bản vá của hệ nền, kiểm tra cập nhật không ghi đè tùy chỉnh NOVIRA. Thử tạo và khôi phục bản chụp Timeshift trên đĩa ảo. |
 | Quyền riêng tư | Rà soát ảnh cài đặt, hệ thống sau cài và các ứng dụng đi kèm. Hoàn thành hướng dẫn cài, danh sách lỗi đã biết và hồ sơ giấy phép. |

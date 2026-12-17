@@ -15,7 +15,7 @@ NOVIRA là dự án Linux miễn phí, mã nguồn mở của Dong Duong Tech. N
 | Biết máy còn thiếu gì | Hiển thị thiết bị, trình điều khiển đang dùng và những trường hợp chưa xác định. Ưu tiên nguồn gói có sẵn của hệ điều hành. |
 | Cập nhật mà vẫn có đường quay lại | Giữ cập nhật bảo mật của hệ nền. Kiểm tra bản chụp hệ thống và thử phục hồi trước khi đưa thay đổi rủi ro cao tới người dùng. |
 
-Đây là phạm vi sản phẩm. Xem [tiến độ](PROGRESS.md) để biết phần nào đã chạy được trên máy thử.
+Bridge cần cho người dùng quyết định riêng quyền Internet và quyền tự cập nhật của từng ứng dụng. Khi nâng cấp, ứng dụng phải giữ được dữ liệu, thiết lập và lối tắt. Xem [điều kiện kiểm thử](docs/architecture/novira-bridge-updates.md) và [tiến độ](PROGRESS.md) để biết phần nào đã chạy được trên máy thử.
 
 ## Cấu hình và giới hạn
 

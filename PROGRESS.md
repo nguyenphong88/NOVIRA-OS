@@ -6,6 +6,8 @@
 
 R2 đã cài xong trên máy ảo UEFI 2 CPU, 4 GiB RAM. Cả hai lần bật máy sau khi tháo ISO đều vào được màn hình đăng nhập. Lần đầu đã vào Cinnamon và mở App Center, Bridge lab12.13 và Quản lý thiết bị. Đã giải nén thử bộ ba phần, kiểm tra SHA-256 và đối chiếu năm tệp tải lên. Giữ bản GitHub ở dạng nháp đến khi [đủ kiểm tra trước phát hành](docs/security/novira-release-review.md).
 
+**Bridge · chờ bắt đầu.** Đã gửi [yêu cầu về mạng và cập nhật ứng dụng](docs/architecture/novira-bridge-updates.md) vào hàng đợi của task Bridge. Lúc 19:30 ngày 17/12, lượt trước bị gián đoạn và chưa thấy lượt mới bắt đầu. Mốc đối chiếu của nhánh riêng là `84280d1`. Chưa có kết quả kiểm thử cho sáu ca mới. R2 vẫn chạy ứng dụng Windows ngoại tuyến.
+
 Preview 9 đã cài được trên máy ảo UEFI và vào lại Cinnamon từ ổ vừa cài. Câu hỏi còn lớn nhất với người dùng văn phòng là ứng dụng họ cần có thực sự làm việc được trên NOVIRA hay không. Đến nay, chúng tôi có thể xác nhận 7-Zip mở lại được. Với Zalo và phần mềm thuế, vẫn còn những bước chưa chạy được.
 
 ## Những gì đã thử trên Preview 9
