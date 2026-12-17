@@ -1,5 +1,19 @@
 # CustomOS progress — 2026-12-10
 
+### 2026-12-17 • dev28, sau Preview 9
+
+Từ 19dbb5b, checkpoint 7b0db3d và lần sửa tiếp theo cho thứ tự tháo
+đĩa Live. Đã kết thúc các VM dev28. Phiên độc lập Bridge vẫn hoạt động
+khi kiểm tra, không gộp mã. Không sửa ISO gốc hoặc đĩa máy thật.
+dev28-ordering3 và restart3 đạt kiểm tra nhật ký serial và QMP, usb3
+đạt phần QMP. Xem docs/compatibility/novira-preview9-fixes.md để phân biệt
+các lần thất bại, lệnh thử lại và giới hạn. Có thể tiếp tục từ lệnh
+`python -B tools/customos/qa-dev28-log.py ordering` rồi kiểm tra restart, usb.
+Tiếp theo cần dựng trên lớp ghi sạch sau khi đối chiếu gói Bridge đích và
+thử ISO tích hợp từ đầu, bao gồm nút nguồn Cinnamon, cài đặt và reboot.
+Console tắt nguồn qua terminal, màn đen khi mở Live và lỗi D-Bus sớm
+vẫn cần kiểm tra riêng. Không coi v0.1 hoặc thử nghiệm máy thật đã đạt.
+
 ### 2026-12-17 • dev27 sau Preview 9
 
 Checkpoint e469dda trên codex/novira-desktop. Đã thử bản sửa trên bản sao

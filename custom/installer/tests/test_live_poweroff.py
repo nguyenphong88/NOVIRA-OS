@@ -23,6 +23,15 @@ class TestShutdown(unittest.TestCase):
         with self.assertRaises(ValueError):
             live.patch(b'new version\n' + live.ANCHOR)
 
+    def test_only_existing_readonly_iso(self):
+        script = Path(live.__file__).with_name('novira-live-medium').read_bytes()
+        self.assertEqual(sha256(script).hexdigest(), live.GENERATOR_HASH)
+        for guard in (b'/run/.casper-boot', b' boot=casper ', b' persistent ', b' toram ',
+                      b' netboot=', b'$3 == "iso9660"', b'$4 ~ /^ro,/',
+                      b'/cdrom/casper/filesystem.squashfs', b'/rofs squashfs ro,',
+                      b'ConditionPathIsMountPoint=/cdrom', b'DefaultDependencies=no', b'LazyUnmount=yes'):
+            self.assertIn(guard, script)
+
     def test_snapshot_preserved_reboot_unchanged(self):
         before = b'    snapshot\n'
         after = live.ANCHOR + b'    eject "$device"\n'

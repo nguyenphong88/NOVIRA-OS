@@ -1,0 +1,33 @@
+#!/bin/sh
+# Retain the existing read-only ISO mount through normal Casper teardown.
+# Never mount a drive. Ignore installed systems, persistence and network boots.
+set -eu
+[ -e /run/.casper-boot ] || exit 0
+case " $(cat /proc/cmdline) " in
+    *" persistent "*|*" toram "*|*" netboot="*) exit 0 ;;
+    *" boot=casper "*) ;;
+    *) exit 0 ;;
+esac
+[ -L /usr/lib/systemd/system/cdrom.mount ] || exit 0
+[ "$(readlink /usr/lib/systemd/system/cdrom.mount)" = /dev/null ] || exit 0
+[ ! -e "$1/cdrom.mount" ] && [ ! -L "$1/cdrom.mount" ] || exit 0
+src=$(awk '$2 == "/cdrom" && $3 == "iso9660" && $4 ~ /^ro,/ {print $1}' /proc/mounts)
+case "$src" in
+    /dev/sr[0-9]|/dev/sd[a-z]|/dev/sd[a-z][1-9]) ;;
+    *) exit 0 ;;
+esac
+grep -q '^/dev/loop[0-9]* /rofs squashfs ro,' /proc/mounts || exit 0
+grep -qx '/cdrom/casper/filesystem.squashfs' /sys/block/loop*/loop/backing_file 2>/dev/null || exit 0
+cat > "$1/cdrom.mount" <<EOF
+[Unit]
+Description=NOVIRA Live read-only boot medium
+DefaultDependencies=no
+ConditionPathIsMountPoint=/cdrom
+
+[Mount]
+What=$src
+Where=/cdrom
+Type=iso9660
+Options=ro,x-systemd.device-bound=no
+LazyUnmount=yes
+EOF

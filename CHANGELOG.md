@@ -1,5 +1,13 @@
 # CustomOS changelog
 
+## 2026-12-17 • dev28 trên nhánh phát triển
+
+- Điều chỉnh thời điểm tháo phương tiện Live. Giữ lời nhắc khi khởi động lại.
+- Sửa kết quả máy tính NaN trong Start và phân biệt mục Bridge trùng tên.
+- Thêm OFL cho Be Vietnam Pro, hộp thoại đồng ý cài phông Microsoft
+  tiếng Việt và tiếng Anh. Không đưa phông Microsoft vào ISO.
+- Bổ sung kiểm thử máy ảo và nhật ký hồi quy. ISO Preview 9 giữ nguyên.
+
 ## 2026-12-17 • Sau Preview 9, chưa xuất ISO
 
 Sửa nguồn tên EFI và GRUB cho bản cài mới, tài khoản Live, banner terminal và logo neofetch. Khôi phục tên nguồn cập nhật, trình quản lý driver và các nhãn Mint bị đổi sai. Bổ sung kiểm tra trước khi đóng gói và thử nghiệm UEFI dev27. Giữ nguyên ảnh Preview 9 đã giao.

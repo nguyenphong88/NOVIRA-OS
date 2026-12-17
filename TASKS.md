@@ -1,5 +1,19 @@
 # Tasks
 
+## dev28 • Sau Preview 9
+
+- [x] Kiểm tra tắt nguồn, yêu cầu tháo bộ cài khi restart, USB giả lập
+  và nhật ký đọc đĩa với bản sửa nạp vào phiên Live. Xem
+  [báo cáo dev28](docs/compatibility/novira-preview9-fixes.md).
+- [x] Sửa Start tính nhầm 7-zip, thử phép tính thật. Kiểm tra hộp thoại
+  phông Anh, Việt và thao tác hủy. Thử cài lại và gỡ Device Manager ở chroot.
+- [ ] Chạy lại từ ISO tích hợp với generator ngay từ boot. Kiểm tra
+  shutdown qua Cinnamon, Plymouth, thoát sau cài đặt, reboot từ đĩa riêng,
+  chữ trên console, lỗi D-Bus lúc tạo người dùng và độ trễ màn đen.
+- [ ] Thử máy thật Latitude 7480, kiểm tra nháy hình. Kiểm tra lối tắt
+  EXE/MSI trùng tên với Bridge thật, kiểm thử Linux còn bỏ qua, nâng cấp gói
+  và hoàn tất rà soát bản cuối. Chưa công bố hoặc xác nhận tương thích.
+
 ## NV-BRIDGE-APPS — phiên Codex độc lập từ 2026-12-16
 
 - Theo yêu cầu mới nhất, ngừng điều phối Bridge bằng sub-agent. Phiên Codex riêng chạy GPT-6.3 Astra High trên nhánh `codex/novira-bridge` từ ce10c55. Mã phiên trong `artifacts/bridge-task/status.log` cục bộ. Thay thế phân công /root/bridge_apps trước đây. Không khởi chạy thêm phiên trùng.

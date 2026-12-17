@@ -7,6 +7,8 @@ import tempfile
 STOP = 'usr/sbin/casper-stop'
 SYSTEM = 'usr/lib/systemd/system/'
 UNIT = 'novira-live-poweroff.service'
+GENERATOR = 'usr/lib/systemd/system-generators/novira-live-medium'
+GENERATOR_HASH = '1d6456b46553c66abaddf17756308a123393fce7300e6a5771048a6cf51e36b2'
 WANT = SYSTEM + 'poweroff.target.wants/' + UNIT
 SERVICE_HASH = '9b0f18c4897aabbc2df8f8efd09512a6f86529ec9e22189ec1aca3a10a8676d0'
 STOP_HASH = '25bd214ffef20ad7a2569073df3a2385cbb5bb5547adbf5f3cf1526e15a8206f'
@@ -44,7 +46,7 @@ def patch(data):
 
 def apply(root):
     """Internal staging function. Caller must select and isolate the filesystem."""
-    for name in (STOP, SYSTEM + 'casper.service', SYSTEM + UNIT, WANT):
+    for name in (STOP, SYSTEM + 'casper.service', SYSTEM + UNIT, WANT, GENERATOR):
         path = root / name
         if path.parent.resolve(strict=True) != path.parent:
             raise ValueError(name)
@@ -55,6 +57,12 @@ def apply(root):
     script = root / STOP
     current = script.read_bytes()
     updated = patch(current)
+    generator = root / GENERATOR
+    contents = Path(__file__).with_name(generator.name).read_bytes()
+    if hashlib.sha256(contents).hexdigest() != GENERATOR_HASH:
+        raise ValueError('Review the Live mount generator')
+    if generator.exists() and (generator.read_bytes() != contents or generator.stat().st_mode & 0o7777 != 0o755):
+        raise ValueError('Unexpected existing Live generator')
     unit = root / SYSTEM / UNIT
     link = root / WANT
     if unit.exists() and unit.read_bytes() != MARK:
@@ -64,6 +72,12 @@ def apply(root):
             raise ValueError('Foreign poweroff link')
     elif link.exists():
         raise ValueError('Occupied poweroff link')
+    if not generator.exists():
+        with tempfile.TemporaryDirectory(dir=generator.parent) as tmp:
+            out = Path(tmp) / generator.name
+            out.write_bytes(contents)
+            out.chmod(0o755)
+            out.replace(generator)
     if not unit.exists():
         unit.write_bytes(MARK)
         unit.chmod(0o644)

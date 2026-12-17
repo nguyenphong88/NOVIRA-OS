@@ -1,5 +1,19 @@
 # Decisions
 
+### 2026-12-17 • Tách tắt nguồn và khởi động lại Live
+
+Casper bản đã đối chiếu vẫn xử lý snapshot. Chỉ poweroff của phiên Live tạo dấu
+trong /run để tránh đẩy bộ cài khi còn đọc squashfs. Khởi động lại vẫn yêu cầu
+tháo bộ cài. Generator chỉ mô tả điểm gắn ISO9660 chỉ đọc đã có của Casper
+khi đối chiếu thấy /rofs và tệp squashfs. Bỏ xung đột tháo sớm với umount.target
+và dùng LazyUnmount cho điểm gắn đó khi thiết bị biến mất. Không ép tháo ổ dữ
+liệu. Lưu lại lỗi của từng lượt trong docs/compatibility/novira-preview9-fixes.md.
+
+Start dùng biểu thức toán có giới hạn và chỉ phân biệt bản cài trùng tên trong
+bộ nhớ. Không đổi đường dẫn thực thi, tên tệp hoặc prefix. App Center yêu cầu
+xác nhận riêng cho từng lượt cài phông Microsoft, mặc định Hủy. Bảo toàn tài
+liệu cấp phép Be Vietnam Pro và dừng bước dựng nếu đầu vào đã thay đổi.
+
 ### 2026-12-17 • Định danh NOVIRA cho lần cài mới
 
 Đặt GRUB_DISTRIBUTOR từ brand.json trong cả hai tệp gốc mà bộ cài nhận được. Chỉ đổi tài khoản và tên máy Live trong cặp tham số Casper đã xác minh. Giữ ID hệ điều hành, tên gói và nhận diện chính xác của nhà cung cấp cập nhật. Khôi phục nội dung tệp Mint khớp danh mục dpkg thay vì nhận các kho gói và diễn đàn đó là của NOVIRA. Không thêm tác vụ đổi NVRAM, tên người dùng hay hostname của máy đã cài. Xem docs/compatibility/novira-efi.md.
