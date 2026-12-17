@@ -1,106 +1,39 @@
-# Giao diện ứng dụng CaramOS
+# Thiết kế giao diện NOVIRA
 
-Hướng dẫn chung cho các ứng dụng hệ thống của CaramOS: Update Center (Trung tâm cập nhật), App Center, Kiểm tra driver, Góp ý & hỗ trợ, và sau này Phòng máy. Áp dụng từ bản thiết kế lại ngày 21/11/2026, thêm màu CaramOS ngày 2/12/2026.
+Một người mới dùng NOVIRA nên tìm được ứng dụng, mở ổ USB và đổi cỡ chữ ngay lần đầu. Khi xem xét một thay đổi, hãy thử làm việc đó từ màn hình chính mà không mở Terminal.
 
-## Hướng đi: là một phần của hệ thống
+## Những vị trí người dùng có thể nhớ
 
-Đây là công cụ hệ thống, không phải trang quảng cáo. Chúng phải trông như một phần của máy, giống Cài đặt hay Tệp: bình tĩnh, gọn, đáng tin.
+| Khu vực | Cách bố trí |
+| --- | --- |
+| Thanh tác vụ | Start ở trái, tiếp theo là tìm kiếm và ứng dụng đã ghim. Khay hệ thống, bộ gõ, mạng, âm lượng, pin và đồng hồ ở phải. |
+| Tìm kiếm | Có ba lựa chọn hiển thị gồm ô tìm kiếm, biểu tượng và ẩn. Gõ tên ứng dụng phải ưu tiên kết quả ứng dụng. |
+| Thông báo và lịch | Gom thông báo theo ứng dụng. Cho phép xóa từng mục hoặc cả nhóm. Có thể thu gọn lịch và bật âm lịch. |
+| Máy tính trong Nemo | Mỗi ổ có biểu tượng, tên, dung lượng trống và thanh mức sử dụng. Chỉ hiện số đo khi đọc được dữ liệu của ổ. |
+| Cài đặt | Đặt lựa chọn giao diện, tỷ lệ hiển thị và ngôn ngữ gần các mục hệ thống tương ứng. |
 
-CaramOS hiện ở mấy chỗ, chỉ vừa đủ để nhận ra:
-- **Màu xanh rừng** cho nút chính.
-- **Màu xanh nhạt** cho các nút còn lại: nền xanh nhạt, chữ xanh, thay cho nút xám của libadwaita. Nhìn nhẹ, vẫn biết là nút của CaramOS.
-- **Một vạch cam ngắn** (màu cam của logo) trước tiêu đề mỗi mục. Cam còn dùng cho chữ và biểu tượng "cần xử lý".
-- **Phông Be Vietnam Pro**: phông giao diện của CaramOS, làm cho tiếng Việt.
-- **Logo trái khế**, chỉ ở nơi ứng dụng tự giới thiệu. Ứng dụng có biểu tượng riêng thì biểu tượng đó cũng mang trái khế, ví dụ Kiểm tra driver là con chip có trái khế ở giữa.
+## Khi thao tác có thể làm mất dữ liệu
 
-Ngày 2/12/2026, sau khi bản 21/11 bỏ hết màu, chủ dự án thấy ba ứng dụng "chưa có yếu tố CaramOS và VNLF". Vì vậy có thêm nút xanh nhạt và vạch cam. Chỉ dùng đúng mấy chỗ trên, không thêm nền màu, dải màu hay thẻ.
+Nhấp một lần để chọn tệp, nhấp đúp để mở. Đưa vào Thùng rác là lựa chọn thông thường. Nếu ổ lưu trữ không có Thùng rác, hãy giải thích trước khi xóa vĩnh viễn.
 
-Mọi thứ còn lại theo mẫu của GTK 4 và libadwaita: thanh tiêu đề trơn, nền trung tính, danh sách khung, trang trạng thái.
+Với tệp EXE và MSI, đặt tên tệp và hành động sắp thực hiện ở nơi dễ nhìn. Cho phép hủy trước khi chạy. Khi gỡ ứng dụng, nói rõ dữ liệu nào còn lại và dữ liệu nào sẽ mất.
 
-Điểm nhấn duy nhất là chữ: tiêu đề tiếng Việt rõ, đủ lớn, đủ dãn dòng cho dấu, viết bằng lời thường.
+## Viết cho người đang dùng máy
 
-## Không dùng
+| Tránh | Nên viết |
+| --- | --- |
+| Khởi tạo prefix thất bại | Không thể chuẩn bị thư mục cho ứng dụng. Hãy kiểm tra dung lượng ổ đĩa. |
+| Operation completed | Đã chuyển 3 tệp vào Thùng rác. |
+| Không xác định | Chưa nhận diện được thiết bị này. |
 
-Những thứ dưới đây làm giao diện trông như sinh ra từ mẫu có sẵn:
+Nút bấm nên gọi tên hành động như “Cài đặt”, “Mở thư mục” hoặc “Hủy”. Giữ chi tiết kỹ thuật trong mục có thể mở rộng. Kiểm tra dấu tiếng Việt, chữ dài ở giao diện tiếng Anh và khả năng thao tác bằng bàn phím.
 
-- Nền màu kem, thanh tiêu đề hay khối "hero" có dải màu chuyển.
-- Chia mọi thứ thành thẻ bo tròn giống nhau có bóng mờ.
-- Lời chào kiểu quảng cáo ("Chào mừng đến với…"), nhãn nhỏ phía trên tiêu đề ("BẢN CẬP NHẬT MỚI").
-- Danh sách đánh dấu ✓ xanh và – cam; biểu tượng đứng trước mỗi câu chỉ để trang trí.
-- Nhãn bo tròn khắp nơi ("Chọn một", "Đề xuất", "Flathub", "Kênh: stable").
-- Chuỗi thông tin nối bằng dấu chấm giữa ("5 ứng dụng · 3 GB"). Viết thành câu: "5 ứng dụng, khoảng 3 GB".
-- Tiêu đề tô xanh, chữ đậm 800 trở lên.
-- Đánh số 1, 2, 3 cho những thứ không phải các bước nối tiếp.
-- Từ kỹ thuật với người dùng: migration, systemd, timer, kênh stable, severity, gói, PPA. Những từ này chỉ được nằm trong phần "Chi tiết" thu gọn.
+## Nhận diện
 
-## Màu
+Biểu tượng trống đồng và hai vòng sáng là dấu hiệu nhận biết NOVIRA. Tại màn hình khởi động, mặt trống xoay theo chiều kim đồng hồ, hai viền xanh xoay ngược lại. Giữ chữ A có thanh ngang tách rời và dải lụa phía dưới. Dùng ảnh tĩnh nếu máy không đáp ứng được chuyển động. Không kéo dài thời gian khởi động để chờ hết một vòng.
 
-Một màu nhấn xanh, cộng chút cam của logo. Các màu khác lấy từ nền tảng: libadwaita tự lo, còn ứng dụng GTK 3 dùng đúng các giá trị dưới đây.
+Màu và thông tin thương hiệu lấy từ [cấu hình chung](custom/branding/brand.json). Xem [nguồn đồ họa](custom/branding/NOVIRA-ASSETS.md). Không dùng tài sản thương hiệu Microsoft.
 
-| Vai trò | Sáng | Tối |
-|---|---|---|
-| Nền nút chính, mục đang chọn, thanh tiến trình | `#2b6a44` | `#3a855a` |
-| Chữ trên nền nhấn | `#ffffff` | `#ffffff` |
-| Liên kết, biểu tượng nhấn, chữ trên nút phụ | `#276140` | `#8ccfa5` |
-| Nền nút phụ (bình thường / rê chuột / đang bấm) | `#2b6a44` mờ 10% / 16% / 24% | `#3a855a` mờ 24% / 32% / 42% |
-| Vạch cam trước tiêu đề mục | `#f9a825` | `#f9a825` |
-| Chữ "cần xử lý" | `#a85d00` | `#f9a825` |
-| Nền cửa sổ | `#fafafb` | `#242424` |
-| Nền danh sách khung | `#ffffff` | `#2f2f2f` |
-| Viền danh sách, đường kẻ | `rgba(0,0,0,0.09)` | `rgba(255,255,255,0.08)` |
-| Chữ | `rgba(0,0,0,0.82)` | `#ffffff` |
-| Chữ phụ | `rgba(0,0,0,0.55)` | `rgba(255,255,255,0.6)` |
-| Lỗi | `#c01c28` | `#ff7b63` |
-| Cảnh báo (chỉ cho cập nhật bảo mật) | `#9c6e03` | `#f5c04a` |
+## Trước khi gửi thay đổi
 
-Với libadwaita (GTK 4), chỉ đổi màu nhấn:
-
-```css
-@define-color accent_bg_color #2b6a44;
-@define-color accent_fg_color #ffffff;
-@define-color accent_color #276140;
-```
-
-Trong giao diện tối, ba giá trị lần lượt là `#3a855a`, `#ffffff`, `#8ccfa5`.
-
-## Chữ
-
-Dùng phông của hệ thống: Be Vietnam Pro 10pt. Không đặt lại phông trong CSS của ứng dụng, chỉ đặt cỡ và độ đậm. Chỉ dùng hai độ đậm: 400 và 600.
-
-| Vai trò | Cỡ | Đậm | Ghi chú |
-|---|---|---|---|
-| Tiêu đề trang | 1.8em | 600 | dãn dòng 1.25; màu chữ thường, không tô xanh |
-| Tiêu đề mục | 1.15em | 600 | |
-| Chữ thường | 1em | 400 | đoạn văn dãn dòng khoảng 1.5; mỗi dòng không quá 70 ký tự |
-| Chữ phụ | 0.92em | 400 | màu chữ phụ |
-
-Các lớp `.title-1` đến `.title-4` của libadwaita mặc định đậm 800. Ứng dụng CaramOS hạ xuống 600.
-
-## Bố cục
-
-- Lề cửa sổ 24px. Khoảng cách giữa hai mục 24px. Trong một mục, tiêu đề cách danh sách 8px.
-- Danh sách khung (`boxed-list`): bo góc 12px, viền mảnh, không bóng. Mỗi dòng cách lề 12px trên dưới, 14px hai bên. Các dòng ngăn bằng đường kẻ.
-- Nút theo mẫu nền tảng: bo 6px. Nút chính xanh rừng, nút phụ xanh nhạt (lớp `.tinted` ở GTK 4, `uc-button` ở Update Center). Nút trên thanh tiêu đề giữ kiểu của libadwaita. Chỉ trang trạng thái mới dùng nút viên thuốc (`.pill`).
-- Căn trái. Chỉ trang trạng thái (xong, lỗi, không có gì mới) mới căn giữa.
-- Thanh hành động ở đáy: chữ gợi ý bên trái, các nút bên phải, nút chính ở ngoài cùng bên phải.
-
-## Thành phần
-
-**Phần giới thiệu.** Logo 48px bên trái, cạnh đó là tiêu đề trang và một câu. Chỉ đặt ở trang đầu của mỗi ứng dụng.
-
-**Tiêu đề mục.** Vạch cam rộng 4px, cao 18px, bo 2px, cách chữ 10px. Gợi ý ngắn (ví dụ "Không bắt buộc") nằm bên phải, màu chữ phụ.
-
-**Danh sách khung.** Chứa thông tin dạng hàng: ứng dụng, thay đổi, lựa chọn, phần cứng. Mỗi hàng gồm biểu tượng (nếu có thật), tên đậm 600, một câu mô tả màu chữ phụ, và điều khiển ở bên phải. Trạng thái viết thành chữ ở bên phải, không dùng nhãn bo tròn: xanh cho "Hoạt động", cam cho "Cần xử lý", đỏ cho "Không hoạt động", chữ phụ cho "Không có".
-
-**Trang trạng thái.** Dùng cho các trang xong, lỗi, không có gì mới. Gồm biểu tượng symbolic 64px màu chữ phụ, tiêu đề, một hai câu, rồi các nút.
-
-**Thông tin phụ.** Viết thành câu. Ví dụ: "Từ Flathub, khoảng 1,3 GB." hay "Đề xuất cho hầu hết mọi người."
-
-**Chi tiết kỹ thuật.** Đặt trong một ô mở rộng "Chi tiết", thu gọn sẵn. Log được phép dùng phông monospace.
-
-## Lời
-
-- Viết từ phía người dùng, bằng câu thường, câu chủ động. Nút nói đúng điều sẽ xảy ra: "Cập nhật", "Cài đặt", "Để sau", "Thử lại".
-- Một hành động giữ đúng một tên suốt luồng. Nút "Cập nhật" dẫn tới "Đang cập nhật…" rồi "Đã cập nhật".
-- Lỗi nói rõ chuyện gì xảy ra và cách sửa, không xin lỗi, không mơ hồ.
-- Trang trống chỉ ra việc có thể làm tiếp.
+Thử nền sáng và tối, màn hình 1024 × 768 và 1920 × 1080, tỷ lệ chữ lớn và điều hướng bằng phím Tab. Với mỗi ảnh chụp, ghi rõ ngôn ngữ, độ phân giải và việc đang làm. Che thông tin cá nhân trước khi chia sẻ.

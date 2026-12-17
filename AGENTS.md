@@ -1,4 +1,4 @@
-# CaramOS - Bản phân phối Linux (ISO Remaster)
+# NOVIRA OS · Hướng dẫn làm việc trong kho mã
 
 > Owner security gate 2026-12-13. Before release audit the exact final ISO, installed system, upstream and bundled apps for known vulnerabilities, privacy risks and unexpected outgoing data. Follow docs/security/novira-release-review.md. No real personal data in tests. An inventory alone is never security acceptance.
 
@@ -33,7 +33,7 @@ Read [the exact owner addendum](docs/architecture/update-backup-recovery-addendu
 - Destructive restore requires explicit source, target, capacity, overwrite scope and confirmation. Only named disposable virtual disks may be used for destructive automated tests. Do not format/repartition/write real disks automatically. Do not save unnecessary plaintext passwords, PINs, tokens or secrets, or send backups to cloud without the user's selection. Accounting/database backups need application consistency; Wine-prefix backup applies only when that module exists.
 - All new acceptance tests start NOT RUN. Preserve original release criteria and record failures/blockers with evidence. Static audit, VM testing and physical hardware testing are different claims.
 
-CaramOS là bản phân phối Linux dựa trên Linux Mint 22 (Ubuntu 24.04 LTS), thiết kế cho người dùng Việt Nam. Phương pháp build: ISO Remaster — giải nén ISO gốc → tùy biến (packages, overlay, hooks) → đóng gói lại (squashfs + xorriso).
+NOVIRA OS dùng Cinnamon trên Linux Mint 22.3 và Ubuntu 24.04 LTS. Xem [lộ trình](ROADMAP.md), [việc đang làm](TASKS.md) và [tiến độ thử nghiệm](PROGRESS.md). Phần dưới mô tả cả công cụ dựng hệ nền được kế thừa. Các tên gói và đường dẫn cũ không phải tên thương mại của NOVIRA.
 
 ## Cấu trúc dự án
 
@@ -127,45 +127,18 @@ CaramOS là bản phân phối Linux dựa trên Linux Mint 22 (Ubuntu 24.04 LTS
 - Dùng `set -e` để xử lý lỗi
 - Tất cả scripts trong `scripts/` đều có thể chạy độc lập với `--help`
 
-### Cấu hình Version
+### Dựng và kiểm thử NOVIRA
 
-- Chỉnh sửa `scripts/config.sh` để thay đổi: MINT_VERSION, CARAMOS_VERSION, MIRROR, OUTPUT_ISO
-- Nén mặc định: lz4 (dev nhanh), xz cho release
-- Bản sửa nóng tới máy người dùng có số CaramOS mới dạng `x.y.z.n`, ví dụ `make release VERSION=1.5.2.1`, và không dựng ISO. Không chỉ tăng đuôi `-0caramosN`: đuôi này chỉ dành cho lần dựng lại gói mà trên máy không đổi gì. Chi tiết trong [docs/release-version-tracking.md](docs/release-version-tracking.md).
-
-### Output
-
-- ISO output: `CaramOS-${CARAMOS_VERSION}-cinnamon-amd64.iso`
-- Build artifacts: thư mục `./build/`
-- Source ISO được giữ nguyên trong cache/ sau khi extract
-
-## Lưu ý quan trọng
-
-### Yêu cầu
-
-- Build cần **sudo/root** (mount, chroot, loop operations)
-- Build local: Ubuntu 24.04/Mint 22/Debian base
-- Build Docker hoạt động trên mọi hệ điều hành (macOS, Windows, mọi distro Linux)
-
-### Khuyến nghị dùng Docker
-
-Dùng Docker để build nếu không dùng Ubuntu 24.04:
-
-```bash
-docker compose up --build builder
-# hoặc đơn giản:
-make docker-build
-```
-
-### CI/CD
-
-GitHub Actions workflow trong `.github/workflows/build.yml` build trên Ubuntu 24.04 runners.
+- Tên hiển thị và nhận diện lấy từ [brand.json](custom/branding/brand.json). Quy ước ghi phiên bản trong [tài liệu phát hành](docs/release-version-tracking.md).
+- Các mục tiêu Makefile ở trên thuộc bộ dựng hệ nền. Xem [bước đóng gói riêng của NOVIRA](tools/customos/guest-custom-repack.sh) và kiểm tra đầu vào trước khi chạy.
+- Chỉ dựng ảnh trong Linux cô lập. Dùng đĩa ảo dành riêng cho kiểm thử, không gắn ổ vật lý. Không ghi đè bản đã thử hoặc dùng kết quả của một ISO cho ISO khác.
+- Không kích hoạt quy trình phát hành, đồng bộ hay tải lên của dự án gốc. Mọi thay đổi về quyền phát hành vẫn phải tuân theo quy định đầu tệp.
 
 ### App Center (submodule)
 
 - `packages/caramos-app-center` là git submodule của repo riêng `VN-Linux-Family/CaramOS-app-center`, có version riêng và phát hành bằng GitHub Release, không qua PPA (`make -C packages/caramos-app-center release VERSION=x`, rồi push tag; workflow ký `latest.json` bằng chìa App Center).
 - Clone: `git clone --recurse-submodules ...` hoặc `git submodule update --init`. Build ISO dựng gói từ submodule (`scripts/ota_bootstrap.sh`).
-- Sửa App Center: commit + push trong submodule trước, rồi commit con trỏ submodule trong CaramOS.
+- Thử thay đổi App Center trong môi trường riêng. Chỉ thay con trỏ đã xác minh và không đẩy lên dự án gốc.
 - `caramos-ota` (`caramos_ota/app_center.py`) cài và cập nhật App Center từ GitHub Release trong lần kiểm tra OTA hằng ngày, sau khi kiểm tra chữ ký bằng chìa `usr/share/caramos-ota/keys/caramos-app-center-release.gpg`.
 
 ### Git Workflow

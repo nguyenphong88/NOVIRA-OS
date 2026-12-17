@@ -1,46 +1,16 @@
-# Quy tắc ứng xử — CaramOS
+# Quy tắc ứng xử của cộng đồng NOVIRA
 
-## Cam kết của chúng tôi
+[English](CODE_OF_CONDUCT_EN.md)
 
-CaramOS là dự án mã nguồn mở của cộng đồng [Vietnam Linux Family (VNLF)](https://vietnamlinuxfamily.net). Chúng tôi cam kết tạo một môi trường cởi mở, thân thiện, và tôn trọng cho tất cả mọi người, bất kể kinh nghiệm, giới tính, bản dạng giới, khuynh hướng tính dục, khuyết tật, ngoại hình, chủng tộc, dân tộc, tuổi tác, tôn giáo, hay quốc tịch.
+Người lần đầu dùng Linux và người đã viết phần mềm nhiều năm đều có thể đóng góp cho NOVIRA. Mọi người đều được tôn trọng, bất kể tuổi tác, giới tính, hoàn cảnh, nguồn gốc, khuyết tật, niềm tin hay kinh nghiệm.
 
-## Tiêu chuẩn
+- Khi chưa tái hiện được lỗi, hãy hỏi thêm về phiên bản và các bước đã thử. Tránh đổ lỗi cho người báo.
+- Khi phản biện, tập trung vào ý tưởng, mã nguồn và tác động với người dùng. Ghi nhận đóng góp của người khác.
+- Không quấy rối, đe dọa, xúc phạm, phân biệt đối xử hoặc đăng nội dung tình dục không phù hợp.
+- Không công khai thông tin cá nhân, tin nhắn riêng, tài liệu hoặc ảnh chụp của người khác khi chưa được phép.
 
-**Hành vi được khuyến khích:**
+Quy tắc áp dụng trong kho mã, các cuộc thảo luận và khi đại diện cho NOVIRA. Nếu cần báo cáo vi phạm, hãy liên hệ riêng với người duy trì dự án. Chỉ chia sẻ thông tin cần thiết để xem xét sự việc.
 
-- Sử dụng ngôn ngữ thân thiện và hoà nhã
-- Tôn trọng quan điểm và trải nghiệm khác biệt
-- Tiếp nhận phản hồi mang tính xây dựng
-- Tập trung vào lợi ích chung của cộng đồng
-- Thể hiện sự đồng cảm với các thành viên khác
-- Hỗ trợ người mới tham gia
+Người duy trì có thể yêu cầu chỉnh sửa, gỡ nội dung vi phạm hoặc hạn chế quyền tham gia tùy mức độ. Khi xử lý phản ánh, cần tôn trọng quyền riêng tư của những người liên quan.
 
-**Hành vi không được chấp nhận:**
-
-- Ngôn ngữ hoặc hình ảnh mang tính tình dục, quấy rối
-- Bình luận xúc phạm, tấn công cá nhân
-- Quấy rối dưới mọi hình thức, công khai hoặc riêng tư
-- Công bố thông tin cá nhân của người khác mà không được phép
-- Spam, quảng cáo không liên quan
-- Hành vi gây rối hoặc phá hoại dự án
-
-## Phạm vi áp dụng
-
-Quy tắc này áp dụng trong tất cả các không gian của dự án: GitHub (Issues, Pull Requests, Discussions), kênh chat, sự kiện, và mọi nơi mà thành viên đại diện cho dự án CaramOS.
-
-## Thực thi
-
-Các trường hợp vi phạm có thể được báo cáo qua [Issues](https://github.com/VN-Linux-Family/CaramOS/issues) hoặc liên hệ trực tiếp với đội ngũ quản lý dự án. Mọi báo cáo sẽ được xem xét và xử lý phù hợp.
-
-Đội ngũ quản lý có quyền xoá, chỉnh sửa, hoặc từ chối comment, commit, code, issue, và các đóng góp khác không phù hợp với quy tắc ứng xử này.
-
-## Nguồn gốc
-
-Quy tắc này được điều chỉnh từ [Contributor Covenant](https://www.contributor-covenant.org/), phiên bản 2.1.
-
----
-
-<p align="center">
-  <strong>CaramOS</strong> — Sweet & Simple Linux<br>
-  <a href="https://github.com/VN-Linux-Family/CaramOS">github.com/VN-Linux-Family/CaramOS</a>
-</p>
+Điều chỉnh cho NOVIRA từ quy tắc của CaramOS, dựa trên [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
