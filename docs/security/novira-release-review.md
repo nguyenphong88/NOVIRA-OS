@@ -1,5 +1,13 @@
 # Kiểm tra bảo mật và dữ liệu trước phát hành
 
+## Preview 10 R2 · 17/12/2026 · BLOCKED
+
+Giữ bản phát hành GitHub số 486071266 ở chế độ nháp cho đến khi hoàn tất kiểm tra. Phạm vi là [ISO R2 và hệ thống cài từ ISO đó](../compatibility/novira-preview10.md), SHA-256 `460f678bdd9817dca682cc4e28d1b49fb3aa7965a867ff5b206254f8c47e4914`. Bản đầu có sẵn mã máy nên đã loại khỏi bộ tải xuống.
+
+- Đã khớp 2.218 gói của ảnh Live với danh sách trong ISO. Tệp mã máy trống trong ảnh và trên phân vùng đích trước khi khởi động. Tệp có dữ liệu trong phiên Live và hệ thống đã khởi động. Không ghi giá trị định danh vào báo cáo.
+- Trên cả hai hệ thống, systemd báo `inactive` và `ConditionResult=no` cho `caramos-ota-check.timer`, `caramos-ota-check.service` và `caramos-ota-boot-update.service`. Máy thử không có card mạng. Chưa quan sát lưu lượng khi kết nối mạng.
+- Còn phải kiểm tra các bản vá của hệ thống và ứng dụng, đối chiếu nguồn và quyền phân phối, kiểm tra dữ liệu cá nhân, quyền truy cập, cài, cập nhật và gỡ theo bảng bên dưới. Dùng dữ liệu giả và mạng thử có kiểm soát cho cả Live và sau cài đặt. Giữ nhật ký thô ở máy thử. Kết quả của Preview 6 không áp dụng cho R2.
+
 ## Preview 6 · 14/12/2026 · BLOCKED
 
 Đã chạy qa-usn.py với python-debian 1.1.1 và [USN OVAL Noble của Canonical](https://security-metadata.canonical.com/oval/com.ubuntu.noble.usn.oval.xml.bz2) tạo 2026-12-14T00:07:07. SHA-256 dữ liệu 8a469c848e360700fa401d62865c0d7f19228c4f1a67efb9d421d5c633947a0e. Manifest Preview 6 c8bce3b7e9f1e540e7610952087c8c81efa4f5b390a1aa7f307987b0204133ee. Báo cáo cục bộ artifacts/qa/p6-live-usn.json và p5-compare-p6-usn.json.

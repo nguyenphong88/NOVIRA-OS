@@ -4,11 +4,11 @@ Cập nhật ngày 17/12/2026. Các mục dưới đây còn mở. Khi hoàn t�
 
 ## Kiểm tra Preview 10
 
-- [x] Đối chiếu gói Bridge lab12.12 với nguồn trên nhánh riêng. Kiểm tra thao tác hủy với EXE và MSI trong GTK.
+- [x] Đối chiếu gói Bridge lab12.13 của R2 với nguồn trên nhánh riêng. Kiểm tra thao tác hủy với EXE và MSI trong GTK.
 - [x] Đóng gói và đọc lại [ISO Preview 10](docs/compatibility/novira-preview10.md) trên máy dựng.
-- [ ] Khởi động UEFI từ ISO, kiểm tra Live, cài trên ổ ảo trống dev30 của R2, tắt Live và vào lại Cinnamon từ ổ đã cài.
-
-- [ ] Xác nhận mã máy của R2 được tạo riêng. Rà quyền phân phối, ứng dụng và lưu lượng của đúng ảnh thử trước khi công bố.
+- [x] Khởi động UEFI từ ISO, kiểm tra Live, cài trên ổ ảo trống dev30 của R2, tắt Live và vào lại Cinnamon từ ổ đã cài.
+- [x] Xác nhận tệp mã máy trống trước khi khởi động, có dữ liệu sau khi khởi động và mục NOVIRA vào màn hình đăng nhập cả hai lần khi tháo ISO.
+- [ ] Giữ R2 ở dạng nháp. Rà quyền phân phối, ứng dụng và lưu lượng của đúng ảnh thử trước khi công bố.
 
 ### Windows Bridge
 
@@ -23,7 +23,7 @@ Nhóm Bridge bàn giao phiên bản gói, mã băm, cách thử và lỗi còn l
 ### Cài đặt và màn hình làm việc
 
 - [ ] **Khởi động từ USB.** Theo dõi thời gian màn đen và lỗi D-Bus khi tạo tài khoản Live. Thử Tắt máy và Khởi động lại từ Cinnamon. Quay lại quá trình tắt trên Dell Latitude 7480.
-- [ ] **Cài mới.** Thử nút Quay lại trong bước chọn ổ đĩa. Kiểm tra logo, tên mục EFI, màn hình đăng nhập và hai lần khởi động từ đĩa sau khi tháo USB.
+- [ ] **Cài mới.** Thử nút Quay lại trong bước chọn ổ đĩa. Kiểm tra logo và lặp lại hai lần khởi động sau khi tháo USB trên máy thật.
 - [ ] **Giao diện.** Chuyển Việt ↔ Anh, sáng ↔ tối và các mức thu phóng. Kiểm tra thẻ ổ đĩa, menu chuột phải, Thùng rác, tìm kiếm, lịch âm và thông báo ở cả màn hình 4:3 lẫn 16:9.
 - [ ] **Bộ gõ.** Thử Telex, VNI và chuyển Anh/Việt trong Cinnamon, Nemo, GTK, Qt, trình duyệt, ứng dụng Craft và Wine. Ghi tên ứng dụng khi báo lỗi.
 

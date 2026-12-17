@@ -1,4 +1,4 @@
-# NOVIRA Preview 10 trên máy ảo dev29
+# NOVIRA Preview 10 R2 trên máy ảo UEFI
 
 Ngày 17/12/2026. Đây là bản thử nội bộ cho máy x86-64. Giữ nguyên ISO Preview 9 để đối chiếu. Chưa có kết quả trên máy thật.
 
@@ -19,6 +19,14 @@ R2 dùng Bridge lab12.13 từ `327eb5b2867f210bb5da6f6b390f61b6125ae6f8`, SHA-25
 - dev30 dùng QEMU TCG đa luồng, q35 không HPET, UEFI, hai CPU ảo, RAM 4 GiB, không NIC, ổ ảo độc lập 64 GiB NVR30INSTALL. Phiên Live tự vào Cinnamon, mở kho ứng dụng tiếng Việt, Casper kiểm tra dữ liệu đạt. Mã máy trong /rofs dài 0 byte và trong phiên Live dài 33 byte. Đã kiểm tra sáu liên kết của Bridge, cấu hình tắt máy, tên máy và trình quản lý thiết bị.
 - Dịch vụ kiểm tra OTA cũ, bộ hẹn giờ và dịch vụ cập nhật lúc khởi động đều không hoạt động trên Live. systemd báo ConditionResult=no với các tệp chặn của NOVIRA. Không có card mạng nên không thể kết luận hoạt động mạng.
 - GitHub giới hạn từng tệp dưới 2 GiB. Sau khi thử chia thẳng .iso.001, 7-Zip mở nội dung bên trong. Đã chuyển sang ba phần .7z.001–003. Giải nén phần .001 khi có đủ ba phần tạo đúng một ISO có SHA-256 như trên. Đã đối chiếu năm mã băm do GitHub trả về cho ba phần, mã nguồn Bridge và SHA256SUMS. Bản nháp số 486071266, chưa công bố.
+
+### Cài đặt và hai lần khởi động từ ổ ảo
+
+- Cài mới ngoại tuyến bằng Ubiquity ở chế độ tự động, giữ mặc định không chọn codec bổ sung. Trình cài đặt thoát với mã 0. Đĩa ảo có phân vùng EFI 512 MiB và phân vùng ext4 63,5 GiB. Tệp `/target/etc/machine-id` dài 0 byte trước lần khởi động đầu và `/etc/machine-id` dài 33 byte sau khi khởi động. Chưa thử nút Quay lại trong bước chọn ổ.
+- Tắt Live bằng `systemctl poweroff`. Máy tự tắt, không phải nhấn Enter. Các mẫu QMP đến lúc ngắt kết nối không ghi nhận khay mở sớm hoặc lượt đọc thất bại. Vẫn cần thử nút Tắt máy trong Cinnamon và quay lại màn hình trên Dell Latitude 7480.
+- Tháo ISO và giữ nguyên đĩa cùng bộ nhớ UEFI của máy ảo. Cả hai lần bật máy đều chọn mục `NOVIRA` qua `\EFI\novira\shimx64.efi` và tới màn hình đăng nhập. Lần đầu đã đăng nhập Cinnamon, mở App Center, Bridge và Quản lý thiết bị bằng tiếng Việt. Công cụ liệt kê 16 thiết bị ảo. Lần hai chỉ kiểm tra đến màn hình đăng nhập. Tên người dùng CustomOS QA do kịch bản thử đặt.
+- `qa-dev24-installed.py --preview10` trả về 0. Đã xác nhận Wine 9.0 cả 32 và 64 bit, liên kết EXE/MSI, tám hình nền, bảng điều khiển và không thấy tên cũ trong các mục ứng dụng, tự khởi động được kiểm tra. `fcitx5-remote -n` trả về `lotus`. `dpkg --audit` và danh sách đơn vị systemd lỗi đều trống. Chưa kiểm tra nhập tiếng Việt trong từng ứng dụng hoặc cài và mở lại ứng dụng Windows trên R2.
+- Nhật ký cục bộ đã lọc ở `artifacts/customos/novira-preview10-r2-meta/dev30-installed.json`. Xem thêm `artifacts/qa/p10/r2-shutdown.log`, `r2-login.png`, `r2-login2.png`, `r2-bridge.png` và `r2-drivers.png`. [Điều kiện công bố còn thiếu](../security/novira-release-review.md).
 
 Lệnh chạy lại sau khi VM cũ tắt. Dùng `-Boot installed` thay `-Boot live` để tháo ISO và chỉ khởi động từ ổ đã cài.
 
