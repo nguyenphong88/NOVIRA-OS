@@ -12,13 +12,15 @@ Chủ dự án báo lỗi trong chat điều phối. Điều phối ghi mã lỗ
 
 | Mã | Hiện tượng | Phụ trách | Trạng thái |
 | --- | --- | --- | --- |
-| NOV-001 | [Trình cài UEFI R3 truy vấn PPA CaramOS](docs/security/novira-release-review.md) | Xử lý lỗi và điều phối | Đã tắt nguồn và kiểm tra URI trên dev34 và dev35. Còn bốn chỉ mục cũ. Chặn phát hành đến khi xử lý các gói còn phụ thuộc và đo lại lưu lượng. |
-| NOV-002 | [Zalo không hiện cửa sổ sau khi mở từ Desktop hoặc Start](docs/compatibility/novira-r3b-zalo-recovery.md) | Bridge và điều phối | Đã thử hai lối tắt ngoại tuyến trên dev33. R4 có lab12.21. Cần thử trên R4, máy thật và điều tra lần treo sau cài. |
+| NOV-001 | [Trình cài UEFI R3 truy vấn PPA CaramOS](docs/security/novira-release-review.md) | Xử lý lỗi và điều phối | Dev35 đã thử dọn và khôi phục trên bản sao. Cần thử overlay, ảnh mới, thay nguồn bảy gói và kiểm tra lưu lượng. |
+| NOV-002 | [Zalo và hai lối tắt](docs/compatibility/novira-preview10-r4.md) | Bridge và điều phối | R4 mở lại ngoại tuyến. Còn báo bận khi mở trùng. Kiểm thử riêng lab12.25 trên bản sao R4 và đối chiếu máy thật. |
 | NOV-003 | Nemo thiếu ô tìm kiếm và nút làm mới, Desktop thiếu Làm mới | Xử lý lỗi và điều phối | Đã thử thư mục cục bộ trên dev33 và tìm kiếm trên dev34 R4. Cần thử ổ rời, thư mục mạng và kiểm tra cảnh báo GTK. |
-| NOV-004 | Chuẩn bị thư viện trước khi mở EXE/MSI | Bridge | Nhánh riêng thử Mono với hai MSI đã ghim, nâng lab12.24 trên dev26. Chờ kiểm tra sau khi tắt và bật lại, VC++, .NET Framework, quyền cài và phục hồi khi lỗi. |
+| NOV-004 | Chuẩn bị thư viện trước khi mở EXE/MSI | Bridge | Đã xác nhận đăng nhập QA dev26 sau khi tắt hẳn với lab12.24. Còn VC++, .NET Framework, quyền cài và phục hồi khi lỗi. |
 | NOV-005 | Đăng nhập kiểu Windows | Điều phối | Đã thử đăng nhập và gỡ gói trên dev33, đăng nhập R4 trên dev34 và dev35. Còn nền đen trước Desktop trên TCG. Cần thử nhiều tài khoản, màn nhỏ, trợ năng và nâng cấp Slick. |
 | NOV-006 | Biểu tượng bị cắt ở 125%, WordCraft chậm | Điều phối | Dev34 R4 chuyển tự động → 125% → tự động, thanh tác vụ 40 → 50 → 40 px. Cần thử nhiều lần trên laptop và đo WordCraft. |
 | NOV-007 | Tách nguồn cập nhật và kiểm tra phiên bản trước phát hành | Điều phối | R4 có công cụ kiểm tra thủ công, đã thử kho APT ký cục bộ. Chưa cấp khóa phát hành, chưa triển khai cài OTA hay thử khôi phục. |
+| NOV-008 | Dev34 WHPX mất phản hồi sau khi Zalo đã đóng | Điều phối | QMP tạm dừng, WHPX không lưu được RAM. Chờ quyền đóng dev34, kiểm tra nhật ký trên bản sao và đối chứng TCG. |
+| NOV-009 | App Center tạm báo không phản hồi khi tải danh mục trên dev35 | Điều phối | Đã tự hồi phục. Cần đo lại trên máy thật và phân biệt ảnh hưởng TCG. |
 
 Xem [biên bản sau R3B](docs/compatibility/novira-after-r3b.md) để dựng lại các gói và [hướng dẫn thử R4](docs/compatibility/novira-preview10-r4.md) để kiểm tra trên máy riêng.
 

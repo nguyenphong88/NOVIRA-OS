@@ -2,7 +2,11 @@
 
 **18/12/2026 · [Preview 10 R4](docs/compatibility/novira-preview10-r4.md) để thử trên máy riêng**
 
-ISO `89a88ca7` có màn đăng nhập NOVIRA, tìm kiếm và làm mới của Nemo, thu phóng tự động, Bridge lab12.21 và Wine 11.7 riêng. Dev34 BIOS đã chạy Live, cài, tắt, bật lại từ ổ ảo, đăng nhập và kiểm tra 44 mục. Đã thử tìm kiếm và đổi cỡ chữ 125% rồi trở lại tự động. Chưa thử Zalo trên chính R4. Gói lab12.24 còn ở nhánh riêng. Chưa đủ điều kiện công bố theo [biên bản bảo mật](docs/security/novira-release-review.md).
+ISO `89a88ca7` có màn đăng nhập NOVIRA, tìm kiếm và làm mới của Nemo, thu phóng tự động, Bridge lab12.21 và Wine 11.7 riêng. Dev34 BIOS đã chạy Live, cài, tắt, bật lại từ ổ ảo, đăng nhập và kiểm tra 44 mục. Đã thử tìm kiếm và đổi cỡ chữ 125% rồi trở lại tự động. Chưa đủ điều kiện công bố theo [biên bản bảo mật](docs/security/novira-release-review.md).
+
+Trên R4, đã cài Zalo từ Downloads, mở đến đăng nhập ngoại tuyến từ Desktop và Start sau khi tắt hẳn. Bấm thêm khi đang chạy còn báo bận. Dev34 mất phản hồi sau khi thoát Zalo, đang tạm dừng, chưa có snapshot RAM dùng được. Không kết luận nguyên nhân. Task Bridge đã thử sửa hành vi nhấp lặp trên dev26 với lab12.25. Chưa thay gói trong R4.
+
+Dev35 đã tắt sạch sau khi thử tách và phục hồi bốn chỉ mục cũ trên bản sao. Mô phỏng nâng cấp không gỡ gói nhưng còn thiếu phương án cho login, passwd, rsync và bảy gói mang phiên bản CaramOS. Xem [kết quả và lệnh chạy](docs/security/novira-release-review.md). Commit ea84060 chuẩn bị quy trình dựng r5, chưa tạo ISO.
 
 Dev35 UEFI dùng TCG do WHPX gặp lỗi MMIO trước GRUB. Đã chạy Live, cài, tắt, bật từ mục NOVIRA trên ổ ảo không gắn ISO, đăng nhập và mở App Center. Cả 44 mục đạt, danh sách phiên bản gói trùng dev34. Ghi nhận khoảng nền đen có con trỏ lúc vào phiên. Còn kiểm tra máy thật, WordCraft, Zalo, nguồn gói và lưu lượng mạng. Đối chiếu lại ISO bằng lệnh ở cuối [biên bản R4](docs/compatibility/novira-preview10-r4.md).
 

@@ -18,6 +18,23 @@ Sáu gói thuộc nguồn fcitx5 và gói fastfetch trùng tên và phiên bản
 
 Sau khởi động nguội dev35 vẫn có bốn tệp cũ. Danh sách URI chỉ gồm Mint, Ubuntu, Ubuntu Security và Lotus. Với cache ngoại tuyến, apt-cache policy cho fcitx5 báo bản đã cài 5.1.7-1build3+caramos1 ở /var/lib/dpkg/status, bản Noble 5.1.7-1build3 thấp hơn. Fastfetch 2.71.0-0caramos1 chỉ có trong trạng thái đã cài. Cả hai ứng viên bằng bản đang có. Chưa có bằng chứng về ứng viên mới ở thời điểm kiểm tra trực tuyến.
 
+### Thử trên bản sao các chỉ mục dev35 sau R4
+
+Ngày 18/12, mã ea84060, tài khoản QA thường, dev35 không NIC. Đã đối chiếu SHA-256 tệp chuyển qua serial. Chạy qa-r4-apt.py trong thư mục tạm với bản sao 98 tệp chỉ mục thông thường ở cấp đầu và các nguồn, giữ chính sách ưu tiên thực tế của Mint. Không sao chép dữ liệu riêng, lock hoặc thư mục tải dở. Đầu ra chọn lọc ở `artifacts/qa/p10/apt-r4/dev35-verified.log`.
+
+- Tách đúng bốn chỉ mục đã nêu. Kiểm tra 94 tệp còn lại, chạy lại không thay đổi, danh sách URI vẫn có Ubuntu, Ubuntu Security, Mint và Lotus. Khôi phục đủ 98 tệp khớp băm. Không sửa cache của hệ đã cài.
+- Hai lượt đầu yêu cầu cả --no-download khi chưa có kho DEB trong máy nên mô phỏng trả 100. Lượt đầu còn thiếu đường dẫn preferences.d, đã thu hẹp cấu hình sang sourcelist và sourceparts. Lượt cuối dùng apt-get --simulate upgrade trên VM ngoại tuyến, trả 0, 404 tên gói được lên lịch và không có Remv. Không gói nào trong nhóm sáu gói fcitx5, fastfetch và Lotus được nâng trong phương án đó. Chưa giải quyết nguồn cập nhật của bảy gói mang phiên bản CaramOS.
+- Đối chiếu 19 gói High bằng ngưỡng của từng binary từ báo cáo USN ngày 17/12. Không áp ngưỡng chung theo mã nguồn vì telnet và inetutils-telnet khác cách đánh số phiên bản. Công cụ kiểm tra InRelease qua gpgv và keyring Ubuntu của guest, chỉ xử lý nội dung đã xác thực. Kiểm tra SHA-256 và kích thước của bốn chỉ mục amd64 Noble Security ngày 09/12. **16/19** có bản trong chỉ mục đạt ngưỡng. login và passwd thiếu trong chỉ mục này, cũng không được lên lịch. rsync được lên lịch nhưng bản security trong cache chỉ tới 3.2.8-0ubuntu0.24.04.1, cần đối chiếu lại mức 3.2.8-0ubuntu0.24.04.2. Chưa tải, xác minh hay cài DEB. Không suy ra hệ đã được vá hoặc keyring và cache hiện thời là mới nhất.
+- Đối chiếu bổ sung các thông báo Ubuntu cho [AccountsService](https://ubuntu.com/security/notices/USN-8580-1), [kmod](https://ubuntu.com/security/notices/USN-8226-1) và [Inetutils](https://ubuntu.com/security/notices/USN-8387-1). Với các nhóm khác vẫn cần đối chiếu nguồn hiện hành trước phát hành.
+
+Tái lập với tên đích chưa tồn tại trên máy dựng. Sau đó chuyển tệp r4-high.txt cùng qa-r4-security.py, qa-r4-apt.py và ba tệp check.py, stage.py, cache.py từ custom/apt-isolation tới cùng thư mục tạm riêng của QA trên dev34 hoặc dev35 đã cài, không NIC. Chạy hai lệnh cuối trong thư mục đó.
+
+    python -B tools/customos/qa-r4-security.py --prepare artifacts/qa/p10/r4-dev34-usn.json artifacts/qa/p10/apt-r4/r4-high.txt
+    python3 -B qa-r4-security.py r4-high.txt
+    python3 -B qa-r4-apt.py
+
+Đường dựng nội bộ r5 dùng nhánh đĩa từ builder6, không dựa vào builder9. Sau khi tắt PPA, cache.py apply lưu bốn tệp và SHA256SUMS ở build/customos/novira-apt-dev35-backup ngoài squashfs. Bước verify chạy trước đóng gói và khi kiểm tra ảnh. Nếu cần quay lui cây dựng, chạy cache.py restore trước mọi thao tác phục hồi nguồn. Không bật PPA trên hệ người dùng. Chưa chạy thử trên overlay dựng ISO hoặc trên ISO mới. Cần làm mới chỉ mục trong môi trường kiểm soát, xác minh nguồn, mô phỏng lại, xác nhận snapshot dùng được trước khi nâng cấp, kiểm tra Telex, khay, khởi động lại và khôi phục.
+
 ## Preview 10 R3B · 18/12/2026 · BLOCKED
 
 Chủ dự án yêu cầu [ảnh thử Bridge riêng](../compatibility/novira-preview10-r3b.md). SHA-256 bắt đầu bằng `08b2b59e`. Đối chiếu 2.220 gói với cùng dữ liệu USN như R3. Danh sách 352 gói dưới ngưỡng khớp hoàn toàn, trong đó có 19 gói mức High. 1.599 gói không khớp quy tắc. Không dùng số liệu này để chứng nhận Bridge, WineHQ hoặc ứng dụng tải sau. Tệp cục bộ `artifacts/qa/p10/r3b-live-usn.json`.
