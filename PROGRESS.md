@@ -2,7 +2,9 @@
 
 **19/12/2026 · [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) và bản vá danh sách Windows**
 
-R5 b99e4ce8 đã chạy Live BIOS và UEFI. Dev36 BIOS đã cài, tắt, mở lại không ISO, đăng nhập và kiểm tra hệ thống. Dev37 UEFI đang cài. Đã tái hiện lỗi bỏ sót ứng dụng có drive_c 0775 trên dev36 và thử thành công bản vá riêng qa2 từ Bridge 52717c1 với thư mục mẫu. Nhóm Bridge đang thử nâng cấp Zalo trên bản sao. Chưa cho phép cập nhật trên dữ liệu thật.
+R5 b99e4ce8 đã chạy Live, cài đặt, tắt, khởi động lại từ ổ riêng và đăng nhập trên dev36 BIOS và dev37 UEFI ngoại tuyến. Có khoảng nền đen khi vào Desktop trên dev37. Chưa thử máy thật. Bản vá danh sách Windows qa2 từ Bridge 52717c1 đã được kiểm tra với thư mục mẫu trên cả hai máy. Dev37 đã thử quay lui về qa1. Giữ nguyên ISO gốc.
+
+[Nâng cấp Zalo 26.11.11 lên 26.11.12](docs/architecture/novira-bridge-updates.md) không đạt yêu cầu vì bộ cài tự gọi gỡ và hỏi xóa dữ liệu. Trên bản sao dev26, chọn Không giữ được tệp giả. Sau khởi động lại đã đến màn đăng nhập ngoại tuyến. Không bật cập nhật. Bước tiếp theo là kiểm tra lab12.26 độc lập, thử cơ chế nâng cấp không gỡ nếu có, đưa qa2 vào bộ dựng mới và lặp lại kiểm tra. Không cài đè bộ cài Zalo lên dữ liệu người dùng.
 
 Đã [tách kho GitHub](DECISIONS.md) và kiểm tra hai nhánh khớp bản sao trước khi tách. Bản sao lưu lịch sử ở `artifacts/qa/github-before-detach/NOVIRA-OS.bundle`. Không đẩy thay đổi cục bộ hoặc ISO. Đã dọn khoảng 42,76 GiB tệp dựng và cache cũ, có hai bảng kê `pruned-*.csv` trong `artifacts/qa/p10/nov010-r5/`.
 
