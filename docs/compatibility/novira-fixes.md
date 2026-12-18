@@ -57,9 +57,51 @@ Kiểm tra lại trên cây giải nén từ ISO cuối và bản sao hệ đã 
   Cần đối chiếu cấu hình APT thực tế và ghi nhận DNS/HTTP(S) trong mạng QA
   khi cài UEFI/BIOS, khởi động lại và cập nhật. Các bước này chưa chạy.
 
-Fixture chỉ sao chép khai báo nguồn vào cây tạm để mô phỏng tái xuất hiện.
-Không chạy apt, dpkg hay sửa nguồn. Quay lui bằng cách bỏ commit kiểm tra
-khỏi nhánh tích hợp. Không có thay đổi hệ thống cần hoàn tác.
+## NOV-001 · Cô lập có thể hoàn tác trên staging dev33
+
+Log nối tiếp dev33 dòng 237 xác nhận tên caramos-ppa.sources, fcitx5-lotus.list
+và official-package-repositories.list. Danh sách này chưa chứng minh hash của
+tệp đã cài. [stage.py](../../custom/apt-isolation/stage.py) chỉ chấp nhận đúng
+`etc/apt/sources.list.d/caramos-ppa.sources` từ blob Git của caramos-ota
+tại 16bf1a7, SHA-256
+`6e1fb316ac4129dbc55da4cdb2397f05dca00481d8eae95e4ec8cd3eed7e7af3`
+(LF), hoặc chính blob đó với đúng một dòng `Enabled: no` và LF ở đầu.
+Không chuẩn hóa CRLF, không di chuyển keyring và không xóa tệp do dpkg quản lý.
+
+Điều phối chạy sau bước cài gói, migration và OTA cuối cùng, trước smoke và
+step_repack. Dùng duy nhất cây build offline trong Linux cô lập, một tiến trình
+ghi, không có mount con. Giữ kiểm tra VM, overlay và mount của script dựng.
+
+```sh
+set -e
+stage="${WORK_DIR:?}/squashfs"
+python3 -B custom/apt-isolation/stage.py apply "$stage"
+python3 -B custom/apt-isolation/stage.py verify "$stage"
+python3 -B custom/apt-isolation/check.py "$stage"
+```
+
+- Apply và restore cần đường dẫn tuyệt đối đã phân giải kết thúc bằng
+  `build/customos/squashfs`, có tệp thường `build/customos/INTEGRATED`.
+  Tệp nguồn phải là tệp thường một liên kết, trên Linux có mode 0644 và
+  UID/GID trùng tiến trình dựng. Không chạy trên hệ đang dùng.
+- Apply và verify yêu cầu còn nguồn khác đang bật, chặn PPA trùng và dữ liệu
+  không đọc được. Apply so sánh SHA-256 từng tệp nguồn APT chuẩn còn lại
+  trước và sau thay thế nguyên tử. Nếu hậu kiểm lỗi, công cụ thử hoàn tác
+  khi đích vẫn đúng bytes vừa ghi. Khi gặp lỗi, dừng dựng và kiểm tra lại cây.
+  Mã 0 là đạt bước được gọi, 2 là bị chặn. Chạy lại cùng trạng thái không ghi.
+- Verify chỉ đọc, dùng được cả trên cây ISO giải nén có cùng quyền sở hữu.
+  Để hoàn tác staging, chạy `python3 -B custom/apt-isolation/stage.py restore "$stage"`.
+  Lệnh này khôi phục nguồn có PPA bật nên check.py phải trả 1 nếu các nguồn
+  khác hợp lệ. Không dùng restore cho bản dự định phát hành.
+- Chạy `python3 -B -m unittest discover -s custom/apt-isolation -v` trên fixture.
+  Đã thử round trip, hard link, thay đổi lạ, tái xuất hiện và lỗi hậu kiểm.
+  Không gọi apt hay dpkg trong fixture.
+
+**Chưa đạt điều kiện phát hành.** Hash các tệp khác không xác nhận sẵn có
+đủ kho Mint, Ubuntu, Lotus hay ứng viên thay thế. Cô lập có thể làm mất
+đường cập nhật các bản vá riêng của PPA. Điều phối phải xác minh nguồn
+thay thế, cache APT, hành vi conffile sau nâng cấp, OTA và lưu lượng cài đặt
+trên đúng ảnh. Chưa chạy bước này trên VM, ISO hoặc phần cứng.
 
 ## NOV-003 · Thanh công cụ Nemo và menu nền Desktop
 

@@ -54,7 +54,7 @@ def entries(source):
             fields[key] = value.strip()
 
 
-def check(root):
+def source_files(root):
     apt = root / "etc" / "apt"
     parts = apt / "sources.list.d"
     main = apt / "sources.list"
@@ -63,10 +63,15 @@ def check(root):
     sources = [main] if main.exists() else []
     if parts.exists():
         sources.extend(p for p in parts.iterdir() if p.suffix in {".list", ".sources"})
-    seen = False
     for source in sources:
         if source.is_symlink() or not source.is_file():
             raise ValueError
+        yield source
+
+
+def check(root):
+    seen = False
+    for source in source_files(root):
         for uri in entries(source):
             seen = True
             if inherited(uri):
