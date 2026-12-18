@@ -47,4 +47,11 @@ Bốn gói nội bộ ở artifacts/customos/after-r3b-internal có SHA256SUMS �
 - NOVIRA có trình kiểm tra theo yêu cầu, không chạy nền. Dự kiến dùng kho APT tĩnh qua HTTPS trên GitHub Pages. Chưa triển khai Pages hay cấp khóa. Cần /etc/novira/ota.json với url và channel cùng /usr/share/keyrings/novira-archive.gpg do root quản lý. Đã thử kho tạm có InRelease ký và DEB thử, từ chối thiếu chữ ký hoặc dữ liệu sửa đổi. Chỉ mô phỏng APT. Chưa cho cài, chưa kiểm thử Timeshift, quay lui, chống phát lại và nâng cấp thật.
 - Bridge ở nhánh riêng. Theo biên bản 5d08e0f trên codex/novira-bridge, lab12.22 lỗi quyền tệp, lab12.23 đã thử chuẩn bị Wine Mono sau xác nhận cho HTKK 5.8.6 và TCSOFT CRM 5.0.8 trên dev26 P9. Lần mở HTKK từ Desktop gặp màn đen, chưa kết luận nguyên nhân. Đã tìm thấy import VC++ v14 trong thành phần x86 của MISA. Chưa suy ra đầy đủ thư viện, chưa cài tự động VC++ hay .NET Framework, chưa gộp vào ảnh.
 
+## Bàn giao NOV-004 · 2b9fd80
+
+Điều phối đọc hai biên bản và tự đối chiếu gói amd64 lab12.23 trong worktree Bridge. Kích thước 39.036 byte và SHA-256 `7f1df07105e8334a75bbe788ae89ca3a74b498c8de168b5eb49899d56cc33c8c` khớp. Việc kiểm tra 11 tệp, 133 bài Linux và kết quả bên dưới do nhóm Bridge thực hiện trên môi trường riêng, chưa lặp lại trên R3B.
+
+- HTKK mở từ Start lưu được hồ sơ giả và xuất XML 3.602 byte. Không ký hoặc nộp. Hai lần thử Telex đều còn nguyên phím gõ. Chưa thử in. Lần thử từ Desktop làm phiên VM mất phản hồi, cần xác minh trạng thái đĩa trước khi tiếp tục.
+- iTaxViewer tự thoát. Cần thử lại với bộ đếm mới phân biệt XML do HTKK xuất và mẫu kiểm soát. CRM DEMO lỗi SQL. Chưa đủ điều kiện tích hợp lab12.23 hoặc phân phối bộ nhớ đệm thư viện.
+
 Tiếp theo thử nâng cấp greeter trên bản sao, kiểm tra các gói thay thế PPA, rồi chạy lại rà soát [trước phát hành](../security/novira-release-review.md) trên đúng ISO và hệ đã cài.
