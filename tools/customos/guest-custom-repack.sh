@@ -65,6 +65,9 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
     python3 custom/desktop/sync_nemo.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/desktop/notifications.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/desktop/stage_search.py "$WORK_DIR/squashfs"
+    if [[ $OUTPUT_ISO == NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso ]]; then
+        python3 custom/desktop/stage_panel_scale.py "$WORK_DIR/squashfs"
+    fi
     if [[ $variant == preview9 || $variant == preview10 ]]; then
         python3 custom/windows-bridge/preview9.py "$WORK_DIR/squashfs"
     fi
@@ -74,7 +77,9 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
     python3 custom/branding/check_media.py --hide-oem "$WORK_DIR/custom" "$WORK_DIR/squashfs"
 fi
 python3 custom/build-metadata/manifest.py --rootfs "$WORK_DIR/squashfs" --casper "$WORK_DIR/custom/casper"
-python3 custom/windows-bridge/check_iso.py "$WORK_DIR/custom/casper" "$variant"
+manifest_variant=$variant
+if [[ $OUTPUT_ISO == NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso ]]; then manifest_variant=preview10r3; fi
+python3 custom/windows-bridge/check_iso.py "$WORK_DIR/custom/casper" "$manifest_variant"
 if [[ $variant == preview9 || $variant == preview10 ]]; then
     # The inherited repacker's tmp/* glob leaves a hidden dconf cache behind.
     # Only clear the temporary content on this private, disposable stage.

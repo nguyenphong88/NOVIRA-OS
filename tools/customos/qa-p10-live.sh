@@ -1,10 +1,15 @@
 #!/bin/bash
 # Run as the unprivileged Live account, from the serial console. No system changes.
 set -eu
-test "$(cat /sys/block/vda/serial)" = NVR30INSTALL
+serial=$(cat /sys/block/vda/serial)
+case "$serial" in
+    NVR30INSTALL) test -d /sys/firmware/efi; bridge=0.1~lab12.13 ;;
+    NVR31INSTALL) test ! -d /sys/firmware/efi; bridge=0.1~lab12.16 ;;
+    NVR32INSTALL) test -d /sys/firmware/efi; bridge=0.1~lab12.16 ;;
+    *) exit 1 ;;
+esac
 test "$(id -un)" = novira
 test "$(hostname)" = novira
-test -d /sys/firmware/efi
 test -e /run/.casper-boot
 test -f /rofs/etc/machine-id
 test ! -s /rofs/etc/machine-id
@@ -25,10 +30,15 @@ test -f /usr/share/fonts/truetype/be-vietnam-pro/OFL.txt
 test -x /usr/bin/novira-device-manager
 grep -F 'noviraCalculate(pattern_raw)' /usr/share/cinnamon/applets/Cinnamenu@json/5.8/applet.js
 grep -F 'GRUB_DISTRIBUTOR="NOVIRA"' /etc/default/grub /etc/default/grub.d/50_linuxmint.cfg
-test "$(dpkg-query -W -f='${Version}' novira-windows-bridge)" = '0.1~lab12.13'
+test "$(dpkg-query -W -f='${Version}' novira-windows-bridge)" = "$bridge"
+if [[ $serial != NVR30INSTALL ]];then
+    grep -Fx 'UseOnTheSpot=True' "$HOME/.config/fcitx5/conf/xim.conf"
+    test -s /usr/lib/i386-linux-gnu/libvulkan_lvp.so
+    grep -F 'const logicalHeight = panelHeight' /usr/share/cinnamon/applets/grouped-window-list@cinnamon.org/appGroup.js
+fi
 test "$(grep -c '=novira-windows-bridge\.desktop$' "$HOME/.config/mimeapps.list")" = 6
 test -s /usr/lib/novira-windows-bridge/office_bundle.py
 test ! -e /usr/bin/caramos-lab
 cat /proc/cmdline
 systemctl show -p ActiveState,SubState,Result casper-md5check.service
-echo DEV30_LIVE_CHECKS_OK
+echo "$serial LIVE_CHECKS_OK"

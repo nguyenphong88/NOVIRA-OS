@@ -15,7 +15,7 @@ from runtime_assets import render
 
 PACKAGE='customos-branding-runtime'
 VERSION='0.1.11~dev1'
-LIVE_VERSION='0.1.6~dev1'
+LIVE_VERSION='0.1.7~dev1'
 GUIDE='file:///usr/share/doc/novira/help.html'
 LIVE_PRELOAD='usr/lib/customos/preload-live-shutdown'
 LIVE_CACHE='usr/lib/systemd/system/casper.service.d/50-novira-preload.conf'
@@ -35,7 +35,10 @@ def label_hook(brand,source):
     text=once(data.decode('utf-8'),'NAME=CaramOS','NAME='+shlex.quote(brand['product_name']))
     text=once(text,'rm -f "$TARGET/usr/lib/ubiquity/target-config/50caramos_root_label"',
               'rm -f "$TARGET/'+LABEL_HOOK+'" "$TARGET/'+LABEL_HOOK+'.customos-upstream"')
-    return text.replace('echo "CaramOS:','echo "CustomOS:')
+    # Ubiquity passes stdout straight to debconf. sfdisk prints the new
+    # partition name there, which can block the next installer command.
+    text=once(text,'#!/bin/sh\n','#!/bin/sh\nexec 1>&2\n')
+    return text.replace('echo "CaramOS:','echo "NOVIRA:')
 
 def write(root,name,text,mode=0o644):
     path=root/name

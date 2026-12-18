@@ -20,15 +20,26 @@ src=/home/builder/p10-check
 if [[ $revision == r3 ]]; then
     src=/home/builder/p10-r3-check
     python3 "$src/custom/localization/stage.py" --verify-wordcraft --rootfs "$tmp/root"
+    python3 "$src/custom/desktop/stage_panel_scale.py" --verify "$tmp/root"
 fi
 sha256sum -c "$iso.sha256"
 cmp "$src/meta/filesystem.manifest" "$tmp/media/casper/filesystem.manifest"
 cmp "$src/meta/filesystem.manifest-remove" "$tmp/media/casper/filesystem.manifest-remove"
-python3 "$src/custom/windows-bridge/check_iso.py" "$tmp/media/casper" preview10
+variant=preview10
+if [[ $revision == r3 ]];then variant=preview10r3;fi
+python3 "$src/custom/windows-bridge/check_iso.py" "$tmp/media/casper" "$variant"
 mkdir "$tmp/deb"
 dpkg-deb -x "$src/novira-windows-bridge.deb" "$tmp/deb"
 (
 cd "$tmp/root"
+if [[ $revision == r3 ]];then
+    grep -Fx 'exec 1>&2' usr/lib/ubiquity/target-config/50caramos_root_label
+    for f in bridge_policy.py bridge_updates.py; do
+        cmp "usr/lib/novira-windows-bridge/$f" "$tmp/deb/usr/lib/novira-windows-bridge/$f"
+    done
+    for arch in i386 x86_64; do test -s "usr/lib/$arch-linux-gnu/libvulkan_lvp.so"; done
+    test -s usr/share/doc/mesa-vulkan-drivers/copyright
+fi
 test -s usr/share/cinnamon/cinnamon-settings/modules/cs_novira.py
 test -s usr/share/doc/novira/help.html
 test ! -e usr/share/caramos-ota/lab
@@ -77,8 +88,12 @@ grep -F /run/novira-live-poweroff usr/sbin/casper-stop
 test -s usr/lib/systemd/system-generators/novira-live-medium
 test -s usr/lib/systemd/system/novira-live-poweroff.service
 test -s usr/bin/novira-device-manager
+echo "df84f3c9690d0624f9c39a8fbdfa389771191ed1d00abf1b9c3f8da9877d9432  $src/novira-device-manager_0.1~lab1_all.deb" | sha256sum -c -
+dpkg-deb -x "$src/novira-device-manager_0.1~lab1_all.deb" "$tmp/device"
 for f in device_manager.py device_inventory.py; do
-    cmp "usr/lib/novira-device-manager/$f" "$src/custom/drivers/$f"
+    # build_device_manager.py uses read_text/write_text on Linux (universal newlines).
+    cmp "usr/lib/novira-device-manager/$f" "$tmp/device/usr/lib/novira-device-manager/$f"
+    sed 's/\r$//' "$src/custom/drivers/$f" | cmp - "usr/lib/novira-device-manager/$f"
 done
 python3 "$src/custom/build-metadata/image_state.py" --verify "$tmp/root"
 lsinitramfs "$tmp/media/casper/initrd.lz" > "$src/initrd.list"

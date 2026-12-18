@@ -10,21 +10,33 @@ import re
 from pathlib import Path
 import subprocess
 
+if not __debug__:
+    raise SystemExit('QA requires assertions')
 assert 'boot=casper' in Path('/proc/cmdline').read_text().split()
 live_users = [field.split('=', 1)[1] for field in Path('/proc/cmdline').read_text().split()
               if field.startswith('username=')]
 if live_users not in (['caram'], ['novira']):
     raise SystemExit('Require a known Live QA account')
 if live_users == ['novira']:
-    if Path('/sys/block/vda/serial').read_text().strip() != 'NVR30INSTALL' or not Path('/sys/firmware/efi').is_dir():
-        raise SystemExit('Require the named Preview 10 UEFI QA disk')
+    serial = Path('/sys/block/vda/serial').read_text().strip()
+    efi = Path('/sys/firmware/efi').is_dir()
+    if (serial, efi) not in {('NVR30INSTALL', True), ('NVR31INSTALL', False), ('NVR32INSTALL', True)}:
+        raise SystemExit('Require the named Preview 10 QA disk with matching firmware')
+    if serial != 'NVR30INSTALL':
+        assert list(Path('/sys/class/net').iterdir()) == [Path('/sys/class/net/lo')]
+        assert 'novira-windows-bridge 0.1~lab12.16' in Path('/cdrom/casper/filesystem.manifest').read_text().splitlines()
 authority = '/home/' + live_users[0] + '/.Xauthority'
 assert subprocess.check_output(['findmnt', '-n', '-o', 'FSTYPE', '/'], text=True).strip() == 'overlay'
 assert subprocess.check_output(['findmnt', '-n', '-o', 'FSTYPE', '/rofs'], text=True).strip() == 'squashfs'
 assert Path('/sys/block/vda/size').read_text().strip() == '134217728'
 assert [p.name for p in Path('/sys/block').glob('vd*')] == ['vda']
 assert not list(Path('/sys/block/vda').glob('vda[0-9]*')), 'Refuse a partitioned disk; inspect its state first'
-assert 'QEMU' in Path('/proc/cpuinfo').read_text()
+if live_users == ['novira'] and serial == 'NVR31INSTALL':
+    # WHPX reports the physical CPU model instead of QEMU.
+    assert Path('/sys/class/dmi/id/sys_vendor').read_text().strip() == 'QEMU'
+    assert Path('/sys/class/dmi/id/product_name').read_text().strip() == 'Standard PC (Q35 + ICH9, 2009)'
+else:
+    assert 'QEMU' in Path('/proc/cpuinfo').read_text()
 status = Path('/tmp/customos-qa/installer-exit-code')
 assert not status.exists(), 'Preserve the previous installer result'
 password = os.environ.pop('QA_PASSWORD', None)

@@ -1,5 +1,5 @@
 # Export only the local dev29 candidate and its verification records.
-param([Parameter(Mandatory=$true)][string]$Python,[ValidateSet('r2','r3')][string]$Revision='r2')
+param([Parameter(Mandatory=$true)][string]$Python,[ValidateSet('r2','r3')][string]$Revision='r2',[ValidateRange(2,9)][int]$Run=2)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 Push-Location $root
@@ -11,9 +11,10 @@ try {
     $meta="artifacts/customos/novira-preview10-$Revision-meta"
     $sums='artifacts/customos/SHA256SUMS'
     if ((Test-Path $dest) -or (Test-Path "$dest.part") -or (Test-Path $meta) -or (Select-String -LiteralPath $sums -SimpleMatch $name)) { throw 'Existing candidate or partial export preserved' }
-    $builder=Get-Content artifacts/qa/dev29-builder2.json -Raw | ConvertFrom-Json
+    if (($Revision -eq 'r3') -ne ($Run -ge 3)) {throw 'Revision and builder mismatch'}
+    $builder=Get-Content "artifacts/qa/dev29-builder$Run.json" -Raw | ConvertFrom-Json
     $port=Get-NetTCPConnection -LocalPort 58222 -State Listen -LocalAddress 127.0.0.1
-    if ($port.OwningProcess -ne $builder.pid -or $builder.disk -ne 'dev29-builder2.qcow2') {throw 'Wrong builder'}
+    if ($port.OwningProcess -ne $builder.pid -or $builder.disk -ne "dev29-builder$Run.qcow2") {throw 'Wrong builder'}
     $opts=@('-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile=artifacts/vm/known_hosts','-o','IdentitiesOnly=yes','-o','ServerAliveInterval=20','-i','artifacts/vm/build_ed25519','-P','58222')
     $vm='builder@127.0.0.1:'
     New-Item -ItemType Directory -Path $meta | Out-Null

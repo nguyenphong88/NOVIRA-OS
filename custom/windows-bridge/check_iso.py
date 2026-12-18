@@ -10,7 +10,17 @@ REQUIRED = {BRIDGE, 'wine', 'wine64', 'wine32:i386', 'bubblewrap', 'libseccomp2'
 P9_GRAPHICS = {'libgl1:i386', 'libegl1:i386', 'libgl1-mesa-dri:i386', 'libvulkan1:i386'}
 
 
-def verify(manifest, removal, enabled, preview9=False, *, preview10=False):
+R3_PINS = {
+    BRIDGE: '0.1~lab12.16',
+    'customos-desktop-defaults': '0.1.11~dev1',
+    'customos-app-center-ui': '0.1.7~dev1',
+    'mesa-vulkan-drivers': '25.2.8-0ubuntu0.24.04.5',
+    'mesa-vulkan-drivers:i386': '25.2.8-0ubuntu0.24.04.5',
+}
+
+
+def verify(manifest, removal, enabled, preview9=False, *, preview10=False, r3=False):
+    preview10 = preview10 or r3
     preview9 = preview9 or preview10
     if preview9 and not enabled:
         raise ValueError('Preview 9 must include Bridge')
@@ -33,7 +43,12 @@ def verify(manifest, removal, enabled, preview9=False, *, preview10=False):
     missing = required - packages.keys()
     if missing:
         raise ValueError(f'Missing Bridge dependencies {sorted(missing)}')
-    if packages[BRIDGE] != ('0.1~lab12.13' if preview10 else '0.1~lab12.4' if preview9 else '0.1~lab12.1'):
+    if r3:
+        required.update(R3_PINS)
+        for pkg, version in R3_PINS.items():
+            if packages.get(pkg) != version:
+                raise ValueError('Unexpected R3 package: ' + pkg)
+    elif packages[BRIDGE] != ('0.1~lab12.13' if preview10 else '0.1~lab12.4' if preview9 else '0.1~lab12.1'):
         raise ValueError('Wrong Bridge version')
     if preview9 and any(packages[p] != '9.0~repack-4build3'
                         for p in ('wine', 'wine64', 'wine32:i386')):
@@ -48,5 +63,5 @@ if __name__ == '__main__':
     folder = Path(sys.argv[1])
     verify((folder / 'filesystem.manifest').read_text(),
            (folder / 'filesystem.manifest-remove').read_text(),
-           sys.argv[2] in ('bridge', 'preview9', 'preview10'), sys.argv[2] == 'preview9',
-           preview10=sys.argv[2] == 'preview10')
+           sys.argv[2] in ('bridge', 'preview9', 'preview10', 'preview10r3'), sys.argv[2] == 'preview9',
+           preview10=sys.argv[2] == 'preview10', r3=sys.argv[2] == 'preview10r3')

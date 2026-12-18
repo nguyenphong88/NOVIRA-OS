@@ -39,5 +39,27 @@ class ManifestTests(unittest.TestCase):
         for wrong in ('lab12.4', 'lab12.11'):
             with self.assertRaises(ValueError):
                 verify(manifest.replace('lab12.13', wrong), '', True, preview10=True)
+
+        with self.assertRaises(ValueError):
+            verify(manifest, '', True, preview9=True)
+
+    def test_r3(self):
+        from check_iso import R3_PINS
+        pkgs = dict(line.split() for line in self.full.splitlines())
+        pkgs.update({key: '1' for key in P9_GRAPHICS})
+        pkgs.update({key: '9.0~repack-4build3' for key in ('wine', 'wine64', 'wine32:i386')})
+        pkgs.update(R3_PINS)
+        pkgs['novira-device-manager'] = '0.1~lab1'
+        pkgs['mesa-vulkan-drivers:amd64'] = pkgs.pop('mesa-vulkan-drivers')
+        manifest = ''.join(f'{key} {value}\n' for key, value in pkgs.items())
+        verify(manifest, '', True, r3=True)
+        for key in R3_PINS:
+            with self.assertRaises(ValueError):
+                verify(manifest, key, True, r3=True)
+        for wrong in ('lab12.16', 'mesa-vulkan-drivers:i386', '0.1.11~dev1', '0.1.7~dev1'):
+            with self.assertRaises(ValueError):
+                verify(manifest.replace(wrong, 'other'), '', True, r3=True)
+        with self.assertRaises(ValueError):
+            verify(manifest, '', True, preview10=True)
         with self.assertRaises(ValueError):
             verify(manifest, '', True, preview9=True)

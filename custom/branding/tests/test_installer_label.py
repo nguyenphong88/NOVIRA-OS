@@ -30,6 +30,7 @@ class CustomLabelTests(unittest.TestCase):
         # GPT name throughout installer hooks even after the disk label changed.
         stubs['e2label']='printf %s "$2" > "$T_STATE/fslabel"\necho "e2label $*" >> "$T_LOG"\n'
         stubs['sfdisk']='for last; do :; done\nprintf %s "$last" > "$T_STATE/partlabel"\necho "sfdisk $*" >> "$T_LOG"\n'
+        stubs['sfdisk'] += 'echo "PARTITION name changed."\n'
         for name,body in stubs.items():
             path=self.bin/name; path.write_text('#!/bin/sh\n'+body); path.chmod(0o755)
     def run_hooks(self,**scenario):
@@ -47,6 +48,7 @@ class CustomLabelTests(unittest.TestCase):
         for hook in active:
             result=subprocess.run(['sh',str(hook)],env=env,capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stderr)
+            self.assertEqual(result.stdout, '', 'unexpected output on the debconf channel')
         self.assertFalse((hooks/'50caramos_root_label').exists()); self.assertFalse((hooks/'50caramos_root_label.customos-upstream').exists())
         return log.read_text().splitlines()
     def test_single_active_adapter_preserves_brand_with_stale_kernel_gpt_cache(self):

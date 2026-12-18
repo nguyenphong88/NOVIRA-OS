@@ -8,16 +8,23 @@ ROOT = Path(__file__).resolve().parents[2]
 NAME = 'NOVIRA-0.1-preview9-cinnamon-amd64.iso'
 
 
-def checked_vm(*, preview10=False, r2=False):
+def checked_vm(*, preview10=False, r2=False, r3=0):
     qa = ROOT / 'artifacts/qa'
     preview10 = preview10 or r2
     qmp, serial = (58244, 58226) if r2 else (58242, 58224)
     dev = 'dev30' if r2 else 'dev29' if preview10 else 'dev25'
+    if r3:
+        if r3 not in (31, 32) or r2:
+            raise SystemExit('Unexpected R3 device')
+        dev = f'dev{r3}'
+        qmp, serial = 58214 + r3, 58196 + r3
     record = json.loads((qa / f'novira-{dev}-config.json').read_text(encoding='utf-8-sig'))
     iso = ROOT / 'artifacts/customos' / (NAME.replace('preview9', 'preview10-r2' if r2 else 'preview10') if preview10 else NAME)
+    if r3:
+        iso = ROOT / 'artifacts/customos' / NAME.replace('preview9', 'preview10-r3')
     result = json.loads(iso.with_name(iso.stem + '-metadata-verification.json').read_text())
     if (record['qmpPort'] != qmp or record['network'] != 'none' or record['directKernelDebug']
-            or not record['serialSocket'] or record['firmware'] != 'uefi'
+            or not record['serialSocket'] or record['firmware'] != ('bios' if r3 == 31 else 'uefi')
             or Path(record['disk']) != qa / f'customos-{dev}-install.qcow2'
             or Path(record['iso']) != iso or not result['manifest_exact']
             or not result['removal_policy_exact'] or not result['metadata_md5_covered']

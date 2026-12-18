@@ -27,6 +27,7 @@ def labels(vi):
                     current='Giao diện hiện tại', start='Bố cục Start', apply='Áp dụng hoặc khôi phục…',
                     error='Không thể đổi giao diện', close='Đóng',
                     scale='Tỷ lệ hiển thị', fractional='Cho phép tỷ lệ lẻ (thử nghiệm)',
+                    text_scale='Chỉ đổi cỡ chữ', text_hint='Giữ tỷ lệ màn hình ở 100% để giảm tải đồ họa. Một số ứng dụng dùng cỡ chữ riêng.',
                     displays='Chọn tỷ lệ từng màn hình…',
                     hint='Chọn màn hình trong Bố cục rồi thử 125%, 150% hoặc 175% nếu có. '
                          'Tỷ lệ lẻ có thể làm mờ chữ hoặc tăng tải đồ họa.',
@@ -36,6 +37,7 @@ def labels(vi):
                 current='Current theme', start='Start menu layout', apply='Apply or restore…',
                 error='Cannot apply theme', close='Close',
                 scale='Display scaling', fractional='Allow fractional scaling (experimental)',
+                text_scale='Text size only', text_hint='Keep display scaling at 100% to reduce graphics load. Some apps use their own text size.',
                 displays='Choose scale per display…',
                 hint='Select a display in Layout and try 125%, 150% or 175% if available. '
                      'Fractional scaling can blur text or increase graphics load.',
@@ -194,6 +196,28 @@ class Module:
         section.add_row(modes)
 
         section = page.add_section(self.text['scale'])
+        row = SettingsWidget()
+        label = Gtk.Label(label=self.text['text_scale'], xalign=0)
+        row.pack_start(label, False, False, 0)
+        self.interface = Gio.Settings.new('org.cinnamon.desktop.interface')
+        factor = Gtk.Adjustment(value=1, lower=0.5, upper=3, step_increment=0.05, page_increment=0.25)
+        slider = Gtk.Scale(orientation=Gtk.Orientation.HORIZONTAL, adjustment=factor)
+        slider.set_digits(2)
+        slider.set_size_request(205, -1)
+        slider.connect('format-value', lambda _, value: f'{value:.0%}')
+        for value in (1, 1.25, 1.5):
+            slider.add_mark(value, Gtk.PositionType.BOTTOM, None)
+        slider.get_accessible().set_name(self.text['text_scale'])
+        self.interface.bind('text-scaling-factor', factor, 'value', Gio.SettingsBindFlags.DEFAULT)
+        self.interface.bind_writable('text-scaling-factor', slider, 'sensitive', False)
+        row.pack_end(slider, False, False, 0)
+        section.add_row(row)
+        row = SettingsWidget()
+        tip = Gtk.Label(label=self.text['text_hint'], xalign=0)
+        tip.set_line_wrap(True)
+        tip.set_max_width_chars(54)
+        row.pack_start(tip, True, True, 0)
+        section.add_row(row)
         row = SettingsWidget()
         row.pack_start(Gtk.Label(label=self.text['fractional']), False, False, 0)
         self.scaling = Gtk.Switch()

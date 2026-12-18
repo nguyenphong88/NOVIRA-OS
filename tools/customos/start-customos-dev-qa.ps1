@@ -24,6 +24,8 @@ $qmpPort=58243
 $serialPort=58225
 $logPrefix='customos-dev'
 $r2=$IsoName -eq 'NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso'
+$r3=$IsoName -eq 'NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso'
+if ($r3 -and !$Preview10QA) { throw 'Require Preview10QA' }
 if ($r2 -and !$Preview10QA) { throw 'Require Preview10QA' }
 if ($Preview10QA -and $r2) {
     if ($IsoName -ne 'NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev30-install.qcow2' -or $Preview9QA -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or $Firmware -ne 'uefi' -or !$SerialSocket) { throw 'Require separate dev30 Preview 10 UEFI QA' }
@@ -32,6 +34,16 @@ if ($Preview10QA -and $r2) {
     $qmpPort=58244
     $serialPort=58226
     $logPrefix='novira-dev30'
+}
+elseif ($r3) {
+    $dev=if ($Firmware -eq 'bios') {31} else {32}
+    if ($DiskName -ne "customos-dev$dev-install.qcow2" -or $Preview9QA -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or !$SerialSocket) {throw 'Require dedicated R3 disk and serial'}
+    if ($ReviewMedia -and $ReviewMedia -notin @('customos-packages-dev25-office.iso','customos-packages-dev30-wordcraft.iso')) {throw 'Unexpected QA CD'}
+    $qmpPort=58214+$dev
+    $serialPort=58196+$dev
+    $logPrefix="novira-dev$dev"
+    if (Get-NetTCPConnection -LocalPort $serialPort -State Listen -ErrorAction SilentlyContinue) {throw 'QA console busy'}
+    if ($dev -eq 31 -and ($VirtualClock -or !(Get-CimInstance Win32_ComputerSystem).HypervisorPresent)) {throw 'dev31 needs WHPX'}
 }
 elseif ($Preview10QA) {
     if ($IsoName -ne 'NOVIRA-0.1-preview10-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev29-install.qcow2' -or $Preview9QA -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or $ReviewMedia -or $Firmware -ne 'uefi' -or !$SerialSocket) { throw 'Require separate dev29 Preview 10 UEFI QA' }
@@ -81,6 +93,10 @@ $vmArgs=@('-name','customos-development-qa','-machine',$machineOption,'-accel','
 if ($Preview10QA) {
     $vmArgs[1]=$logPrefix
     $diskSerial=if ($r2) { 'NVR30INSTALL' } else { 'NVR29INSTALL' }
+    if ($r3) {
+        $diskSerial="NVR${dev}INSTALL"
+        if ($dev -eq 31) { $vmArgs[[array]::IndexOf($vmArgs,'-accel')+1]='whpx,kernel-irqchip=off' }
+    }
     $vmArgs[-1]="file=$DiskName,if=none,id=qa,format=qcow2"
     $vmArgs+=@('-device',"virtio-blk-pci,drive=qa,serial=$diskSerial")
 }

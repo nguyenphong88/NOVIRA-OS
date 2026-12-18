@@ -8,15 +8,18 @@ import sys
 root = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('action', choices=['create', 'type', 'serial'])
-parser.add_argument('--port', type=int, choices=[58242, 58243, 58244], default=58242)
-parser.add_argument('--profile', choices=['baseline', 'preview5', 'bridge20', 'preview8', 'preview9', 'preview10', 'preview10-r2'], default='baseline')
+parser.add_argument('--port', type=int, choices=[58242, 58243, 58244, 58245, 58246], default=58242)
+parser.add_argument('--profile', choices=['baseline', 'preview5', 'bridge20', 'preview8', 'preview9', 'preview10', 'preview10-r2','dev31','dev32'], default='baseline')
 args = parser.parse_args()
 r2 = args.profile == 'preview10-r2'
+r3 = int(args.profile[3:]) if args.profile in ('dev31','dev32') else 0
+if (r3 or args.port > 58244) and (not r3 or args.port != 58214 + r3):
+    parser.error('Require dedicated R3 port')
 if r2 != (args.port == 58244):
     parser.error('Require dedicated dev30 port')
-if args.profile in ('preview9', 'preview10', 'preview10-r2'):
+if r3 or args.profile in ('preview9', 'preview10', 'preview10-r2'):
     from qa_preview9 import checked_vm
-    if checked_vm(preview10=args.profile == 'preview10', r2=r2)['qmpPort'] != args.port:
+    if checked_vm(preview10=args.profile == 'preview10', r2=r2, r3=r3)['qmpPort'] != args.port:
         parser.error('Require the verified QA port')
 if args.profile == 'preview8':
     import json
@@ -44,9 +47,9 @@ else:
     password = powershell("[void][Reflection.Assembly]::LoadWithPartialName('System.Security'); $d=[Convert]::FromBase64String([Console]::In.ReadToEnd()); [Console]::Write([Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect($d,$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)))", sealed_file.read_text(encoding='ascii'))
     if args.action == 'serial':
         # Invoke only after observing the guest's password prompt (TTY echo off).
-        console_port = '58226' if r2 else '58224' if args.port == 58242 else '58225'
+        console_port = str(58196 + r3) if r3 else '58226' if r2 else '58224' if args.port == 58242 else '58225'
         command = [sys.executable, str(root / 'tools/customos/vm-console.py'), '--port', console_port, '--send-stdin', '--enter', '--wait', '3']
-        if r2:
+        if r2 or r3:
             command.append('--preview10')
     else:
         command = [sys.executable, str(root / 'tools/customos/qmp.py'), '--port', str(args.port), 'text-stdin']

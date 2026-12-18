@@ -22,6 +22,7 @@ preview["NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso"] = 10
 preview["NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso"] = 10
 legacy_bridge = a.iso_name == 'NOVIRA-0.1-preview8-bridge-cinnamon-amd64.iso'
 revision = 8 if legacy_bridge else preview.get(a.iso_name, 0)
+r3 = a.iso_name == 'NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso'
 bridge = legacy_bridge or revision >= 9
 if Path(a.iso_name).name != a.iso_name or not a.iso_name.startswith(('CustomOS-', 'NOVIRA-')) or not a.iso_name.endswith('.iso'):
     p.error('Require a CustomOS ISO basename')
@@ -110,6 +111,8 @@ if a.iso_name.startswith('NOVIRA-'):
                                      'app-center-ui':'0.1.6~dev1', 'branding-live':'0.1.6~dev1'})
                 if revision >= 8:
                     versions['desktop-defaults'] = '0.1.10~dev1' if revision >= 9 else '0.1.9~dev2'
+                    if r3:
+                        versions.update({'desktop-defaults':'0.1.11~dev1','app-center-ui':'0.1.7~dev1','branding-live':'0.1.7~dev1'})
                     assert b'novira-windows-transfer 0.1~lab1' in manifest.splitlines()
                     assert not any(line.split()[0].split(b':')[0] in
                                    (b'novira-windows-transfer', b'customos-desktop-defaults')
@@ -128,12 +131,18 @@ if a.iso_name.startswith('NOVIRA-'):
                     assert before.keys() <= packages.keys()
                 else:
                     assert packages == before
-                check_iso.verify(manifest.decode(), removal.decode(), bridge, revision >= 9, preview10=revision == 10)
+                check_iso.verify(manifest.decode(), removal.decode(), bridge, revision >= 9, preview10=revision == 10, r3=r3)
                 if revision == 10:
                     prior = path.parent / 'novira-preview9-meta' / 'filesystem.manifest'
                     allowed = dict(row.split() for row in prior.read_bytes().splitlines())
                     allowed[b'novira-windows-bridge'] = b'0.1~lab12.13'
                     allowed[b'novira-device-manager'] = b'0.1~lab1'
+                    if r3:
+                        allowed[b'customos-branding-live'] = versions['branding-live'].encode()
+                        for key, version in check_iso.R3_PINS.items():
+                            if key == 'mesa-vulkan-drivers':
+                                key += ':amd64'
+                            allowed[key.encode()] = version.encode()
                     assert packages == allowed
                     for cfg in ('/boot/grub/grub.cfg', '/isolinux/live.cfg'):
                         live = [row.split() for row in read(cfg).splitlines() if b'boot=casper' in row.split()]
