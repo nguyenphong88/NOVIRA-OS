@@ -1,5 +1,16 @@
 # Kiểm tra bảo mật và dữ liệu trước phát hành
 
+## Preview 10 R3 · 18/12/2026 · BLOCKED
+
+Chỉ thử nội bộ [R3 d0cd80c4](../compatibility/novira-preview10-r3.md). Dùng `tools/customos/qa-usn.py` và python-debian 1.1.1, đối chiếu băm wheel với PyPI. Dữ liệu [USN OVAL của Canonical](https://security-metadata.canonical.com/oval/com.ubuntu.noble.usn.oval.xml.bz2) tạo 2026-12-17T11:45:24, SHA-256 `20e1337c5f4478ec65b32a82375cf95e9fa30813519611ad45fdc9bb6727a341`. Lưu hai tệp `r3-live-usn.json` và `r3-installed-usn.json` ở `artifacts/qa/p10/`.
+
+| Phạm vi | Số gói | Dưới ngưỡng phiên bản | Trong đó có cảnh báo High | Không khớp quy tắc |
+| --- | ---: | ---: | ---: | ---: |
+| Manifest Live R3 | 2.219 | 352 | 19 | 1.598 |
+| dev31 sau khi cài thêm WordCraft | 2.114 | 351 | 19 | 1.494 |
+
+Ưu tiên đối chiếu nguồn và bản vá của accountsservice, apt, inetutils, kmod, rsync, shadow và webkit2gtk. Số gói không phải số CVE. Trình lọc so sánh phiên bản, bỏ qua 301 tham chiếu và chưa đánh giá đầy đủ điều kiện OVAL, bản vá chuyển ngược, ESM hay kernel HWE. Chưa rà hết ứng dụng, giấy phép và mạng. Cả hai máy thử không có NIC. Giữ bản nháp R2, không công bố R3.
+
 ## Preview 10 R2 · 17/12/2026 · BLOCKED
 
 Giữ bản phát hành GitHub số 486071266 ở chế độ nháp cho đến khi hoàn tất kiểm tra. Phạm vi là [ISO R2 và hệ thống cài từ ISO đó](../compatibility/novira-preview10.md), SHA-256 `460f678bdd9817dca682cc4e28d1b49fb3aa7965a867ff5b206254f8c47e4914`. Bản đầu có sẵn mã máy nên đã loại khỏi bộ tải xuống.

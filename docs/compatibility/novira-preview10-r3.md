@@ -2,6 +2,14 @@
 
 Mục tiêu là kiểm tra lại bộ cài, các sửa đổi sau [phản hồi R2](novira-preview10-r2-feedback.md), tỷ lệ màn hình và nền đồ họa cho Zalo. Không dùng tài khoản thật. Bản GitHub vẫn là nháp, chưa hoàn tất [kiểm tra trước phát hành](../security/novira-release-review.md).
 
+## Thử trên máy thật
+
+1. Sao lưu dữ liệu trước khi thử. Kiểm tra mã SHA-256 của ISO theo bảng dưới. Dùng USB trống từ 8 GB, xác nhận đúng thiết bị trước khi ghi vì thao tác sẽ xóa nội dung USB.
+2. Khởi động USB qua menu khởi động một lần, chọn **Start NOVIRA**. Thử ngoại tuyến trong Live trước. Không thay đổi phân vùng chứa dữ liệu. Nếu cần thử cài mới, chỉ chọn xóa đĩa trên ổ thử riêng đã sao lưu và đối chiếu đúng tên, dung lượng. Tháo USB theo thông báo rồi khởi động lại.
+3. Giữ độ phân giải gốc và tỷ lệ màn hình 100%. Trong **Giao diện NOVIRA**, thử **Chỉ đổi cỡ chữ** ở 125%. So sánh biểu tượng khi mở, thu nhỏ và ghim ứng dụng. Tránh bật tỷ lệ lẻ khi đang làm việc trên tài liệu vì còn lỗi màn hình đen trên VM.
+4. Mở WordCraft từ Start và thử một tài liệu trắng khi phông đã tải xong. Nếu thấy khung chữ nổi, ghi lại phiên bản, ngôn ngữ đăng nhập, bộ gõ, cỡ chữ và ứng dụng được mở từ đâu. Không gửi nội dung tài liệu thật.
+5. Bridge mặc định chưa mở được Zalo ổn định. Không dùng thông tin đăng nhập thật. Chỉ thử EXE đã kiểm tra nguồn. Không dùng lệnh dừng Wine để xử lý khi đang có dữ liệu quan trọng.
+
 ## Dựng và loại bản lỗi
 
 Trên dev29, dùng lớp ghi riêng, khóa bộ dựng và cô lập mạng khi đóng gói. Lần đầu tạo ISO mã băm bắt đầu bằng `270b94bf`. Khi cài BIOS trên dev31, thông báo của sfdisk lọt vào luồng lệnh debconf ở bước cấu hình đích. Trình cài không tiến thêm. Không dùng bản này. Đã lưu riêng ISO, đĩa ảo và log trong `artifacts/qa/p10/rejected-270b94bf/`.
@@ -29,6 +37,12 @@ Nếu máy chậm, có thể giữ màn hình 100% và thử **Giao diện NOVIR
 
 Đã gọi Muffin trên dev31, mức 125% được liệt kê và áp dụng. Chiều cao thanh do Cinnamon báo là 80 pixel, năm biểu tượng ứng dụng 64×64. Khi về 100%, các số tương ứng là 40 và 32×32. Hai vòng liên tiếp đúng kích thước. Vòng thứ ba truy vấn bị timeout, khi kiểm tra lại đã ở 125%. **Lỗi hiển thị vẫn còn**. Với llvmpipe và đầu ra Virtual-1, 125% đổi vùng vẽ từ 1280×800 sang 2048×1280 và ảnh QMP đen, kể cả lúc đã đóng cửa sổ Zalo và mở Nemo. Zalo còn tiến trình nền. Khôi phục 100% hiện lại desktop nhưng đã quan sát cửa sổ Zalo trắng. Khi tắt tỷ lệ lẻ và chỉ đổi cỡ chữ thành 1,25, Nemo hiển thị được, vùng vẽ vẫn 1280×800, biểu tượng ứng dụng 32×32. Đã trả về mặc định. Xem `r3-31-zalo-125b.png`, `r3-31-zalo-100b.png`, `r3-31-nemo-text125.png`.
 
+Trong lần khởi động thứ hai, sau khi thoát WordCraft và xác nhận không còn wineserver64, thử lại 125% và thấy cùng lỗi QMP đen. Hạ về 100% khôi phục hiển thị. Đã đặt lại cỡ chữ và tắt cờ thử nghiệm của Muffin. Xem `r3-31-clean-125.png`, `r3-31-clean-100.png`. Chưa quy được nguyên nhân cho GPU thật hay Cinnamon.
+
+## WordCraft 0.21.0
+
+Cài gói đã đối chiếu ở [báo cáo XIM](wordcraft-xim.md) từ đĩa thử riêng trong dev31. Sau cài, dpkg không báo lỗi. Cả hai lần dùng Lotus, XIM nhập tại chỗ, màn hình 100%, cỡ chữ 125%. Mở bằng gtk-launch từ phiên serial có LANG=vi_VN, WordCraft báo `invalid chg range`. Chưa thấy “ăn” trước dấu cách. Khi tìm WordCraft từ Start, tiến trình có LANG=vi_VN.UTF-8. Chuỗi Telex `awn` hiện “ăn”, sau đó ` cowm awn uoongs` hiện đủ “ăn cơm ăn uống” trên dòng với từ cuối đang ghép dấu. Xem `r3-31-wc-cin1.png`, `r3-31-wc-cin2.png`. Đóng cả hai trang trắng thử và chọn Không lưu. Chưa đo độ trễ trên máy thật.
+
 ## Bridge
 
 ISO dùng gói lab12.16 đã đối chiếu, giữ Wine 9 và bổ sung Mesa Vulkan i386 khớp amd64. Không đưa bộ cài Zalo, Wine Devel, kênh mạng QA hay cơ chế cập nhật thử vào ISO. Biên bản `f336885` của nhóm Bridge chỉ xác nhận QR trên Live P9 có mạng giới hạn. Biên bản `787dfc7` chỉ ghi nhận MISA đến bước thỏa thuận và thử cập nhật bằng dữ liệu mô phỏng. Các kết quả này không chứng minh Zalo, MISA hoặc cập nhật qua mạng hoạt động trên R3.
@@ -36,3 +50,5 @@ ISO dùng gói lab12.16 đã đối chiếu, giữ Wine 9 và bổ sung Mesa Vul
 Trên dev31 sau cài đặt, dùng bản nguồn `tools/customos/bridge-qa/graphics32.c` tại `787dfc7` trên nhánh Bridge, biên dịch -m32 -DPROBE_VK. EGL 1.5, GL_READBACK_OK, VK_ENUM bits=32 rc=0 devices=1. Cảnh báo DRI3, bộ dựng hình llvmpipe. Không xác nhận tăng tốc GPU thật.
 
 Đĩa QA riêng chỉ đọc chứa ZaloSetup-26.11.12.exe và WineHQ Devel 11.7. `qa-r3-zalo.py` chạy lần lượt prepare, fonts, gdi, install, inspect, launch. Dùng mã lab12.16 đã kiểm tra băm, thay runtime trong namespace cô lập, dùng phông mở, đặt renderer=gdi trực tiếp trong registry và bỏ cờ --disable-gpu riêng cho lần mở thử. Đã xác nhận cài, thoát hẳn, nhận đúng tệp x86 và chạy lại được tới trang đăng nhập tiếng Việt báo không có mạng. Xem `r3-31-b-zalo-reopen.png`. Chưa có mã QR hoạt động, đăng nhập, nhắn tin hoặc cập nhật. Đây là thử nghiệm riêng, không thay runtime hệ thống.
+
+**Cấu hình mặc định của ISO · FAILED.** Sau khi bật máy lần hai, nhấp đúp trong Nemo, chọn Dùng phông Việt và cài, chọn tiếng Việt. Có tệp chính ở thư mục Zalo-26.11.12, nhưng CrBrowserMain ở trạng thái Z, CrGpuMain còn chạy, wineserver64 -w vẫn chờ. Không thấy trang đăng nhập. Trong VM trống, sau khi đối chiếu PID và namespace, thử dừng riêng tiến trình GPU còn sót, rồi wineserver64 của đúng phiên bị kẹt. Chỉ lúc đó Bridge mới tự tạo lối tắt Desktop và Start, tên Zalo và biểu tượng riêng. Nhấp đúp lối tắt Desktop, xác nhận mở, tái hiện lỗi tiến trình chính thoát. Đã dừng phiên thử này và gửi chi tiết cho task Bridge. Không đưa thao tác cưỡng bức dừng vào sản phẩm. Xem `r3-31-stock-double.png`, `r3-31-stock-shortcut.png`, `r3-31-stock-shortcut-open.png`. Không thể tách riêng tác động của từng thay đổi giữa hai thử nghiệm.
