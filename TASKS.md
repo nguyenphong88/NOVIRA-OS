@@ -6,11 +6,13 @@ Cập nhật ngày 18/12/2026. Các mục dưới đây còn mở. Khi hoàn t�
 
 - [x] Thử trên dev30 các thay đổi ở màn hình đăng nhập, Máy tính, Start, tìm kiếm, lịch chung, thông tin hệ thống và tiến trình âm thanh. Xem [kết quả từng mục](docs/compatibility/novira-preview10-r2-feedback.md).
 - [x] Kiểm tra bộ lọc OEM trên cấu hình GRUB và ISOLINUX lấy từ R2. Dọn các ISO, ổ thử cũ đã xác minh.
-- [ ] Dựng lại gói giao diện và Kho ứng dụng, kiểm thử sáu mục ArtCraft với Launcher thật bằng cả hai ngôn ngữ.
+- [x] Dựng lại gói giao diện 0.1.11~dev1 và Kho ứng dụng 0.1.7~dev1 cho [R3](docs/compatibility/novira-preview10-r3.md).
+- [ ] Kiểm thử sáu mục ArtCraft với Launcher thật bằng cả hai ngôn ngữ.
 - [x] Cài WordCraft 0.21.0 trên dev30 và [so sánh với Firefox](docs/compatibility/wordcraft-xim.md). Đã thử XIM, tên locale và chế độ Uinput. Giữ nguyên mặc định Preedit.
 - [x] Thử lại từ đầu sau khi đăng nhập, mở WordCraft từ Cinnamon và chờ tải xong phông. Từ “ăn” hiện ngay trên dòng. Đối chiếu cấu hình máy thử với tệp do trình dựng tạo.
 - [ ] Kiểm tra khi đang tải phông, gõ nhanh, sửa dấu, VNI, lưu và mở DOCX, ứng dụng XIM khác và máy thật trước khi chọn mặc định ổn định.
-- [ ] Trên dev29, đưa gói giao diện và Kho ứng dụng mới vào bộ dựng riêng R3, đối chiếu phiên bản và SHA-256, chạy thử rồi dựng và kiểm tra nội dung ISO theo [hướng dẫn](docs/compatibility/wordcraft-xim.md).
+- [x] Trên dev29, đối chiếu gói, dựng và kiểm tra nội dung ISO R3. Đã loại lần dựng đầu bị kẹt ở bước đặt tên phân vùng.
+- [ ] Kiểm tra chuyển 100% ↔ 125% nhiều lần trên Latitude. Phân biệt biểu tượng ứng dụng với biểu tượng khay, so sánh độ trễ WordCraft khi đổi tỷ lệ màn hình với khi chỉ đổi cỡ chữ.
 - [ ] Kiểm tra menu trên ISO mới bằng UEFI và BIOS. Cài lại, đăng nhập, cập nhật MintReport, khởi động lại và kiểm tra thoát Live, rút USB, tắt máy. Đối chiếu trên Latitude sau VM.
 
 ## Kiểm tra Preview 10

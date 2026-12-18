@@ -15,7 +15,7 @@ def sha(path):
 
 action, = sys.argv[1:]
 home = Path.home()
-media = Path('/mnt')
+media = Path('/media/qa/NOVIRA_QA25')
 app = Path('/usr/bin/novira-windows-bridge')
 key = 'dddef07c11683561c6abe19c07bbc6202214136325d6b4b39311587a16a15eb8'
 work = home / 'r3-offline'
@@ -27,7 +27,8 @@ if (not __debug__ or home != Path('/home/qa') or os.getuid() != 1000
         or Path('/sys/class/dmi/id/sys_vendor').read_text().strip() != 'QEMU'
         or os.listdir('/sys/class/net') != ['lo'] or os.getenv('XMODIFIERS') != '@im=fcitx'
         or sp.check_output(['findmnt', '-no', 'SOURCE', '/']).strip() != b'/dev/vda3'
-        or sp.check_output(['findmnt', '-no', 'FSTYPE', '/mnt']).strip() != b'iso9660'
+        or sp.check_output(['findmnt', '-nro', 'SOURCE,FSTYPE', media]).strip() != b'/dev/sr0 iso9660'
+        or 'ro' not in sp.check_output(['findmnt', '-nro', 'OPTIONS', media], text=True).strip().split(',')
         or sha(media / 'SHA256SUMS') != '1b0ed83113352708ef445af22ffb6bc2bc21c24d2d82bea35c87d5e4e346140f'
         or sha(app) != '905a6e24f5f788c9c45b7a467ca0e12a1f0e6dcc4795b379ef19c83b08787995'):
     sys.exit('Require the reviewed dev31 guest, media and lab12.16')

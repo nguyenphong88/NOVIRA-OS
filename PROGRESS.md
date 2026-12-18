@@ -1,8 +1,14 @@
 # NOVIRA đang ở đâu?
 
-**Ngày 18/12/2026 · Đã thử trên R2, chuẩn bị Preview 10 R3**
+**Ngày 18/12/2026 · Preview 10 R3 đang thử nội bộ**
 
-Trên dev30, sau khi đăng nhập lại và mở [WordCraft 0.21.0](docs/compatibility/wordcraft-xim.md) từ Cinnamon, từ đầu tiên “ăn” và cả cụm “ăn cơm ăn uống” hiện trên dòng. Đã kiểm tra cả trước và sau dấu cách. Cấu hình thử chỉ được bật khi chọn R3 trong trình dựng. Bước tạo tệp đã chạy hai lần trên bản sao thử và khớp phiên đăng nhập. Chưa dựng ISO R3. Việc tiếp theo là dựng lại các gói giao diện và Kho ứng dụng, kiểm tra mã băm rồi chạy thử trên dev29.
+[R3](docs/compatibility/novira-preview10-r3.md) có mã băm bắt đầu bằng `d0cd80c4`. Đã vào Live BIOS và UEFI, đã cài và bật lại từ đĩa BIOS. Trên bản cài, Vulkan 32 bit nhận một thiết bị phần mềm. Zalo 26.11.12 mở lại được trang đăng nhập ngoại tuyến trong thử nghiệm riêng với Wine 11.7, GDI và phông mở. ISO vẫn dùng Wine 9 và Bridge lab12.16 ngoại tuyến.
+
+Mức 125% toàn màn hình còn lỗi trên máy ảo. Mức 100% và chỉ tăng cỡ chữ lên 125% đã hiện đúng cửa sổ Nemo. Cần thử trên Latitude. Chưa mở bản phát hành công khai.
+
+### Thử trước khi đóng gói R3
+
+Trên dev30, sau khi đăng nhập lại và mở [WordCraft 0.21.0](docs/compatibility/wordcraft-xim.md) từ Cinnamon, từ đầu tiên “ăn” và cả cụm “ăn cơm ăn uống” hiện trên dòng. Đã kiểm tra cả trước và sau dấu cách. Cấu hình thử chỉ được bật khi chọn R3 trong trình dựng. Bước tạo tệp đã chạy hai lần trên bản sao thử và khớp phiên đăng nhập.
 
 Đã thử [các sửa đổi sau phản hồi trên Dell Latitude 7480](docs/compatibility/novira-preview10-r2-feedback.md) trong máy ảo dev30 cài từ R2. Đồng hồ và chuông đã dùng chung lịch, ô tìm kiếm trên thanh tác vụ đã nhận chữ và Máy tính chỉ hiện một danh sách ổ. Các sửa đổi chưa có trong ISO R2. Vẫn cần kiểm tra hiện tượng nháy màn hình và độ ổn định khi gõ trong WordCraft.
 

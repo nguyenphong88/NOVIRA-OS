@@ -2,7 +2,11 @@
 
 Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem lỗi nào còn ảnh hưởng đến công việc của bạn, đọc [tiến độ hiện tại](PROGRESS.md).
 
-## Sau Preview 10 R2 · chưa đóng ISO
+## Preview 10 R3 · bản thử cục bộ
+
+- Thanh tác vụ giới hạn kích thước biểu tượng ứng dụng theo chiều cao của thanh. Có thể tăng riêng cỡ chữ trong Giao diện NOVIRA.
+- Sửa bước đặt tên phân vùng từng làm trình cài dừng trên máy ảo BIOS.
+- Bridge lab12.16 vẫn chạy ngoại tuyến. Bổ sung trình điều khiển Mesa Vulkan 32 bit để thử ứng dụng Windows trên hệ thống 64 bit.
 
 - Chuẩn bị cấu hình thử để WordCraft hiển thị chữ đang ghép dấu ngay trên dòng. Đã thử với Telex khi đăng nhập lại trên máy ảo.
 - Tạm ẩn cài đặt OEM trên USB. Màn hình đăng nhập chỉ liệt kê Cinnamon X11.
