@@ -5,7 +5,7 @@ set -euo pipefail
 for ns in mnt net;do [[ $(readlink /proc/self/ns/$ns) != "$(readlink /proc/1/ns/$ns)" ]];done
 cd /home/builder/src/CustomOS
 revision=${1:-r2}
-[[ $revision == r2 || $revision == r3 ]]
+[[ $revision == r2 || $revision == r3 || $revision == r3b ]]
 iso=NOVIRA-0.1-preview10-$revision-cinnamon-amd64.iso
 [[ -s "$iso.sha256" && -s "$iso" ]]
 tmp=$(mktemp -d /tmp/novira-media.XXXXXXXX)
@@ -17,8 +17,8 @@ mkdir "$tmp"/{media,root}
 mount -o loop,ro,nosuid,nodev,noexec "$iso" "$tmp/media"
 mount -o loop,ro,nosuid,nodev,noexec "$tmp/media/casper/filesystem.squashfs" "$tmp/root"
 src=/home/builder/p10-check
-if [[ $revision == r3 ]]; then
-    src=/home/builder/p10-r3-check
+if [[ $revision != r2 ]]; then
+    src=/home/builder/p10-$revision-check
     python3 "$src/custom/localization/stage.py" --verify-wordcraft --rootfs "$tmp/root"
     python3 "$src/custom/desktop/stage_panel_scale.py" --verify "$tmp/root"
 fi
@@ -26,13 +26,24 @@ sha256sum -c "$iso.sha256"
 cmp "$src/meta/filesystem.manifest" "$tmp/media/casper/filesystem.manifest"
 cmp "$src/meta/filesystem.manifest-remove" "$tmp/media/casper/filesystem.manifest-remove"
 variant=preview10
-if [[ $revision == r3 ]];then variant=preview10r3;fi
+if [[ $revision != r2 ]];then variant=preview10$revision;fi
 python3 "$src/custom/windows-bridge/check_iso.py" "$tmp/media/casper" "$variant"
 mkdir "$tmp/deb"
 dpkg-deb -x "$src/novira-windows-bridge.deb" "$tmp/deb"
 (
 cd "$tmp/root"
-if [[ $revision == r3 ]];then
+if [[ $revision == r3b ]]; then
+    for part in zalo_net.py zalo_proxy.py; do
+        cmp "usr/lib/novira-windows-bridge/$part" "$tmp/deb/usr/lib/novira-windows-bridge/$part"
+    done
+    test -s usr/share/doc/novira-wine-zalo-lab/copyright
+    test -s opt/novira/wine-11.7/opt/wine-devel/bin/wine
+    test ! -e opt/wine-devel
+    test -z "$(find opt/novira/wine-11.7 -type f \( ! -user root -o -perm /6022 \) -print -quit)"
+    test -z "$(find . -iname 'ZaloSetup*.exe' -print -quit)"
+    md5sum -c --quiet var/lib/dpkg/info/novira-wine-zalo-lab.md5sums
+fi
+if [[ $revision != r2 ]];then
     grep -Fx 'exec 1>&2' usr/lib/ubiquity/target-config/50caramos_root_label
     for f in bridge_policy.py bridge_updates.py; do
         cmp "usr/lib/novira-windows-bridge/$f" "$tmp/deb/usr/lib/novira-windows-bridge/$f"

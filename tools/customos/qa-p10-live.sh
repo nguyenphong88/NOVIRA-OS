@@ -6,6 +6,13 @@ case "$serial" in
     NVR30INSTALL) test -d /sys/firmware/efi; bridge=0.1~lab12.13 ;;
     NVR31INSTALL) test ! -d /sys/firmware/efi; bridge=0.1~lab12.16 ;;
     NVR32INSTALL) test -d /sys/firmware/efi; bridge=0.1~lab12.16 ;;
+    NVR33INSTALL)
+        test ! -d /sys/firmware/efi
+        bridge=0.1~lab12.20
+        test "$(dpkg-query -W -f='${Version}' novira-wine-zalo-lab)" = 11.7~noble-1+novira1
+        /opt/novira/wine-11.7/opt/wine-devel/bin/wine --version | grep '^wine-11\.7'
+        test -s /usr/lib/novira-windows-bridge/zalo_net.py
+        ;;
     *) exit 1 ;;
 esac
 test "$(id -un)" = novira

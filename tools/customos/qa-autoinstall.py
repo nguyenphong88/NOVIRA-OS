@@ -20,18 +20,23 @@ if live_users not in (['caram'], ['novira']):
 if live_users == ['novira']:
     serial = Path('/sys/block/vda/serial').read_text().strip()
     efi = Path('/sys/firmware/efi').is_dir()
-    if (serial, efi) not in {('NVR30INSTALL', True), ('NVR31INSTALL', False), ('NVR32INSTALL', True)}:
+    if (serial, efi) not in {('NVR30INSTALL', True), ('NVR31INSTALL', False), ('NVR32INSTALL', True), ('NVR33INSTALL', False)}:
         raise SystemExit('Require the named Preview 10 QA disk with matching firmware')
     if serial != 'NVR30INSTALL':
         assert list(Path('/sys/class/net').iterdir()) == [Path('/sys/class/net/lo')]
-        assert 'novira-windows-bridge 0.1~lab12.16' in Path('/cdrom/casper/filesystem.manifest').read_text().splitlines()
+        manifest = Path('/cdrom/casper/filesystem.manifest').read_text().splitlines()
+        if serial == 'NVR33INSTALL':
+            assert 'novira-windows-bridge 0.1~lab12.20' in manifest
+            assert 'novira-wine-zalo-lab 11.7~noble-1+novira1' in manifest
+        else:
+            assert 'novira-windows-bridge 0.1~lab12.16' in manifest
 authority = '/home/' + live_users[0] + '/.Xauthority'
 assert subprocess.check_output(['findmnt', '-n', '-o', 'FSTYPE', '/'], text=True).strip() == 'overlay'
 assert subprocess.check_output(['findmnt', '-n', '-o', 'FSTYPE', '/rofs'], text=True).strip() == 'squashfs'
 assert Path('/sys/block/vda/size').read_text().strip() == '134217728'
 assert [p.name for p in Path('/sys/block').glob('vd*')] == ['vda']
 assert not list(Path('/sys/block/vda').glob('vda[0-9]*')), 'Refuse a partitioned disk; inspect its state first'
-if live_users == ['novira'] and serial == 'NVR31INSTALL':
+if live_users == ['novira'] and serial in ('NVR31INSTALL', 'NVR33INSTALL'):
     # WHPX reports the physical CPU model instead of QEMU.
     assert Path('/sys/class/dmi/id/sys_vendor').read_text().strip() == 'QEMU'
     assert Path('/sys/class/dmi/id/product_name').read_text().strip() == 'Standard PC (Q35 + ICH9, 2009)'

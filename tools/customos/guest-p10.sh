@@ -7,8 +7,8 @@ for ns in mnt net; do [[ $(readlink /proc/self/ns/$ns) != "$(readlink /proc/1/ns
 [[ $(cat /sys/block/vda/serial) == NVR29BUILD ]]
 src=/home/builder/p10-check
 revision=${2:-r2}
-[[ $revision == r2 || $revision == r3 ]]
-if [[ $revision == r3 ]]; then src=/home/builder/p10-r3-check; fi
+[[ $revision == r2 || $revision == r3 || $revision == r3b ]]
+if [[ $revision != r2 ]]; then src=/home/builder/p10-$revision-check; fi
 p9=/home/builder/p9-check
 repo=/home/builder/src/CustomOS
 base=$repo/build/customos
@@ -35,8 +35,11 @@ mkdir "$scratch/agent"
 dpkg-deb -x novira-windows-bridge.deb "$scratch/agent"
 mkdir "$root/tmp/novira10"
 cp novira-windows-bridge.deb ../p7-lf/out/*/customos-branding-runtime_*.deb novira-device-manager_0.1~lab1_all.deb ../novira-windows-transfer-lab1.deb "$root/tmp/novira10/"
-if [[ $revision == r3 ]]; then
+if [[ $revision != r2 ]]; then
     cp live7b/*.deb scaled/*.deb app/*.deb mesa-vulkan-drivers_*_i386.deb "$root/tmp/novira10/"
+    if [[ $revision == r3b ]]; then
+        cp novira-wine-zalo-lab.deb "$root/tmp/novira10/"
+    fi
 else
     cp ../p7-lf/out/*/customos-branding-live_*.deb ../p7-check/out/ui/*.deb "$p9"/out/uhd/*.deb "$root/tmp/novira10/"
 fi
@@ -46,15 +49,23 @@ df84f3c9690d0624f9c39a8fbdfa389771191ed1d00abf1b9c3f8da9877d9432  novira-device-
 1fbd5774255fead9903b20fd07fc9f46ab13f1bb0bed3dbd0fc53617fffe5d4e  novira-windows-transfer-lab1.deb
 823791b8a723b6acc05384744d051c42d78f328ab2e086031b92f9aec05bfdde  customos-branding-runtime_0.1.11~dev1_all.deb
 EOF
-if [[ $revision == r3 ]]; then
+if [[ $revision != r2 ]]; then
     sha256sum -c - <<'EOF'
 6365a2127e3ba092746bfba0c8dd0db64b06790d26da3ca494ff56f372e70b6c  customos-branding-live_0.1.7~dev1_all.deb
-17669d7ab6b17122903d606e02f44eafee3d570c600a34727c992c0edb3972ed  novira-windows-bridge.deb
 0b7129b4e0a62e0ea805609efbe43c1185a8c62c32333b6dd57dd1be3491826d  customos-desktop-defaults_0.1.11~dev1_all.deb
 922cbc7c4141aff9fa0b7bac3e364ffd22b00084b79beb6fb917fe92bfcf9578  customos-app-center-ui_0.1.7~dev1_all.deb
 1c2bd57e3be26b1f0909274d65a445e8ff49ef6637dfad220dfae181775df056  mesa-vulkan-drivers_25.2.8-0ubuntu0.24.04.5_i386.deb
 EOF
-    [[ $(ls *.deb|wc -l) == 8 ]]
+    if [[ $revision == r3b ]]; then
+        sha256sum -c - <<'EOF'
+1a02a4c1ef6020e7c08f37b15d21ac3be70ac80f1fbbffb6a5f2559c46d78cde  novira-windows-bridge.deb
+735e4f28c2e7a42e035002fbf908951c4739fe2fb775d7526e679573ff229587  novira-wine-zalo-lab.deb
+EOF
+        [[ $(ls *.deb|wc -l) == 9 ]]
+    else
+        echo '17669d7ab6b17122903d606e02f44eafee3d570c600a34727c992c0edb3972ed  novira-windows-bridge.deb' | sha256sum -c -
+        [[ $(ls *.deb|wc -l) == 8 ]]
+    fi
 else
     sha256sum -c - <<'EOF'
 b936a458077099296b375220391ba2d8c8173f8b7a48d9ecdefe9704a4db556a  customos-branding-live_0.1.6~dev1_all.deb
@@ -89,7 +100,7 @@ export NOVIRA_BACKUP_DIR="$scratch/boot"
 iso=NOVIRA-0.1-preview10-$revision-cinnamon-amd64.iso
 if [[ $1 == smoke ]];then
     bash guest-custom-repack.sh "$iso" smoke
-    if [[ $revision == r3 ]]; then
+    if [[ $revision != r2 ]]; then
         python3 custom/localization/stage.py --verify-wordcraft --rootfs "$root"
     fi
     sha256sum guest-p10.sh guest-p9-smoke.sh "$p9/runtime.ready" *.deb guest-custom-repack.sh > "$scratch/smoke.ready"

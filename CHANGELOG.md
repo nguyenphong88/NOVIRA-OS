@@ -2,6 +2,10 @@
 
 Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem lỗi nào còn ảnh hưởng đến công việc của bạn, đọc [tiến độ hiện tại](PROGRESS.md).
 
+## Preview 10 R3B · bản thử Bridge
+
+- [R3B](docs/compatibility/novira-preview10-r3b.md) dùng Bridge lab12.20 và thêm Wine 11.7 riêng cho Zalo 26.11.12. Wine hệ thống vẫn ở bản 9.0. Có tùy chọn mở ngoại tuyến và thử quyền QR. Không kèm bộ cài Zalo.
+
 ## Preview 10 R3 · bản thử cục bộ
 
 - Thanh tác vụ giới hạn kích thước biểu tượng ứng dụng theo chiều cao của thanh. Có thể tăng riêng cỡ chữ trong Giao diện NOVIRA.

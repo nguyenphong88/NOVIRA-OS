@@ -4,10 +4,10 @@ import re
 import subprocess
 import sys
 
-if sys.argv[1:] not in ([], ['--preview9'], ['--preview10'], ['--dev31'], ['--dev32']):
+if sys.argv[1:] not in ([], ['--preview9'], ['--preview10'], ['--dev31'], ['--dev32'], ['--dev33']):
     sys.exit('Use --preview9 for dev25')
 preview10 = sys.argv[1:] == ['--preview10']
-r3 = sys.argv[1:] in (['--dev31'], ['--dev32'])
+r3 = sys.argv[1:] in (['--dev31'], ['--dev32'], ['--dev33'])
 preview9 = bool(sys.argv[1:])
 
 
@@ -16,7 +16,7 @@ def output(*args):
 
 
 if (('QEMU' not in Path('/proc/cpuinfo').read_text() and
-        not (sys.argv[1:] == ['--dev31'] and Path('/sys/class/dmi/id/sys_vendor').read_text().strip() == 'QEMU')) or
+        not (sys.argv[1:] in (['--dev31'], ['--dev33']) and Path('/sys/class/dmi/id/sys_vendor').read_text().strip() == 'QEMU')) or
         'boot=casper' in Path('/proc/cmdline').read_text().split() or
         not re.fullmatch('/dev/vda[123]' if r3 else '/dev/vda2', output('findmnt', '-n', '-o', 'SOURCE', '/')) or
         Path('/sys/block/vda/size').read_text().strip() != '134217728'):
@@ -47,8 +47,10 @@ if r3:
         sys.exit('Unexpected R3 disk')
     required.update({'novira-windows-bridge': '0.1~lab12.16', 'novira-device-manager': '0.1~lab1',
                      'customos-app-center-ui': '0.1.7~dev1', 'customos-desktop-defaults': '0.1.11~dev1'})
+if sys.argv[1:] == ['--dev33']:
+    required.update({'novira-windows-bridge': '0.1~lab12.20', 'novira-wine-zalo-lab': '11.7~noble-1+novira1'})
 checks = {name: versions.get(name) == value for name, value in required.items()}
-checks['BIOS' if sys.argv[1:] == ['--dev31'] else 'UEFI'] = Path('/sys/firmware/efi').is_dir() == (sys.argv[1:] != ['--dev31'])
+checks['BIOS' if sys.argv[1:] in (['--dev31'], ['--dev33']) else 'UEFI'] = Path('/sys/firmware/efi').is_dir() == (sys.argv[1:] not in (['--dev31'], ['--dev33']))
 if r3:
     for arch in ('amd64', 'i386'):
         name = 'mesa-vulkan-drivers:' + arch

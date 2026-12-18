@@ -53,6 +53,15 @@ class ManifestTests(unittest.TestCase):
         pkgs['mesa-vulkan-drivers:amd64'] = pkgs.pop('mesa-vulkan-drivers')
         manifest = ''.join(f'{key} {value}\n' for key, value in pkgs.items())
         verify(manifest, '', True, r3=True)
+        from check_iso import R3B_PINS
+        lab = manifest.replace('lab12.16', 'lab12.20') + 'novira-wine-zalo-lab ' + R3B_PINS['novira-wine-zalo-lab'] + '\n'
+        verify(lab, '', True, r3b=True)
+        with self.assertRaises(ValueError):
+            verify(lab, '', True, r3=True)
+        with self.assertRaises(ValueError):
+            verify(lab, 'novira-wine-zalo-lab', True, r3b=True)
+        with self.assertRaises(ValueError):
+            verify(manifest, '', True, r3b=True)
         for key in R3_PINS:
             with self.assertRaises(ValueError):
                 verify(manifest, key, True, r3=True)

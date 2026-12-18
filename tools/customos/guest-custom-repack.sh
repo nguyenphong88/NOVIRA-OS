@@ -31,11 +31,12 @@ preview_dir=/home/builder/p10-check
 input_options=()
 if [[ $OUTPUT_ISO == NOVIRA-0.1-preview9-cinnamon-amd64.iso ]]; then
     variant=preview9
-elif [[ $OUTPUT_ISO == NOVIRA-0.1-preview10-r[23]-cinnamon-amd64.iso ]]; then
+elif [[ $OUTPUT_ISO =~ ^NOVIRA-0\.1-preview10-(r2|r3|r3b)-cinnamon-amd64\.iso$ ]]; then
+    revision=${BASH_REMATCH[1]}
     variant=preview10
     [[ $(cat /sys/block/vda/serial) == NVR29BUILD && $(findmnt -no FSTYPE -M "$WORK_DIR/squashfs") == overlay ]]
-    if [[ $OUTPUT_ISO == NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso ]]; then
-        preview_dir=/home/builder/p10-r3-check
+    if [[ $revision != r2 ]]; then
+        preview_dir=/home/builder/p10-$revision-check
         input_options=(--wordcraft-preview)
     fi
 fi
@@ -65,7 +66,7 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
     python3 custom/desktop/sync_nemo.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/desktop/notifications.py --rootfs "$WORK_DIR/squashfs"
     python3 custom/desktop/stage_search.py "$WORK_DIR/squashfs"
-    if [[ $OUTPUT_ISO == NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso ]]; then
+    if [[ $variant == preview10 && $revision != r2 ]]; then
         python3 custom/desktop/stage_panel_scale.py "$WORK_DIR/squashfs"
     fi
     if [[ $variant == preview9 || $variant == preview10 ]]; then
@@ -78,7 +79,7 @@ if [[ $OUTPUT_ISO == NOVIRA-* ]]; then
 fi
 python3 custom/build-metadata/manifest.py --rootfs "$WORK_DIR/squashfs" --casper "$WORK_DIR/custom/casper"
 manifest_variant=$variant
-if [[ $OUTPUT_ISO == NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso ]]; then manifest_variant=preview10r3; fi
+if [[ $variant == preview10 && $revision != r2 ]]; then manifest_variant=preview10$revision; fi
 python3 custom/windows-bridge/check_iso.py "$WORK_DIR/custom/casper" "$manifest_variant"
 if [[ $variant == preview9 || $variant == preview10 ]]; then
     # The inherited repacker's tmp/* glob leaves a hidden dconf cache behind.

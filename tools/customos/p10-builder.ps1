@@ -17,6 +17,11 @@ try {
         $prior=& "$tool/qemu-img.exe" info --output=json $base | ConvertFrom-Json
         if ($LASTEXITCODE -or $prior.format -ne 'qcow2' -or $prior.'backing-filename' -ne '../vm/build.qcow2' -or ((Get-Item $base).Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Unexpected R2 image'}
     }
+    if ($Run -eq 6) {
+        $base='dev29-builder5.qcow2'
+        $prior=& "$tool/qemu-img.exe" info --output=json $base | ConvertFrom-Json
+        if ($LASTEXITCODE -or $prior.format -ne 'qcow2' -or $prior.'backing-filename' -ne 'dev29-builder2.qcow2' -or ((Get-Item $base).Attributes -band [IO.FileAttributes]::ReparsePoint)) {throw 'Unexpected R3 image'}
+    }
     & "$tool/qemu-img.exe" create -f qcow2 -F qcow2 -b $base "$prefix.qcow2"
     if ($LASTEXITCODE){throw 'Overlay creation failed'}
     if ($Run -ge 3) {
