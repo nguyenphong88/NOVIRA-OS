@@ -5,6 +5,7 @@ Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem 
 ## [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) · Đang thử nghiệm
 
 - Kho ứng dụng có mục **Ứng dụng Windows**. Chọn Làm mới để xem các bản cài của bạn. Nếu chưa xác minh được phiên bản, danh sách sẽ nói rõ. Chưa có nút cập nhật trong bản này.
+- Bản vá riêng **qa2** sửa lỗi danh sách trống với một số ứng dụng cài từ Cinnamon. Ảnh R5 gốc chưa chứa bản vá.
 
 ## [Preview 10 R4](docs/compatibility/novira-preview10-r4.md) · 18/12/2026
 

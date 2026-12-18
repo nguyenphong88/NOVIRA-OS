@@ -32,6 +32,15 @@ Dev36 cài trả 0, vda3 EXT4 nhãn NOVIRA, grub.cfg 6.811 byte, machine-id tr�
 | 26.11.11 | `65ccc7667d2da32a8eaea8cb26b793573455bed9e61e893cf699a52236831c9f` |
 | 26.11.12 | `dddef07c11683561c6abe19c07bbc6202214136325d6b4b39311587a16a15eb8` |
 
+## Bản vá riêng cho R5
+
+Trong `artifacts/customos/novira-preview10-r5-fix/`, mở `novira-bridge-inventory_0.1~qa2_all.deb` bằng trình cài gói trên máy đã cài R5. Đóng rồi mở lại Kho ứng dụng, chọn **Ứng dụng Windows → Làm mới**. Gói này thay đúng một tệp đọc danh sách. Không cài lại Bridge, không chạy Wine, không đổi quyền thư mục hay dữ liệu của người dùng. Không tự sửa quyền các thư mục bị bỏ qua.
+
+- SHA-256 của DEB là `e2347e12c45689139c011d0c483753c306a738f3407bae5c6b34ce1cad74e6ed`. Kiểm tra bằng `sha256sum -c SHA256SUMS` trong thư mục bản vá. DEB thử cục bộ chưa ký. Khi cần quay lại bản trong ISO, dùng `sudo dpkg -i rollback/novira-bridge-inventory_0.1~qa1_all.deb`. Hạ phiên bản sẽ đưa lỗi cũ trở lại.
+- Dựng lại bằng cách lấy blob `custom/windows-bridge/appcenter_v1.py` từ `52717c1aaa47e31851e1d528a059ee9b975ab347` ở nhánh Bridge, giữ LF, đặt tên `appcenter_v1-qa2.py` cạnh `incoming/` trên máy dựng. Chạy `bash tools/customos/guest-r5-inventory-fix.sh` từ bộ công cụ hiện tại. Builder14 đã dựng hai lần cùng mã băm, tắt sau khi xuất. Vẫn có cảnh báo MSR sau Power down.
+- Dev36 đã nâng từ qa1 lên qa2 bằng dpkg. Tệp cài khớp SHA-256 `4c96d4cf68328ba7e26f97e26ec5ee84f7fced3bc041af77af6e85677662805a`. `python3 -IB qa-r5-installed-inventory.py --qa2` nhận hai bản cài mẫu, phân biệt khóa bận, nhận drive_c 0775 trong prefix 0700 và bỏ qua drive_c 0777 hoặc prefix 0755. `dpkg --audit` không báo lỗi. Chưa thử cài bằng giao diện hay hạ phiên bản. Chưa thử nâng cấp Zalo trên R5.
+- Nhóm Bridge đã nhận diện Zalo, HTKK và CRM trên dev26 với lab12.25. Không suy rộng kết quả đó sang R5, nơi lab12.21 chưa có dấu nhận diện CRM. Hai bản Zalo dùng mã lối tắt cũ khác nhau. Cần kiểm tra cả đích mở và ghim sau nâng cấp, ngoài so sánh dữ liệu trên bản sao.
+
 ## Dựng lại
 
 Trong lần chạy đầu, tài khoản thử thừa hưởng `SUDO_UID` và bị từ chối. Đã tách môi trường, chạy vòng sự kiện GTK và tạo đúng thư mục riêng 0700 cho bản cài giả. Trên builder12, `gtk-third.log` ghi nhận chọn mục qua thanh bên, danh sách trống, bản cài chưa rõ phiên bản, khóa bận và chuyển nội dung sang tiếng Anh bằng bộ đọc thật. Hai trường hợp thiếu Bridge và lỗi đọc dùng lỗi giả lập. Chạy Xvfb, bỏ qua bước dò gói Linux của phiên người dùng, chưa kiểm tra đầy đủ trên Cinnamon. Không nới quyền của bộ đọc.

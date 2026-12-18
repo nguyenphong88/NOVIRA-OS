@@ -5,11 +5,12 @@ import os
 from pathlib import Path
 import pwd
 import secrets
+import sys
 
 from caramos_app_center.ui.bridge_client import inventory
 
 
-def check():
+def check(qa2=False):
     home = Path.home()
     if not (__debug__ and os.getuid() and pwd.getpwuid(os.getuid()).pw_name == 'qa'
             and home == Path('/home/qa') and not os.getenv('SUDO_UID')
@@ -33,8 +34,18 @@ def check():
             assert base.is_dir() and base == base.resolve() and base.stat().st_uid == os.getuid()
         assert not list(base.iterdir())
         first = new_dir(base / secrets.token_hex(32))
-        new_dir(first / 'drive_c')
+        drive = new_dir(first / 'drive_c')
         one, = inventory()
+        if qa2:
+            drive.chmod(0o775)
+            assert inventory() == [one]
+            drive.chmod(0o777)
+            assert inventory() == []
+            drive.chmod(0o775)
+            first.chmod(0o755)
+            assert inventory() == []
+            first.chmod(0o700)
+            assert inventory() == [one]
         second = new_dir(base / secrets.token_hex(32))
         new_dir(second / 'drive_c')
         rows = inventory()
@@ -58,4 +69,8 @@ def check():
 
 
 if __name__ == '__main__':
-    check()
+    if sys.argv[1:] not in ([], ['--qa2']):
+        raise SystemExit('Usage: qa-r5-installed-inventory.py [--qa2]')
+    check(bool(sys.argv[1:]))
+    if sys.argv[1:]:
+        print('QA2_OK private prefix with 0775 drive, rejected 0777 drive and 0755 prefix')

@@ -1,5 +1,11 @@
 # Vì sao NOVIRA chọn cách làm này?
 
+## Kho GitHub độc lập từ 19/12/2026
+
+Chủ dự án chọn tách [NOVIRA-OS](https://github.com/nguyenphong88/NOVIRA-OS) khỏi mạng fork của CaramOS. Trước khi tách, đã lưu bản sao Git, kiểm tra lịch sử và xác nhận không còn release, tag, issue hoặc pull request trên kho này. Sau khi tách, GitHub báo `fork: false`. Kho vẫn công khai. Nhánh mặc định `codex/novira-desktop` ở `09d0c08` và `main` ở `0684d60` giữ nguyên. Actions vẫn tắt.
+
+Giữ lịch sử, ghi công, giấy phép và remote `upstream` chỉ để tham khảo. Quan hệ kho trên GitHub độc lập với nguồn gói APT, submodule và các kênh cập nhật trong ISO. Tách kho không giải quyết NOV-001 và không cấp quyền phát hành ISO.
+
 ## Đăng nhập và hiển thị sau R3B
 
 Đổi cách trình bày của Slick Greeter bằng gói riêng. Giữ LightDM, PAM, tài khoản thật và quyền đọc ảnh cá nhân. Khi không đọc được ảnh, màn đăng nhập dùng hình đại diện mặc định. Chỉ hiển thị các phương thức xác thực máy đang hỗ trợ. Không thay đổi tự đăng nhập.

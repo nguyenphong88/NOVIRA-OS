@@ -1,8 +1,10 @@
 # NOVIRA đang ở đâu?
 
-**19/12/2026 · [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) đã dựng, còn lỗi danh sách Windows**
+**19/12/2026 · [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) và bản vá danh sách Windows**
 
-R5 b99e4ce8 đã chạy Live BIOS và UEFI. Dev36 BIOS đã cài, tắt, mở lại không ISO, đăng nhập và kiểm tra hệ thống. Dev37 UEFI đang cài. Đã tái hiện lỗi bỏ sót ứng dụng có drive_c 0775. Xem bản sửa Bridge 52717c1 trước khi dựng tiếp. Chưa cho phép cập nhật trên dữ liệu thật. Đã giao hai bộ cài Zalo cho nhóm Bridge thử nâng cấp trên bản sao.
+R5 b99e4ce8 đã chạy Live BIOS và UEFI. Dev36 BIOS đã cài, tắt, mở lại không ISO, đăng nhập và kiểm tra hệ thống. Dev37 UEFI đang cài. Đã tái hiện lỗi bỏ sót ứng dụng có drive_c 0775 trên dev36 và thử thành công bản vá riêng qa2 từ Bridge 52717c1 với thư mục mẫu. Nhóm Bridge đang thử nâng cấp Zalo trên bản sao. Chưa cho phép cập nhật trên dữ liệu thật.
+
+Đã [tách kho GitHub](DECISIONS.md) và kiểm tra hai nhánh khớp bản sao trước khi tách. Bản sao lưu lịch sử ở `artifacts/qa/github-before-detach/NOVIRA-OS.bundle`. Không đẩy thay đổi cục bộ hoặc ISO. Đã dọn khoảng 42,76 GiB tệp dựng và cache cũ, có hai bảng kê `pruned-*.csv` trong `artifacts/qa/p10/nov010-r5/`.
 
 **18/12/2026 · [Preview 10 R4](docs/compatibility/novira-preview10-r4.md) để thử trên máy riêng**
 
