@@ -30,7 +30,7 @@ if (r2 or r3) and not args.preview10:
     parser.error('Require --preview10 for dev30')
 if args.preview10:
     from qa_preview9 import checked_vm
-    if args.preview9 or args.port not in (58224, 58226, 58227, 58228, 58229, 58230, 58231) or (checked_vm(preview10=True, r2=r2, r3=r3)['boot'] != 'live' and args.live_login):
+    if args.preview9 or args.port == 58225 or (checked_vm(preview10=True, r2=r2, r3=r3)['boot'] != 'live' and args.live_login):
         parser.error('Require dev29 and the correct boot mode')
 if args.preview9:
     from qa_preview9 import checked_vm
@@ -66,14 +66,15 @@ if args.upload:
     content = source.read_bytes()
     compressed = len(content) > 2400
     transfer = gzip.compress(content) if compressed else content
-    if len(transfer) > 2400:
-        parser.error('Upload wire limit2400 bytes to avoid terminal line truncation')
     target = '/tmp/customos-qa/' + source.name
     decoder = ' | base64 -d | gzip -d > ' if compressed else ' | base64 -d > '
     payload = 'mkdir -p /tmp/customos-qa && printf %s ' + shlex.quote(base64.b64encode(transfer).decode()) + decoder + shlex.quote(target)
     if args.verify_upload:
         payload += ' && sha256sum ' + shlex.quote(target)
         args.expect = hashlib.sha256(content).hexdigest() + '  ' + target
+    # Budget for the actual base64, commands, quoted paths and optional hash.
+    if len(payload.encode()) > 3800 or '\n' in payload or '\r' in payload:
+        parser.error('Upload exceeds the safe terminal line budget')
     payload += '\n'
 if args.enter:
     payload += '\n'
