@@ -37,6 +37,21 @@ class ClientTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 client.parse(body)
 
+    def test_preview_does_not_recommend_unverified_zalo_upgrade(self):
+        old = row(installed_version='26.11.11', state='available',
+                  target_version='26.11.12', checked_at='2026-01-01T12:00:00Z')
+        other = row(install_id='b' * 64, state='current', checked_at=old['checked_at'])
+        busy = row(install_id='c' * 64, state='busy')
+        with patch.object(client.os, 'geteuid', return_value=1000, create=True), \
+                patch.object(client.os, 'lstat', return_value=SimpleNamespace(st_uid=0, st_mode=0o100755)), \
+                patch.object(client.os, 'access', return_value=True), \
+                patch.object(client, '_capture', return_value=payload(old, other, busy)):
+            rows = client.inventory()
+        self.assertEqual(rows[2], busy)
+        for actual, original in zip(rows[:2], (old, other)):
+            self.assertEqual(actual, dict(original, state='unknown', target_version=None,
+                                          checked_at=None, reason=None))
+
     def test_only_fixed_unprivileged_call(self):
         info = SimpleNamespace(st_uid=0, st_mode=0o100755)
         with patch.object(client.os, 'geteuid', return_value=1000, create=True) as uid, \

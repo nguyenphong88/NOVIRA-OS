@@ -32,8 +32,14 @@ Kiểm tra riêng cấu hình, dữ liệu cục bộ và các đường dẫn l
 | --- | --- | --- |
 | ACW-01 | Cài hai bản cùng tên. Đổi tài khoản, ẩn mục tải về, thử thiếu thông tin, chữ ký sai, hết hạn và ngoại tuyến. Không báo nhầm mới nhất. | NOT RUN |
 | ACW-02 | Chọn bản thứ hai, đổi phiên bản đích khi đang xác nhận hoặc nhận đồng thời thông báo trong ứng dụng. Từ chối yêu cầu cũ, không chạy hai lần. | NOT RUN |
-| ACW-03 | Nâng Zalo giữa hai phiên bản chính thức. Đối chiếu nội dung và đường dẫn tệp nhận, gửi trong và ngoài thư mục Wine, thiết lập, lối tắt, ghim và mở lại sau reboot. Không có bước gỡ hoặc bản cài trùng. | NOT RUN |
+| ACW-03 | Nâng Zalo giữa hai phiên bản chính thức. Đối chiếu nội dung và đường dẫn tệp nhận, gửi trong và ngoài thư mục Wine, thiết lập, lối tắt, ghim và mở lại sau reboot. Không có bước gỡ hoặc bản cài trùng. | **FAILED** trên dev26. Bộ cài 26.11.12 tự gọi gỡ 26.11.11. Giữ trạng thái chưa hỗ trợ cho cặp này. |
 | ACW-04 | Từ chối sao lưu, mất điện khi nâng cấp, bản mới không mở. Thử lại bản cũ và kiểm tra cả tệp phát sinh sau thời điểm sao lưu. | NOT RUN |
+
+### Kết quả với bộ cài Zalo ngày 19/12/2026
+
+Trên dev26 ngoại tuyến, nhóm Bridge đã đóng 26.11.11, xác minh bản sao 2,4 GiB rồi chạy bộ cài 26.11.12 trên bản sao. Bộ cài hỏi có xóa toàn bộ tin nhắn, tệp và ảnh hay không. Nhóm thử chọn **Không**. Firefox mở trang khảo sát gỡ cài đặt trong máy ảo không có NIC. Không lưu liên kết khảo sát. Không kết luận mất dữ liệu từ hộp thoại này.
+
+Không gọi bộ cài đó ở chế độ im lặng để bỏ qua câu hỏi. Việc khớp băm bộ cài và mở được bản mới vẫn chưa đủ. Lần thử sau cần một đường nâng cấp được nhà phát hành hỗ trợ, không đi qua bước gỡ. Dùng bản sao tách biệt và đối chiếu lại toàn bộ tiêu chí ACW-03. Xem [hai bản cài đã kiểm tra](../compatibility/novira-preview10-r5.md).
 
 ## P0 · Quyền mạng theo ứng dụng
 

@@ -99,4 +99,10 @@ def inventory():
     if (os.geteuid() == 0 or not stat.S_ISREG(info.st_mode) or info.st_uid != 0
             or info.st_mode & 0o6022 or not os.access(CLI, os.X_OK)):
         raise PermissionError('Unsafe inventory helper')
-    return parse(_capture([CLI, '--json-v1'], 15))
+    rows = parse(_capture([CLI, '--json-v1'], 15))
+    # This preview reads installed versions only. A newer Bridge can support
+    # more states, but a timestamp alone cannot authorize update claims.
+    for item in rows:
+        if item['state'] in ('available', 'current'):
+            item.update(state='unknown', target_version=None, checked_at=None, reason=None)
+    return rows

@@ -21,7 +21,7 @@ Chủ dự án báo lỗi trong chat điều phối. Điều phối ghi mã lỗ
 | NOV-007 | Tách nguồn cập nhật và kiểm tra phiên bản trước phát hành | Điều phối | R4 có công cụ kiểm tra thủ công, đã thử kho APT ký cục bộ. Chưa cấp khóa phát hành, chưa triển khai cài OTA hay thử khôi phục. |
 | NOV-008 | Dev34 WHPX mất phản hồi sau khi Zalo đã đóng | Điều phối | QMP tạm dừng, WHPX không lưu được RAM. Chờ quyền đóng dev34, kiểm tra nhật ký trên bản sao và đối chứng TCG. |
 | NOV-009 | App Center tạm báo không phản hồi khi tải danh mục trên dev35 | Điều phối | Đã tự hồi phục. Cần đo lại trên máy thật và phân biệt ảnh hưởng TCG. |
-| NOV-010 | [Ứng dụng Windows trong App Center](docs/architecture/novira-bridge-updates.md) | Điều phối và Bridge | [R5](docs/compatibility/novira-preview10-r5.md) dùng qa1, có bản vá qa2 đã thử trên dev36. Đưa qa2 vào ảnh kế tiếp. Cần kiểm tra nâng cấp Zalo 26.11.11 → 26.11.12 trên bản sao, giữ dữ liệu và lối tắt, thử quay lui trước khi mở nút cập nhật. |
+| NOV-010 | [Ứng dụng Windows trong App Center](docs/architecture/novira-bridge-updates.md) | Điều phối và Bridge | [R5](docs/compatibility/novira-preview10-r5.md) dùng qa1, có bản vá qa2 đã thử trên dev36. Đưa qa2 và kiểm tra trạng thái cập nhật vào ảnh kế tiếp. ACW-03 thất bại do bộ cài Zalo tự gọi gỡ. Giữ khóa đến khi thử được quy trình không gỡ, bảo toàn dữ liệu, lối tắt và quay lui. |
 
 Xem [biên bản sau R3B](docs/compatibility/novira-after-r3b.md) để dựng lại các gói và [hướng dẫn thử R4](docs/compatibility/novira-preview10-r4.md) để kiểm tra trên máy riêng.
 
