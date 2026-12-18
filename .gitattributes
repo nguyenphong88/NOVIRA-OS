@@ -25,4 +25,5 @@
 /custom/installer/novira-live-medium text eol=lf
 /custom/app-center/BeVietnamPro-OFL.txt text eol=lf
 /custom/app-center/stage_fonts.py text eol=lf
+/custom/app-center/inventory/*.py text eol=lf
 /custom/desktop/landscapes.sha256 text eol=lf
