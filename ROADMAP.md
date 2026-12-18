@@ -9,7 +9,7 @@ Sau R3B, ưu tiên [đăng nhập, quản lý tệp và hiển thị trên lapto
 ## Bản thử kế tiếp
 
 1. **Cài xong, khởi động lại và tắt máy.** Đưa các thay đổi về EFI, màn hình khởi động và cách thoát USB Live vào cùng một ảnh cài đặt. Thử từ lúc bật máy đến khi tháo USB, sau đó khởi động từ ổ vừa cài. Đối chiếu riêng hiện tượng nháy màn hình trên laptop.
-2. **Ứng dụng Windows sau cập nhật.** Ưu tiên [quyền mạng và tự cập nhật theo ứng dụng](docs/architecture/novira-bridge-updates.md). Thử nâng cấp và khôi phục trên dữ liệu mẫu, kiểm tra lối tắt sau khi khởi động lại. Ưu tiên Zalo PC, dùng 7-Zip đối chiếu EXE và MSI, sau đó kiểm tra HTKK, iTaxViewer và UltraViewer.
+2. **Ứng dụng Windows trong App Center.** [NOV-010](docs/architecture/novira-bridge-updates.md) bắt đầu bằng danh sách bản cài và trạng thái phiên bản. Bridge phụ trách quyền mạng, nâng cấp và khôi phục. Thử Zalo PC với tệp nhận và gửi mẫu, kiểm tra lối tắt sau khi khởi động lại. Dùng 7-Zip đối chiếu EXE và MSI, sau đó kiểm tra HTKK, iTaxViewer và UltraViewer.
 3. **Hoàn thiện màn hình làm việc.** Kiểm tra Start, tìm kiếm, thông báo, lịch âm, thẻ ổ đĩa, phím tắt và tỷ lệ hiển thị trên màn hình nhỏ. Chuyển qua lại giữa tiếng Việt và tiếng Anh để phát hiện chỗ còn lẫn ngôn ngữ.
 4. **Kiểm tra phần mềm đi kèm.** Xác minh nguồn tải, quyền truy cập và kết nối mạng của từng thành phần. Thử quản lý thiết bị trên máy có phần cứng khác nhau và kiểm tra lựa chọn cài phông chữ.
 

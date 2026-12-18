@@ -1,8 +1,37 @@
 # Cập nhật ứng dụng Windows trên NOVIRA
 
-Ngày 17/12/2026 · Yêu cầu cho bản Bridge tiếp theo. Preview 10 R2 vẫn dùng lab12.13 ngoại tuyến. Các bài nghiệm thu bên dưới bắt đầu ở trạng thái **NOT RUN**.
+Preview 10 R4 dùng lab12.21. Cả bản này và lab12.25 trên nhánh Bridge đều chưa hỗ trợ cập nhật ứng dụng Windows từ App Center. Các bài nghiệm thu bên dưới bắt đầu ở trạng thái **NOT RUN**.
 
 Người dùng phải mở được ứng dụng từ lối tắt quen thuộc sau khi nâng cấp, thấy lại dữ liệu và thiết lập cũ, biết ứng dụng có quyền truy cập mạng nào và có cách quay lại khi cập nhật lỗi.
+
+## NOV-010 · App Center → Ứng dụng Windows
+
+Đây là danh sách các bản cài Bridge quản lý cho tài khoản hiện tại, kể cả ứng dụng cài từ Nemo. Ẩn một mục trong danh mục tải về không làm mất bản cài ở đây. Bản cập nhật của chính gói Bridge thuộc kênh hệ thống NOVIRA.
+
+App Center đọc danh sách từ Bridge theo yêu cầu, không chạy Wine để dò phiên bản và không gửi danh sách lên mạng. Bridge đối chiếu cục bộ với danh mục phiên bản có chữ ký. Giữ phiên bản đang dùng và thời điểm kiểm tra gần nhất khi mất mạng. Hiển thị tên, biểu tượng, phiên bản, trạng thái và lý do nếu chưa thể cập nhật.
+
+| Điều kiện | Hiển thị | Thao tác |
+| --- | --- | --- |
+| Bản cài khớp bản mới nhất đã xác minh cho kênh này, thông tin còn hạn | Đang dùng bản mới nhất được hỗ trợ | Kiểm tra lại |
+| Có bản mới đã xác minh và đã thử nâng cấp từ đúng phiên bản hiện tại | Có bản cập nhật, kèm phiên bản đích | Cập nhật |
+| Có bản mới nhưng chưa thử đường nâng cấp, hoặc ứng dụng chưa có hồ sơ | Chưa hỗ trợ cập nhật | Xem chi tiết |
+| Không đọc được phiên bản, mất mạng khi kiểm tra, dữ liệu hết hạn hoặc xác minh lỗi | Chưa xác minh được | Thử lại |
+| Đang chạy, đang nâng cấp hoặc chờ xử lý lần trước | Nêu rõ việc đang làm hoặc việc cần làm | Không cho chạy thêm một lượt |
+
+Giao tiếp cục bộ theo tài khoản, phiên bản 1. Bridge trả về mỗi dòng gồm `install_id`, `name`, `installed_version`, `target_version`, `state`, `checked_at` và `reason`. Phiên bản hoặc thời điểm chưa biết để trống (null). Trạng thái lần lượt là `current`, `available`, `unsupported`, `unknown`, `busy`. App Center chỉ gửi yêu cầu cập nhật gồm ID bản cài và phiên bản đích đã chọn. Không truyền lệnh, URL, tên tệp hay đường dẫn thư mục Wine. Bridge kiểm tra lại dưới khóa, từ chối nếu bản cài, đích hoặc điều kiện đã thay đổi. Một lần bấm không cấp quyền tự cập nhật lâu dài.
+
+Bridge chỉ nâng cấp bản cài đã chọn. Không gọi gỡ cài đặt để thay thế, không tạo bản cài trống khi không tìm được bản cũ. Thử trên bản sao nhất quán theo quy trình dưới đây. Nếu ứng dụng tự báo bản mới, dùng cùng quy trình, tránh để hai trình cập nhật cùng ghi. App Center chỉ đổi phiên bản sau khi Bridge xác nhận và đọc lại trạng thái.
+
+### Dữ liệu Zalo và kiểm thử
+
+Kiểm tra riêng cấu hình, dữ liệu cục bộ và các đường dẫn lưu tệp nhận, gửi mà người dùng đã chọn. Bản sao thư mục Wine có thể chỉ chứa liên kết đến thư mục bên ngoài. Không tự lần theo liên kết, quét thư mục cá nhân hay mở thêm quyền ghi. Cô lập các đường dẫn đó khỏi trình cập nhật hoặc dừng nếu không bảo đảm được. Khi quay lui, không chép đè lên tệp người dùng vừa tạo. Mọi ca dưới đây chỉ dùng dữ liệu giả.
+
+| Mã | Kiểm tra tích hợp | Trạng thái |
+| --- | --- | --- |
+| ACW-01 | Cài hai bản cùng tên. Đổi tài khoản, ẩn mục tải về, thử thiếu thông tin, chữ ký sai, hết hạn và ngoại tuyến. Không báo nhầm mới nhất. | NOT RUN |
+| ACW-02 | Chọn bản thứ hai, đổi phiên bản đích khi đang xác nhận hoặc nhận đồng thời thông báo trong ứng dụng. Từ chối yêu cầu cũ, không chạy hai lần. | NOT RUN |
+| ACW-03 | Nâng Zalo giữa hai phiên bản chính thức. Đối chiếu nội dung và đường dẫn tệp nhận, gửi trong và ngoài thư mục Wine, thiết lập, lối tắt, ghim và mở lại sau reboot. Không có bước gỡ hoặc bản cài trùng. | NOT RUN |
+| ACW-04 | Từ chối sao lưu, mất điện khi nâng cấp, bản mới không mở. Thử lại bản cũ và kiểm tra cả tệp phát sinh sau thời điểm sao lưu. | NOT RUN |
 
 ## P0 · Quyền mạng theo ứng dụng
 
@@ -45,4 +74,4 @@ Task Bridge lưu mã, kiểm thử và báo cáo trên `codex/novira-bridge`. Gh
 
 ## P2 · Tích hợp hệ thống
 
-Đưa quyền mạng, phiên bản, thao tác cập nhật và lịch sử vào Cài đặt. Báo bản mới, cảnh báo tương thích và kết quả qua Trung tâm thông báo. Phối hợp với [kế hoạch sao lưu](update-backup-recovery-requirements.md) để dùng Restic khi sẵn sàng. Tách cập nhật ứng dụng Windows khỏi cập nhật Bridge, Wine và hệ điều hành.
+Đưa quyền mạng và lựa chọn tự cập nhật vào Cài đặt. Mở mục Ứng dụng Windows trong App Center để xem phiên bản, nâng cấp và xem lịch sử. Báo bản mới, cảnh báo tương thích và kết quả qua Trung tâm thông báo. Phối hợp với [kế hoạch sao lưu](update-backup-recovery-requirements.md) để dùng Restic khi sẵn sàng. Tách cập nhật ứng dụng Windows khỏi cập nhật Bridge, Wine và hệ điều hành.
