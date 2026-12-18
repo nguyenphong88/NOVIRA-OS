@@ -4,10 +4,10 @@ import re
 import subprocess
 import sys
 
-if sys.argv[1:] not in ([], ['--preview9'], ['--preview10'], ['--dev31'], ['--dev32'], ['--dev33']):
+if sys.argv[1:] not in ([], ['--preview9'], ['--preview10'], ['--dev31'], ['--dev32'], ['--dev33'], ['--dev34'], ['--dev35']):
     sys.exit('Use --preview9 for dev25')
 preview10 = sys.argv[1:] == ['--preview10']
-r3 = sys.argv[1:] in (['--dev31'], ['--dev32'], ['--dev33'])
+r3 = sys.argv[1:] in (['--dev31'], ['--dev32'], ['--dev33'], ['--dev34'], ['--dev35'])
 preview9 = bool(sys.argv[1:])
 
 
@@ -16,7 +16,7 @@ def output(*args):
 
 
 if (('QEMU' not in Path('/proc/cpuinfo').read_text() and
-        not (sys.argv[1:] in (['--dev31'], ['--dev33']) and Path('/sys/class/dmi/id/sys_vendor').read_text().strip() == 'QEMU')) or
+        not (sys.argv[1:] in (['--dev31'], ['--dev33'], ['--dev34'], ['--dev35']) and Path('/sys/class/dmi/id/sys_vendor').read_text().strip() == 'QEMU')) or
         'boot=casper' in Path('/proc/cmdline').read_text().split() or
         not re.fullmatch('/dev/vda[123]' if r3 else '/dev/vda2', output('findmnt', '-n', '-o', 'SOURCE', '/')) or
         Path('/sys/block/vda/size').read_text().strip() != '134217728'):
@@ -49,13 +49,23 @@ if r3:
                      'customos-app-center-ui': '0.1.7~dev1', 'customos-desktop-defaults': '0.1.11~dev1'})
 if sys.argv[1:] == ['--dev33']:
     required.update({'novira-windows-bridge': '0.1~lab12.20', 'novira-wine-zalo-lab': '11.7~noble-1+novira1'})
+r4 = sys.argv[1:] in (['--dev34'], ['--dev35'])
+if r4:
+    required.update({'novira-windows-bridge': '0.1~lab12.21', 'novira-wine-zalo-lab': '11.7~noble-1+novira1',
+                     'novira-login': '0.1~qa2', 'customos-desktop-defaults': '0.1.12~dev1',
+                     'customos-app-center-ui': '0.1.8~dev1', 'customos-app-catalog': '0.1.4~dev1',
+                     'customos-update-isolation': '0.1.2~dev1'})
 checks = {name: versions.get(name) == value for name, value in required.items()}
-checks['BIOS' if sys.argv[1:] in (['--dev31'], ['--dev33']) else 'UEFI'] = Path('/sys/firmware/efi').is_dir() == (sys.argv[1:] not in (['--dev31'], ['--dev33']))
+checks['BIOS' if sys.argv[1:] in (['--dev31'], ['--dev33'], ['--dev34']) else 'UEFI'] = Path('/sys/firmware/efi').is_dir() == (sys.argv[1:] not in (['--dev31'], ['--dev33'], ['--dev34']))
 if r3:
     for arch in ('amd64', 'i386'):
         name = 'mesa-vulkan-drivers:' + arch
         checks[name] = output('dpkg-query', '-W', '-f=${Status} ${Version}', name) == 'install ok installed 25.2.8-0ubuntu0.24.04.5'
     checks['XIM'] = 'UseOnTheSpot=True' in (Path.home()/'.config/fcitx5/conf/xim.conf').read_text().splitlines()
+if r4:
+    checks['PPA'] = 'Enabled: no' in Path('/etc/apt/sources.list.d/caramos-ppa.sources').read_text().splitlines()
+    checks['Login'] = 'greeter-session=novira' in Path('/etc/lightdm/lightdm.conf.d/98-novira-login.conf').read_text().splitlines()
+    checks['Explorer'] = Path('/usr/share/nemo-python/extensions/nemo_explorer.py').is_file()
 checks['EXT4'] = output('findmnt', '-n', '-o', 'FSTYPE', '/') == 'ext4'
 checks['System'] = 'PRETTY_NAME="NOVIRA 0.1 Preview"' in Path('/etc/os-release').read_text()
 if preview9:

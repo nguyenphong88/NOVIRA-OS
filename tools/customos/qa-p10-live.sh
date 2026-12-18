@@ -13,6 +13,14 @@ case "$serial" in
         /opt/novira/wine-11.7/opt/wine-devel/bin/wine --version | grep '^wine-11\.7'
         test -s /usr/lib/novira-windows-bridge/zalo_net.py
         ;;
+    NVR34INSTALL|NVR35INSTALL)
+        if [[ $serial == NVR34INSTALL ]]; then test ! -d /sys/firmware/efi; else test -d /sys/firmware/efi; fi
+        bridge=0.1~lab12.21
+        test -x /usr/lib/novira/start-greeter
+        test -x /usr/bin/novira-update-check
+        grep -Fx 'Enabled: no' /etc/apt/sources.list.d/caramos-ppa.sources
+        /opt/novira/wine-11.7/opt/wine-devel/bin/wine --version | grep '^wine-11\.7'
+        ;;
     *) exit 1 ;;
 esac
 test "$(id -un)" = novira

@@ -8,11 +8,11 @@ import sys
 root = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('action', choices=['create', 'type', 'serial'])
-parser.add_argument('--port', type=int, choices=[58242, 58243, 58244, 58245, 58246, 58247], default=58242)
-parser.add_argument('--profile', choices=['baseline', 'preview5', 'bridge20', 'preview8', 'preview9', 'preview10', 'preview10-r2','dev31','dev32','dev33'], default='baseline')
+parser.add_argument('--port', type=int, choices=[58242, 58243, 58244, 58245, 58246, 58247, 58248, 58249], default=58242)
+parser.add_argument('--profile', choices=['baseline', 'preview5', 'bridge20', 'preview8', 'preview9', 'preview10', 'preview10-r2','dev31','dev32','dev33','dev34','dev35'], default='baseline')
 args = parser.parse_args()
 r2 = args.profile == 'preview10-r2'
-r3 = int(args.profile[3:]) if args.profile in ('dev31','dev32','dev33') else 0
+r3 = int(args.profile[3:]) if args.profile in ('dev31','dev32','dev33','dev34','dev35') else 0
 if (r3 or args.port > 58244) and (not r3 or args.port != 58214 + r3):
     parser.error('Require dedicated R3 port')
 if r2 != (args.port == 58244):

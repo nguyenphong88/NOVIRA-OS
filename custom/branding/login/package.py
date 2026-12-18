@@ -21,12 +21,12 @@ def package(binary, digest, dest):
             path.write_bytes(data if isinstance(data, bytes) else data.encode())
             path.chmod(mode)
         put('DEBIAN/control', '''Package: novira-login
-Version: 0.1~qa1
+Version: 0.1~qa2
 Architecture: amd64
 Section: x11
 Priority: optional
 Maintainer: NOVIRA QA <novira@localhost>
-Depends: slick-greeter (= 2.2.6+zena), lightdm
+Depends: slick-greeter (>= 2.2.6+zena), lightdm
 Description: NOVIRA sign-in layout for isolated Cinnamon testing
 ''')
         put('DEBIAN/conffiles', '/etc/lightdm/lightdm.conf.d/98-novira-login.conf\n')
@@ -36,8 +36,18 @@ Description: NOVIRA sign-in layout for isolated Cinnamon testing
 Name=NOVIRA
 Comment=NOVIRA sign-in
 Type=Application
-Exec=/usr/lib/novira/novira-slick
+Exec=/usr/lib/novira/start-greeter
 ''')
+        # Never pin an older greeter over a distro fix. Only use our build
+        # with the exact reviewed base, including when a query fails.
+        put('usr/lib/novira/start-greeter', """#!/bin/sh
+set -eu
+base=$(/usr/bin/dpkg-query -W -f='${Status} ${Version}' slick-greeter 2>/dev/null) || base=''
+if [ "$base" = 'install ok installed 2.2.6+zena' ] && [ -x /usr/lib/novira/novira-slick ]; then
+    exec /usr/lib/novira/novira-slick
+fi
+exec /usr/sbin/slick-greeter
+""", 0o755)
         put('usr/lib/novira/novira-slick', binary.read_bytes(), 0o755)
         if hashlib.sha256((root / 'usr/lib/novira/novira-slick').read_bytes()).hexdigest() != digest:
             raise ValueError('changed input')

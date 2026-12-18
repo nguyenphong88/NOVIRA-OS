@@ -43,5 +43,5 @@ gcc -w -O1 -include config.h -I$inc -I$inc/{gtk-3.0,glib-2.0,cairo,pango-1.0,atk
 strip novira-slick
 sha256sum novira-slick
 
-python3 -IB "$here/package.py" novira-slick "$(sha256sum novira-slick | cut -d' ' -f1)" "$output/novira-login_0.1~qa1_amd64.deb"
+python3 -IB "$here/package.py" novira-slick "$(sha256sum novira-slick | cut -d' ' -f1)" "$output/novira-login_0.1~qa2_amd64.deb"
 sha256sum "$output"/*.deb

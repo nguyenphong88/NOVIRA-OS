@@ -11,7 +11,7 @@ import hashlib
 import json
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--port', type=int, choices=[58224, 58225, 58226, 58227, 58228, 58229], default=58224)
+parser.add_argument('--port', type=int, choices=[58224, 58225, 58226, 58227, 58228, 58229, 58230, 58231], default=58224)
 parser.add_argument('--send')
 parser.add_argument('--send-file')
 parser.add_argument('--send-stdin', action='store_true', help='Read payload from stdin; redact it from returned text')
@@ -30,7 +30,7 @@ if (r2 or r3) and not args.preview10:
     parser.error('Require --preview10 for dev30')
 if args.preview10:
     from qa_preview9 import checked_vm
-    if args.preview9 or args.port not in (58224, 58226, 58227, 58228, 58229) or (checked_vm(preview10=True, r2=r2, r3=r3)['boot'] != 'live' and args.live_login):
+    if args.preview9 or args.port not in (58224, 58226, 58227, 58228, 58229, 58230, 58231) or (checked_vm(preview10=True, r2=r2, r3=r3)['boot'] != 'live' and args.live_login):
         parser.error('Require dev29 and the correct boot mode')
 if args.preview9:
     from qa_preview9 import checked_vm

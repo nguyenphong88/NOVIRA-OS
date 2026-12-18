@@ -56,6 +56,19 @@ class ManifestTests(unittest.TestCase):
         from check_iso import R3B_PINS
         lab = manifest.replace('lab12.16', 'lab12.20') + 'novira-wine-zalo-lab ' + R3B_PINS['novira-wine-zalo-lab'] + '\n'
         verify(lab, '', True, r3b=True)
+        from check_iso import R4_PINS
+        current = dict(line.split() for line in lab.splitlines())
+        current.update({k: v for k, v in R4_PINS.items() if k != 'mesa-vulkan-drivers'})
+        r4 = ''.join(f'{name} {version}\n' for name, version in current.items())
+        verify(r4, '', True, r4=True)
+        for key in R4_PINS:
+            with self.assertRaises(ValueError):
+                verify(r4, key, True, r4=True)
+        for wrong in ('lab12.20', 'lab12.24'):
+            with self.assertRaises(ValueError):
+                verify(r4.replace('lab12.21', wrong), '', True, r4=True)
+        with self.assertRaises(ValueError):
+            verify(lab, '', True, r4=True)
         with self.assertRaises(ValueError):
             verify(lab, '', True, r3=True)
         with self.assertRaises(ValueError):

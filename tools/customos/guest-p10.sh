@@ -7,7 +7,7 @@ for ns in mnt net; do [[ $(readlink /proc/self/ns/$ns) != "$(readlink /proc/1/ns
 [[ $(cat /sys/block/vda/serial) == NVR29BUILD ]]
 src=/home/builder/p10-check
 revision=${2:-r2}
-[[ $revision == r2 || $revision == r3 || $revision == r3b ]]
+[[ $revision == r2 || $revision == r3 || $revision == r3b || $revision == r4 ]]
 if [[ $revision != r2 ]]; then src=/home/builder/p10-$revision-check; fi
 p9=/home/builder/p9-check
 repo=/home/builder/src/CustomOS
@@ -35,7 +35,9 @@ mkdir "$scratch/agent"
 dpkg-deb -x novira-windows-bridge.deb "$scratch/agent"
 mkdir "$root/tmp/novira10"
 cp novira-windows-bridge.deb ../p7-lf/out/*/customos-branding-runtime_*.deb novira-device-manager_0.1~lab1_all.deb ../novira-windows-transfer-lab1.deb "$root/tmp/novira10/"
-if [[ $revision != r2 ]]; then
+if [[ $revision == r4 ]]; then
+    cp live7b/*.deb incoming/customos-*.deb incoming/novira-login_*.deb mesa-vulkan-drivers_*_i386.deb novira-wine-zalo-lab.deb "$root/tmp/novira10/"
+elif [[ $revision != r2 ]]; then
     cp live7b/*.deb scaled/*.deb app/*.deb mesa-vulkan-drivers_*_i386.deb "$root/tmp/novira10/"
     if [[ $revision == r3b ]]; then
         cp novira-wine-zalo-lab.deb "$root/tmp/novira10/"
@@ -49,7 +51,20 @@ df84f3c9690d0624f9c39a8fbdfa389771191ed1d00abf1b9c3f8da9877d9432  novira-device-
 1fbd5774255fead9903b20fd07fc9f46ab13f1bb0bed3dbd0fc53617fffe5d4e  novira-windows-transfer-lab1.deb
 823791b8a723b6acc05384744d051c42d78f328ab2e086031b92f9aec05bfdde  customos-branding-runtime_0.1.11~dev1_all.deb
 EOF
-if [[ $revision != r2 ]]; then
+if [[ $revision == r4 ]]; then
+    sha256sum -c - <<'EOF'
+6365a2127e3ba092746bfba0c8dd0db64b06790d26da3ca494ff56f372e70b6c  customos-branding-live_0.1.7~dev1_all.deb
+1c2bd57e3be26b1f0909274d65a445e8ff49ef6637dfad220dfae181775df056  mesa-vulkan-drivers_25.2.8-0ubuntu0.24.04.5_i386.deb
+57c3fc26a2696b45d0ea832103471d35b4573a493e4a936ba6c943c015149555  novira-windows-bridge.deb
+735e4f28c2e7a42e035002fbf908951c4739fe2fb775d7526e679573ff229587  novira-wine-zalo-lab.deb
+45421a4757e1430f666b9d0a55d51fc0be9d59fea44e9b0b998e8b0fa7a81688  customos-app-catalog_0.1.4~dev1_all.deb
+fd70731b1480daab52a384b47790c1626b754025a7031c361db316d4c5e07a52  customos-app-center-ui_0.1.8~dev1_all.deb
+b5350aab60e1bcf8a4c9563c4fc5810d4d53642d5220c022dd176d4e709f62bc  customos-desktop-defaults_0.1.12~dev1_all.deb
+79f08b577b7da06165a2b80f52c41d9325ce6f9937bf41cf6346dd901b190506  customos-update-isolation_0.1.2~dev1_all.deb
+9f871a3d21698084a00b30eb31c4fb01fa49b58006b70139a28e9228a84478ff  novira-login_0.1~qa2_amd64.deb
+EOF
+    [[ $(ls *.deb|wc -l) == 12 ]]
+elif [[ $revision != r2 ]]; then
     sha256sum -c - <<'EOF'
 6365a2127e3ba092746bfba0c8dd0db64b06790d26da3ca494ff56f372e70b6c  customos-branding-live_0.1.7~dev1_all.deb
 0b7129b4e0a62e0ea805609efbe43c1185a8c62c32333b6dd57dd1be3491826d  customos-desktop-defaults_0.1.11~dev1_all.deb
@@ -80,6 +95,13 @@ for d in null zero random urandom; do touch "$root/dev/$d";mount --bind "/dev/$d
 mount -t proc proc "$root/proc"
 test ! -e "$root/usr/sbin/policy-rc.d"
 chroot "$root" bash -ec 'dpkg -i /tmp/novira10/*.deb; dpkg --audit >/tmp/audit; cat /tmp/audit;test ! -s /tmp/audit'
+if [[ $revision == r4 ]]; then
+    # Exercise both routing paths with echo in place of launching the greeter.
+    sed 's/^ *exec /exit_with_path /' "$root/usr/lib/novira/start-greeter" > "$scratch/probe"
+    { echo 'exit_with_path() { echo "$1"; exit 0; }'; cat "$scratch/probe"; } | chroot "$root" /bin/sh | grep -Fx /usr/lib/novira/novira-slick
+    { echo 'exit_with_path() { echo "$1"; exit 0; }'; sed 's/^base=.*/base=unreviewed/' "$scratch/probe"; } | chroot "$root" /bin/sh | grep -Fx /usr/sbin/slick-greeter
+    test -x "$root/usr/sbin/slick-greeter"
+fi
 for f in usr/bin/novira-windows-bridge usr/bin/novira-bridge-associations usr/lib/novira-windows-bridge/{native_icon,runtime_catalog,office_bundle}.py usr/share/applications/novira-{windows-bridge,bridge-settings}.desktop;do
     cmp "$root/$f" "$scratch/agent/$f"
     [[ $(stat -c '%u:%g' "$root/$f") == 0:0 && -z $(find "$root/$f" -perm /022) ]]

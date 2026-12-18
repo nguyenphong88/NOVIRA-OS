@@ -31,7 +31,7 @@ preview_dir=/home/builder/p10-check
 input_options=()
 if [[ $OUTPUT_ISO == NOVIRA-0.1-preview9-cinnamon-amd64.iso ]]; then
     variant=preview9
-elif [[ $OUTPUT_ISO =~ ^NOVIRA-0\.1-preview10-(r2|r3|r3b)-cinnamon-amd64\.iso$ ]]; then
+elif [[ $OUTPUT_ISO =~ ^NOVIRA-0\.1-preview10-(r2|r3|r3b|r4)-cinnamon-amd64\.iso$ ]]; then
     revision=${BASH_REMATCH[1]}
     variant=preview10
     [[ $(cat /sys/block/vda/serial) == NVR29BUILD && $(findmnt -no FSTYPE -M "$WORK_DIR/squashfs") == overlay ]]

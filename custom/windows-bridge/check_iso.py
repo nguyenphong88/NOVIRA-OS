@@ -20,9 +20,14 @@ R3_PINS = {
 
 
 R3B_PINS = {**R3_PINS, BRIDGE: '0.1~lab12.20', 'novira-wine-zalo-lab': '11.7~noble-1+novira1'}
+R4_PINS = {**R3B_PINS, BRIDGE: '0.1~lab12.21', 'novira-login': '0.1~qa2',
+           'customos-desktop-defaults': '0.1.12~dev1', 'customos-app-center-ui': '0.1.8~dev1',
+           'customos-app-catalog': '0.1.4~dev1', 'customos-update-isolation': '0.1.2~dev1',
+           'slick-greeter': '2.2.6+zena'}
 
 
-def verify(manifest, removal, enabled, preview9=False, *, preview10=False, r3=False, r3b=False):
+def verify(manifest, removal, enabled, preview9=False, *, preview10=False, r3=False, r3b=False, r4=False):
+    r3b = r3b or r4
     r3 = r3 or r3b
     preview10 = preview10 or r3
     preview9 = preview9 or preview10
@@ -50,11 +55,11 @@ def verify(manifest, removal, enabled, preview9=False, *, preview10=False, r3=Fa
     if missing:
         raise ValueError(f'Missing Bridge dependencies {sorted(missing)}')
     if r3:
-        pins = R3B_PINS if r3b else R3_PINS
+        pins = R4_PINS if r4 else R3B_PINS if r3b else R3_PINS
         required.update(pins)
         for pkg, version in pins.items():
             if packages.get(pkg) != version:
-                raise ValueError('Unexpected R3 package: ' + pkg)
+                raise ValueError('Unexpected preview package: ' + pkg)
     elif packages[BRIDGE] != ('0.1~lab12.13' if preview10 else '0.1~lab12.4' if preview9 else '0.1~lab12.1'):
         raise ValueError('Wrong Bridge version')
     if preview9 and any(packages[p] != '9.0~repack-4build3'
@@ -70,5 +75,6 @@ if __name__ == '__main__':
     folder = Path(sys.argv[1])
     verify((folder / 'filesystem.manifest').read_text(),
            (folder / 'filesystem.manifest-remove').read_text(),
-           sys.argv[2] in ('bridge', 'preview9', 'preview10', 'preview10r3', 'preview10r3b'), sys.argv[2] == 'preview9',
+           sys.argv[2] in ('bridge', 'preview9', 'preview10', 'preview10r3', 'preview10r3b', 'preview10r4'), sys.argv[2] == 'preview9',
+           r4=sys.argv[2] == 'preview10r4',
            preview10=sys.argv[2] == 'preview10', r3=sys.argv[2] == 'preview10r3', r3b=sys.argv[2] == 'preview10r3b')

@@ -1,8 +1,4 @@
-"""QA-only unattended install; run solely in the named disposable 64GiB Live VM.
-
-Password arrives through an echo-off prompt/environment, never argv or a seed file.
-The normal interactive launcher is tested separately. No debug password logging.
-"""
+"""QA only on a blank, named 64 GiB VM disk. Never pass passwords in argv."""
 import crypt
 import getpass
 import os
@@ -20,12 +16,17 @@ if live_users not in (['caram'], ['novira']):
 if live_users == ['novira']:
     serial = Path('/sys/block/vda/serial').read_text().strip()
     efi = Path('/sys/firmware/efi').is_dir()
-    if (serial, efi) not in {('NVR30INSTALL', True), ('NVR31INSTALL', False), ('NVR32INSTALL', True), ('NVR33INSTALL', False)}:
+    if (serial, efi) not in {('NVR30INSTALL', True), ('NVR31INSTALL', False), ('NVR32INSTALL', True), ('NVR33INSTALL', False), ('NVR34INSTALL', False), ('NVR35INSTALL', True)}:
         raise SystemExit('Require the named Preview 10 QA disk with matching firmware')
     if serial != 'NVR30INSTALL':
         assert list(Path('/sys/class/net').iterdir()) == [Path('/sys/class/net/lo')]
         manifest = Path('/cdrom/casper/filesystem.manifest').read_text().splitlines()
-        if serial == 'NVR33INSTALL':
+        if serial in ('NVR34INSTALL', 'NVR35INSTALL'):
+            assert 'novira-login 0.1~qa2' in manifest
+            assert 'novira-windows-bridge 0.1~lab12.21' in manifest
+            assert 'novira-wine-zalo-lab 11.7~noble-1+novira1' in manifest
+            assert 'Enabled: no' in Path('/etc/apt/sources.list.d/caramos-ppa.sources').read_text().splitlines()
+        elif serial == 'NVR33INSTALL':
             assert 'novira-windows-bridge 0.1~lab12.20' in manifest
             assert 'novira-wine-zalo-lab 11.7~noble-1+novira1' in manifest
         else:
@@ -36,7 +37,7 @@ assert subprocess.check_output(['findmnt', '-n', '-o', 'FSTYPE', '/rofs'], text=
 assert Path('/sys/block/vda/size').read_text().strip() == '134217728'
 assert [p.name for p in Path('/sys/block').glob('vd*')] == ['vda']
 assert not list(Path('/sys/block/vda').glob('vda[0-9]*')), 'Refuse a partitioned disk; inspect its state first'
-if live_users == ['novira'] and serial in ('NVR31INSTALL', 'NVR33INSTALL'):
+if live_users == ['novira'] and serial in ('NVR31INSTALL', 'NVR33INSTALL', 'NVR34INSTALL', 'NVR35INSTALL'):
     # WHPX reports the physical CPU model instead of QEMU.
     assert Path('/sys/class/dmi/id/sys_vendor').read_text().strip() == 'QEMU'
     assert Path('/sys/class/dmi/id/product_name').read_text().strip() == 'Standard PC (Q35 + ICH9, 2009)'
@@ -61,7 +62,7 @@ values = {
  'time/zone': ('string','Asia/Ho_Chi_Minh'), 'clock-setup/utc': ('boolean','true'),
  'clock-setup/ntp': ('boolean','false'),
  'netcfg/get_hostname': ('string','customos-qa'),
- 'passwd/user-fullname': ('string','CustomOS QA'), 'passwd/username': ('string','qa'),
+ 'passwd/user-fullname': ('string','NOVIRA QA' if live_users == ['novira'] else 'CustomOS QA'), 'passwd/username': ('string','qa'),
  'passwd/user-password-crypted': ('password',hashed), 'passwd/root-login': ('boolean','false'),
  'passwd/auto-login': ('boolean','false'), 'user-setup/encrypt-home': ('boolean','false'),
  'partman-auto/disk': ('string','/dev/vda'), 'partman-auto/method': ('string','regular'),
