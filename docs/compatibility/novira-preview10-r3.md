@@ -27,7 +27,10 @@ d0cd80c40a7fdb7ee4a598ad3346f5069903ca199a31997309b8b5870f29133d
 - Đối chiếu đủ 2.219 gói và danh sách gỡ khi cài. Log nằm ở `artifacts/customos/novira-preview10-r3-meta/`, ảnh màn hình ở `artifacts/qa/p10/r3-*.png`. Tệp kiểm tra metadata được tạo trước khi chạy VM nên giữ nguyên trạng thái lúc xuất.
 - dev31 BIOS WHPX và dev32 UEFI TCG, mỗi máy 2 vCPU, 4 GiB, chỉ có loopback, đĩa mới 64 GiB. Cả hai vào Live, kiểm tra đĩa Live thành công, `qa-p10-live.sh` báo LIVE_CHECKS_OK. Menu UEFI không có OEM. Không đánh giá tốc độ máy thật từ thời gian TCG.
 - dev31 cài tự động, bỏ qua codec cần mạng. Ubiquity thoát 0, phân vùng đích và hệ thống tệp ext4 đều có nhãn NOVIRA. Tệp machine-id dài 0 byte trước khởi động, 33 byte sau khởi động. Hai lần bật lại từ ổ ảo đã tháo ISO cài đặt đều tới màn hình đăng nhập. Lần đầu vào Cinnamon, App Center tự mở. `qa-dev24-installed.py --dev31` đạt, `dpkg --audit` không in lỗi.
-- Trên Live dev31 và bản đã cài, ba unit OTA cũ có ActiveState=inactive và ConditionResult=no. APT vẫn khai báo PPA vietnamlinuxfamily/caram-os cho Lotus và các gói khác. Hai gói caramos-ota và caramos-app-center bị chặn bằng pin -1. Chưa đo lưu lượng thật và chưa xác minh hết các bản vá.
+- Trên Live dev31 và bản đã cài, ba unit OTA cũ có ActiveState=inactive và ConditionResult=no. APT vẫn khai báo PPA vietnamlinuxfamily/caram-os và có kho riêng cho Lotus. Hai gói caramos-ota và caramos-app-center bị chặn bằng pin -1. Chưa đo lưu lượng thật và chưa xác minh hết các bản vá.
+- dev32 UEFI, đĩa thử NVR32INSTALL, cài ngoại tuyến. Ubiquity trả 0. vda1 là ESP, vda2 có nhãn phân vùng và nhãn ext4 NOVIRA. Trước khi tắt Live, /target/etc/machine-id dài 0 byte, grub.cfg dài 6.811 byte. Boot0004 mang tên NOVIRA, đứng đầu BootOrder và trỏ tới `\EFI\novira\shimx64.efi`. Sau lệnh tắt máy trong Live, QEMU thoát trước khi chụp được ảnh cuối. Chưa kiểm chứng thông báo tháo USB, nháy màn hình hoặc lỗi đọc thiết bị quang trên laptop.
+
+Trên dev32, sau khi tắt Live, máy ảo đã khởi động từ đĩa với cả ISO và đĩa phụ đều tháo. Firmware nạp Boot0004. Đăng nhập được vào Cinnamon và thấy Kho ứng dụng. Có một thời điểm thanh tác vụ đã hiện nhưng nền còn đen, sau đó hình nền hiển thị. Máy thử đã tắt. Xem `r3-32-cold-uefi.png`, `r3-32-installed.png`, `r3-32-installed-desktop.png`.
 
 ## Màn hình nhỏ
 
@@ -70,3 +73,7 @@ Thử lại WHPX sau khi tắt máy. Một vCPU vẫn kẹt. Khi dùng hai vCPU 
 **WHPX, hai vCPU, 4 GiB, đã tháo cả hai đĩa quang.** Tìm “zal” trong Start, chọn Zalo và xác nhận. Trang đăng nhập tiếng Việt xuất hiện với thông báo không có mạng. Thoát bằng Ctrl+Q. Nhấp đúp biểu tượng Zalo trên Desktop, xác nhận, thấy lại trang đăng nhập. Sau Ctrl+Q lần cuối, `nproc` trả 2, chỉ có lo và không còn tên tiến trình khớp Zalo, Wine, Bridge, CrBrowser hay CrRenderer. Tắt dev31 bình thường. Ảnh trong `artifacts/qa/p10/` có tiền tố `r3-31-lab-apic-`, gồm `start.png`, `start-reopened.png`, `desk-reopened.png`, `check.png`.
 
 Kết quả giới hạn ở bản cài thử đã bổ sung runtime và lab12.18. Chưa kiểm tra đăng nhập thực, gửi tin, tự cập nhật hay giữ dữ liệu sau cập nhật. Không đưa cấu hình thử vào bản phân phối.
+
+### Bàn giao sau khi dựng ISO
+
+Đã đọc biên bản `2e7999e` và đối chiếu thay đổi từ `4ed0f46` của nhánh Bridge. Lab12.19 bổ sung lựa chọn cài riêng, chưa thử chế độ /S. Trên Preview 9 đã cài, nhóm Bridge báo mở được Zalo 26.11.12 sau khi bật lại và thấy hai mẫu QR liên tiếp qua kết nối QA giới hạn ba đích. Chưa đăng nhập. UltraViewer 6.6.133 cài được nhưng mở rồi thoát. iTaxViewer 2.9.3 hiển thị trang chào, hai tệp XML thử chưa mở được. MISA SME 2026 R8.1 còn thiếu phụ thuộc NCryptoki. Không áp các kết quả này cho R3.

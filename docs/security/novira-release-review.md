@@ -9,6 +9,8 @@ Chỉ thử nội bộ [R3 d0cd80c4](../compatibility/novira-preview10-r3.md). D
 | Manifest Live R3 | 2.219 | 352 | 19 | 1.598 |
 | dev31 sau khi cài thêm WordCraft | 2.114 | 351 | 19 | 1.494 |
 
+**APT trên dev32 khi cài UEFI.** Lúc 13:14:48 ngày 18/12, bước finish-install thử lấy InRelease từ `https://ppa.launchpadcontent.net/vietnamlinuxfamily/caram-os/ubuntu` cho noble. Các tên miền Mint, Ubuntu, Launchpad và fcitx5-lotus.pages.dev đều không phân giải được trong máy ảo không có NIC. Xem bản ghi cục bộ `artifacts/qa/novira-dev32-serial.log.20261218T132249.prior` và [nguồn PPA kế thừa](../../packages/caramos-ota/etc/apt/sources.list.d/caramos-ppa.sources). Không suy ra đã gửi dữ liệu người dùng. Pin -1 của hai gói OTA và App Center không ngăn APT lấy chỉ mục. Trước khi bỏ PPA, xác định gói nào còn cần nguồn đó, chuẩn bị đường cập nhật có chữ ký, kiểm tra cài lại và thử lưu lượng trong mạng QA. Giữ kho bảo mật Mint và Ubuntu.
+
 Ưu tiên đối chiếu nguồn và bản vá của accountsservice, apt, inetutils, kmod, rsync, shadow và webkit2gtk. Số gói không phải số CVE. Trình lọc so sánh phiên bản, bỏ qua 301 tham chiếu và chưa đánh giá đầy đủ điều kiện OVAL, bản vá chuyển ngược, ESM hay kernel HWE. Chưa rà hết ứng dụng, giấy phép và mạng. Cả hai máy thử không có NIC. Giữ bản nháp R2, không công bố R3.
 
 ## Preview 10 R2 · 17/12/2026 · BLOCKED

@@ -2,7 +2,7 @@
 
 **Ngày 18/12/2026 · Preview 10 R3 đang thử nội bộ**
 
-[R3](docs/compatibility/novira-preview10-r3.md) có mã băm bắt đầu bằng `d0cd80c4`. Đã vào Live BIOS và UEFI, đã cài và bật lại từ đĩa BIOS. Trên bản cài, Vulkan 32 bit nhận một thiết bị phần mềm.
+[R3](docs/compatibility/novira-preview10-r3.md) có mã băm bắt đầu bằng `d0cd80c4`. Đã vào Live, cài đặt và khởi động lại từ đĩa ảo ở cả BIOS và UEFI. Trên bản cài BIOS, Vulkan 32 bit nhận một thiết bị phần mềm. Bước cuối của trình cài UEFI còn thử tải chỉ mục PPA của dự án gốc, xem [kiểm tra trước phát hành](docs/security/novira-release-review.md).
 
 **Zalo 26.11.12 chưa chạy được với Bridge lab12.16 và Wine 9 trong ISO.** Trên bản cài thứ hai có thêm lab12.18, Wine 11.7 riêng, GDI và phông mở, cả Start và Desktop mở được trang đăng nhập ngoại tuyến sau khi khởi động lại. Máy thử WHPX cần tham số tạm cho bộ định thời. Trên TCG chỉ thấy biểu tượng khay. Chưa thử đăng nhập thật.
 

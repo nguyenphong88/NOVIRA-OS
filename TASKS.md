@@ -12,8 +12,10 @@ Cập nhật ngày 18/12/2026. Các mục dưới đây còn mở. Khi hoàn t�
 - [x] Thử lại từ đầu sau khi đăng nhập, mở WordCraft từ Cinnamon và chờ tải xong phông. Từ “ăn” hiện ngay trên dòng. Đối chiếu cấu hình máy thử với tệp do trình dựng tạo.
 - [ ] Kiểm tra khi đang tải phông, gõ nhanh, sửa dấu, VNI, lưu và mở DOCX, ứng dụng XIM khác và máy thật trước khi chọn mặc định ổn định.
 - [x] Trên dev29, đối chiếu gói, dựng và kiểm tra nội dung ISO R3. Đã loại lần dựng đầu bị kẹt ở bước đặt tên phân vùng.
+- [ ] Xử lý [PPA còn được truy vấn khi kết thúc cài UEFI](docs/security/novira-release-review.md). Kiểm tra nguồn gói, kho thay thế, đường nâng cấp và lưu lượng sau cài. Không ngắt cập nhật bảo mật.
 - [ ] Kiểm tra chuyển 100% ↔ 125% nhiều lần trên Latitude. Phân biệt biểu tượng ứng dụng với biểu tượng khay, so sánh độ trễ WordCraft khi đổi tỷ lệ màn hình với khi chỉ đổi cỡ chữ.
-- [ ] Kiểm tra menu trên ISO mới bằng UEFI và BIOS. Cài lại, đăng nhập, cập nhật MintReport, khởi động lại và kiểm tra thoát Live, rút USB, tắt máy. Đối chiếu trên Latitude sau VM.
+- [x] Cài R3 ở chế độ BIOS trên dev31 và UEFI trên dev32. Cả hai trả 0 và khởi động lại từ đĩa. Xem riêng lỗi bộ định thời WHPX khi thử bản cài thứ hai.
+- [ ] Thử nâng cấp MintReport. Trên Latitude, kiểm tra menu, thoát Live, thông báo rút USB, tắt máy và khoảng màn hình đen lúc đăng nhập. Không coi kết quả VM là kiểm thử phần cứng.
 
 ## Kiểm tra Preview 10
 
