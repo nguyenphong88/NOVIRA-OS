@@ -8,6 +8,9 @@ import tempfile
 
 
 SHORTCUT = Path('etc/skel/Desktop/nemo.desktop')
+EXPLORER = Path('usr/share/nemo-python/extensions/nemo_explorer.py')
+RELOAD = Path('usr/share/glib-2.0/schemas/99_novira_nemo.gschema.override')
+RELOAD_DEFAULT = b'[org.nemo.preferences]\nshow-reload-icon-toolbar=true\n'
 GRID = Path('etc/skel/.config/nemo/desktop-metadata')
 GRID_DATA = b'[desktop-monitor-0]\ndesktop-grid-adjust=69;100;\n'
 UPSTREAM_SHA256 = 'ac51300154e0ac9607ff61b6572f2c9a5ecfdf962d65f837fb29fc3b0e15391c'
@@ -67,9 +70,43 @@ def seed_grid(root):
     return True
 
 
+def stage_explorer(root, verify=False):
+    """Opt-in offline staging. The builder must recompile the staged schemas."""
+    root = Path(root).resolve(strict=True)
+    if root == Path(root.anchor) or (root / SHORTCUT).resolve(strict=True) != root / SHORTCUT:
+        raise ValueError('Expected the offline Nemo template')
+    extension = Path(__file__).with_name(EXPLORER.name).read_bytes()
+    compile(extension, EXPLORER.name, 'exec')
+    pending = []
+    for rel, data in ((EXPLORER, extension), (RELOAD, RELOAD_DEFAULT)):
+        target = root / rel
+        if target.parent.resolve(strict=True) != target.parent or target.is_symlink():
+            raise ValueError('Redirected Nemo integration path')
+        if target.exists():
+            if not target.is_file() or target.read_bytes() != data:
+                raise ValueError('Unexpected Nemo integration file')
+        elif verify:
+            raise ValueError('Missing Nemo integration file')
+        else:
+            pending.append((target, data))
+    for target, data in pending:
+        with target.open('xb') as output:
+            output.write(data)
+        target.chmod(0o644)
+    return bool(pending)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rootfs', required=True, type=Path)
-    root = parser.parse_args().rootfs
+    parser.add_argument('--explorer', action='store_true')
+    parser.add_argument('--verify-explorer', action='store_true')
+    args = parser.parse_args()
+    root = args.rootfs
+    if args.verify_explorer:
+        stage_explorer(root, verify=True)
+        raise SystemExit(0)
+    if args.explorer:
+        print('Nemo Explorer staged:', stage_explorer(root))
     print('Nemo desktop template updated:', sync(root))
     print('Nemo desktop grid seeded:', seed_grid(root))

@@ -60,3 +60,48 @@ Kiểm tra lại trên cây giải nén từ ISO cuối và bản sao hệ đã 
 Fixture chỉ sao chép khai báo nguồn vào cây tạm để mô phỏng tái xuất hiện.
 Không chạy apt, dpkg hay sửa nguồn. Quay lui bằng cách bỏ commit kiểm tra
 khỏi nhánh tích hợp. Không có thay đổi hệ thống cần hoàn tác.
+
+## NOV-003 · Thanh công cụ Nemo và menu nền Desktop
+
+Đối chiếu [Nemo 6.6.3](https://github.com/linuxmint/nemo/tree/6.6.3/src)
+và [nemo-python 6.6.0](https://github.com/linuxmint/nemo-extensions/blob/6.6.0/nemo-python/src/nemo-python-object.c).
+Trong nemo-toolbar.c, Reload đã ở bên trái GtkStack chứa địa chỉ.
+Mặc định show-reload-icon-toolbar là false. Override chỉ thay mặc định,
+giữ lựa chọn dconf cá nhân. nemo-window.c gắn F5 với tín hiệu reload.
+Menu nền chỉ phát tín hiệu đó cho NemoDesktopWindow.
+
+nemo-window-menus.c truyền cửa sổ và thư mục hiện hành cho get_background_items
+khi đổi vị trí hoặc tab. Extension tìm GtkToggleButton mang action Search,
+thêm GtkSearchEntry phía phải và giữ nút tìm kiếm nâng cao. Enter mở trình
+tìm kiếm gốc, chỉ chuyển chuỗi vào file_search_entry đang có focus và đợi
+NemoQueryEditor kiểm tra mẫu trước khi kích hoạt. Khi trình gốc mở, ô nhanh
+ẩn đi. Không tạo phím tắt, tiến trình tìm kiếm hay cấu hình màu riêng.
+Đây là cấu trúc GTK nội bộ, cần đối chiếu lại khi nâng Nemo.
+
+### Tích hợp dành cho điều phối
+
+Đưa cả nemo_explorer.py và sync_nemo.py vào cây nguồn guest. Thêm
+`--explorer` vào lệnh sync_nemo hiện có trong guest-custom-repack.sh.
+Ví dụ dùng trong Linux cô lập với cây staging đã kiểm chứng.
+
+```sh
+python3 custom/desktop/sync_nemo.py --rootfs "$stage" --explorer
+glib-compile-schemas --strict "$stage/usr/share/glib-2.0/schemas"
+python3 custom/desktop/sync_nemo.py --rootfs "$stage" --verify-explorer
+```
+
+API riêng `stage_explorer(root, verify=False)` chỉ xử lý hai tệp bên dưới.
+Chế độ verify đối chiếu nội dung, không xác minh cache schema đã biên dịch.
+Nếu đóng gói bằng build.py thì dùng cùng nội dung và đường dẫn trong gói
+desktop, kiểm tra trigger GLib sau cài. Chỉ chọn một bên sở hữu tệp.
+
+- `usr/share/nemo-python/extensions/nemo_explorer.py`
+- `usr/share/glib-2.0/schemas/99_novira_nemo.gschema.override`
+
+Kiểm thử Python dùng mock và cây tạm. **Chưa thử GTK/VM/ISO**.
+Điều phối cần kiểm tra giá trị mặc định qua gsettings với hồ sơ mới,
+F5 và menu trên từng màn hình, thư mục thường, USB, mạng, vị trí ảo,
+đổi tab, chia đôi, tên dài, Telex, mẫu sai, Ctrl+F và cửa sổ hẹp ở cả
+hai ngôn ngữ và giao diện sáng/tối. Phạm vi tìm do Nemo quyết định.
+Quay lui bằng cách dựng lại từ cây sạch không có hai tệp trên và tạo lại
+cache schema. Không đặt lại dconf người dùng.

@@ -26,6 +26,26 @@ class NemoShortcutTests(unittest.TestCase):
         self.home.parent.mkdir(parents=True)
         self.home.write_bytes(self.original)
 
+    def test_explorer_offline_only(self):
+        for rel in (m.EXPLORER, m.RELOAD):
+            (self.root / rel).parent.mkdir(parents=True)
+        with self.assertRaises(ValueError):
+            m.stage_explorer(self.root, verify=True)
+        self.assertTrue(m.stage_explorer(self.root))
+        self.assertFalse(m.stage_explorer(self.root))
+        self.assertFalse(m.stage_explorer(self.root, verify=True))
+        self.assertIn(b'show-reload-icon-toolbar=true', (self.root / m.RELOAD).read_bytes())
+        self.assertEqual(self.home.read_bytes(), self.original)
+
+    def test_explorer_conflict_before_writes(self):
+        for rel in (m.EXPLORER, m.RELOAD):
+            (self.root / rel).parent.mkdir(parents=True)
+        (self.root / m.RELOAD).write_bytes(b'custom')
+        with self.assertRaises(ValueError):
+            m.stage_explorer(self.root)
+        self.assertFalse((self.root / m.EXPLORER).exists())
+        self.assertEqual((self.root / m.RELOAD).read_bytes(), b'custom')
+
     def test_local_labels_preserve_actions_and_existing_homes(self):
         self.assertTrue(m.sync(self.root))
         entry = configparser.ConfigParser(interpolation=None)
