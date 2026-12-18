@@ -37,7 +37,9 @@ if ($r4 -and ($ReviewMedia -or $ReviewSHA256)) {
         throw 'Require installed offline dev34 and pinned office fixture'
     }
 }
-$r3=$r4 -or $r3b -or $IsoName -eq 'NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso'
+$r5=$IsoName -eq 'NOVIRA-0.1-preview10-r5-cinnamon-amd64.iso'
+if ($r5 -and ($SingleCpuProbe -or $VirtualClock -or $ReviewMedia -or $ReviewSHA256)) {throw 'Require standard offline R5 QA without extra media'}
+$r3=$r5 -or $r4 -or $r3b -or $IsoName -eq 'NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso'
 if ($r3 -and !$Preview10QA) { throw 'Require Preview10QA' }
 if ($SingleCpuProbe -and (!$r3 -or $Boot -ne 'installed' -or $Firmware -ne 'bios' -or $VirtualClock -or $ReviewMedia)) {
     throw 'Single CPU diagnosis requires installed dev31 WHPX without media'
@@ -52,7 +54,7 @@ if ($Preview10QA -and $r2) {
     $logPrefix='novira-dev30'
 }
 elseif ($r3) {
-    $dev=if ($r4 -and $Firmware -eq 'bios') {34} elseif ($r4) {35} elseif ($r3b) {33} elseif ($Firmware -eq 'bios') {31} else {32}
+    $dev=if ($r5 -and $Firmware -eq 'bios') {36} elseif ($r5) {37} elseif ($r4 -and $Firmware -eq 'bios') {34} elseif ($r4) {35} elseif ($r3b) {33} elseif ($Firmware -eq 'bios') {31} else {32}
     if ($DiskName -ne "customos-dev$dev-install.qcow2" -or $Preview9QA -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or !$SerialSocket) {throw 'Require dedicated R3 disk and serial'}
     $allowedMedia=@('customos-packages-dev25-office.iso','customos-packages-dev30-wordcraft.iso')
     if ($dev -eq 31) { $allowedMedia+='customos-packages-dev31-lab1218.iso' }
@@ -61,7 +63,7 @@ elseif ($r3) {
     $serialPort=58196+$dev
     $logPrefix="novira-dev$dev"
     if (Get-NetTCPConnection -LocalPort $serialPort -State Listen -ErrorAction SilentlyContinue) {throw 'QA console busy'}
-    if ($dev -in 31,33,34) {
+    if ($dev -in 31,33,34,36) {
         if ($VirtualClock -and ($Boot -ne 'installed' -or !$DisableHpet -or $ReviewMedia)) {throw 'dev31 TCG fallback requires installed boot without media and with HPET off'}
         if (!$VirtualClock -and !(Get-CimInstance Win32_ComputerSystem).HypervisorPresent) {throw 'dev31 needs WHPX'}
     }
@@ -118,7 +120,7 @@ if ($Preview10QA) {
     if ($r3) {
         $diskSerial="NVR${dev}INSTALL"
         # The UEFI firmware on dev35 needs TCG here. WHPX failed before GRUB (MMIO).
-        if (($dev -in 31,33,34) -and !$VirtualClock) { $vmArgs[[array]::IndexOf($vmArgs,'-accel')+1]='whpx,kernel-irqchip=off' }
+        if (($dev -in 31,33,34,36) -and !$VirtualClock) { $vmArgs[[array]::IndexOf($vmArgs,'-accel')+1]='whpx,kernel-irqchip=off' }
     }
     $vmArgs[-1]="file=$DiskName,if=none,id=qa,format=qcow2"
     $vmArgs+=@('-device',"virtio-blk-pci,drive=qa,serial=$diskSerial")

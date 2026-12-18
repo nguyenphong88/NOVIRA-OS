@@ -10,7 +10,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
-parser.add_argument('--port', type=int, choices=[58241, 58242, 58243, 58244, 58245, 58246, 58247, 58248, 58249], required=True)
+parser.add_argument('--port', type=int, choices=range(58241, 58252), required=True)
 parser.add_argument('action', choices=['status', 'disk-stats', 'screenshot', 'key', 'text', 'text-file', 'text-stdin', 'click', 'double-click', 'right-click', 'checkpoint', 'checkpoints', 'load-checkpoint', 'resume', 'powerdown', 'quit', 'package-media'])
 parser.add_argument('value', nargs='?')
 parser.add_argument('--timeout', type=int, default=55, help='QMP reply timeout in seconds (10..600); long saves may continue after client timeout')

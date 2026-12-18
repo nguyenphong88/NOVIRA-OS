@@ -11,7 +11,7 @@ import hashlib
 import json
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--port', type=int, choices=[58224, 58225, 58226, 58227, 58228, 58229, 58230, 58231], default=58224)
+parser.add_argument('--port', type=int, choices=range(58224, 58234), default=58224)
 parser.add_argument('--send')
 parser.add_argument('--send-file')
 parser.add_argument('--send-stdin', action='store_true', help='Read payload from stdin; redact it from returned text')
