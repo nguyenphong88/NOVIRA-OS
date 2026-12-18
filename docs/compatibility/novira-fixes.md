@@ -103,6 +103,94 @@ python3 -B custom/apt-isolation/check.py "$stage"
 thay thế, cache APT, hành vi conffile sau nâng cấp, OTA và lưu lượng cài đặt
 trên đúng ảnh. Chưa chạy bước này trên VM, ISO hoặc phần cứng.
 
+## NOV-001 · Đối chiếu Preview 10 R4 và dev34 sau cài
+
+**Còn chặn phát hành.** Hai danh sách xác nhận bảy gói cần ưu tiên tìm
+đường cập nhật. Chưa có bằng chứng xác thực kho cấp từng binary, các phụ
+thuộc ngược hoặc ứng viên nâng cấp. Không bật lại PPA để giải quyết việc này.
+
+### Tái lập đối chiếu chỉ đọc
+
+Chạy từ gốc worktree trên Windows. Hai tệp nằm ở cây chính và không đưa vào Git.
+
+```powershell
+python -B custom/apt-isolation/provenance.py --require-r4 E:/customOS/artifacts/customos/novira-preview10-r4-meta/filesystem.manifest E:/customOS/artifacts/qa/p10/r4-dev34-installed.txt
+python -B -m unittest discover -s custom/apt-isolation -p test_provenance.py -v
+```
+
+[Công cụ](../../custom/apt-isolation/provenance.py) ghim SHA-256 của cả hai tệp
+theo thứ tự trên, giữ nguyên hậu tố kiến trúc, từ chối khóa trùng và dòng sai
+định dạng. Bỏ cờ khi so cặp khác. Mã 0 chỉ xác nhận đã đọc và so sánh được.
+Hash ghi nhận bytes tại lúc đối chiếu, không xác thực chữ ký hay gắn hai tệp
+với một ISO theo cách độc lập.
+
+Live có 2.221 tên gói, sau cài có 2.115. Cả 2.115 trùng tên và phiên bản,
+106 chỉ xuất hiện trên Live. Không có gói chỉ xuất hiện sau cài. Mười lăm
+mục được lọc theo tên công thức hoặc chuỗi phiên bản. Cột dòng dùng số dòng
+trong manifest rồi tới bản ghi sau cài.
+
+| Nhóm | Phiên bản | Dòng Live / đã cài | Căn cứ |
+|---|---|---|---|
+| fcitx5, fcitx5-data, fcitx5-modules:amd64, libfcitx5config6:amd64, libfcitx5core7:amd64, libfcitx5utils2:amd64 | 5.1.7-1build3+caramos1 | 189, 191, 198, 794, 795, 797 / 183, 185, 192, 722, 723, 725 | Đủ bộ sáu tên và phiên bản trong migration khay bộ gõ |
+| fastfetch | 2.71.0-0caramos1 | 188 / 182 | Khớp changelog gói riêng và migration cài fastfetch |
+| caramos-app-center, caramos-ota | 1.2.0 và 1.5.4.5-0caramos1 | 67–68 / 64–65 | Bootstrap cài hai deb cục bộ, chính sách dự án có pin -1 cho cả hai |
+| fcitx5-lotus | 7.1.0-1 | 197 / 191 | Hook dùng kho Lotus riêng, cần kiểm tra khả năng chạy với thư viện mới |
+| boot-repair, boot-sav, boot-sav-extra | 4ppa2075 | 50–52 / vắng | Chỉ có dấu hiệu từ phiên bản |
+| glade2script, glade2script-python3 | 3.2.4~ppa23 | 341–342 / vắng | Chỉ có dấu hiệu từ phiên bản |
+
+Không quy năm gói Live cho PPA CaramOS. Vẫn cần xét chúng trong kiểm tra
+an toàn ISO. Không thấy các tên opensc, opensc-pkcs11, Veyon, captdriver
+và plugin Xfce của bộ công thức được quét. Bộ lọc không phát hiện được mọi
+bản dựng lại giữ nguyên phiên bản. Không suy ra các gói khác an toàn.
+
+### Nguồn và giới hạn bằng chứng
+
+- Git diff tại 3e2d3c8 so với [mốc 0da43ba](../upstream/customos-pin.json)
+  không có thay đổi trong packages/fcitx5, packages/fastfetch, các migration
+  caramos_ota_update, scripts/customize.sh, scripts/ota_bootstrap.sh và hook
+  0150-fcitx5-lotus. Mốc ghi rõ chữ ký commit chưa được xác minh. Đây là
+  đối chiếu nội dung cục bộ. Chưa có chuỗi xác thực từ chỉ mục ký đến deb R4.
+  Metadata R2 khớp tên và phiên bản 15 mục, chỉ dùng tham khảo về gói nguồn.
+- [Công thức fcitx5](../../packages/fcitx5/Makefile) dùng nguồn Ubuntu
+  5.1.7-1build3 cộng [bản vá X11](../../packages/fcitx5/caramos-tray-icon-without-focus.patch)
+  cho XCBTrayWindow khi ô nhập mất focus. [Migration](../../packages/caramos-ota/usr/lib/python3/dist-packages/caramos_ota_update/migrations/20261125090000_fcitx5_tray_shows_input_method/migration.py)
+  bỏ qua khi phiên bản modules đủ cao. [Bước dựng](../../scripts/customize.sh#L107)
+  cũng chỉ so phiên bản. Một bản mới hơn có thể thiếu thay đổi này.
+- [Migration fastfetch](../../packages/caramos-ota/usr/lib/python3/dist-packages/caramos_ota_update/migrations/20261124130000_install_fastfetch/migration.py)
+  giữ bất kỳ bản đã cài. [Bước dựng](../../scripts/customize.sh#L86) kiểm tra
+  tên lệnh. [Makefile](../../packages/fastfetch/Makefile#L19) ghim SHA-256
+  tarball, [rules](../../packages/fastfetch/debian/rules) dùng yyjson kèm theo.
+  Chưa xác minh tarball hay thư viện nhúng thực tế. [Control](../../packages/fastfetch/debian/control)
+  dùng biến shlibs và misc nên cần metadata binary đã giải biến.
+
+### Phương án nâng cấp đề xuất cho điều phối
+
+1. Trong guest QA có snapshot đã xác minh, thu trạng thái dpkg gồm phiên bản,
+   kiến trúc, gói nguồn, Depends, Pre-Depends, Breaks, Conflicts và các gói
+   phụ thuộc ngược đã cài. Lưu dấu auto/manual và hold. Kiểm tra policy từng
+   kiến trúc với cache sạch, PPA vẫn tắt, kho Mint/Ubuntu và Lotus hoạt động.
+   Đối chiếu khóa đúng phạm vi, hạn và chữ ký InRelease, hash Packages, rồi
+   SHA-256 từng deb. Muốn truy lịch sử cần deb/cache và nhật ký dựng tương ứng
+   R4. Candidate hiện tại hoặc cùng phiên bản không chứng minh nguồn lịch sử.
+2. Với fcitx5, ưu tiên bản cập nhật bảo mật Noble đã xác thực. Nếu còn cần vá,
+   dựng lại từ nguồn Noble đã cập nhật và đánh giá lại patch, phát hành đồng bộ
+   sáu binary bằng kênh NOVIRA ký riêng. Xác minh thứ tự phiên bản bằng
+   dpkg --compare-versions và policy, không ép hạ cấp, hold hoặc ghim chặn
+   bản bảo mật. Kiểm tra tương thích GTK/Qt, Lotus, Telex, biểu tượng V/A khi
+   đăng nhập và khi Desktop có focus, đổi bộ gõ, ô mật khẩu và sau reboot.
+3. Với fastfetch, kiểm tra ứng viên Noble trước. Nếu thiếu, yêu cầu nguồn
+   và phụ thuộc nhúng được xác thực, kiểm tra giấy phép và bản vá, dựng cho
+   Noble trong guest cô lập và cấp bản cập nhật qua kho NOVIRA ký riêng.
+   Không trộn kho bản Ubuntu khác. Thiếu đường duy trì thì giữ chặn, không
+   tự gỡ gói. Bảo toàn cấu hình cá nhân, thử lệnh và cấu hình sau nâng cấp.
+4. Tách OTA/App Center khỏi giao dịch bảy gói. Điều phối cần kiểm tra pin
+   và conffile PPA sau cài lại hoặc nâng cấp hai gói riêng. Mô phỏng giao
+   dịch trước khi thử thật, dừng nếu có gỡ gói ngoài dự kiến, mất cập nhật,
+   lỗi phụ thuộc hay mất dấu auto/manual. Thử khôi phục snapshot và kiểm tra
+   lại chính sách, PPA, sức khỏe hệ thống, lưu lượng và khả năng cập nhật tiếp.
+
+Chưa chạy APT, kiểm thử VM, dựng gói hay thay đổi ảnh trong đợt đối chiếu này.
+
 ## NOV-003 · Thanh công cụ Nemo và menu nền Desktop
 
 Đối chiếu [Nemo 6.6.3](https://github.com/linuxmint/nemo/tree/6.6.3/src)

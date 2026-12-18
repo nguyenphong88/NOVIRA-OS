@@ -8,6 +8,14 @@ Trên đĩa đã cài dev34, cùng bộ dữ liệu ngày 17/12 cho 2.115 gói t
 
 Đã xác minh trạng thái tắt của PPA CaramOS trong squashfs. Trên dev34 sau khi khởi động từ ổ cài, `apt-get --print-uris update` liệt kê Ubuntu, Mint và Lotus, không có PPA CaramOS. Năm dịch vụ và bộ hẹn giờ OTA được kiểm tra có ActiveState=inactive và ConditionResult=no. Việc này không thay thế gói cũ, không kiểm tra được kết nối khi có mạng. Chưa duyệt kênh OTA, QR thật, Bridge, cập nhật hoặc dữ liệu người dùng. Chưa công bố ISO. Thử ngoại tuyến bằng tài khoản và tệp mẫu, không dùng thông tin đăng nhập thật hay thiết bị ký số.
 
+### NOV-001 · Chỉ mục APT trong ảnh R4
+
+Cây `custom/apt-isolation` của mã dựng 259416e và mốc 3e2d3c8 giống nhau (Git tree 232c2bb4). Đã chạy lại [đối chiếu hai danh sách gói](../compatibility/novira-fixes.md) ở mốc b311be9 với --require-r4. Có 106 mục chỉ có trong Live. Không có mục thêm hoặc đổi phiên bản trên ổ dev34.
+
+Lúc dev35 chạy apt-setup, tệp nguồn trên Live và /target cùng SHA-256 `fd2755db349e9b16a803752836729c47863f9d392080c2f15061f36b80e5d4fb`. Cả hai cây vẫn có bốn tệp danh sách cũ trong /var/lib/apt/lists, gồm InRelease, Packages amd64, Packages i386 và Translation-en. Trên Live, gpgv kiểm tra InRelease bằng caramos-archive-keyring.gpg đi kèm, cho chữ ký hợp lệ với khóa `FE19170D8BF3174F9AFC3249CDAC57D9EB35115D`. SHA-256 của Packages amd64 khớp InRelease (`f59ef34a2ca1cc15e53d39b8254a53fd5f4cf090e02f0dd4967d8297bd498a9b`). Chưa đối chiếu độc lập mức tin cậy của khóa.
+
+Sáu gói thuộc nguồn fcitx5 và gói fastfetch trùng tên và phiên bản với chỉ mục này. Không có tệp *caramos1*.deb trong cache archives của Live để khép kín đối chiếu. Không suy ra nguồn thực tế của gói hay việc APT còn sử dụng kho từ sự có mặt của danh sách cũ. Lượt dựng tiếp cần kiểm tra dọn riêng các chỉ mục này trong cây dựng sau khi lưu bằng chứng, rồi kiểm tra policy với cache sạch, nguồn thay thế và khả năng nâng cấp.
+
 ## Preview 10 R3B · 18/12/2026 · BLOCKED
 
 Chủ dự án yêu cầu [ảnh thử Bridge riêng](../compatibility/novira-preview10-r3b.md). SHA-256 bắt đầu bằng `08b2b59e`. Đối chiếu 2.220 gói với cùng dữ liệu USN như R3. Danh sách 352 gói dưới ngưỡng khớp hoàn toàn, trong đó có 19 gói mức High. 1.599 gói không khớp quy tắc. Không dùng số liệu này để chứng nhận Bridge, WineHQ hoặc ứng dụng tải sau. Tệp cục bộ `artifacts/qa/p10/r3b-live-usn.json`.
