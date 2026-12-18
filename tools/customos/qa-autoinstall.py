@@ -16,12 +16,16 @@ if live_users not in (['caram'], ['novira']):
 if live_users == ['novira']:
     serial = Path('/sys/block/vda/serial').read_text().strip()
     efi = Path('/sys/firmware/efi').is_dir()
-    if (serial, efi) not in {('NVR30INSTALL', True), ('NVR31INSTALL', False), ('NVR32INSTALL', True), ('NVR33INSTALL', False), ('NVR34INSTALL', False), ('NVR35INSTALL', True)}:
+    if (serial, efi) not in {('NVR30INSTALL', True), ('NVR31INSTALL', False), ('NVR32INSTALL', True), ('NVR33INSTALL', False), ('NVR34INSTALL', False), ('NVR35INSTALL', True), ('NVR36INSTALL', False), ('NVR37INSTALL', True)}:
         raise SystemExit('Require the named Preview 10 QA disk with matching firmware')
     if serial != 'NVR30INSTALL':
         assert list(Path('/sys/class/net').iterdir()) == [Path('/sys/class/net/lo')]
         manifest = Path('/cdrom/casper/filesystem.manifest').read_text().splitlines()
-        if serial in ('NVR34INSTALL', 'NVR35INSTALL'):
+        if serial in ('NVR36INSTALL', 'NVR37INSTALL'):
+            assert 'customos-app-center-ui 0.1.9~dev1' in manifest
+            assert 'novira-bridge-inventory 0.1~qa1' in manifest
+            assert not list(Path('/var/lib/apt/lists').glob('*vietnamlinuxfamily_caram-os*'))
+        if serial in ('NVR34INSTALL', 'NVR35INSTALL', 'NVR36INSTALL', 'NVR37INSTALL'):
             assert 'novira-login 0.1~qa2' in manifest
             assert 'novira-windows-bridge 0.1~lab12.21' in manifest
             assert 'novira-wine-zalo-lab 11.7~noble-1+novira1' in manifest
@@ -37,7 +41,7 @@ assert subprocess.check_output(['findmnt', '-n', '-o', 'FSTYPE', '/rofs'], text=
 assert Path('/sys/block/vda/size').read_text().strip() == '134217728'
 assert [p.name for p in Path('/sys/block').glob('vd*')] == ['vda']
 assert not list(Path('/sys/block/vda').glob('vda[0-9]*')), 'Refuse a partitioned disk; inspect its state first'
-if live_users == ['novira'] and serial in ('NVR31INSTALL', 'NVR33INSTALL', 'NVR34INSTALL', 'NVR35INSTALL'):
+if live_users == ['novira'] and serial in ('NVR31INSTALL', 'NVR33INSTALL', 'NVR34INSTALL', 'NVR35INSTALL', 'NVR36INSTALL', 'NVR37INSTALL'):
     # WHPX reports the physical CPU model instead of QEMU.
     assert Path('/sys/class/dmi/id/sys_vendor').read_text().strip() == 'QEMU'
     assert Path('/sys/class/dmi/id/product_name').read_text().strip() == 'Standard PC (Q35 + ICH9, 2009)'

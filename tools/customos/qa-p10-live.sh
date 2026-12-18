@@ -13,8 +13,14 @@ case "$serial" in
         /opt/novira/wine-11.7/opt/wine-devel/bin/wine --version | grep '^wine-11\.7'
         test -s /usr/lib/novira-windows-bridge/zalo_net.py
         ;;
-    NVR34INSTALL|NVR35INSTALL)
-        if [[ $serial == NVR34INSTALL ]]; then test ! -d /sys/firmware/efi; else test -d /sys/firmware/efi; fi
+    NVR34INSTALL|NVR35INSTALL|NVR36INSTALL|NVR37INSTALL)
+        if [[ $serial == NVR34INSTALL || $serial == NVR36INSTALL ]]; then test ! -d /sys/firmware/efi; else test -d /sys/firmware/efi; fi
+        if [[ $serial == NVR36INSTALL || $serial == NVR37INSTALL ]]; then
+            test "$(dpkg-query -W -f='${Version}' novira-bridge-inventory)" = '0.1~qa1'
+            test "$(dpkg-query -W -f='${Version}' customos-app-center-ui)" = '0.1.9~dev1'
+            python3 -IB -c 'from caramos_app_center.ui.bridge_client import inventory; assert inventory() == []'
+            test -z "$(find /var/lib/apt/lists -iname '*vietnamlinuxfamily_caram-os*' -print -quit)"
+        fi
         bridge=0.1~lab12.21
         test -x /usr/lib/novira/start-greeter
         test -x /usr/bin/novira-update-check

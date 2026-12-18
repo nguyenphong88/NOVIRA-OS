@@ -34,7 +34,10 @@ update-desktop-database
 Xvfb :79 -screen 0 1280x720x24 -nolisten tcp &
 pid=$!
 trap 'kill "$pid" || true;wait "$pid" || true' EXIT
-timeout 360s runuser -u noviraqa -- dbus-run-session -- bash -eu <<'USER'
+# Model the desktop user's login environment, not the builder's sudo session.
+timeout 360s runuser -u noviraqa -- env -i HOME=/home/noviraqa USER=noviraqa LOGNAME=noviraqa \
+    PATH=/usr/local/bin:/usr/bin:/bin LANG="$LANG" DISPLAY="$DISPLAY" XDG_CURRENT_DESKTOP=X-Cinnamon \
+    NOVIRA_R5_GTK="${NOVIRA_R5_GTK:-0}" dbus-run-session -- bash -eu <<'USER'
 umask 077
 touch "$HOME/.Xauthority"
 if [[ ${NOVIRA_R5_GTK:-} == 1 ]]; then
