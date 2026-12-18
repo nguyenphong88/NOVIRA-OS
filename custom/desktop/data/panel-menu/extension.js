@@ -6,6 +6,17 @@ const GLib = imports.gi.GLib;
 const items = new Map();
 let changed = 0;
 let pending = 0;
+let monitors = 0;
+let resizeTimer = 0;
+
+function updateDisplay() {
+    if (resizeTimer) GLib.source_remove(resizeTimer);
+    resizeTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1500, () => {
+        resizeTimer = 0;
+        Util.spawnCommandLine('/usr/lib/novira/display-policy');
+        return GLib.SOURCE_REMOVE;
+    });
+}
 
 function init() {}
 
@@ -33,10 +44,17 @@ function schedule() {
 
 function enable() {
     if (!changed) changed = global.settings.connect('changed::panels-enabled', schedule);
+    if (!monitors && Main.layoutManager) {
+        monitors = Main.layoutManager.connect('monitors-changed', updateDisplay);
+        updateDisplay();
+    }
     schedule();
 }
 
 function disable() {
+    if (monitors) Main.layoutManager.disconnect(monitors);
+    if (resizeTimer) GLib.source_remove(resizeTimer);
+    monitors = resizeTimer = 0;
     if (changed) global.settings.disconnect(changed);
     if (pending) GLib.source_remove(pending);
     changed = pending = 0;

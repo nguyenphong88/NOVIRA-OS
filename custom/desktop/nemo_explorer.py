@@ -73,7 +73,7 @@ def attach(window, folder):
     if entry is None:
         entry = Gtk.SearchEntry()
         entry.set_name(ENTRY_NAME)
-        entry.set_width_chars(15)
+        entry.set_width_chars(20)
         entry.set_max_width_chars(22)
         entry.serial = 0
         entry.connect('activate', submit, button)
@@ -85,7 +85,8 @@ def attach(window, folder):
     entry.serial += 1
     entry.set_text('')
     name = folder.get_name() or ''
-    hint = (('Tìm kiếm trong ' if VI else 'Search ') + name).strip()
+    hint = (('Tìm trong ' if VI else 'Search ') + name).strip()
+    entry.set_tooltip_text(hint)
     entry.set_placeholder_text(hint)
     entry.get_accessible().set_name(hint)
 

@@ -196,6 +196,19 @@ class Module:
         section.add_row(modes)
 
         section = page.add_section(self.text['scale'])
+        schema = Gio.SettingsSchemaSource.get_default().lookup('org.novira.desktop', True)
+        if schema:
+            self.prefs = Gio.Settings.new('org.novira.desktop')
+            row = SettingsWidget()
+            row.pack_start(Gtk.Label(label='Chữ và thanh tác vụ' if self.vi else 'Text and taskbar'), False, False, 0)
+            self.policy = Gtk.ComboBoxText()
+            self.policy.append('auto', 'Tự động theo màn hình' if self.vi else 'Automatic by display')
+            for ratio in ('100', '110', '125', '150'):
+                self.policy.append(ratio, ratio + '%')
+            self.policy.append('manual', 'Tùy chỉnh' if self.vi else 'Custom')
+            self.policy.set_active_id(self.prefs.get_string('scale-mode'))
+            row.pack_end(self.policy, False, False, 0)
+            section.add_row(row)
         row = SettingsWidget()
         label = Gtk.Label(label=self.text['text_scale'], xalign=0)
         row.pack_start(label, False, False, 0)
@@ -210,6 +223,9 @@ class Module:
         slider.get_accessible().set_name(self.text['text_scale'])
         self.interface.bind('text-scaling-factor', factor, 'value', Gio.SettingsBindFlags.DEFAULT)
         self.interface.bind_writable('text-scaling-factor', slider, 'sensitive', False)
+        if schema:
+            self.policy.connect('changed', self._select_scale)
+            factor.connect('value-changed', self._manual_scale)
         row.pack_end(slider, False, False, 0)
         section.add_row(row)
         row = SettingsWidget()
@@ -240,6 +256,20 @@ class Module:
         row.pack_end(button, False, False, 0)
         section.add_row(row)
 
+        if schema:
+            section = page.add_section('Hiệu năng' if self.vi else 'Performance')
+            row = SettingsWidget()
+            hint = Gtk.Label(label=('Chế độ Nhẹ · Giảm hiệu ứng và giới hạn ảnh thu nhỏ trong Tệp'
+                                   if self.vi else 'Lite mode · Reduce effects and limit file thumbnails'), xalign=0)
+            hint.set_line_wrap(True)
+            hint.set_max_width_chars(46)
+            row.pack_start(hint, True, True, 0)
+            lite = Gtk.Switch()
+            lite.set_valign(Gtk.Align.CENTER)
+            lite.set_active(bool(self.prefs.get_string('lite-restore')))
+            lite.connect('notify::active', self._toggle_lite)
+            row.pack_end(lite, False, False, 0)
+            section.add_row(row)
         if MENU:
             section = page.add_section(self.text['start'])
             row = SettingsWidget()
@@ -248,6 +278,43 @@ class Module:
             row.pack_end(action, False, False, 0)
             section.add_row(row)
         self.sidePage.add_widget(page)
+
+    def _manual_scale(self, adjustment):
+        if (not getattr(self, '_applying', False)
+                and abs(adjustment.get_value() - self.prefs.get_double('last-scale')) > 0.001):
+            self.policy.set_active_id('manual')
+
+    def _select_scale(self, combo):
+        import runpy
+        from gi.repository import Gio, GLib
+        if getattr(self, '_applying', False):
+            return
+        self._applying = True
+        try:
+            helper = runpy.run_path('/usr/lib/novira/display-policy')
+            mode = combo.get_active_id()
+            detected = helper['monitor_factor']() if mode == 'auto' else None
+            helper['scale_display'](Gio.Settings.new, GLib.Variant, mode, detected)
+            if mode == 'auto' and (detected is None or self.scaling.get_active()):
+                self._notice('Giữ tỷ lệ hiện tại. Tự động cần một màn hình 100% có thông tin kích thước, tắt tỷ lệ lẻ.'
+                             if self.vi else 'Scale unchanged. Auto needs one display at 100% with physical dimensions and fractional scaling off.')
+        except (ValueError, OSError, GLib.Error, ImportError):
+            combo.set_active_id(self.prefs.get_string('scale-mode'))
+            self._notice(self.text['display_error'])
+        finally:
+            self._applying = False
+
+    def _toggle_lite(self, switch, pspec):
+        import runpy
+        from gi.repository import Gio, GLib
+        if switch.get_active() == bool(self.prefs.get_string('lite-restore')):
+            return
+        try:
+            helper = runpy.run_path('/usr/lib/novira/display-policy')
+            helper['lite_mode'](Gio.Settings.new, GLib.Variant, switch.get_active())
+        except (OSError, ValueError, TypeError, GLib.Error):
+            switch.set_active(bool(self.prefs.get_string('lite-restore')))
+            self._notice('Không thể đổi chế độ hiệu năng.' if self.vi else 'Cannot change the performance mode.')
 
     def _sync_scaling(self, *args):
         self.scaling.set_sensitive(self.muffin.is_writable(FEATURES))

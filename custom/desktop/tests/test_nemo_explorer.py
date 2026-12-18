@@ -93,7 +93,7 @@ class ExplorerTests(unittest.TestCase):
             self.m.VI = True
             self.m.attach(self.window, folder)
             entry = box.pack_start.call_args.args[0]
-            entry.set_placeholder_text.assert_called_with('Tìm kiếm trong Tài liệu')
+            entry.set_placeholder_text.assert_called_with('Tìm trong Tài liệu')
             entry.get_name.return_value = self.m.ENTRY_NAME
             box.get_children.return_value = [entry]
             self.m.VI = False

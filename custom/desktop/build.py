@@ -12,7 +12,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 PACKAGE = 'customos-desktop-defaults'
-VERSION = '0.1.11~dev1'
+VERSION = '0.1.12~dev1'
 PROFILE = 'user-db:user\nsystem-db:customos\nsystem-db:local\n'
 
 
@@ -256,6 +256,10 @@ Description: NOVIRA Windows-inspired Cinnamon desktop defaults
     # Register a native page without changing Cinnamon's own modules. Keep the
     # command and desktop ID available for users with existing launchers.
     write(root, 'usr/share/cinnamon/cinnamon-settings/modules/cs_novira.py', appearance_source())
+    write(root, 'usr/lib/novira/display-policy',
+          Path(__file__).with_name('display_policy.py').read_text(encoding='utf-8'), 0o755)
+    write(root, 'usr/share/glib-2.0/schemas/org.novira.desktop.gschema.xml',
+          (data / 'org.novira.desktop.gschema.xml').read_text(encoding='utf-8'))
     write(root, 'usr/bin/novira-appearance', '#!/bin/sh\nexec /usr/bin/cinnamon-settings novira\n', 0o755)
     extension = 'usr/share/cinnamon/extensions/panel-menu@novira/'
     for name in ('metadata.json', 'extension.js'):
@@ -266,6 +270,9 @@ Description: NOVIRA Windows-inspired Cinnamon desktop defaults
               (data / center / name).read_text(encoding='utf-8'))
     write(root, 'usr/share/nemo-python/extensions/novira_drives.py',
           Path(__file__).with_name('novira_drives.py').read_text(encoding='utf-8'))
+    nemo = runpy.run_path(str(Path(__file__).with_name('sync_nemo.py')))
+    write(root, nemo['EXPLORER'], Path(__file__).with_name('nemo_explorer.py').read_text(encoding='utf-8'))
+    write(root, nemo['RELOAD'], nemo['RELOAD_DEFAULT'].decode('utf-8'))
     write(root, 'usr/bin/novira-get-zalo', Path(__file__).with_name('zalo_download.py').read_text(encoding='utf-8'), 0o755)
     write(root, 'usr/share/applications/novira-get-zalo.desktop', '''[Desktop Entry]
 Type=Application

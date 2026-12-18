@@ -18,7 +18,7 @@ OWNER_HIDDEN = frozenset(('caramos-business', 'chitup-office', 'ky-so-da-nang', 
 # P7 quarantine is separate from owner preferences. Keep installed apps manageable.
 PENDING_INDEPENDENT_SOURCE = frozenset(('caramos-ky-so', 'vgca-xeonline', 'veyon-4-11', 'veyon-4-7'))
 HIDDEN_BROWSE = OWNER_HIDDEN | PENDING_INDEPENDENT_SOURCE
-# Reviewed bytes emitted by customos-app-catalog 0.1.3~dev1, including the final LF.
+# Reviewed bytes emitted by customos-app-catalog 0.1.4~dev1, including the final LF.
 # Pin the actual helper path, never the UI's development data-dir override.
 PACKAGED_SHA256 = '26bcb6f5d050ca4a690cbdc4f35c30b9cc3d8727513f1d890c0a843e192e1a43'
 PACKAGED_SIZE = 95068

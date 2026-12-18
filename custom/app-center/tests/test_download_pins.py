@@ -16,7 +16,7 @@ class DownloadPins(unittest.TestCase):
             return runpy.run_path(str(recipe))
 
     def test_fixed_recipes(self):
-        for name, version in [('artcraft-launcher','0.20.9-1'), ('misterdownloadmanager','0.5.2')]:
+        for name, version in [('artcraft-launcher','0.21.0-1'), ('misterdownloadmanager','0.6.0')]:
             pin = self.load(name)
             self.assertEqual((pin['PACKAGE'],pin['VERSION'],pin['ARCH']), (name,version,'amd64'))
             self.assertTrue(pin['URL'].startswith('https://github.com/'))
@@ -39,6 +39,6 @@ class DownloadPins(unittest.TestCase):
             deb = Path(temp)/'fixture.deb'
             deb.write_bytes(b'fixture')
             with patch.dict(pin['verify'].__globals__, SIZE=7, SHA256=pin['hashlib'].sha256(b'fixture').hexdigest(),
-                            run=lambda args: {'Package':'misterdownloadmanager','Version':'0.5.2','Architecture':'arm64'}[args[-1]]):
+                            run=lambda args: {'Package':'misterdownloadmanager','Version':'0.6.0','Architecture':'arm64'}[args[-1]]):
                 with self.assertRaisesRegex(RuntimeError, 'Architecture'):
                     pin['verify'](deb)

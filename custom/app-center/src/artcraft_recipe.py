@@ -13,16 +13,16 @@ ARCH = 'amd64'
 # Only fixed package-owned recipe filenames select a pin. Never use catalog fields or CLI arguments here.
 if Path(__file__).name == 'misterdownloadmanager':
     PACKAGE = 'misterdownloadmanager'
-    VERSION = '0.5.2'
-    SIZE = 17630732
-    SHA256 = '9d330d9684a0819cea987cae7601b1c5078fc7752095ea6e6b2f2fef035a92e1'
-    URL = 'https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.5.2/MisterDownloadManager-0.5.2-linux-x86_64.deb'
+    VERSION = '0.6.0'
+    SIZE = 27153698
+    SHA256 = 'bfa01dda8495ef769894ad514f2bc539749732f2032312d37aff86d098853f65'
+    URL = 'https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-linux-x86_64.deb'
 elif Path(__file__).name in ('artcraft-launcher', 'artcraft_recipe.py'):
     PACKAGE = 'artcraft-launcher'
-    VERSION = '0.20.9-1'
-    SIZE = 25834590
-    SHA256 = 'e286e90bb27712c6897630bf9f29cc41e7d708d9965152f3ca8cb6353d606678'
-    URL = 'https://github.com/storytold/craft-launcher/releases/download/v0.20.9/artcraft-launcher-0.20.9-linux-x86_64.deb'
+    VERSION = '0.21.0-1'
+    SIZE = 22832704
+    SHA256 = '5a35659d27f10a00d4fc579e3f7a6735bd88f9e335394b95e7b879553f0b967b'
+    URL = 'https://github.com/storytold/craft-launcher/releases/download/v0.21.0/artcraft-launcher-0.21.0-linux-x86_64.deb'
 else:
     raise RuntimeError('Unreviewed recipe name')
 APT = ['/usr/bin/apt-get', '-o', 'DPkg::Lock::Timeout=600', '-o',

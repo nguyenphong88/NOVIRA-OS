@@ -5,7 +5,7 @@ import pathlib
 import subprocess
 
 PACKAGE = "customos-update-isolation"
-VERSION = "0.1.1~dev1"
+VERSION = "0.1.2~dev1"
 COMMANDS = ("caramos-ota", "caramos-ota-update", "caramos-ota-notifier",
             "caramos-ota-notices", "caramos-daily-wallpaper")
 CINNAMON_MODULE = "/usr/lib/python3/dist-packages/caramos_ota_update/cinnamon_patches.py"
@@ -31,14 +31,18 @@ def stage(root):
 Version: {VERSION}
 Architecture: all
 Maintainer: CustomOS Project <customos@localhost>
-Depends: dpkg (>= 1.19.0), python3
+Depends: dpkg (>= 1.19.0), python3, apt, gpgv
 Section: admin
 Priority: optional
 Description: Local CustomOS distribution update isolation policy
  Blocks upstream distribution update entrypoints and optional notices/wallpaper.
  Keeps Mint/Ubuntu update services, APT sources, keyrings and other packages.
 """)
-    write(root, "usr/share/customos-update-isolation/active", "CustomOS v0.1 local-only distro update policy\n")
+    write(root, "usr/share/customos-update-isolation/active", "NOVIRA v0.1 local-only distro update policy\n")
+    write(root, "usr/bin/novira-update-check",
+          pathlib.Path(__file__).with_name("ota.py").read_text(encoding="utf-8"), 0o755)
+    write(root, "usr/share/cinnamon/cinnamon-settings/modules/cs_noviraupdates.py",
+          pathlib.Path(__file__).with_name("cs_noviraupdates.py").read_text(encoding="utf-8"))
     write(root, "etc/apt/preferences.d/customos-update-isolation", """# Only the distribution updater and App Center executable are isolated.
 # No wildcard CaramOS package/source pin: Lotus and other PPA packages remain available.
 Package: caramos-ota caramos-app-center

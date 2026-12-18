@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 
 PACKAGE = 'customos-app-catalog'
-VERSION = '0.1.3~dev1'
+VERSION = '0.1.4~dev1'
 UPSTREAM_DIGEST = '833c9a73ef69042ceb5b5e4cec8371f034f7ac070ee68b2c9bab46c166ac4245'
 ENTRY = '/usr/share/caramos-app-center/catalog.json'
 

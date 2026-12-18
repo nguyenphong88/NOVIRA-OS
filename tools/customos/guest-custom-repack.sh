@@ -96,6 +96,14 @@ fi
 if [[ $variant == preview10 ]]; then
     python3 custom/build-metadata/image_state.py "$stage"
 fi
+# Only images with the new policy package. Historical preview recipes stay pinned.
+if [[ $OUTPUT_ISO == NOVIRA-* && -f $WORK_DIR/squashfs/usr/bin/novira-update-check ]]; then
+    stage=$WORK_DIR/squashfs
+    [[ $(cat /sys/block/vda/serial) == NVR29BUILD && $(findmnt -no FSTYPE -M "$stage") == overlay ]]
+    python3 -B custom/apt-isolation/stage.py apply "$stage"
+    python3 -B custom/apt-isolation/stage.py verify "$stage"
+    python3 -B custom/apt-isolation/check.py "$stage"
+fi
 if [[ $variant == preview10 && ${2:-} == smoke ]]; then
     cd "$preview_dir"
     bash guest-p9-smoke.sh "$stage"

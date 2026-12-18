@@ -53,6 +53,7 @@ class AppearanceTests(unittest.TestCase):
                 ('en_US.UTF-8', 'NOVIRA Appearance', ['Light', 'Dark', 'Choose scale per display…', 'Apply or restore…']),
                 ('vi_VN.UTF-8', 'Giao diện NOVIRA', ['Sáng', 'Tối', 'Chọn tỷ lệ từng màn hình…', 'Áp dụng hoặc khôi phục…'])):
             widgets, gi, side = Mock(), Mock(), Mock()
+            gi.Gtk.Switch.side_effect = [Mock(), Mock()]
             gi.GLib.get_language_names.return_value = [locale, 'vi']
             gi.Gio.Settings.new.return_value.get_strv.return_value = []
             with patch.dict('sys.modules', {'SettingsWidgets': side, 'gi.repository': gi,
