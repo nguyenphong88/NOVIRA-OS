@@ -6,6 +6,8 @@ Người dùng phải mở được ứng dụng từ lối tắt quen thuộc s
 
 ## NOV-010 · App Center → Ứng dụng Windows
 
+R5 chỉ đọc danh sách qua `/usr/bin/novira-bridge-inventory --json-v1`. Ba trạng thái thực tế là `unknown`, `busy` và `unsupported`. [Biên bản R5](../compatibility/novira-preview10-r5.md) ghi phạm vi đã thử. Các điều kiện cập nhật dưới đây là yêu cầu cho các bản tiếp theo. Thử nghiệm một phần ACW-01 và mô phỏng ACW-02, ACW-04 chưa đủ để xác nhận toàn bộ tình huống trên máy đã cài.
+
 Đây là danh sách các bản cài Bridge quản lý cho tài khoản hiện tại, kể cả ứng dụng cài từ Nemo. Ẩn một mục trong danh mục tải về không làm mất bản cài ở đây. Bản cập nhật của chính gói Bridge thuộc kênh hệ thống NOVIRA.
 
 App Center đọc danh sách từ Bridge theo yêu cầu, không chạy Wine để dò phiên bản và không gửi danh sách lên mạng. Bridge đối chiếu cục bộ với danh mục phiên bản có chữ ký. Giữ phiên bản đang dùng và thời điểm kiểm tra gần nhất khi mất mạng. Hiển thị tên, biểu tượng, phiên bản, trạng thái và lý do nếu chưa thể cập nhật.

@@ -1,5 +1,9 @@
 # NOVIRA đang ở đâu?
 
+**19/12/2026 · [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) đang dựng**
+
+Mục Ứng dụng Windows đã đọc được danh sách của từng tài khoản. Đã chạy thử GTK với bộ đọc thật trong lớp đĩa tạm của máy dựng. Chưa cho phép cập nhật trên dữ liệu thật. Đã giao hai bộ cài Zalo cho nhóm Bridge thử nâng cấp trên bản sao. R4 vẫn là bản dùng để đối chiếu.
+
 **18/12/2026 · [Preview 10 R4](docs/compatibility/novira-preview10-r4.md) để thử trên máy riêng**
 
 ISO `89a88ca7` có màn đăng nhập NOVIRA, tìm kiếm và làm mới của Nemo, thu phóng tự động, Bridge lab12.21 và Wine 11.7 riêng. Dev34 BIOS đã chạy Live, cài, tắt, bật lại từ ổ ảo, đăng nhập và kiểm tra 44 mục. Đã thử tìm kiếm và đổi cỡ chữ 125% rồi trở lại tự động. Chưa đủ điều kiện công bố theo [biên bản bảo mật](docs/security/novira-release-review.md).

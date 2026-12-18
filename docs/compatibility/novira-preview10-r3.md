@@ -12,7 +12,7 @@ Mục tiêu là kiểm tra lại bộ cài, các sửa đổi sau [phản hồi 
 
 ## Dựng và loại bản lỗi
 
-Trên dev29, dùng lớp ghi riêng, khóa bộ dựng và cô lập mạng khi đóng gói. Lần đầu tạo ISO mã băm bắt đầu bằng `270b94bf`. Khi cài BIOS trên dev31, thông báo của sfdisk lọt vào luồng lệnh debconf ở bước cấu hình đích. Trình cài không tiến thêm. Không dùng bản này. Đã lưu riêng ISO, đĩa ảo và log trong `artifacts/qa/p10/rejected-270b94bf/`.
+Trên dev29, dùng lớp ghi riêng, khóa bộ dựng và cô lập mạng khi đóng gói. Lần đầu tạo ISO mã băm bắt đầu bằng `270b94bf`. Khi cài BIOS trên dev31, thông báo của sfdisk lọt vào luồng lệnh debconf ở bước cấu hình đích. Trình cài không tiến thêm. Không dùng bản này. Khi chuẩn bị R5 đã dọn ISO lỗi và hai đĩa thử của nó. Nhật ký và mã băm vẫn ở `artifacts/qa/p10/rejected-270b94bf/`.
 
 Checkpoint `546f7c2` chuyển đầu ra của hook đặt tên sang stderr. Bộ thử với đĩa giả có 6 ca đạt. Dùng bản gốc của hai tệp đã được chuyển sang đuôi `.customos-upstream` trong cây nền, tạo gói Live 0.1.7~dev1 vào `live7b/`. Giữ nguyên gói runtime. Sau khi đối chiếu các gói đã ghim, chạy `guest-p10.sh smoke r3`, `guest-p10.sh iso r3` rồi `guest-p10-media.sh r3` trong namespace riêng trên dev29. Log kiểm tra nội dung kết thúc bằng `MEDIA_CHECK_OK`.
 

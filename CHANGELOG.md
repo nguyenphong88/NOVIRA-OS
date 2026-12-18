@@ -2,6 +2,10 @@
 
 Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem lỗi nào còn ảnh hưởng đến công việc của bạn, đọc [tiến độ hiện tại](PROGRESS.md).
 
+## [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) · Đang thử nghiệm
+
+- Kho ứng dụng có mục **Ứng dụng Windows**. Chọn Làm mới để xem các bản cài của bạn. Nếu chưa xác minh được phiên bản, danh sách sẽ nói rõ. Chưa có nút cập nhật trong bản này.
+
 ## [Preview 10 R4](docs/compatibility/novira-preview10-r4.md) · 18/12/2026
 
 - Màn đăng nhập đặt ảnh, tên và mật khẩu ở giữa. Máy có nhiều tài khoản có danh sách chọn bên trái.

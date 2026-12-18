@@ -1,3 +1,9 @@
+## Preview 10 R5 · Windows apps
+
+UI 0.1.9~dev1 adds a separate section to the existing GTK sidebar. It refreshes on demand, in a worker thread, using the current account and the fixed command `/usr/bin/novira-bridge-inventory --json-v1`. The helper comes from Bridge commit `3de0d20` and ships separately as `novira-bridge-inventory` 0.1~qa1. Its absence leaves the normal Linux catalog and installation workflow intact.
+
+The page shows verified local versions, unknown or busy installations and unsupported upgrades in Vietnamese and English. The helper does not launch Wine, enumerate personal documents or call an update server. R5 has no live vendor update action. A matching executable identifies a local version only. See [NOV-010](../../docs/architecture/novira-bridge-updates.md) for the handoff and data protection tests.
+
 ## Internal packages after Preview 10 R3B
 
 UI 0.1.8~dev1 pairs with catalog 0.1.4~dev1. The reviewed opt-in packages are ArtCraft Launcher 0.21.0-1 and Mister Download Manager 0.6.0. Run `python3 -IB tools/customos/check-update-inputs.py --apps-only` from the project root to check the two release tags. A newer release requires a new signature and package review. See the [test record](../../docs/compatibility/novira-after-r3b.md). Older sections describe earlier builds.

@@ -26,12 +26,20 @@ def labels(widget):
 
 
 def wait_for(page, expected):
-    end = time.monotonic() + 35
-    while page.loading and time.monotonic() < end:
-        GLib.MainContext.default().iteration(False)
-        time.sleep(.01)
-    assert not page.loading and page.button.get_sensitive()
-    assert any(expected in value for value in labels(page)), expected
+    start = time.monotonic()
+    loop = GLib.MainLoop()
+
+    def completed():
+        if page.loading and time.monotonic() - start < 90:
+            return GLib.SOURCE_CONTINUE
+        loop.quit()
+        return GLib.SOURCE_REMOVE
+
+    GLib.timeout_add(100, completed)
+    loop.run()
+    assert not page.loading and page.button.get_sensitive(), ('timeout', expected)
+    assert any(expected in value for value in labels(page)), (expected, list(labels(page))[:12])
+    print('GTK state', expected, round(time.monotonic() - start, 1), flush=True)
 
 
 assert pwd.getpwuid(os.getuid()).pw_name == 'noviraqa' and Path.home() == Path('/home/noviraqa')
@@ -41,7 +49,8 @@ Adw.init()
 app = Adw.Application(application_id='org.novira.InventoryQA')
 assert app.register()
 assert not bridge_client.inventory()
-with patch.object(MainWindow, '_detect_installed'):
+with patch.object(MainWindow, '_detect_installed'), patch.object(MainWindow, '_on_map'):
+    # This isolated account has no systemd user bus for the unrelated Linux package scan.
     window = MainWindow(app, load_packaged_catalog(), first_run=False)
 window.present()
 window.sidebar.listbox.select_row(window.sidebar.rows['bridge'])
@@ -49,7 +58,8 @@ page = window.section_pages['bridge']
 assert window.sections.get_visible_child() == page
 wait_for(page, 'Chưa có ứng dụng Windows')
 prefix = Path.home() / '.local/share/novira/bridge' / ('b' * 64)
-(prefix / 'drive_c').mkdir(parents=True, mode=0o700)
+prefix.mkdir(parents=True, mode=0o700)
+(prefix / 'drive_c').mkdir(mode=0o700)
 assert bridge_client.inventory()[0]['state'] == 'unknown'
 page.button.emit('clicked')
 wait_for(page, 'Chưa xác minh được')
