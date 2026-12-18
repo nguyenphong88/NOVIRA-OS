@@ -1,5 +1,15 @@
 # Vì sao NOVIRA chọn cách làm này?
 
+## Đăng nhập và hiển thị sau R3B
+
+Đổi cách trình bày của Slick Greeter bằng gói riêng. Giữ LightDM, PAM, tài khoản thật và quyền đọc ảnh cá nhân. Khi không đọc được ảnh, màn đăng nhập dùng hình đại diện mặc định. Chỉ hiển thị các phương thức xác thực máy đang hỗ trợ. Không thay đổi tự đăng nhập.
+
+Trên laptop, ưu tiên điều chỉnh cỡ chữ và chiều cao thanh tác vụ cùng nhau. Nếu người dùng đã đặt tỉ lệ riêng, đang dùng HiDPI, hay không có số đo đáng tin cậy, chế độ tự động giữ nguyên. Tránh chạy thêm tiến trình nền.
+
+## Ai phát hành bản cập nhật?
+
+Mint và Ubuntu cung cấp hệ nền cùng trình điều khiển được hỗ trợ. App Center kiểm tra nguồn từng ứng dụng, Launcher quản lý các ứng dụng Craft. Các gói do NOVIRA duy trì đi theo kênh ký riêng. GitHub có thể lưu kho công khai, nhưng máy chỉ tin khóa đã cấp độc lập. Trước khi cho cài đặt cần có ảnh chụp đã kiểm tra, quy trình phục hồi và kiểm tra sau cập nhật. Xem [kết quả và giới hạn](docs/compatibility/novira-after-r3b.md).
+
 ## Gõ tiếng Việt trong bản thử sau R2
 
 Giữ Lotus ở chế độ Gạch chân. Trên máy ảo, chế độ Mượt từng làm lặp hoặc mất chữ. Để chữ đang ghép dấu nằm trên dòng, bản dựng thử R3 bật nhập tại chỗ trong Fcitx5 cho ứng dụng dùng XIM và sửa tên ngôn ngữ `vi_VN` thành `vi_VN.UTF-8` khi đăng nhập X11. Tôn trọng `LC_ALL`, `LC_CTYPE` và các ngôn ngữ khác.

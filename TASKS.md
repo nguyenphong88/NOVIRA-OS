@@ -12,8 +12,15 @@ Chủ dự án báo lỗi trong chat điều phối. Điều phối ghi mã lỗ
 
 | Mã | Hiện tượng | Phụ trách | Trạng thái |
 | --- | --- | --- | --- |
-| NOV-001 | [Trình cài UEFI R3 truy vấn PPA CaramOS](docs/security/novira-release-review.md) | Xử lý lỗi | Đã giao. Chặn phát hành đến khi xác minh nguồn cập nhật và kiểm tra lại lưu lượng. |
+| NOV-001 | [Trình cài UEFI R3 truy vấn PPA CaramOS](docs/security/novira-release-review.md) | Xử lý lỗi và điều phối | Đã thử tách nguồn trên bản sao và hoàn tác. Chặn phát hành đến khi xử lý các gói còn phụ thuộc và đo lại lưu lượng. |
 | NOV-002 | [Zalo không hiện cửa sổ sau khi mở từ Desktop hoặc Start](docs/compatibility/novira-r3b-zalo-recovery.md) | Bridge và điều phối | Đã thử hai lối tắt ngoại tuyến với lab12.21. Chờ đối chứng máy thật và điều tra lần treo sau cài. |
+| NOV-003 | Nemo thiếu ô tìm kiếm và nút làm mới, Desktop thiếu Làm mới | Xử lý lỗi và điều phối | Đã thử thư mục cục bộ trên dev33. Cần thử ổ rời, thư mục mạng và kiểm tra cảnh báo GTK. |
+| NOV-004 | Chuẩn bị thư viện trước khi mở EXE/MSI | Bridge | Thử Mono với hai MSI đã ghim. Còn VC++, .NET Framework, quyền cài, phục hồi khi lỗi và kiểm thử ứng dụng. |
+| NOV-005 | Đăng nhập kiểu Windows | Điều phối | Đã thử đăng nhập và gỡ gói trên dev33. Còn nhiều tài khoản thật trong VM, màn nhỏ, trợ năng và nâng cấp Slick. |
+| NOV-006 | Biểu tượng bị cắt ở 125%, WordCraft chậm | Điều phối | Thử cỡ chữ và chiều cao thanh tác vụ trên VM. Cần đo lại trên laptop. |
+| NOV-007 | Tách nguồn cập nhật và kiểm tra phiên bản trước phát hành | Điều phối | Đã thử kho APT ký cục bộ. Chưa cấp khóa phát hành, chưa triển khai cài OTA hay thử khôi phục. |
+
+Xem [biên bản sau R3B](docs/compatibility/novira-after-r3b.md) để dựng lại các gói và tiếp tục kiểm thử.
 
 ## Phản hồi Zalo sau R3B
 

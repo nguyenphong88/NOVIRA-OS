@@ -7,6 +7,8 @@
 /custom/windows-bridge/*.sh text eol=lf
 /custom/windows-bridge/*.py text eol=lf
 /custom/branding/*.sh text eol=lf
+/custom/branding/login/*.sh text eol=lf
+/custom/branding/login/*.sha256 text eol=lf
 /custom/branding/sources/*.svg text eol=lf
 /custom/branding/sources/*.gif binary
 /custom/desktop/data/* text eol=lf

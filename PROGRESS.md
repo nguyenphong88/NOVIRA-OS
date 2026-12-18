@@ -1,5 +1,9 @@
 # NOVIRA đang ở đâu?
 
+**18/12/2026 · [Đăng nhập, Desktop và cập nhật sau R3B](docs/compatibility/novira-after-r3b.md)**
+
+Đã đăng nhập vào Cinnamon trên máy ảo dev33 bằng giao diện NOVIRA, sau đó gỡ gói và kiểm tra màn hình cũ. Trên cùng máy đã thử tìm kiếm trong Nemo, Làm mới trên Desktop và đổi cỡ chữ 100–125%. Các gói này còn ở khu vực thử nội bộ. R3B giữ nguyên. Cần xử lý nguồn cập nhật còn phụ thuộc CaramOS trước khi thử lại toàn bộ quá trình cài đặt.
+
 **18/12/2026 · [Sửa lỗi Zalo trên R3B](docs/compatibility/novira-r3b-zalo-recovery.md)**
 
 Dev33 tái hiện Wine 9 bị kẹt khi mở từ Desktop sau khi bật lại. Đã thử riêng Bridge lab12.21 và Kiểm tra Zalo, giữ thư mục cũ rồi cài mới với Wine 11.7. Có một lần guest treo với thông báo systemd SIGSEGV, phải tắt qua QMP. Sau lần bật lại, cả Desktop và Start đều mở tới đăng nhập ngoại tuyến. Chưa xác nhận máy thật hay đăng nhập. Bộ thử cục bộ nằm ở `artifacts/customos/NOVIRA-R3B-Zalo-lab12.21.zip`. ISO và bản nháp GitHub giữ nguyên.

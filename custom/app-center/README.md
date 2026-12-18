@@ -1,3 +1,7 @@
+## Internal packages after Preview 10 R3B
+
+UI 0.1.8~dev1 pairs with catalog 0.1.4~dev1. The reviewed opt-in packages are ArtCraft Launcher 0.21.0-1 and Mister Download Manager 0.6.0. Run `python3 -IB tools/customos/check-update-inputs.py --apps-only` from the project root to check the two release tags. A newer release requires a new signature and package review. See the [test record](../../docs/compatibility/novira-after-r3b.md). Older sections describe earlier builds.
+
 ## After Preview 10 R2
 
 UI 0.1.7~dev1 adds six bilingual [ArtCraft discovery rows](../../docs/compatibility/novira-craft-r2.md) to the picker and category search. The adapter now checks and diverts upstream `ui/search.py` as well. The only installable Craft package remains the existing Launcher in catalog 0.1.3~dev1. WordCraft's input help does not edit any Lotus configuration or permissions. Older packaging notes below describe their own builds.

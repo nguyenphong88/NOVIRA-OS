@@ -2,6 +2,8 @@
 
 Điều chúng tôi muốn biết trước khi phát hành 0.1 là liệu một người quen dùng Windows có thể tự cài NOVIRA, làm xong một ngày công việc và lấy lại dữ liệu khi gặp sự cố hay không.
 
+Sau R3B, ưu tiên [đăng nhập, quản lý tệp và hiển thị trên laptop](docs/compatibility/novira-after-r3b.md). Thử Bridge độc lập song song. Tiếp theo đo lại hiệu năng, xử lý lỗi, kiểm tra nguồn cập nhật, sao lưu và khôi phục. Chỉ bật cài OTA khi có đường quay lui đã thử.
+
 [Preview 9](docs/preview-9.md) đã đi qua bước cài và khởi động từ đĩa trên máy ảo. Việc tiếp theo là kiểm tra những tình huống dễ gặp khi dùng máy hằng ngày. Chưa có ngày phát hành ổn định.
 
 ## Bản thử kế tiếp

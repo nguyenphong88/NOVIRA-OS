@@ -2,6 +2,14 @@
 
 Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem lỗi nào còn ảnh hưởng đến công việc của bạn, đọc [tiến độ hiện tại](PROGRESS.md).
 
+## Đang thử sau Preview 10 R3B
+
+- Màn đăng nhập đặt ảnh, tên và mật khẩu ở giữa. Máy có nhiều tài khoản có danh sách chọn bên trái.
+- Tìm ngay trong thư mục đang mở, làm mới từ thanh công cụ Nemo hoặc menu chuột phải Desktop.
+- Có tùy chọn cỡ chữ tự động và chế độ Lite. Phần cập nhật chia theo nguồn hệ nền, ứng dụng và NOVIRA.
+
+Các thay đổi này chưa có trong ISO R3B.
+
 ## Sau R3B · gói thử Zalo riêng
 
 - [Bridge lab12.21 và Kiểm tra Zalo](docs/compatibility/novira-r3b-zalo-recovery.md) giúp nhận ra môi trường cũ thiếu dấu Wine 11.7. Người dùng có thể giữ riêng thư mục cũ trước khi cài lại Zalo 26.11.12. ISO R3B vẫn chứa lab12.20.
