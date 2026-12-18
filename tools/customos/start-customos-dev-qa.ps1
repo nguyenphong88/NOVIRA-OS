@@ -38,12 +38,17 @@ if ($Preview10QA -and $r2) {
 elseif ($r3) {
     $dev=if ($Firmware -eq 'bios') {31} else {32}
     if ($DiskName -ne "customos-dev$dev-install.qcow2" -or $Preview9QA -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or !$SerialSocket) {throw 'Require dedicated R3 disk and serial'}
-    if ($ReviewMedia -and $ReviewMedia -notin @('customos-packages-dev25-office.iso','customos-packages-dev30-wordcraft.iso')) {throw 'Unexpected QA CD'}
+    $allowedMedia=@('customos-packages-dev25-office.iso','customos-packages-dev30-wordcraft.iso')
+    if ($dev -eq 31) { $allowedMedia+='customos-packages-dev31-lab1218.iso' }
+    if ($ReviewMedia -and $ReviewMedia -notin $allowedMedia) {throw 'Unexpected QA CD'}
     $qmpPort=58214+$dev
     $serialPort=58196+$dev
     $logPrefix="novira-dev$dev"
     if (Get-NetTCPConnection -LocalPort $serialPort -State Listen -ErrorAction SilentlyContinue) {throw 'QA console busy'}
-    if ($dev -eq 31 -and ($VirtualClock -or !(Get-CimInstance Win32_ComputerSystem).HypervisorPresent)) {throw 'dev31 needs WHPX'}
+    if ($dev -eq 31) {
+        if ($VirtualClock -and ($Boot -ne 'installed' -or !$DisableHpet -or $ReviewMedia)) {throw 'dev31 TCG fallback requires installed boot without media and with HPET off'}
+        if (!$VirtualClock -and !(Get-CimInstance Win32_ComputerSystem).HypervisorPresent) {throw 'dev31 needs WHPX'}
+    }
 }
 elseif ($Preview10QA) {
     if ($IsoName -ne 'NOVIRA-0.1-preview10-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev29-install.qcow2' -or $Preview9QA -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or $ReviewMedia -or $Firmware -ne 'uefi' -or !$SerialSocket) { throw 'Require separate dev29 Preview 10 UEFI QA' }
@@ -95,7 +100,7 @@ if ($Preview10QA) {
     $diskSerial=if ($r2) { 'NVR30INSTALL' } else { 'NVR29INSTALL' }
     if ($r3) {
         $diskSerial="NVR${dev}INSTALL"
-        if ($dev -eq 31) { $vmArgs[[array]::IndexOf($vmArgs,'-accel')+1]='whpx,kernel-irqchip=off' }
+        if ($dev -eq 31 -and !$VirtualClock) { $vmArgs[[array]::IndexOf($vmArgs,'-accel')+1]='whpx,kernel-irqchip=off' }
     }
     $vmArgs[-1]="file=$DiskName,if=none,id=qa,format=qcow2"
     $vmArgs+=@('-device',"virtio-blk-pci,drive=qa,serial=$diskSerial")

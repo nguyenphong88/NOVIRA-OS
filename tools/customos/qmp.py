@@ -11,7 +11,7 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, choices=[58241, 58242, 58243, 58244, 58245, 58246], required=True)
-parser.add_argument('action', choices=['status', 'screenshot', 'key', 'text', 'text-file', 'text-stdin', 'click', 'double-click', 'right-click', 'checkpoint', 'checkpoints', 'load-checkpoint', 'resume', 'powerdown', 'quit', 'package-media'])
+parser.add_argument('action', choices=['status', 'disk-stats', 'screenshot', 'key', 'text', 'text-file', 'text-stdin', 'click', 'double-click', 'right-click', 'checkpoint', 'checkpoints', 'load-checkpoint', 'resume', 'powerdown', 'quit', 'package-media'])
 parser.add_argument('value', nargs='?')
 parser.add_argument('--timeout', type=int, default=55, help='QMP reply timeout in seconds (10..600); long saves may continue after client timeout')
 args = parser.parse_args()
@@ -44,6 +44,9 @@ with socket.create_connection(('127.0.0.1', args.port), timeout=10) as sock:
     request('qmp_capabilities')
     if args.action == 'status':
         print(json.dumps(request('query-status')))
+    elif args.action == 'disk-stats':
+        for drive in request('query-blockstats'):
+            print(drive.get('device'), {key: drive['stats'][key] for key in ('rd_bytes', 'wr_bytes')})
     elif args.action == 'package-media':
         media = (ROOT / (args.value or '')).resolve(strict=True)
         if not media.is_relative_to(ROOT / 'artifacts/qa') or not media.name.startswith('customos-packages-') or media.suffix != '.iso':
