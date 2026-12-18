@@ -2,9 +2,11 @@
 
 **Ngày 18/12/2026 · Preview 10 R3 đang thử nội bộ**
 
-[R3](docs/compatibility/novira-preview10-r3.md) có mã băm bắt đầu bằng `d0cd80c4`. Đã vào Live BIOS và UEFI, đã cài và bật lại từ đĩa BIOS. Trên bản cài, Vulkan 32 bit nhận một thiết bị phần mềm. Zalo 26.11.12 mở lại được trang đăng nhập ngoại tuyến trong thử nghiệm riêng với Wine 11.7, GDI và phông mở. ISO vẫn dùng Wine 9 và Bridge lab12.16 ngoại tuyến.
+[R3](docs/compatibility/novira-preview10-r3.md) có mã băm bắt đầu bằng `d0cd80c4`. Đã vào Live BIOS và UEFI, đã cài và bật lại từ đĩa BIOS. Trên bản cài, Vulkan 32 bit nhận một thiết bị phần mềm.
 
-Mức 125% toàn màn hình còn lỗi trên máy ảo. Mức 100% và chỉ tăng cỡ chữ lên 125% đã hiện đúng cửa sổ Nemo. Cần thử trên Latitude. Chưa mở bản phát hành công khai.
+**Zalo 26.11.12 chưa chạy được với Bridge lab12.16 và Wine 9 trong ISO.** Trên bản cài thứ hai có thêm lab12.18, Wine 11.7 riêng, GDI và phông mở, cả Start và Desktop mở được trang đăng nhập ngoại tuyến sau khi khởi động lại. Máy thử WHPX cần tham số tạm cho bộ định thời. Trên TCG chỉ thấy biểu tượng khay. Chưa thử đăng nhập thật.
+
+Mức 125% toàn màn hình còn gây màn hình đen trên máy ảo, kể cả khi đã thoát WordCraft và Wine. Ở mức 100% và chỉ tăng cỡ chữ lên 125%, Nemo hiển thị được và WordCraft mở từ Start nhận Telex ngay trên dòng. Cần thử trên Latitude. Chưa mở bản phát hành công khai.
 
 ### Thử trước khi đóng gói R3
 

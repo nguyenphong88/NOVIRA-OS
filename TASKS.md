@@ -19,7 +19,8 @@ Cập nhật ngày 18/12/2026. Các mục dưới đây còn mở. Khi hoàn t�
 
 - [x] Đối chiếu gói Bridge lab12.13 của R2 với nguồn trên nhánh riêng. Kiểm tra thao tác hủy với EXE và MSI trong GTK.
 - [x] Đối chiếu bàn giao `f336885`, hai commit thử nghiệm `32d5002`, `c06b4c7`, năm SHA-256 bằng chứng và danh sách gói R2. R2 cũng thiếu `mesa-vulkan-drivers:i386`.
-- [ ] Thử trên đĩa ảo riêng cho R3. Đo Vulkan 32 bit trên bản gốc rồi với Mesa i386 cùng phiên bản amd64 đã kiểm tra nguồn, giấy phép và phụ thuộc. So sánh Wine 9.0 với 11.7 và GDI từng bước. Tạo prefix mới, thử cài Zalo từ Nemo, mở từ Start và Desktop sau khởi động lại. Không đưa kênh mạng QA, bộ cài hay mã QR vào ảnh. Giữ mặc định ngoại tuyến và đánh giá riêng việc cấp mạng, thu hồi, cập nhật và giữ dữ liệu.
+- [x] Đo Vulkan i386 trên R3, thử Zalo 26.11.12 từ Nemo với cấu hình ISO và trên ổ sạch với lab12.18, Wine 11.7, GDI và phông mở. [Kết quả sau khởi động lại](docs/compatibility/novira-preview10-r3.md) chỉ xác nhận mở trang ngoại tuyến từ Start và Desktop trên WHPX với bộ thử riêng. Cấu hình ISO thất bại.
+- [ ] Đo đối chứng từng thay đổi Mesa, Wine, GDI và phông. Kiểm tra thoát tự nhiên nhiều lần, hiện tượng đổi PID trên TCG, điều kiện phân phối runtime, chính sách mạng và dữ liệu trước khi đổi gói mặc định. Không đưa kênh mạng QA, bộ cài hay mã QR vào ảnh.
 - [x] Đóng gói và đọc lại [ISO Preview 10](docs/compatibility/novira-preview10.md) trên máy dựng.
 - [x] Khởi động UEFI từ ISO, kiểm tra Live, cài trên ổ ảo trống dev30 của R2, tắt Live và vào lại Cinnamon từ ổ đã cài.
 - [x] Xác nhận tệp mã máy trống trước khi khởi động, có dữ liệu sau khi khởi động và mục NOVIRA vào màn hình đăng nhập cả hai lần khi tháo ISO.

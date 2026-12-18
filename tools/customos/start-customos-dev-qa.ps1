@@ -1,4 +1,5 @@
 param([switch]$VirtualClock,
+    [switch]$SingleCpuProbe,
     [switch]$Preview8QA,
     [switch]$Preview9QA,
     [switch]$Preview10QA,
@@ -26,6 +27,9 @@ $logPrefix='customos-dev'
 $r2=$IsoName -eq 'NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso'
 $r3=$IsoName -eq 'NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso'
 if ($r3 -and !$Preview10QA) { throw 'Require Preview10QA' }
+if ($SingleCpuProbe -and (!$r3 -or $Boot -ne 'installed' -or $Firmware -ne 'bios' -or $VirtualClock -or $ReviewMedia)) {
+    throw 'Single CPU diagnosis requires installed dev31 WHPX without media'
+}
 if ($r2 -and !$Preview10QA) { throw 'Require Preview10QA' }
 if ($Preview10QA -and $r2) {
     if ($IsoName -ne 'NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso' -or $DiskName -ne 'customos-dev30-install.qcow2' -or $Preview9QA -or $Preview8QA -or $BridgeLiveLab -or $DebugConsole -or $Firmware -ne 'uefi' -or !$SerialSocket) { throw 'Require separate dev30 Preview 10 UEFI QA' }
@@ -95,6 +99,7 @@ $vmArgs=@('-name','customos-development-qa','-machine',$machineOption,'-accel','
     '-display','none','-vga','std','-monitor','none','-nic','none','-qmp',"tcp:127.0.0.1:$qmpPort,server=on,wait=off",
     '-serial',"file:$logPrefix-serial.log",'-device','qemu-xhci','-device','usb-tablet',
     '-drive',"file=$DiskName,if=virtio,format=qcow2")
+if ($SingleCpuProbe) { $vmArgs[[array]::IndexOf($vmArgs,'-smp')+1]='1' }
 if ($Preview10QA) {
     $vmArgs[1]=$logPrefix
     $diskSerial=if ($r2) { 'NVR30INSTALL' } else { 'NVR29INSTALL' }
@@ -166,5 +171,5 @@ if ($VirtualClock) {
     $vmArgs += @('-icount','shift=auto,sleep=on')
 }
 $vmProcess=Start-Process -FilePath (Join-Path $toolPath 'qemu-system-x86_64.exe') -ArgumentList $vmArgs -WorkingDirectory $qaPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $qaPath "$logPrefix-stderr.log")
-@{accelerator=$vmArgs[[array]::IndexOf($vmArgs,'-accel')+1];reviewMedia=$ReviewMedia;reviewSHA256=$ReviewSHA256;bootIsoAttached=($Boot -eq 'live');virtualClock=[bool]$VirtualClock;pid=$vmProcess.Id;machine=$machineOption;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=$qmpPort;network='none';memoryMiB=[int]$vmArgs[[array]::IndexOf($vmArgs,'-m')+1];bridgeLabMedia=$labMedia;vcpus=2} | ConvertTo-Json | Set-Content (Join-Path $qaPath "$logPrefix-config.json")
+@{accelerator=$vmArgs[[array]::IndexOf($vmArgs,'-accel')+1];reviewMedia=$ReviewMedia;reviewSHA256=$ReviewSHA256;bootIsoAttached=($Boot -eq 'live');virtualClock=[bool]$VirtualClock;pid=$vmProcess.Id;machine=$machineOption;firmware=$Firmware;boot=$Boot;directKernelDebug=[bool]$DebugConsole;serialSocket=([bool]$SerialSocket -or [bool]$DebugConsole);disk=$disk;iso=$isoPath;isoSHA256=$checksumLine.Substring(0,64);qmpPort=$qmpPort;network='none';memoryMiB=[int]$vmArgs[[array]::IndexOf($vmArgs,'-m')+1];bridgeLabMedia=$labMedia;vcpus=[int]$vmArgs[[array]::IndexOf($vmArgs,'-smp')+1]} | ConvertTo-Json | Set-Content (Join-Path $qaPath "$logPrefix-config.json")
 Write-Output "Development QA started PID $($vmProcess.Id), QMP$qmpPort, $Firmware; no release acceptance implied"
