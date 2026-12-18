@@ -12,6 +12,13 @@ mount -o loop,ro,nosuid,nodev,noexec ../p7-check/customos-packages-lab9.iso "$r/
 cp "$r/mnt"/7z2606-x64.{exe,msi} "$r/tmp/"
 umount "$r/mnt"
 dpkg-deb -x ../p7-check/xvfb_*.deb "$r"
+if [[ $PWD == /home/builder/p10-r5-check ]]; then
+    [[ ! -e "$r/tmp/novira-r5-gtk.py" && ! -L "$r/tmp/novira-r5-gtk.py" ]]
+    install -m644 qa-r5-windows.py "$r/tmp/novira-r5-gtk.py"
+    export NOVIRA_R5_GTK=1
+else
+    unset NOVIRA_R5_GTK
+fi
 mount -t tmpfs -o size=2m tmpfs "$r/dev"
 for d in null zero random urandom;do touch "$r/dev/$d";mount --bind "/dev/$d" "$r/dev/$d";done
 mount -t proc proc "$r/proc"
@@ -30,6 +37,9 @@ trap 'kill "$pid" || true;wait "$pid" || true' EXIT
 timeout 360s runuser -u noviraqa -- dbus-run-session -- bash -eu <<'USER'
 umask 077
 touch "$HOME/.Xauthority"
+if [[ ${NOVIRA_R5_GTK:-} == 1 ]]; then
+    LANGUAGE=vi_VN GSK_RENDERER=cairo python3 -IB /tmp/novira-r5-gtk.py
+fi
 test -x /usr/bin/wine
 test -x /usr/lib/wine/wine64
 test -x /usr/lib/wine/wine

@@ -37,6 +37,9 @@ mkdir "$root/tmp/novira10"
 cp novira-windows-bridge.deb ../p7-lf/out/*/customos-branding-runtime_*.deb novira-device-manager_0.1~lab1_all.deb ../novira-windows-transfer-lab1.deb "$root/tmp/novira10/"
 if [[ $revision == r4 || $revision == r5 ]]; then
     cp live7b/*.deb incoming/customos-*.deb incoming/novira-login_*.deb mesa-vulkan-drivers_*_i386.deb novira-wine-zalo-lab.deb "$root/tmp/novira10/"
+    if [[ $revision == r5 ]]; then
+        cp incoming/novira-bridge-inventory_0.1~qa1_all.deb "$root/tmp/novira10/"
+    fi
 elif [[ $revision != r2 ]]; then
     cp live7b/*.deb scaled/*.deb app/*.deb mesa-vulkan-drivers_*_i386.deb "$root/tmp/novira10/"
     if [[ $revision == r3b ]]; then
@@ -58,12 +61,20 @@ if [[ $revision == r4 || $revision == r5 ]]; then
 57c3fc26a2696b45d0ea832103471d35b4573a493e4a936ba6c943c015149555  novira-windows-bridge.deb
 735e4f28c2e7a42e035002fbf908951c4739fe2fb775d7526e679573ff229587  novira-wine-zalo-lab.deb
 45421a4757e1430f666b9d0a55d51fc0be9d59fea44e9b0b998e8b0fa7a81688  customos-app-catalog_0.1.4~dev1_all.deb
-fd70731b1480daab52a384b47790c1626b754025a7031c361db316d4c5e07a52  customos-app-center-ui_0.1.8~dev1_all.deb
 b5350aab60e1bcf8a4c9563c4fc5810d4d53642d5220c022dd176d4e709f62bc  customos-desktop-defaults_0.1.12~dev1_all.deb
 79f08b577b7da06165a2b80f52c41d9325ce6f9937bf41cf6346dd901b190506  customos-update-isolation_0.1.2~dev1_all.deb
 9f871a3d21698084a00b30eb31c4fb01fa49b58006b70139a28e9228a84478ff  novira-login_0.1~qa2_amd64.deb
 EOF
-    [[ $(ls *.deb|wc -l) == 12 ]]
+    if [[ $revision == r5 ]]; then
+        sha256sum -c - <<'EOF'
+086ee068922540626354f8648710e7376d1acdeaa9d736c83702db7561755550  customos-app-center-ui_0.1.9~dev1_all.deb
+37eb49a203c688eeb7424b15b8d584eb1f9795029c0019e78ba39f8e6f24f453  novira-bridge-inventory_0.1~qa1_all.deb
+EOF
+        [[ $(ls *.deb|wc -l) == 13 ]]
+    else
+        echo 'fd70731b1480daab52a384b47790c1626b754025a7031c361db316d4c5e07a52  customos-app-center-ui_0.1.8~dev1_all.deb' | sha256sum -c -
+        [[ $(ls *.deb|wc -l) == 12 ]]
+    fi
 elif [[ $revision != r2 ]]; then
     sha256sum -c - <<'EOF'
 6365a2127e3ba092746bfba0c8dd0db64b06790d26da3ca494ff56f372e70b6c  customos-branding-live_0.1.7~dev1_all.deb
@@ -126,6 +137,9 @@ if [[ $1 == smoke ]];then
         python3 custom/localization/stage.py --verify-wordcraft --rootfs "$root"
     fi
     sha256sum guest-p10.sh guest-p9-smoke.sh "$p9/runtime.ready" *.deb guest-custom-repack.sh > "$scratch/smoke.ready"
+    if [[ $revision == r5 ]]; then
+        sha256sum qa-r5-windows.py guest-p10-media.sh incoming/*.deb >> "$scratch/smoke.ready"
+    fi
     find custom -type f ! -path '*/__pycache__/*' -print0 | sort -z | xargs -0 sha256sum >> "$scratch/smoke.ready"
     mv "$scratch/smoke.ready" smoke.ready
     exit

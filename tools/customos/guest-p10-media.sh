@@ -34,6 +34,13 @@ dpkg-deb -x "$src/novira-windows-bridge.deb" "$tmp/deb"
 cd "$tmp/root"
 if [[ $revision == r5 ]]; then
     python3 -B "$src/custom/apt-isolation/cache.py" verify "$tmp/root"
+    [[ $(stat -c '%a:%u:%g' usr/bin/novira-bridge-inventory) == 755:0:0 ]]
+    echo '7c7e45d428af68c85d465f64ae319c37c68ec682052c27df1a092243e7f510c1  usr/bin/novira-bridge-inventory' | sha256sum -c -
+    for component in bridge_client.py novira_windows.py; do
+        cmp "$src/custom/app-center/src/$component" "usr/lib/python3/dist-packages/caramos_app_center/ui/$component"
+    done
+    grep -F 'return WindowsApps()' usr/lib/python3/dist-packages/caramos_app_center/ui/window.py
+    test ! -e tmp/novira-r5-gtk.py
 fi
 if [[ $revision == r4 || $revision == r5 ]]; then
     python3 -B "$src/custom/apt-isolation/stage.py" verify "$tmp/root"
