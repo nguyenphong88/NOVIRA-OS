@@ -1,5 +1,9 @@
 # NOVIRA đang ở đâu?
 
+**18/12/2026 · [Preview 10 R4](docs/compatibility/novira-preview10-r4.md) để thử trên máy riêng**
+
+ISO `89a88ca7` có màn đăng nhập NOVIRA, tìm kiếm và làm mới của Nemo, thu phóng tự động, Bridge lab12.21 và Wine 11.7 riêng. Dev34 BIOS đã chạy Live, cài, tắt, bật lại từ ổ ảo, đăng nhập và kiểm tra 44 mục. Đã thử tìm kiếm và đổi cỡ chữ 125% rồi trở lại tự động. Chưa thử Zalo trên chính R4. Gói lab12.24 còn ở nhánh riêng. Chưa đủ điều kiện công bố theo [biên bản bảo mật](docs/security/novira-release-review.md).
+
 **18/12/2026 · [Đăng nhập, Desktop và cập nhật sau R3B](docs/compatibility/novira-after-r3b.md)**
 
 Đã đăng nhập vào Cinnamon trên máy ảo dev33 bằng giao diện NOVIRA, sau đó gỡ gói và kiểm tra màn hình cũ. Trên cùng máy đã thử tìm kiếm trong Nemo, Làm mới trên Desktop và đổi cỡ chữ 100–125%. Các gói này còn ở khu vực thử nội bộ. R3B giữ nguyên. Cần xử lý nguồn cập nhật còn phụ thuộc CaramOS trước khi thử lại toàn bộ quá trình cài đặt.

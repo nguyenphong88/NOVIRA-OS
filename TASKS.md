@@ -12,20 +12,20 @@ Chủ dự án báo lỗi trong chat điều phối. Điều phối ghi mã lỗ
 
 | Mã | Hiện tượng | Phụ trách | Trạng thái |
 | --- | --- | --- | --- |
-| NOV-001 | [Trình cài UEFI R3 truy vấn PPA CaramOS](docs/security/novira-release-review.md) | Xử lý lỗi và điều phối | Đã thử tách nguồn trên bản sao và hoàn tác. Chặn phát hành đến khi xử lý các gói còn phụ thuộc và đo lại lưu lượng. |
-| NOV-002 | [Zalo không hiện cửa sổ sau khi mở từ Desktop hoặc Start](docs/compatibility/novira-r3b-zalo-recovery.md) | Bridge và điều phối | Đã thử hai lối tắt ngoại tuyến với lab12.21. Chờ đối chứng máy thật và điều tra lần treo sau cài. |
-| NOV-003 | Nemo thiếu ô tìm kiếm và nút làm mới, Desktop thiếu Làm mới | Xử lý lỗi và điều phối | Đã thử thư mục cục bộ trên dev33. Cần thử ổ rời, thư mục mạng và kiểm tra cảnh báo GTK. |
-| NOV-004 | Chuẩn bị thư viện trước khi mở EXE/MSI | Bridge | Thử Mono với hai MSI đã ghim. Còn VC++, .NET Framework, quyền cài, phục hồi khi lỗi và kiểm thử ứng dụng. |
-| NOV-005 | Đăng nhập kiểu Windows | Điều phối | Đã thử đăng nhập và gỡ gói trên dev33. Còn nhiều tài khoản thật trong VM, màn nhỏ, trợ năng và nâng cấp Slick. |
-| NOV-006 | Biểu tượng bị cắt ở 125%, WordCraft chậm | Điều phối | Thử cỡ chữ và chiều cao thanh tác vụ trên VM. Cần đo lại trên laptop. |
-| NOV-007 | Tách nguồn cập nhật và kiểm tra phiên bản trước phát hành | Điều phối | Đã thử kho APT ký cục bộ. Chưa cấp khóa phát hành, chưa triển khai cài OTA hay thử khôi phục. |
+| NOV-001 | [Trình cài UEFI R3 truy vấn PPA CaramOS](docs/security/novira-release-review.md) | Xử lý lỗi và điều phối | R4 đã tắt nguồn trong ảnh và kiểm tra danh sách URI APT trên dev34. Chặn phát hành đến khi xử lý các gói còn phụ thuộc và đo lại lưu lượng. |
+| NOV-002 | [Zalo không hiện cửa sổ sau khi mở từ Desktop hoặc Start](docs/compatibility/novira-r3b-zalo-recovery.md) | Bridge và điều phối | Đã thử hai lối tắt ngoại tuyến trên dev33. R4 có lab12.21. Cần thử trên R4, máy thật và điều tra lần treo sau cài. |
+| NOV-003 | Nemo thiếu ô tìm kiếm và nút làm mới, Desktop thiếu Làm mới | Xử lý lỗi và điều phối | Đã thử thư mục cục bộ trên dev33 và tìm kiếm trên dev34 R4. Cần thử ổ rời, thư mục mạng và kiểm tra cảnh báo GTK. |
+| NOV-004 | Chuẩn bị thư viện trước khi mở EXE/MSI | Bridge | Nhánh riêng thử Mono với hai MSI đã ghim, nâng lab12.24 trên dev26. Chờ kiểm tra sau khi tắt và bật lại, VC++, .NET Framework, quyền cài và phục hồi khi lỗi. |
+| NOV-005 | Đăng nhập kiểu Windows | Điều phối | Đã thử đăng nhập và gỡ gói trên dev33, đăng nhập R4 trên dev34. Còn nhiều tài khoản thử trong VM, màn nhỏ, trợ năng và nâng cấp Slick. |
+| NOV-006 | Biểu tượng bị cắt ở 125%, WordCraft chậm | Điều phối | Dev34 R4 chuyển tự động → 125% → tự động, thanh tác vụ 40 → 50 → 40 px. Cần thử nhiều lần trên laptop và đo WordCraft. |
+| NOV-007 | Tách nguồn cập nhật và kiểm tra phiên bản trước phát hành | Điều phối | R4 có công cụ kiểm tra thủ công, đã thử kho APT ký cục bộ. Chưa cấp khóa phát hành, chưa triển khai cài OTA hay thử khôi phục. |
 
-Xem [biên bản sau R3B](docs/compatibility/novira-after-r3b.md) để dựng lại các gói và tiếp tục kiểm thử.
+Xem [biên bản sau R3B](docs/compatibility/novira-after-r3b.md) để dựng lại các gói và [hướng dẫn thử R4](docs/compatibility/novira-preview10-r4.md) để kiểm tra trên máy riêng.
 
 ## Phản hồi Zalo sau R3B
 
 - [x] Tái hiện lỗi Desktop trên Wine 9 sau khi bật lại. Kiểm tra khóa, nhánh cài bị chọn nhầm và [công cụ phục hồi](docs/compatibility/novira-r3b-zalo-recovery.md).
-- [ ] Đối chiếu trạng thái trên máy thật. Thử lại Wine 11.7 nhiều lần sau khi cài và sau khi tắt hẳn. Điều tra lần dev33 treo có thông báo systemd SIGSEGV. Chưa chốt tích hợp ISO, QR thật hay tự cập nhật.
+- [ ] Đối chiếu trạng thái trên máy thật. Thử lại Wine 11.7 nhiều lần sau khi cài và sau khi tắt hẳn. Điều tra lần dev33 treo có thông báo systemd SIGSEGV. Chưa duyệt QR thật hay tự cập nhật.
 
 ## Sau phản hồi Preview 10 R2
 

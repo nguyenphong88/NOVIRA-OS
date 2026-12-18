@@ -53,7 +53,7 @@ elseif ($r3) {
     $serialPort=58196+$dev
     $logPrefix="novira-dev$dev"
     if (Get-NetTCPConnection -LocalPort $serialPort -State Listen -ErrorAction SilentlyContinue) {throw 'QA console busy'}
-    if ($dev -in 31,33,34,35) {
+    if ($dev -in 31,33,34) {
         if ($VirtualClock -and ($Boot -ne 'installed' -or !$DisableHpet -or $ReviewMedia)) {throw 'dev31 TCG fallback requires installed boot without media and with HPET off'}
         if (!$VirtualClock -and !(Get-CimInstance Win32_ComputerSystem).HypervisorPresent) {throw 'dev31 needs WHPX'}
     }
@@ -109,7 +109,8 @@ if ($Preview10QA) {
     $diskSerial=if ($r2) { 'NVR30INSTALL' } else { 'NVR29INSTALL' }
     if ($r3) {
         $diskSerial="NVR${dev}INSTALL"
-        if (($dev -in 31,33,34,35) -and !$VirtualClock) { $vmArgs[[array]::IndexOf($vmArgs,'-accel')+1]='whpx,kernel-irqchip=off' }
+        # The UEFI firmware on dev35 needs TCG here. WHPX failed before GRUB (MMIO).
+        if (($dev -in 31,33,34) -and !$VirtualClock) { $vmArgs[[array]::IndexOf($vmArgs,'-accel')+1]='whpx,kernel-irqchip=off' }
     }
     $vmArgs[-1]="file=$DiskName,if=none,id=qa,format=qcow2"
     $vmArgs+=@('-device',"virtio-blk-pci,drive=qa,serial=$diskSerial")

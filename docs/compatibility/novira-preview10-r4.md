@@ -1,0 +1,37 @@
+# NOVIRA 0.1 Preview 10 R4
+
+Ảnh nội bộ dùng để thử giao diện và cài đặt trên máy riêng, không thay R3B hoặc bản nháp GitHub. [Rà soát bảo mật còn mở](../security/novira-release-review.md).
+
+## Thử trên máy riêng
+
+1. Sao lưu trước. Chỉ dùng USB trống từ 8 GB và ổ thử. Kiểm tra SHA-256 của `NOVIRA-0.1-preview10-r4-cinnamon-amd64.iso` với `89a88ca702a1ef54e8dea95d1a53049980d6ef7615e06d8c76e2f3cd41741d87`. Dùng ghi ảnh DD hoặc Ventoy trên hệ tệp hỗ trợ tệp lớn. Riêng filesystem.squashfs đã vượt 4 GiB.
+2. Thử Live ngoại tuyến trước. Kiểm tra nhấp đúp ổ đĩa, ô tìm kiếm trong thư mục, nút tải lại, chuột phải Desktop → Làm mới, lịch âm trong Thông báo, tìm kiếm trên thanh tác vụ. Kiểm tra việc tắt máy và lời nhắc rút USB. Nếu có lỗi đọc đĩa, ghi lại thời điểm rút USB và thông báo.
+3. Nếu cài lên ổ thử, kiểm tra kỹ tên và dung lượng ổ. Tránh lựa chọn xóa đĩa trên máy có dữ liệu. Chọn yêu cầu mật khẩu để thấy màn đăng nhập mới. Tài khoản tự đăng nhập có thể vào thẳng Cinnamon. Thử tên tiếng Việt dài, đăng nhập lại và chuyển người dùng. Không có PIN trong bản này.
+4. Thử tự động và đổi qua lại 100% ↔ 125% vài lần. Quan sát biểu tượng ghim và cửa sổ đang chạy. Chế độ tự động chỉ đổi cỡ chữ và thanh tác vụ chuẩn khi có thông tin đáng tin cậy về một màn hình. Kiểm tra độ trễ và Telex trong WordCraft nếu đã có bản cài tin cậy. Ghi độ phân giải, mức thu phóng, GPU, Live hay đã cài.
+5. Bridge lab12.21 nhận biết Zalo từ bộ cài đã ghim. Dùng đúng ZaloSetup 26.11.12 có SHA-256 `dddef07c11683561c6abe19c07bbc6202214136325d6b4b39311587a16a15eb8`. Cài tương tác trong môi trường mới và chỉ thử đến màn hình đăng nhập ngoại tuyến. Thoát bằng Ctrl+Q, chờ tiến trình dừng trước lần mở tiếp theo. Không nhập tài khoản, không quét QR. Không xóa thư mục Wine cũ. Xem [xử lý môi trường từ R3B](novira-r3b-zalo-recovery.md).
+
+## Lần cài BIOS trên dev34
+
+VM WHPX, 2 vCPU và 4 GiB, không NIC, ổ mới NVR34INSTALL 64 GiB. Casper báo pass, danh sách sai checksum trống. Đã chạy qa-p10-live.sh, có LIVE_CHECKS_OK. Ubiquity dùng chế độ QA tự động và bỏ qua codec cần mạng. Trình cài trả 0, vda3 ext4 nhãn NOVIRA, grub.cfg 6.789 byte và machine-id 0 byte trước khi tắt. Không thấy vietnamlinuxfamily hoặc ppa.launchpad trong syslog lúc cài xong, trong khi có yêu cầu lấy chỉ mục Lotus. Cần đo lại với mạng thật.
+
+Sau khi tắt, bật lại bằng ổ ảo không kèm CD. Đã nhập mật khẩu QA ngẫu nhiên qua giao diện NOVIRA, vào Cinnamon, App Center mở. qa-dev24-installed.py --dev34 trả 0 với 44 mục OK, dpkg --audit không in lỗi. MIME EXE và MSI trỏ tới Bridge. Chưa chạy bộ cài Windows trên R4. Xác nhận Nemo trong cấu hình dùng double-click. Gõ van ở ô tìm kiếm trong thư mục tạm có hai tệp, Nemo trả đúng Van-ban-thu.txt. Trong Giao diện NOVIRA, chuyển tự động → 125% → tự động. Đọc lại cỡ chữ 1,25 và 1,0, thanh tác vụ 50 và 40 px. Không thấy cắt biểu tượng trong lần thử. Chưa kiểm chứng WordCraft, chuyển màn hình ngoài, phần cứng thật hay nháy lúc tắt máy.
+
+Ảnh đối chiếu trong artifacts/qa/p10 gồm r4-34-login2.png, r4-34-signedin.png, r4-34-explorer.png, r4-34-search-test.png, r4-34-scale-125.png, r4-34-auto2.png. Tệp metadata-verification.json chỉ ghi tình trạng tại lúc xuất, trước thử nghiệm VM.
+
+## Gói Bridge trong ảnh và nhánh thử riêng
+
+R4 dùng lab12.21. Đối chứng về Zalo chạy trên dev33 trước khi dựng, không tính là kết quả của R4. Gói lab12.24 chưa được nhập vào nhánh ISO.
+
+Theo biên bản nhánh codex/novira-bridge ở các mốc 217fff9, 2b22e7a, 89b8d40, dev26 được khôi phục trên lớp ghi riêng, đĩa gốc giữ nguyên băm. Sau nâng từ lab12.23 lên lab12.24, 134/134 bài kiểm tra Linux đạt. CRM mở đến trước đăng nhập, ảnh Start đúng, Desktop còn lưu ảnh cũ trong phiên. HTKK mở lại hồ sơ mẫu. iTaxViewer thoát khi mở XML, UltraViewer chưa đạt. Lần khởi động lạnh thứ hai dừng ở đăng nhập do kiểm duyệt tự động chưa cho phép công cụ nhập mật khẩu QA. Dev26 đã tắt sạch, hai lớp đĩa kiểm tra không lỗi. Chỉ task Bridge tiếp tục trên lớp khôi phục.
+
+## Đầu vào và kiểm chứng
+
+Mốc mã 259416e. Builder9 dùng đĩa mới dựa trên chuỗi đĩa dựng của R3B. Lượt chuẩn bị đầu thiếu novira-input-session trong gói nguồn thử. Đã bổ sung tệp không có phần mở rộng và chạy lại bước thử từ lớp ghi mới. Chỉ đóng gói sau khi thử đạt. Hai nhánh chọn greeter đã được kiểm tra bằng cách in đường dẫn trong chroot. Gói novira-login 0.1~qa2 dùng đúng tệp thực thi giao diện đã thử trước đó. Nếu Slick Greeter khác bản 2.2.6+zena thì chọn trình đăng nhập của hệ nền. Cần thử nâng cấp thật trên đĩa dùng một lần.
+
+Lệnh dựng gói với `SOURCE_DATE_EPOCH=1797599523` từ binary fb2579e4 đã tạo lại đúng DEB 9f871a3d từng byte. Gói thử cục bộ ở artifacts/customos/after-r3b-internal. Đối chiếu 12 DEB trước khi cài vào cây dựng. So với R3B, thêm novira-login, nâng desktop-defaults 0.1.12, app-catalog 0.1.4, app-center-ui 0.1.8, update-isolation 0.1.2 (đều ~dev1) và Bridge lab12.21. Không có cache Mono hoặc gói CRM thử của nhánh Bridge. Không thay kernel. PPA CaramOS có Enabled: no. Các gói đầu vào tiếng Việt hiện có vẫn cần phương án cập nhật.
+
+Log và manifest ở `artifacts/customos/novira-preview10-r4-meta/`. Trên builder đã xác minh SHA-256, các tệp trong squashfs, greeter, extension Nemo, chính sách PPA, Bridge, Wine 11.7, initrd và trạng thái ảnh. Có cảnh báo cryptsetup không xác định được root overlay trong cây dựng và xorriso về nhãn đĩa. Chưa thử cài mã hóa. Có hai mục El Torito BIOS và UEFI. Cần phân biệt mục boot với kết quả khởi động thật.
+
+Khi tắt máy dựng Ubuntu sau khi xuất và đối chiếu ảnh, builder9 đã ghi lỗi systemd và kernel panic. Đã đóng VM qua QMP. Giữ `artifacts/qa/dev29-builder9.log` để điều tra. Không dùng đĩa này làm nền cho lượt dựng sau. Sự cố ở máy dựng tách biệt với các phép thử ISO trên dev34 và dev35.
+
+Đối chiếu lại ảnh trên máy chủ bằng `python -B tools/customos/verify-dev-iso.py --iso-name NOVIRA-0.1-preview10-r4-cinnamon-amd64.iso --expected-meta artifacts/customos/novira-preview10-r4-meta`.

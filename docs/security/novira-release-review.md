@@ -1,5 +1,13 @@
 # Kiểm tra bảo mật và dữ liệu trước phát hành
 
+## Preview 10 R4 · 18/12/2026 · BLOCKED
+
+Ảnh thử cục bộ [R4](../compatibility/novira-preview10-r4.md) có SHA-256 bắt đầu bằng `89a88ca7`. Đã đọc lại manifest từ ISO trên builder9, sau đó chạy qa-usn.py với python-debian 1.1.1 và cùng dữ liệu USN Noble đã đối chiếu băm ở R3. Báo cáo cục bộ `artifacts/qa/p10/r4-live-usn.json` có 2.221 gói. Có 269 gói khớp quy tắc mà không dưới ngưỡng. Có 1.600 gói không khớp quy tắc, gồm cả novira-login. Danh sách 352 gói cần đối chiếu bản vá giống hệt R3B. Mức cao nhất theo từng gói là High 19, Medium 312, Low 20, chưa rõ 1. Cần ưu tiên xem lại apt, accountsservice, WebKitGTK, kmod, login, passwd và rsync. Đây là đối chiếu phiên bản ngoại tuyến, chưa xác minh khả năng ảnh hưởng, nguồn từng gói hay bản vá backport.
+
+Trên đĩa đã cài dev34, cùng bộ dữ liệu ngày 17/12 cho 2.115 gói trong `artifacts/qa/p10/r4-dev34-usn.json`. Có 1.495 gói chưa đối chiếu được, 269 gói khớp không dưới ngưỡng và 351 gói cần kiểm tra, trong đó 19 gói có cảnh báo High. Không cộng số gói Live và sau cài. Chưa thể kết luận số lỗ hổng thực sự.
+
+Đã xác minh trạng thái tắt của PPA CaramOS trong squashfs. Trên dev34 sau khi khởi động từ ổ cài, `apt-get --print-uris update` liệt kê Ubuntu, Mint và Lotus, không có PPA CaramOS. Năm dịch vụ và bộ hẹn giờ OTA được kiểm tra có ActiveState=inactive và ConditionResult=no. Việc này không thay thế gói cũ, không kiểm tra được kết nối khi có mạng. Chưa duyệt kênh OTA, QR thật, Bridge, cập nhật hoặc dữ liệu người dùng. Chưa công bố ISO. Thử ngoại tuyến bằng tài khoản và tệp mẫu, không dùng thông tin đăng nhập thật hay thiết bị ký số.
+
 ## Preview 10 R3B · 18/12/2026 · BLOCKED
 
 Chủ dự án yêu cầu [ảnh thử Bridge riêng](../compatibility/novira-preview10-r3b.md). SHA-256 bắt đầu bằng `08b2b59e`. Đối chiếu 2.220 gói với cùng dữ liệu USN như R3. Danh sách 352 gói dưới ngưỡng khớp hoàn toàn, trong đó có 19 gói mức High. 1.599 gói không khớp quy tắc. Không dùng số liệu này để chứng nhận Bridge, WineHQ hoặc ứng dụng tải sau. Tệp cục bộ `artifacts/qa/p10/r3b-live-usn.json`.

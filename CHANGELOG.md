@@ -2,13 +2,14 @@
 
 Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem lỗi nào còn ảnh hưởng đến công việc của bạn, đọc [tiến độ hiện tại](PROGRESS.md).
 
-## Đang thử sau Preview 10 R3B
+## [Preview 10 R4](docs/compatibility/novira-preview10-r4.md) · 18/12/2026
 
 - Màn đăng nhập đặt ảnh, tên và mật khẩu ở giữa. Máy có nhiều tài khoản có danh sách chọn bên trái.
 - Tìm ngay trong thư mục đang mở, làm mới từ thanh công cụ Nemo hoặc menu chuột phải Desktop.
 - Có tùy chọn cỡ chữ tự động và chế độ Lite. Phần cập nhật chia theo nguồn hệ nền, ứng dụng và NOVIRA.
 
-Các thay đổi này chưa có trong ISO R3B.
+- Bridge lab12.21 yêu cầu Wine 11.7 riêng cho bộ cài Zalo đã xác minh. Nếu gặp môi trường cũ thiếu dấu xác nhận, Bridge dừng để tránh dùng nhầm Wine 9. Dữ liệu cũ được giữ nguyên.
+- Tắt nguồn PPA CaramOS. Các nguồn cập nhật Mint và Ubuntu vẫn được giữ. Bản thử này chưa cập nhật hết gói hệ nền.
 
 ## Sau R3B · gói thử Zalo riêng
 
