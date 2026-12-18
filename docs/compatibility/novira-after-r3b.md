@@ -54,4 +54,10 @@ Bốn gói nội bộ ở artifacts/customos/after-r3b-internal có SHA256SUMS �
 - HTKK mở từ Start lưu được hồ sơ giả và xuất XML 3.602 byte. Không ký hoặc nộp. Hai lần thử Telex đều còn nguyên phím gõ. Chưa thử in. Lần thử từ Desktop làm phiên VM mất phản hồi, cần xác minh trạng thái đĩa trước khi tiếp tục.
 - iTaxViewer tự thoát. Cần thử lại với bộ đếm mới phân biệt XML do HTKK xuất và mẫu kiểm soát. CRM DEMO lỗi SQL. Chưa đủ điều kiện tích hợp lab12.23 hoặc phân phối bộ nhớ đệm thư viện.
 
+### Bổ sung 2cc9b74 · lab12.24
+
+Đã đối chiếu 39.492 byte và SHA-256 `81baee457bfb6c4f67dd198645f227ff83867f3e59875c3364be7c5283bd90a9` của DEB amd64. Mã chỉ lấy biểu tượng lối tắt mới từ MSI CRM 5.0.8 khi khớp cả bộ cài, tệp thực thi và biểu tượng. Giữ lối tắt cũ. Lỗi SQL vẫn mở. Chưa cài gói này trên VM. Thử nghiệm Nemo ở trên thuộc lab12.23.
+
+Theo bàn giao, dev26 đang tạm dừng qua QMP sau khi không phản hồi. Giữ nguyên VM cho đến khi chủ dự án duyệt phương án khôi phục. Không dùng máy này để thử đăng nhập.
+
 Tiếp theo thử nâng cấp greeter trên bản sao, kiểm tra các gói thay thế PPA, rồi chạy lại rà soát [trước phát hành](../security/novira-release-review.md) trên đúng ISO và hệ đã cài.
