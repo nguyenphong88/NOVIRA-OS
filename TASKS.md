@@ -19,6 +19,9 @@ Cập nhật ngày 18/12/2026. Các mục dưới đây còn mở. Khi hoàn t�
 
 ## Kiểm tra Preview 10
 
+- [x] Đóng gói [R3B](docs/compatibility/novira-preview10-r3b.md), kiểm tra Live, cài đặt BIOS, khởi động từ ổ ảo và mở lại Zalo sau khi tháo hết đĩa quang.
+- [ ] R3B cần thử UEFI và phần cứng. Kiểm tra cách đưa nút tạo lối tắt lên trước cửa sổ cài, thông báo lúc Wine đang thoát và mở lại sau cập nhật. QR thật qua DEB chưa được xác nhận. Để tái kiểm tra ảnh cục bộ, chạy `python -B tools/customos/verify-dev-iso.py --iso-name NOVIRA-0.1-preview10-r3b-cinnamon-amd64.iso --expected-meta artifacts/customos/novira-preview10-r3b-meta`.
+
 - [x] Đối chiếu gói Bridge lab12.13 của R2 với nguồn trên nhánh riêng. Kiểm tra thao tác hủy với EXE và MSI trong GTK.
 - [x] Đối chiếu bàn giao `f336885`, hai commit thử nghiệm `32d5002`, `c06b4c7`, năm SHA-256 bằng chứng và danh sách gói R2. R2 cũng thiếu `mesa-vulkan-drivers:i386`.
 - [x] Đo Vulkan i386 trên R3, thử Zalo 26.11.12 từ Nemo với cấu hình ISO và trên ổ sạch với lab12.18, Wine 11.7, GDI và phông mở. [Kết quả sau khởi động lại](docs/compatibility/novira-preview10-r3.md) chỉ xác nhận mở trang ngoại tuyến từ Start và Desktop trên WHPX với bộ thử riêng. Cấu hình ISO thất bại.

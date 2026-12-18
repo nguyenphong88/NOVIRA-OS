@@ -1,5 +1,9 @@
 # NOVIRA đang ở đâu?
 
+**Ngày 18/12/2026 · [Preview 10 R3B](docs/compatibility/novira-preview10-r3b.md) để thử Bridge trên máy riêng**
+
+ISO `08b2b59e` đã có Bridge lab12.20 và Wine 11.7 riêng. Trên dev33 BIOS, đã thử Live, cài, khởi động lại, cài Zalo 26.11.12 từ Nemo rồi tắt hẳn máy. Lần bật sau không gắn đĩa quang, Start và Desktop mở được trang đăng nhập ngoại tuyến. Cần chờ khi vừa thoát. Chưa xác nhận QR trực tuyến hoặc đăng nhập. Không dùng kết quả UEFI của R3 cho R3B. Bản công khai vẫn bị chặn.
+
 **Ngày 18/12/2026 · Preview 10 R3 đang thử nội bộ**
 
 [R3](docs/compatibility/novira-preview10-r3.md) có mã băm bắt đầu bằng `d0cd80c4`. Đã vào Live, cài đặt và khởi động lại từ đĩa ảo ở cả BIOS và UEFI. Trên bản cài BIOS, Vulkan 32 bit nhận một thiết bị phần mềm. Bước cuối của trình cài UEFI còn thử tải chỉ mục PPA của dự án gốc, xem [kiểm tra trước phát hành](docs/security/novira-release-review.md).
