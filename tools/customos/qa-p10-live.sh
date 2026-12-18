@@ -19,7 +19,10 @@ case "$serial" in
             test "$(dpkg-query -W -f='${Version}' novira-bridge-inventory)" = '0.1~qa1'
             test "$(dpkg-query -W -f='${Version}' customos-app-center-ui)" = '0.1.9~dev1'
             python3 -IB -c 'from caramos_app_center.ui.bridge_client import inventory; assert inventory() == []'
-            test -z "$(find /var/lib/apt/lists -iname '*vietnamlinuxfamily_caram-os*' -print -quit)"
+            # Check only published indexes, as in the installed-session test.
+            # Keep find errors separate from an empty result.
+            old_index=$(find /var/lib/apt/lists -maxdepth 1 -iname '*vietnamlinuxfamily_caram-os*' -print -quit)
+            test -z "$old_index"
         fi
         bridge=0.1~lab12.21
         test -x /usr/lib/novira/start-greeter

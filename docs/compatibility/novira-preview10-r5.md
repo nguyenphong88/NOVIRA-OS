@@ -1,5 +1,13 @@
 # Preview 10 R5 · Ứng dụng Windows
 
+## Ảnh thử nội bộ ngày 19/12/2026
+
+`artifacts/customos/NOVIRA-0.1-preview10-r5-cinnamon-amd64.iso` có 5.603.514.368 byte, SHA-256 `b99e4ce83fefacfa96c5870f8a12ace20417d4e0d9b75650419f76a2519dcd8f`. Đã so khớp sau khi chép về máy chủ. Manifest gồm 2.222 gói, khớp cả danh sách gỡ. Xem `artifacts/customos/novira-preview10-r5-meta/` và tệp metadata-verification.json cạnh ISO. Trạng thái trong tệp JSON chỉ phản ánh lúc xuất ảnh.
+
+Trên builder13, chạy lại từ đầu đã qua kiểm tra GTK, hủy mở EXE/MSI, xác minh ảnh và đối chiếu gói. Đã xác minh nguồn PPA tắt và chỉ mục cũ không còn trên ảnh. Chưa xác minh đường nâng cấp bảy gói, lưu lượng mạng hay an toàn phát hành. Máy dựng tắt sau khi xuất. Log máy dựng có cảnh báo ghi MSR khi dừng sau dòng Power down, tiến trình và hai cổng đã đóng.
+
+Không chép tệp trực tiếp lên FAT32 vì riêng squashfs đã 4.897 MiB. Cần công cụ ghi ảnh đĩa và USB thử riêng. Chưa thử cài mã hóa. Log dựng còn cảnh báo cryptsetup không xác định root của lớp overlay và xorriso về nhãn đĩa.
+
 ## Phạm vi thử
 
 Mở **Kho ứng dụng → Ứng dụng Windows**. Nút làm mới đọc lại các bản cài của tài khoản hiện tại. Gói giao diện `0.1.9~dev1` dùng danh mục Linux hiện có. Gói `novira-bridge-inventory 0.1~qa1` đọc thông tin của Bridge lab12.21 và trả JSON qua stdout. Chỉ nhận diện phiên bản khi khớp cả môi trường cài đặt và tệp thực thi đã kiểm chứng. Nếu Bridge đang giữ khóa, trang có thể chỉ hiện mã bản cài và trạng thái bận. Biểu tượng dùng chung, chưa có ảnh riêng từng ứng dụng.
@@ -7,6 +15,12 @@ Mở **Kho ứng dụng → Ứng dụng Windows**. Nút làm mới đọc lại
 R5 chưa cho cập nhật ứng dụng thật. Không dùng trạng thái không xác định để kết luận người dùng đang chạy bản mới nhất. Không thử trên tài khoản Zalo thật. Các bộ cài, tệp mẫu và công cụ kiểm thử không thuộc gói phát hành.
 
 ## Bằng chứng NOV-010
+
+Dev36 BIOS WHPX và dev37 UEFI TCG không NIC, 2 vCPU, 4 GiB. Cả hai có LIVE_CHECKS_OK và Casper báo pass, không có tệp sai checksum. Trên dev37, đã mở mục Ứng dụng Windows từ thanh bên, ảnh `artifacts/qa/p10/r5-37-windows.png`.
+
+Dev36 cài trả 0, vda3 EXT4 nhãn NOVIRA, grub.cfg 6.811 byte, machine-id trống trước khi tắt. Đã đăng nhập sau khởi động nguội không gắn ISO. Các kiểm tra `qa-dev24-installed.py --dev36` và `qa-r5-installed-inventory.py` đều đạt với hai thư mục giả quyền 0700. Lỗi riêng **FAILED** khi tạo drive_c 0775 bên trong prefix 0700, phù hợp umask 0002 đo được. Đầu đọc trả 0 thay vì 1 bản cài. Không dùng danh sách trống để kết luận ứng dụng chưa được cài. Bản sửa 52717c1 chưa nằm trong ISO này.
+
+Đã dọn lớp dựng tạm builder13 sau khi đối chiếu ảnh và log trên máy chủ, kiểm tra ổ không lỗi và 41 tiêu đề qcow2 không có ổ phụ thuộc. Giữ builder12 và toàn bộ chuỗi nền. Lần dựng thử tiếp theo dùng mã máy mới, không ghi đè ảnh hiện tại.
 
 - Mã giao diện `c20d047`, App Center gốc `2ff73bb`, bộ đọc từ nhánh Bridge `3de0d20`. Chỉ lấy `appcenter_v1.py`, không nhập thay đổi khác từ nhánh Bridge. Bộ đọc phụ thuộc các mô-đun đã có ở lab12.21.
 - Trên builder12 Linux, 4 kiểm thử đầu đọc, 20 giao diện và chính sách, 6 manifest và 26 cô lập APT đạt. Bản sao hai DEB và log ở `artifacts/qa/p10/nov010-r5/verified-inputs`. Băm hai gói khớp các giá trị ghim trong `guest-p10.sh`.

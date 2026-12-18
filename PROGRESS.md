@@ -1,8 +1,8 @@
 # NOVIRA đang ở đâu?
 
-**19/12/2026 · [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) đang dựng**
+**19/12/2026 · [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) đã dựng, còn lỗi danh sách Windows**
 
-Mục Ứng dụng Windows đã đọc được danh sách của từng tài khoản. Đã chạy thử GTK với bộ đọc thật trong lớp đĩa tạm của máy dựng. Chưa cho phép cập nhật trên dữ liệu thật. Đã giao hai bộ cài Zalo cho nhóm Bridge thử nâng cấp trên bản sao. R4 vẫn là bản dùng để đối chiếu.
+R5 b99e4ce8 đã chạy Live BIOS và UEFI. Dev36 BIOS đã cài, tắt, mở lại không ISO, đăng nhập và kiểm tra hệ thống. Dev37 UEFI đang cài. Đã tái hiện lỗi bỏ sót ứng dụng có drive_c 0775. Xem bản sửa Bridge 52717c1 trước khi dựng tiếp. Chưa cho phép cập nhật trên dữ liệu thật. Đã giao hai bộ cài Zalo cho nhóm Bridge thử nâng cấp trên bản sao.
 
 **18/12/2026 · [Preview 10 R4](docs/compatibility/novira-preview10-r4.md) để thử trên máy riêng**
 

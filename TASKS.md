@@ -12,7 +12,7 @@ Chủ dự án báo lỗi trong chat điều phối. Điều phối ghi mã lỗ
 
 | Mã | Hiện tượng | Phụ trách | Trạng thái |
 | --- | --- | --- | --- |
-| NOV-001 | [Trình cài UEFI R3 truy vấn PPA CaramOS](docs/security/novira-release-review.md) | Xử lý lỗi và điều phối | Dev35 đã thử dọn và khôi phục trên bản sao. Cần thử overlay, ảnh mới, thay nguồn bảy gói và kiểm tra lưu lượng. |
+| NOV-001 | [Trình cài UEFI R3 truy vấn PPA CaramOS](docs/security/novira-release-review.md) | Xử lý lỗi và điều phối | Dev35 đã thử dọn và khôi phục trên bản sao. Đã thử trên overlay và kiểm tra nguồn cùng chỉ mục trên ảnh R5. Cần thay nguồn bảy gói và kiểm tra lưu lượng. |
 | NOV-002 | [Zalo và hai lối tắt](docs/compatibility/novira-preview10-r4.md) | Bridge và điều phối | R4 mở lại ngoại tuyến. Còn báo bận khi mở trùng. Kiểm thử riêng lab12.25 trên bản sao R4 và đối chiếu máy thật. |
 | NOV-003 | Nemo thiếu ô tìm kiếm và nút làm mới, Desktop thiếu Làm mới | Xử lý lỗi và điều phối | Đã thử thư mục cục bộ trên dev33 và tìm kiếm trên dev34 R4. Cần thử ổ rời, thư mục mạng và kiểm tra cảnh báo GTK. |
 | NOV-004 | Chuẩn bị thư viện trước khi mở EXE/MSI | Bridge | Đã xác nhận đăng nhập QA dev26 sau khi tắt hẳn với lab12.24. Còn VC++, .NET Framework, quyền cài và phục hồi khi lỗi. |
