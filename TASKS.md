@@ -2,6 +2,19 @@
 
 Cập nhật ngày 18/12/2026. Các mục dưới đây còn mở. Khi hoàn tất một mục, hãy ghi rõ phiên bản và kết quả vào [tiến độ](PROGRESS.md), rồi cập nhật [nhật ký thay đổi](CHANGELOG.md) nếu người dùng thấy được sự khác biệt.
 
+## Tiếp nhận lỗi từ người thử
+
+Chủ dự án báo lỗi trong chat điều phối. Điều phối ghi mã lỗi, bản thử, bước tái hiện, kết quả mong đợi và tác động nếu đã biết. Chỉ chuyển thông tin cần thiết, loại bỏ mật khẩu, mã QR và dữ liệu cá nhân. Ưu tiên nguy cơ mất dữ liệu, bảo mật và lỗi chặn cài đặt hoặc khởi động trước các chỉnh sửa giao diện.
+
+- **NOVIRA OS — Xử lý lỗi** nhận lỗi hệ điều hành, tìm nguyên nhân và thử bản sửa trên nhánh riêng. Với lỗi liên quan đến ứng dụng Windows, chat này chỉ xử lý phần hệ điều hành đã được phân công.
+- **NOVIRA Windows Bridge** phụ trách EXE/MSI, Wine, môi trường từng ứng dụng, lối tắt và cập nhật ứng dụng Windows.
+- **Điều phối** nhận lại commit, bằng chứng, giới hạn và cách quay lui. Điều phối rà soát mã, kiểm tra tích hợp trên VM và theo dõi bản ISO chứa thay đổi. Lỗi chỉ gặp trên phần cứng vẫn chờ kiểm tra trên thiết bị tương ứng. Bản sửa trên nhánh riêng chưa được tính là đã có trong ISO.
+
+| Mã | Hiện tượng | Phụ trách | Trạng thái |
+| --- | --- | --- | --- |
+| NOV-001 | [Trình cài UEFI R3 truy vấn PPA CaramOS](docs/security/novira-release-review.md) | Xử lý lỗi | Đã giao. Chặn phát hành đến khi xác minh nguồn cập nhật và kiểm tra lại lưu lượng. |
+| NOV-002 | [Zalo không hiện cửa sổ sau khi mở từ Desktop hoặc Start](docs/compatibility/novira-r3b-zalo-recovery.md) | Bridge và điều phối | Đã thử hai lối tắt ngoại tuyến với lab12.21. Chờ đối chứng máy thật và điều tra lần treo sau cài. |
+
 ## Phản hồi Zalo sau R3B
 
 - [x] Tái hiện lỗi Desktop trên Wine 9 sau khi bật lại. Kiểm tra khóa, nhánh cài bị chọn nhầm và [công cụ phục hồi](docs/compatibility/novira-r3b-zalo-recovery.md).
