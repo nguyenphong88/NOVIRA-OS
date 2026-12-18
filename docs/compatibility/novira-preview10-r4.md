@@ -18,6 +18,18 @@ Sau khi tắt, bật lại bằng ổ ảo không kèm CD. Đã nhập mật kh�
 
 Ảnh đối chiếu trong artifacts/qa/p10 gồm r4-34-login2.png, r4-34-signedin.png, r4-34-explorer.png, r4-34-search-test.png, r4-34-scale-125.png, r4-34-auto2.png. Tệp metadata-verification.json chỉ ghi tình trạng tại lúc xuất, trước thử nghiệm VM.
 
+## Lần cài UEFI trên dev35
+
+WHPX lỗi MMIO trước GRUB. Lượt thực hiện dùng QEMU TCG, 2 vCPU, 4 GiB, tắt HPET, không NIC, đĩa mới NVR35INSTALL 64 GiB. Khởi động từ menu UEFI của ISO, không nạp kernel trực tiếp. Casper báo pass, danh sách sai checksum trống, qa-p10-live.sh có LIVE_CHECKS_OK. Chạy Ubiquity trong chế độ QA, bỏ qua codec cần mạng. Trình cài trả 0, vda1 là ESP FAT, vda2 ext4 nhãn NOVIRA, grub.cfg 6.811 byte và machine-id 0 byte trước lần bật đầu.
+
+Trước khi tắt Live, không thấy vietnamlinuxfamily hoặc ppa.launchpad trong syslog. Ở /target, PPA CaramOS có Enabled: no. Bốn chỉ mục cũ vẫn còn. apt-get --print-uris update liệt kê archive.ubuntu.com, security.ubuntu.com, packages.linuxmint.com và fcitx5-lotus.pages.dev. Chưa đo lưu lượng. Xem [đối chiếu chỉ mục và gói](../security/novira-release-review.md).
+
+Sau khi tắt hẳn, khởi động lại không gắn ISO hoặc đĩa QA. Firmware chạy Boot0004 NOVIRA từ `\EFI\novira\shimx64.efi`. Đã tới giao diện đăng nhập NOVIRA, ảnh `artifacts/qa/p10/r4-35-disk2.png`. Quy trình này không kiểm chứng Secure Boot, cài song song hoặc thao tác rút USB vật lý. Không dùng tốc độ TCG để đánh giá máy thật.
+
+Đăng nhập bằng tài khoản thử, đã thấy Cinnamon, biểu tượng Desktop và App Center tải danh mục. Có lúc nền đen chỉ còn con trỏ giữa lúc đăng nhập và lúc hiện nền, xem r4-35-login3.png, r4-35-signedin.png và r4-35-term.png trong artifacts/qa/p10. Chưa xác định nguyên nhân hay thời lượng trên máy thật.
+
+Đã chạy qa-dev24-installed.py --dev35 từ tài khoản QA. Đủ 44 mục OK, mã 0. dpkg --audit không in lỗi và trả 0. Hai danh sách gói đã cài của dev34 và dev35 trùng nhau sau khi chuẩn hóa tên binary:Package, dấu cách, Version, sắp xếp theo byte và kết thúc từng dòng bằng LF. SHA-256 sau chuẩn hóa là `dc9e110e204864c1521a7a32ecb018543a0815ebc49546c18f9b3f5d56a38c87`. Kết quả không bao hàm các tệp cấu hình hoặc biến EFI.
+
 ## Gói Bridge trong ảnh và nhánh thử riêng
 
 R4 dùng lab12.21. Đối chứng về Zalo chạy trên dev33 trước khi dựng, không tính là kết quả của R4. Gói lab12.24 chưa được nhập vào nhánh ISO.

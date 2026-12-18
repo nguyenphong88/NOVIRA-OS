@@ -16,6 +16,8 @@ Lúc dev35 chạy apt-setup, tệp nguồn trên Live và /target cùng SHA-256 
 
 Sáu gói thuộc nguồn fcitx5 và gói fastfetch trùng tên và phiên bản với chỉ mục này. Không có tệp *caramos1*.deb trong cache archives của Live để khép kín đối chiếu. Không suy ra nguồn thực tế của gói hay việc APT còn sử dụng kho từ sự có mặt của danh sách cũ. Lượt dựng tiếp cần kiểm tra dọn riêng các chỉ mục này trong cây dựng sau khi lưu bằng chứng, rồi kiểm tra policy với cache sạch, nguồn thay thế và khả năng nâng cấp.
 
+Sau khởi động nguội dev35 vẫn có bốn tệp cũ. Danh sách URI chỉ gồm Mint, Ubuntu, Ubuntu Security và Lotus. Với cache ngoại tuyến, apt-cache policy cho fcitx5 báo bản đã cài 5.1.7-1build3+caramos1 ở /var/lib/dpkg/status, bản Noble 5.1.7-1build3 thấp hơn. Fastfetch 2.71.0-0caramos1 chỉ có trong trạng thái đã cài. Cả hai ứng viên bằng bản đang có. Chưa có bằng chứng về ứng viên mới ở thời điểm kiểm tra trực tuyến.
+
 ## Preview 10 R3B · 18/12/2026 · BLOCKED
 
 Chủ dự án yêu cầu [ảnh thử Bridge riêng](../compatibility/novira-preview10-r3b.md). SHA-256 bắt đầu bằng `08b2b59e`. Đối chiếu 2.220 gói với cùng dữ liệu USN như R3. Danh sách 352 gói dưới ngưỡng khớp hoàn toàn, trong đó có 19 gói mức High. 1.599 gói không khớp quy tắc. Không dùng số liệu này để chứng nhận Bridge, WineHQ hoặc ứng dụng tải sau. Tệp cục bộ `artifacts/qa/p10/r3b-live-usn.json`.
