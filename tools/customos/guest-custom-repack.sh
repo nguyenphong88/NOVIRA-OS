@@ -31,7 +31,7 @@ preview_dir=/home/builder/p10-check
 input_options=()
 if [[ $OUTPUT_ISO == NOVIRA-0.1-preview9-cinnamon-amd64.iso ]]; then
     variant=preview9
-elif [[ $OUTPUT_ISO =~ ^NOVIRA-0\.1-preview10-(r2|r3|r3b|r4)-cinnamon-amd64\.iso$ ]]; then
+elif [[ $OUTPUT_ISO =~ ^NOVIRA-0\.1-preview10-(r2|r3|r3b|r4|r5)-cinnamon-amd64\.iso$ ]]; then
     revision=${BASH_REMATCH[1]}
     variant=preview10
     [[ $(cat /sys/block/vda/serial) == NVR29BUILD && $(findmnt -no FSTYPE -M "$WORK_DIR/squashfs") == overlay ]]
@@ -96,6 +96,10 @@ fi
 if [[ $variant == preview10 ]]; then
     python3 custom/build-metadata/image_state.py "$stage"
 fi
+# The next development build must not silently skip isolation if the package is missing.
+if [[ ${revision:-} == r5 ]]; then
+    test -x "$WORK_DIR/squashfs/usr/bin/novira-update-check"
+fi
 # Only images with the new policy package. Historical preview recipes stay pinned.
 if [[ $OUTPUT_ISO == NOVIRA-* && -f $WORK_DIR/squashfs/usr/bin/novira-update-check ]]; then
     stage=$WORK_DIR/squashfs
@@ -103,6 +107,10 @@ if [[ $OUTPUT_ISO == NOVIRA-* && -f $WORK_DIR/squashfs/usr/bin/novira-update-che
     python3 -B custom/apt-isolation/stage.py apply "$stage"
     python3 -B custom/apt-isolation/stage.py verify "$stage"
     python3 -B custom/apt-isolation/check.py "$stage"
+    if [[ ${revision:-} == r5 ]]; then
+        python3 -B custom/apt-isolation/cache.py apply "$stage"
+        python3 -B custom/apt-isolation/cache.py verify "$stage"
+    fi
 fi
 if [[ $variant == preview10 && ${2:-} == smoke ]]; then
     cd "$preview_dir"

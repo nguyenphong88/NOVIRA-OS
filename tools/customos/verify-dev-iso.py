@@ -22,9 +22,11 @@ preview["NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso"] = 10
 preview["NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso"] = 10
 preview["NOVIRA-0.1-preview10-r3b-cinnamon-amd64.iso"] = 10
 preview["NOVIRA-0.1-preview10-r4-cinnamon-amd64.iso"] = 10
+preview["NOVIRA-0.1-preview10-r5-cinnamon-amd64.iso"] = 10
 legacy_bridge = a.iso_name == 'NOVIRA-0.1-preview8-bridge-cinnamon-amd64.iso'
 revision = 8 if legacy_bridge else preview.get(a.iso_name, 0)
-r4 = a.iso_name == 'NOVIRA-0.1-preview10-r4-cinnamon-amd64.iso'
+r4 = a.iso_name in ('NOVIRA-0.1-preview10-r4-cinnamon-amd64.iso',
+                    'NOVIRA-0.1-preview10-r5-cinnamon-amd64.iso')
 r3b = r4 or a.iso_name == 'NOVIRA-0.1-preview10-r3b-cinnamon-amd64.iso'
 r3 = r3b or a.iso_name == 'NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso'
 bridge = legacy_bridge or revision >= 9

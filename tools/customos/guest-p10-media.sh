@@ -5,7 +5,7 @@ set -euo pipefail
 for ns in mnt net;do [[ $(readlink /proc/self/ns/$ns) != "$(readlink /proc/1/ns/$ns)" ]];done
 cd /home/builder/src/CustomOS
 revision=${1:-r2}
-[[ $revision == r2 || $revision == r3 || $revision == r3b || $revision == r4 ]]
+[[ $revision == r2 || $revision == r3 || $revision == r3b || $revision == r4 || $revision == r5 ]]
 iso=NOVIRA-0.1-preview10-$revision-cinnamon-amd64.iso
 [[ -s "$iso.sha256" && -s "$iso" ]]
 tmp=$(mktemp -d /tmp/novira-media.XXXXXXXX)
@@ -32,7 +32,10 @@ mkdir "$tmp/deb"
 dpkg-deb -x "$src/novira-windows-bridge.deb" "$tmp/deb"
 (
 cd "$tmp/root"
-if [[ $revision == r4 ]]; then
+if [[ $revision == r5 ]]; then
+    python3 -B "$src/custom/apt-isolation/cache.py" verify "$tmp/root"
+fi
+if [[ $revision == r4 || $revision == r5 ]]; then
     python3 -B "$src/custom/apt-isolation/stage.py" verify "$tmp/root"
     python3 -B "$src/custom/apt-isolation/check.py" "$tmp/root"
     python3 -B "$src/custom/desktop/sync_nemo.py" --verify-explorer --rootfs "$tmp/root"
@@ -43,7 +46,7 @@ if [[ $revision == r4 ]]; then
     done
     echo 'fb2579e4ca48bc5e59aa5e6ddaafbba8734edd8df3f5c35cb755f06243dbe66b  usr/lib/novira/novira-slick' | sha256sum -c -
 fi
-if [[ $revision == r3b || $revision == r4 ]]; then
+if [[ $revision == r3b || $revision == r4 || $revision == r5 ]]; then
     for part in zalo_net.py zalo_proxy.py; do
         cmp "usr/lib/novira-windows-bridge/$part" "$tmp/deb/usr/lib/novira-windows-bridge/$part"
     done

@@ -75,6 +75,6 @@ if __name__ == '__main__':
     folder = Path(sys.argv[1])
     verify((folder / 'filesystem.manifest').read_text(),
            (folder / 'filesystem.manifest-remove').read_text(),
-           sys.argv[2] in ('bridge', 'preview9', 'preview10', 'preview10r3', 'preview10r3b', 'preview10r4'), sys.argv[2] == 'preview9',
-           r4=sys.argv[2] == 'preview10r4',
+           sys.argv[2] in ('bridge', 'preview9', 'preview10', 'preview10r3', 'preview10r3b', 'preview10r4', 'preview10r5'), sys.argv[2] == 'preview9',
+           r4=sys.argv[2] in ('preview10r4', 'preview10r5'),
            preview10=sys.argv[2] == 'preview10', r3=sys.argv[2] == 'preview10r3', r3b=sys.argv[2] == 'preview10r3b')

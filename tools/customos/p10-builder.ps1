@@ -1,4 +1,4 @@
-param([ValidateRange(1,9)][int]$Run=1,[switch]$VirtualClock,[switch]$Whpx)
+param([ValidateRange(1,10)][int]$Run=1,[switch]$VirtualClock,[switch]$Whpx)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $qa=Join-Path $root 'artifacts/qa'
@@ -22,7 +22,8 @@ try {
         $prior=& "$tool/qemu-img.exe" info --output=json $base | ConvertFrom-Json
         if ($LASTEXITCODE -or $prior.format -ne 'qcow2' -or $prior.'backing-filename' -ne 'dev29-builder2.qcow2' -or ((Get-Item $base).Attributes -band [IO.FileAttributes]::ReparsePoint)) {throw 'Unexpected R3 image'}
     }
-    if ($Run -eq 9) {
+    # Both R4 and R5 branch directly from the R3B chain. Never reuse builder9.
+    if ($Run -in 9,10) {
         $base='dev29-builder6.qcow2'
         foreach ($n in 6,5) {
             $path="dev29-builder$n.qcow2"

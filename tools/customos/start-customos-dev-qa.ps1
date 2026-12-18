@@ -28,7 +28,15 @@ $r2=$IsoName -eq 'NOVIRA-0.1-preview10-r2-cinnamon-amd64.iso'
 $r3b=$IsoName -eq 'NOVIRA-0.1-preview10-r3b-cinnamon-amd64.iso'
 if ($r3b -and ($Firmware -ne 'bios' -or $VirtualClock -or $SingleCpuProbe -or ($ReviewMedia -and $ReviewMedia -ne 'customos-packages-dev25-office.iso'))) {throw 'Require dev33 WHPX and only the office QA disc'}
 $r4=$IsoName -eq 'NOVIRA-0.1-preview10-r4-cinnamon-amd64.iso'
-if ($r4 -and ($SingleCpuProbe -or $ReviewMedia -or $ReviewSHA256 -or $VirtualClock)) {throw 'Require R4 offline QA without additional media'}
+if ($r4 -and ($SingleCpuProbe -or $VirtualClock)) {throw 'Require standard R4 offline QA'}
+if ($r4 -and ($ReviewMedia -or $ReviewSHA256)) {
+    # Only the previously verified read-only fixture CD, never on the Live or UEFI test.
+    if ($Boot -ne 'installed' -or $Firmware -ne 'bios' -or !$DisableHpet -or
+        $ReviewMedia -cne 'customos-packages-dev25-office.iso' -or
+        $ReviewSHA256 -cne 'bda316e1c75c210ad57c4df0513f81e59a34d6097fed084dd4ae4d8bbc85394f') {
+        throw 'Require installed offline dev34 and pinned office fixture'
+    }
+}
 $r3=$r4 -or $r3b -or $IsoName -eq 'NOVIRA-0.1-preview10-r3-cinnamon-amd64.iso'
 if ($r3 -and !$Preview10QA) { throw 'Require Preview10QA' }
 if ($SingleCpuProbe -and (!$r3 -or $Boot -ne 'installed' -or $Firmware -ne 'bios' -or $VirtualClock -or $ReviewMedia)) {
