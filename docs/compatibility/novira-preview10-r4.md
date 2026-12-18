@@ -46,6 +46,21 @@ Tắt bằng menu hệ điều hành. Bật lại không ISO và không CD phụ
 
 **Nhánh Bridge riêng.** Task Bridge báo dev26 đã dùng mật khẩu QA được chủ duyệt, lab12.24 mở từ hai lối tắt sau khi bật lại. Theo báo cáo b4a9194, lab12.25 đưa cửa sổ bị che lên trước từ Desktop và khôi phục cửa sổ thu nhỏ từ Start trên dev26 P9. PID không đổi, Ctrl+Q thoát. Nhóm ISO đã kiểm tra băm gói 41.152 byte `e397ba22f06c53dc3e474ae67410a948b21f56c602f32bf5bd4b04836bb5248a`, đối chiếu 12 tệp và xác nhận dev35 có libXRes.so.1 amd64. Cần thử lại với X11, khi không nhận diện được cửa sổ và khi có nhiều cửa sổ trên bản sao R4. Chưa nhập nhánh, chưa thay gói trên R4 hay duyệt mạng.
 
+### Bàn giao dev26 tại 52485b2
+
+Đã so sánh thư mục custom/windows-bridge từ b4a9194 tới 52485b2, không có thay đổi. Kiểm tra lại gói lab12.25 vẫn khớp 12 tệp. Các kết quả dưới đây do nhóm Bridge đo trên P9, 6 GiB. Chỉ thử riêng phần khôi phục cửa sổ ở bước tích hợp tiếp theo trên máy ảo 2 vCPU, 4 GiB. Chưa duyệt cài mặc định.
+
+| Ứng dụng | Giới hạn của lần thử |
+| --- | --- |
+| Zalo 26.11.12 | Mở sau tắt hẳn với lab12.24. Lab12.25 mới xác nhận gọi lại cửa sổ đã mở trong phiên. Cần thử khởi động nguội với lab12.25. |
+| TCSOFT CRM 5.0.8 | Đúng biểu tượng sau khởi động và tới màn đăng nhập, DEMO chưa kết nối được SQL. |
+| HTKK 5.8.6 | Đã mở hồ sơ mẫu và xuất XML ở lượt trước, còn cảnh báo OCX. Chưa xác nhận in, cập nhật và gỡ giữ dữ liệu. |
+| iTaxViewer 2.9.3 | Trang chào hiển thị nhưng ứng dụng thoát khi đọc XML sau transformNode. |
+| UltraViewer 6.6.133 | Chưa mở ổn định. RegAsm xuất TLB trả 100, thành phần .NET 2.0 trong lần thử 3.5 SP1 báo 1603, chưa có CLR 2. |
+| MISA SME 2026 R8.1 | Hai điều kiện NCryptoki Online chưa được đáp ứng. |
+
+Dev26 cũng từng mất phản hồi với WHPX. Theo báo cáo, lượt cuối TCG đã tắt bình thường và các lớp đĩa qua kiểm tra. Cần đối chứng riêng lỗi dev34, chưa suy ra nguyên nhân chung. Không đưa .NET, ứng dụng thử, quyền mạng hay cập nhật tự động vào R4.
+
 ## Đầu vào và kiểm chứng
 
 Mốc mã 259416e. Builder9 dùng đĩa mới dựa trên chuỗi đĩa dựng của R3B. Lượt chuẩn bị đầu thiếu novira-input-session trong gói nguồn thử. Đã bổ sung tệp không có phần mở rộng và chạy lại bước thử từ lớp ghi mới. Chỉ đóng gói sau khi thử đạt. Hai nhánh chọn greeter đã được kiểm tra bằng cách in đường dẫn trong chroot. Gói novira-login 0.1~qa2 dùng đúng tệp thực thi giao diện đã thử trước đó. Nếu Slick Greeter khác bản 2.2.6+zena thì chọn trình đăng nhập của hệ nền. Cần thử nâng cấp thật trên đĩa dùng một lần.
