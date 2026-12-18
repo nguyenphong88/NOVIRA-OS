@@ -2,6 +2,11 @@
 
 Cập nhật ngày 18/12/2026. Các mục dưới đây còn mở. Khi hoàn tất một mục, hãy ghi rõ phiên bản và kết quả vào [tiến độ](PROGRESS.md), rồi cập nhật [nhật ký thay đổi](CHANGELOG.md) nếu người dùng thấy được sự khác biệt.
 
+## Phản hồi Zalo sau R3B
+
+- [x] Tái hiện lỗi Desktop trên Wine 9 sau khi bật lại. Kiểm tra khóa, nhánh cài bị chọn nhầm và [công cụ phục hồi](docs/compatibility/novira-r3b-zalo-recovery.md).
+- [ ] Đối chiếu trạng thái trên máy thật. Thử lại Wine 11.7 nhiều lần sau khi cài và sau khi tắt hẳn. Điều tra lần dev33 treo có thông báo systemd SIGSEGV. Chưa chốt tích hợp ISO, QR thật hay tự cập nhật.
+
 ## Sau phản hồi Preview 10 R2
 
 - [x] Thử trên dev30 các thay đổi ở màn hình đăng nhập, Máy tính, Start, tìm kiếm, lịch chung, thông tin hệ thống và tiến trình âm thanh. Xem [kết quả từng mục](docs/compatibility/novira-preview10-r2-feedback.md).

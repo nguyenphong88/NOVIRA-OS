@@ -2,6 +2,10 @@
 
 Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem lỗi nào còn ảnh hưởng đến công việc của bạn, đọc [tiến độ hiện tại](PROGRESS.md).
 
+## Sau R3B · gói thử Zalo riêng
+
+- [Bridge lab12.21 và Kiểm tra Zalo](docs/compatibility/novira-r3b-zalo-recovery.md) giúp nhận ra môi trường cũ thiếu dấu Wine 11.7. Người dùng có thể giữ riêng thư mục cũ trước khi cài lại Zalo 26.11.12. ISO R3B vẫn chứa lab12.20.
+
 ## Preview 10 R3B · bản thử Bridge
 
 - [R3B](docs/compatibility/novira-preview10-r3b.md) dùng Bridge lab12.20 và thêm Wine 11.7 riêng cho Zalo 26.11.12. Wine hệ thống vẫn ở bản 9.0. Có tùy chọn mở ngoại tuyến và thử quyền QR. Không kèm bộ cài Zalo.

@@ -1,5 +1,9 @@
 # NOVIRA đang ở đâu?
 
+**18/12/2026 · [Sửa lỗi Zalo trên R3B](docs/compatibility/novira-r3b-zalo-recovery.md)**
+
+Dev33 tái hiện Wine 9 bị kẹt khi mở từ Desktop sau khi bật lại. Đã thử riêng Bridge lab12.21 và Kiểm tra Zalo, giữ thư mục cũ rồi cài mới với Wine 11.7. Có một lần guest treo với thông báo systemd SIGSEGV, phải tắt qua QMP. Sau lần bật lại, cả Desktop và Start đều mở tới đăng nhập ngoại tuyến. Chưa xác nhận máy thật hay đăng nhập. Bộ thử cục bộ nằm ở `artifacts/customos/NOVIRA-R3B-Zalo-lab12.21.zip`. ISO và bản nháp GitHub giữ nguyên.
+
 **Ngày 18/12/2026 · [Preview 10 R3B](docs/compatibility/novira-preview10-r3b.md) để thử Bridge trên máy riêng**
 
 ISO `08b2b59e` đã có Bridge lab12.20 và Wine 11.7 riêng. Trên dev33 BIOS, đã thử Live, cài, khởi động lại, cài Zalo 26.11.12 từ Nemo rồi tắt hẳn máy. Lần bật sau không gắn đĩa quang, Start và Desktop mở được trang đăng nhập ngoại tuyến. Cần chờ khi vừa thoát. Chưa xác nhận QR trực tuyến hoặc đăng nhập. Không dùng kết quả UEFI của R3 cho R3B. Bản công khai vẫn bị chặn.

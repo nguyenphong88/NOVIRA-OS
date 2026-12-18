@@ -1,5 +1,7 @@
 # Preview 10 R3B · thử Bridge trên máy riêng
 
+**Máy đã cài Zalo nhưng không thấy cửa sổ** — xem [chẩn đoán và bản thử lab12.21](novira-r3b-zalo-recovery.md). Các bước bên dưới chỉ áp dụng với lab12.20 gốc. Nút Tiếp tục trong lab12.20 có thể tạo môi trường Wine 9 bị kẹt.
+
 Đây là bản thử cục bộ tách từ [R3](novira-preview10-r3.md). Không thay bản nháp GitHub. Chưa dùng cho dữ liệu công việc hay đăng nhập thật.
 
 ## Cách thử Zalo
