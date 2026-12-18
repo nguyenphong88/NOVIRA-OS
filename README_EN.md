@@ -6,13 +6,13 @@
 
 A project by Dong Duong Tech
 
-[Tiếng Việt](README.md) · [Test results in Vietnamese](docs/preview-9.md) · [Contributing](CONTRIBUTING_EN.md)
+[Tiếng Việt](README.md) · [Test results in Vietnamese](docs/compatibility/novira-preview10-r5.md) · [Contributing](CONTRIBUTING_EN.md)
 
 </div>
 
 NOVIRA is a free, open-source Linux distribution for people in Vietnam who are used to Windows. We want everyday tasks like typing in Vietnamese, finding a document or installing an app to feel familiar from the first boot.
 
-**Version 0.1 is in development.** [Preview 10 R2](docs/compatibility/novira-preview10.md) is being tested. This repository contains source code and documentation. There is no public ISO download yet.
+**Version 0.1 is in development.** [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) installed and booted from disk in both BIOS and UEFI virtual machines. Hardware testing and security reviews are ongoing. This repository contains source code and documentation. There is no public ISO download yet.
 
 ## Using the desktop
 
@@ -24,7 +24,9 @@ Fcitx5 and Lotus handle Vietnamese input. The wallpaper collection is available 
 
 NOVIRA Windows Bridge asks before opening an EXE or MSI through Wine. Each application gets a separate Wine prefix by default. A prefix is not a security sandbox.
 
-On an installed Preview 9 virtual machine, we installed and reopened 7-Zip from both the EXE and the MSI. We have yet to verify everyday workflows in Zalo PC, HTKK, iTaxViewer, UltraViewer and MISA SME. The [test report](docs/preview-9.md) describes what we tried and what remains open.
+In R5, open **App Center → Windows apps** to see installations recognized by Bridge. The separate `qa2` fix addresses missing entries. This view reads local information only. Windows app updates are unavailable.
+
+**Zalo PC users should take care.** During our [26.11.11 to 26.11.12 upgrade test](docs/architecture/novira-bridge-updates.md), the installer opened the old version’s uninstaller and asked whether to delete user data. We have yet to verify a safe upgrade for real accounts. See the [progress notes](PROGRESS.md) before relying on NOVIRA for everyday work.
 
 ## Get involved
 

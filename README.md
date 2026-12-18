@@ -12,7 +12,7 @@ A project by Dong Duong Tech
 
 NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho người Việt đã quen dùng Windows. Chúng tôi muốn bạn có thể bật máy, gõ tiếng Việt, tìm tài liệu và cài ứng dụng mà không cần mở Terminal.
 
-**NOVIRA 0.1 đang được phát triển.** [Preview 10 R2](docs/compatibility/novira-preview10.md) đang được kiểm tra. Kho này chia sẻ mã nguồn và tài liệu. Hiện chưa có ISO công khai để tải về.
+**NOVIRA 0.1 đang được phát triển.** [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) đã qua bước cài đặt và khởi động lại trên hai máy ảo BIOS và UEFI. Chúng tôi vẫn đang thử trên máy thật và kiểm tra bảo mật. Kho này chia sẻ mã nguồn và tài liệu. Chưa có ISO công khai để tải về.
 
 ## Một vòng quanh màn hình làm việc
 
@@ -25,7 +25,9 @@ NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho ngư
 
 Tùy ứng dụng. Khi bạn nhấp đúp một tệp EXE hoặc MSI, **NOVIRA Windows Bridge** sẽ hỏi trước khi chạy. Bridge dùng Wine và mặc định dành một thư mục cấu hình riêng cho mỗi ứng dụng. Thư mục này không cách ly ứng dụng khỏi dữ liệu cá nhân.
 
-Trên máy ảo cài Preview 9, chúng tôi đã cài và mở lại 7-Zip bằng cả hai loại bộ cài. Nếu bạn cần Zalo PC, HTKK, iTaxViewer, UltraViewer hoặc MISA SME để làm việc hằng ngày, hãy xem [kết quả theo ứng dụng](docs/preview-9.md) trước khi quyết định chuyển máy.
+Trong R5, mở **Kho ứng dụng → Ứng dụng Windows** để xem các ứng dụng Bridge nhận diện được. Bản vá riêng `qa2` sửa lỗi danh sách bỏ sót một số bản cài. Mục này chỉ đọc thông tin trên máy và chưa cho cập nhật ứng dụng.
+
+**Lưu ý khi dùng Zalo PC.** Trong [bài thử nâng cấp từ 26.11.11 lên 26.11.12](docs/architecture/novira-bridge-updates.md), bộ cài đã tự mở trình gỡ bản cũ và hỏi xóa dữ liệu. Chúng tôi chưa xác nhận quy trình nâng cấp an toàn cho dữ liệu thật. Hãy xem [tiến độ kiểm thử](PROGRESS.md) trước khi dùng NOVIRA cho công việc hằng ngày.
 
 ## Máy nào phù hợp?
 

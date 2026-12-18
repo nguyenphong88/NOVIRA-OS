@@ -41,7 +41,7 @@ Trên dev26 ngoại tuyến, nhóm Bridge đã đóng 26.11.11, xác minh bản 
 
 Theo biên bản Bridge `4cdbc91` và `d5f7803`, tệp mẫu trong và ngoài drive_c, chương trình gốc và bản mới đều khớp băm sau khởi động lại. Thư mục ngoài không được cấp vào môi trường cài. Hai tệp .lnk giữ đường dẫn. Lệnh mở của lab12.25 cho thấy màn hình trắng rồi đến đăng nhập tiếng Việt sau khoảng 8 phút trên TCG. Chưa thử tài khoản thật, lịch sử trò chuyện, nhận gửi tệp thực hay khởi chạy bằng ghim taskbar. Kết quả này không đo hiệu năng máy thật.
 
-Đã chạy độc lập `test_bridge_updates.py` tại `b0df9ca`. Windows đạt 13 bài gồm từ chối cặp băm này, bỏ qua 1 bài POSIX. Lab12.26 thử riêng bổ sung kiểm tra cài đè khi mở EXE từ Nemo. Đã đối chiếu băm gói với bàn giao. R5 vẫn dùng lab12.21, chưa có hai thay đổi đó.
+Đã chạy độc lập `test_bridge_updates.py` tại `b0df9ca`. Windows đạt 13 bài gồm từ chối cặp băm này, bỏ qua 1 bài POSIX. Lab12.26 thử riêng bổ sung kiểm tra cài đè khi mở EXE từ Nemo. Đã đối chiếu băm gói với bàn giao. Nhóm Bridge đã cài gói thử trên dev26 (`b50c5d3`), còn phải kiểm tra hành vi khi cài đè. R5 vẫn dùng lab12.21, chưa có hai thay đổi đó.
 
 Không gọi bộ cài đó ở chế độ im lặng để bỏ qua câu hỏi. Việc khớp băm bộ cài và mở được bản mới vẫn chưa đủ. Lần thử sau cần một đường nâng cấp được nhà phát hành hỗ trợ, không đi qua bước gỡ. Dùng bản sao tách biệt và đối chiếu lại toàn bộ tiêu chí ACW-03. Xem [hai bản cài đã kiểm tra](../compatibility/novira-preview10-r5.md).
 

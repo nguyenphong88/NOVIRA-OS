@@ -7,7 +7,8 @@ import subprocess
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[2]
-BRIDGE = '3de0d2023b3810e2ad68c1993c4ef3b79e1dd8ee'
+# Exact qa1 source, also reachable without the independent Bridge worktree.
+R5_INVENTORY = '7b22ca14db75bc1f638583768c6bf761f875545d'
 APP_CENTER = '2ff73bb661424c253ba75f758a4896db6b18abd5'
 DEBS = {
     'customos-app-catalog_0.1.4~dev1_all.deb': '45421a4757e1430f666b9d0a55d51fc0be9d59fea44e9b0b998e8b0fa7a81688',
@@ -44,7 +45,8 @@ def prepare(out):
         git_tree(archive, ROOT / 'packages/caramos-app-center', APP_CENTER,
                  'packages/caramos-app-center/', ['usr/lib/python3', 'usr/share/caramos-app-center/catalog.json',
                                                 'usr/share/applications/caramos-app-center.desktop'])
-        helper = subprocess.check_output(['git', 'show', BRIDGE + ':custom/windows-bridge/appcenter_v1.py'], cwd=ROOT)
+        helper = subprocess.check_output(
+            ['git', 'show', R5_INVENTORY + ':custom/app-center/inventory/appcenter_v1.py'], cwd=ROOT)
         put(archive, 'appcenter_v1.py', helper, '7c7e45d428af68c85d465f64ae319c37c68ec682052c27df1a092243e7f510c1')
     artifacts = ROOT / 'artifacts/customos'
     with tarfile.open(out / 'packages.tar', 'x') as archive:

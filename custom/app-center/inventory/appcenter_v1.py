@@ -61,12 +61,12 @@ def matches(drive, uid, profile):
     with ExitStack() as stack:
         *folders, name = relative.split('/')
         for part in folders:
-            drive = directory(stack, drive, part, uid)
+            drive = directory(stack, drive, part, uid, 0o002)
         fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=drive)
         stack.callback(os.close, fd)
         info = os.fstat(fd)
         if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_uid != uid
-                or info.st_mode & 0o022 or not 64 <= info.st_size <= 512 * 1024 * 1024):
+                or info.st_mode & 0o002 or not 64 <= info.st_size <= 512 * 1024 * 1024):
             return False
         sha = hashlib.sha256()
         left = info.st_size
@@ -87,7 +87,7 @@ def inspect(base, legacy, uid):
             fcntl.flock(prefix, fcntl.LOCK_SH | fcntl.LOCK_NB)
         except BlockingIOError:
             return row(uid, legacy, busy=True)
-        drive = directory(stack, prefix, 'drive_c', uid)
+        drive = directory(stack, prefix, 'drive_c', uid, 0o002)
         try:
             verified = legacy in KNOWN and matches(drive, uid, KNOWN[legacy])
         except OSError:

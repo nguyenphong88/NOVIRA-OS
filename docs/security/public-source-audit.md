@@ -1,5 +1,15 @@
 # NOVIRA public source preflight
 
+## Preview 10 R5 source update · 19 December 2026
+
+The public repository is now independent. The original fork and first upload checks below are historical. The source destination remains `nguyenphong88/NOVIRA-OS`, branch `codex/novira-desktop`. The public starting commit for this review was `09d0c08`. GitHub Actions was disabled and the release list was empty at preflight.
+
+Review the entire outgoing commit range, including intermediate blobs. Exclude local resources, build outputs, VM files, installers, QA captures and credentials. The apparent inline credential in the OTA URL validation test is a deliberately invalid example. The existing public certificate and test fixture files are unchanged. No workflow, submodule pointer or upstream license changes are needed.
+
+Only the reviewed inventory reader from the independent Bridge work is included. The original R5 reader is preserved at `7b22ca1`; its replacement is the qa2 source. The experimental Bridge worktree, its QA dependencies and the image itself are outside the publication scope. Public source checks do not establish ISO security or redistribution clearance.
+
+## Historical preflight
+
 Snapshot: 2026-12-11, root HEAD `68c53342b12cd0aa8fa8f38b042a27c91cedf96f`. Working changes continued concurrently; repeat this preflight on the final commit and intended ref before pushing. The owner authorized source publication to their GitHub, creating a public repository if absent. Root coordinates publication. This report does not authorize ISO, VM, evidence-artifact or secret publication, or upstream messages/pushes.
 
 ## Scope and execution

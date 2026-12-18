@@ -56,6 +56,12 @@ python3 build_ui.py --upstream /path/to/pinned/app-center-checkout --output buil
 
 Tests need `CUSTOMOS_UPSTREAM_APP_CENTER` set to the pinned upstream checkout when it is outside the repository relative path. Neither build nor tests install system packages. Validation record distinguishes temp-root/package checks from installed VM tests.
 
+## Windows apps in Preview 10 R5
+
+The [read-only helper](inventory/appcenter_v1.py) runs as the desktop user. It imports `office_bundle` and `bridge_updates` from the installed NOVIRA Bridge package (lab12.21 or later). The older Bridge development sources on this branch cannot provide that runtime. The ISO builder still requires the separately verified local packages listed in [r5-inputs.py](../../tools/customos/r5-inputs.py).
+
+The original R5 helper (qa1, Bridge commit `3de0d20`) is preserved in `7b22ca1`. The current helper matches qa2 from `52717c1`. Keep these versions separate when reproducing R5. See the [test report](../../docs/compatibility/novira-preview10-r5.md) for hashes and rollback checks.
+
 ## Offline catalog integrity for UI 0.1.3~dev1
 
 The adapter patches the checked `ui/app.py` startup call to read the same fixed `CATALOG_FILE` as the inherited helper. The catalog lookup ignores the development `CARAMOS_APP_CENTER_DATA` override. The loader reads at most 95,199 bytes, checks the exact size and SHA-256 of the reviewed JSON in `customos-app-catalog 0.1.1~dev1`, and gives the same verified bytes to JSON decoding and the upstream parser. Picker, search and installed-app inventory receive that parsed model. Missing or changed bytes follow the upstream startup error path (stderr, exit 1). No online fallback or automatic repair occurs. Restore the reviewed package pair offline before retrying.

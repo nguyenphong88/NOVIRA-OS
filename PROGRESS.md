@@ -1,5 +1,11 @@
 # NOVIRA đang ở đâu?
 
+**19/12/2026 · Mã nguồn R5 và kiểm thử Bridge riêng**
+
+Đã đưa mã đọc danh sách ứng dụng Windows vào lịch sử nhánh `codex/novira-desktop`. Bộ dựng R5 dùng đúng bản qa1 tại `7b22ca1`. Bản hiện tại là qa2. Đối chiếu 302 tệp nguồn và 5 gói đầu vào khớp bản dựng R5. Các gói thử vẫn cần chuẩn bị cục bộ.
+
+Nhóm Bridge đã cài lab12.26 trên dev26. iTaxViewer 2.9.3 đã hiển thị mẫu 01/GTGT do HTKK 5.8.6 xuất từ dữ liệu giả và cuộn được đến chỉ tiêu 43. Nhật ký còn ngoại lệ SWT dù mã thoát bằng 0. Bài thử dùng thư viện Microsoft riêng, chưa đủ cơ sở để phân phối. Không áp dụng kết quả này cho R5.
+
 **19/12/2026 · [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) và bản vá danh sách Windows**
 
 R5 b99e4ce8 đã chạy Live, cài đặt, tắt, khởi động lại từ ổ riêng và đăng nhập trên dev36 BIOS và dev37 UEFI ngoại tuyến. Có khoảng nền đen khi vào Desktop trên dev37. Chưa thử máy thật. Bản vá danh sách Windows qa2 từ Bridge 52717c1 đã được kiểm tra với thư mục mẫu trên cả hai máy. Dev37 đã thử quay lui về qa1. Giữ nguyên ISO gốc.
