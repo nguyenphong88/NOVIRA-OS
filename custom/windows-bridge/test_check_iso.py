@@ -61,6 +61,12 @@ class ManifestTests(unittest.TestCase):
         current.update({k: v for k, v in R4_PINS.items() if k != 'mesa-vulkan-drivers'})
         r4 = ''.join(f'{name} {version}\n' for name, version in current.items())
         verify(r4, '', True, r4=True)
+        r5 = r4.replace('0.1.8~dev1', '0.1.9~dev1') + 'novira-bridge-inventory 0.1~qa1\n'
+        verify(r5, '', True, r5=True)
+        for other, removal in ((r4, ''), (r5, 'novira-bridge-inventory'), (r5, 'customos-app-center-ui'),
+                               (r5.replace('0.1.9~dev1', '0.1.8~dev1'), '')):
+            with self.assertRaises(ValueError):
+                verify(other, removal, True, r5=True)
         for key in R4_PINS:
             with self.assertRaises(ValueError):
                 verify(r4, key, True, r4=True)

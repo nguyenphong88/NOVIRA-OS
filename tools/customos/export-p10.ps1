@@ -1,5 +1,5 @@
 # Export only the local dev29 candidate and its verification records.
-param([Parameter(Mandatory=$true)][string]$Python,[ValidateSet('r2','r3','r3b','r4','r5')][string]$Revision='r2',[ValidateRange(2,10)][int]$Run=2)
+param([Parameter(Mandatory=$true)][string]$Python,[ValidateSet('r2','r3','r3b','r4','r5')][string]$Revision='r2',[ValidateRange(2,12)][int]$Run=2)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 Push-Location $root
@@ -11,7 +11,7 @@ try {
     $meta="artifacts/customos/novira-preview10-$Revision-meta"
     $sums='artifacts/customos/SHA256SUMS'
     if ((Test-Path $dest) -or (Test-Path "$dest.part") -or (Test-Path $meta) -or (Select-String -LiteralPath $sums -SimpleMatch $name)) { throw 'Existing candidate or partial export preserved' }
-    $expected = @{2='r2';6='r3b';9='r4';10='r5'}
+    $expected = @{2='r2';6='r3b';9='r4';10='r5';11='r5';12='r5'}
     if (!$expected.ContainsKey($Run)) { $expected[$Run]='r3' }
     if ($Revision -ne $expected[$Run]) {throw 'Revision and builder mismatch'}
     $builder=Get-Content "artifacts/qa/dev29-builder$Run.json" -Raw | ConvertFrom-Json

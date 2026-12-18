@@ -8,7 +8,7 @@ import subprocess
 from build import write
 
 PACKAGE = 'customos-app-center-ui'
-VERSION = '0.1.8~dev1'
+VERSION = '0.1.9~dev1'
 ICON = 'usr/share/icons/hicolor/scalable/apps/customos-app-center.svg'
 BASE = 'usr/lib/python3/dist-packages/caramos_app_center'
 DESKTOP = 'usr/share/applications/caramos-app-center.desktop'
@@ -96,11 +96,25 @@ def patched(name, text):
     if name == 'ui/installed.py':
         return once(text, 'Kind.COMPONENT: "caramos-logo"', 'Kind.COMPONENT: "customos-app-center"')
     if name == 'ui/shell.py':
+        text = once(text, 'SECTIONS = ("suggest", "search", "installed", "updates")',
+                    'SECTIONS = ("suggest", "search", "installed", "bridge", "updates")')
+        text = once(text, 'def section_title(section: str) -> str:', '''def section_title(section: str) -> str:
+    if section == "bridge":
+        from ..i18n import prefers_vietnamese
+        return "Ứng dụng Windows" if prefers_vietnamese() else "Windows apps"''')
         text = once(text, 'from ..i18n import _\n', 'from ..i18n import _\nfrom ..customos_policy import app_name, developer_credit\n')
         text = once(text, 'application_name=_("CaramOS App Center"), application_icon="caramos-logo",',
                     'application_name=app_name(), application_icon="customos-app-center",')
         return once(text, 'developer_name="Vietnam Linux Family",', 'developer_name=developer_credit(),')
     if name == 'ui/window.py':
+        text = once(text, '        self.sections.set_visible_child(page)', '''        if name == "bridge":
+            page.refresh()
+        self.sections.set_visible_child(page)''')
+        text = once(text, '            return self.stack\n', '''            return self.stack
+        if name == "bridge":
+            from .novira_windows import WindowsApps
+            return WindowsApps()
+''')
         # Neither a previous opt-in nor a remote mapping may transmit installer metadata.
         text = section(text, '    def _look_at_windows_file(', '    @staticmethod\n    def _flathub_choice(', '''    def _look_at_windows_file(self, token: int, path: str) -> None:
         import json
@@ -195,6 +209,8 @@ Description: Checked CustomOS branding and local catalog UI adapter
     src = Path(__file__).with_name('src')
     write(root, f'{BASE}/customos_policy.py', (src / 'customos_policy.py').read_text(encoding='utf-8'))
     write(root, f'{BASE}/ui/novira_craft.py', (src / 'novira_craft.py').read_text(encoding='utf-8'))
+    for name in ('novira_windows.py', 'bridge_client.py'):
+        write(root, f'{BASE}/ui/{name}', (src / name).read_text(encoding='utf-8'))
     write(root, ICON, (src / 'app-center.svg').read_text(encoding='utf-8'))
     paths = [('/' + DESKTOP) if name == 'desktop' else f'/{BASE}/{name}' for name in HASHES]
     path_list = ' '.join(paths)

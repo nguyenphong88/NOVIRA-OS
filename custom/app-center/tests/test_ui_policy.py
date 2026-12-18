@@ -94,6 +94,11 @@ class AppIcon(unittest.TestCase):
                 (tree / rel).write_bytes((UPSTREAM / rel).read_bytes().replace(b'\r\n', b'\n'))
             build_ui.stage(root, tree)
             child = root / build_ui.BASE / 'ui/novira_craft.py'
+            for module in ('novira_windows.py', 'bridge_client.py'):
+                file = child.parent / module
+                compile(file.read_text(encoding='utf8'), str(file), 'exec')
+            self.assertIn('"installed", "bridge", "updates"', (child.parent / 'shell.py').read_text(encoding='utf8'))
+            self.assertIn('return WindowsApps()', (child.parent / 'window.py').read_text(encoding='utf8'))
             compile(child.read_text(encoding='utf8'), str(child), 'exec')
             self.assertIn('search_group(self, self.query, self.category)',
                           (child.parent / 'search.py').read_text(encoding='utf8'))
