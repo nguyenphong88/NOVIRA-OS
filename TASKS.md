@@ -4,6 +4,7 @@
 
 - [x] R8 · Cập nhật các gói đã chọn trên bản sao R7 và xác nhận nhân 7.0 HWE nhận đủ hai CPU trên máy ảo 4 GiB RAM dùng đồng hồ ảo.
 - [ ] Tìm nguyên nhân màn hình đen khi khởi động UEFI ở cấu hình mặc định. Thử lại khởi động nguội và nhân dự phòng.
+- [ ] Đối chiếu lỗi UDisks khi gắn thiết bị rời trên R7 và R8. Kiểm tra lại Thông tin hệ thống trên bản cài mới.
 - [ ] Chạy lại các bước Live, cài mới, khởi động lại, kiểm tra máy thật và bảo mật trên đúng ISO mới.
 - [ ] Zalo · Kiểm tra gõ trong chat, chuyển tệp, thiết bị âm thanh và hình ảnh trên Field 3. Hoàn tất quy trình cài mới HTKK và iTaxViewer.
 - [ ] GridCraft · Tách lỗi tiêu điểm khi mở bảng mới và lỗi phím mũi tên sau nhập số. Kiểm tra địa chỉ ô, nội dung và hoàn tác trên ứng dụng thật.

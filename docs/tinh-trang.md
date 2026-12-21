@@ -18,7 +18,9 @@ Giữ Linux Mint 22.3 và Ubuntu 24.04 LTS. Đợt thử dùng 344 gói từ Ubu
 
 Máy ảo UEFI được cấp 2 nhân và 4 GiB RAM. Lượt đầu dừng ở màn hình đen. Khi chuyển QEMU sang chế độ mô phỏng dùng đồng hồ ảo, hệ thống chạy nhân `7.0.0-44-generic` với cả hai CPU hoạt động. Chưa xác định nguyên nhân lần khởi động đầu và chưa có kết quả trên máy thật.
 
-Thông tin hệ thống tách mã bản dựng NOVIRA, phiên bản Mint, nền Ubuntu và nhân Linux đang chạy. Khi báo lỗi, hãy ghi thêm kiểu máy và phiên bản ứng dụng để phân biệt các cấu hình.
+**Thông tin hệ thống** tách mã bản dựng NOVIRA, phiên bản Mint, nền Ubuntu và nhân Linux đang chạy. Bản sửa thử trong phiên Cinnamon đã hiện đúng Cinnamon 6.6.4, 2 nhân, 2 luồng, 4 GB RAM và phiên bản của bảy thành phần. Cách tính dung lượng ổ cứng mới chỉ được kiểm tra bằng dữ liệu mô phỏng.
+
+**Thiết bị rời** còn lỗi trên máy ảo. Hệ thống nhận USB và CD thử nhưng báo lỗi phân quyền khi tự gắn. Chưa xác nhận trên phần cứng thật.
 
 ## Bridge
 
