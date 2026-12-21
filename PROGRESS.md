@@ -1,5 +1,9 @@
 # NOVIRA đang ở đâu?
 
+**22/12/2026 · [R7, Field 3 và bản thử R8](docs/tinh-trang.md)**
+
+R7 đã cài mới và khởi động lại trên máy ảo BIOS và UEFI. Bộ thử Field 3 cho Zalo và App Center được kiểm tra riêng. Bản sao hệ R7 đã nhận các gói bảo mật, giữ Mint 22.3 và Ubuntu 24.04 LTS. Máy UEFI 2 nhân, 4 GiB RAM chạy được nhân Linux 7.0.0-44 khi dùng đồng hồ ảo. Lượt mặc định dừng ở màn hình đen. Chưa dựng ISO R8.
+
 **19/12/2026 · Mã nguồn R5 và kiểm thử Bridge riêng**
 
 Đã đưa mã đọc danh sách ứng dụng Windows vào lịch sử nhánh `codex/novira-desktop`. Bộ dựng R5 dùng đúng bản qa1 tại `7b22ca1`. Bản hiện tại là qa2. Đối chiếu 302 tệp nguồn và 5 gói đầu vào khớp bản dựng R5. Các gói thử vẫn cần chuẩn bị cục bộ.

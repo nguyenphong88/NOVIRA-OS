@@ -1,5 +1,19 @@
 # Việc đang làm
 
+## Ưu tiên ngày 22/12/2026
+
+- [x] R8 · Cập nhật các gói đã chọn trên bản sao R7 và xác nhận nhân 7.0 HWE nhận đủ hai CPU trên máy ảo 4 GiB RAM dùng đồng hồ ảo.
+- [ ] Tìm nguyên nhân màn hình đen khi khởi động UEFI ở cấu hình mặc định. Thử lại khởi động nguội và nhân dự phòng.
+- [ ] Chạy lại các bước Live, cài mới, khởi động lại, kiểm tra máy thật và bảo mật trên đúng ISO mới.
+- [ ] Zalo · Kiểm tra gõ trong chat, chuyển tệp, thiết bị âm thanh và hình ảnh trên Field 3. Hoàn tất quy trình cài mới HTKK và iTaxViewer.
+- [ ] GridCraft · Tách lỗi tiêu điểm khi mở bảng mới và lỗi phím mũi tên sau nhập số. Kiểm tra địa chỉ ô, nội dung và hoàn tác trên ứng dụng thật.
+
+Theo dõi [kết quả theo bản dựng](docs/tinh-trang.md).
+
+## Ghi chép từ các mốc trước
+
+Các mục bên dưới phản ánh tình trạng tại ngày ghi. Xem danh sách ưu tiên ở đầu trang để chọn việc đang cần làm.
+
 Cập nhật ngày 19/12/2026. Các mục dưới đây còn mở. Khi hoàn tất một mục, hãy ghi rõ phiên bản và kết quả vào [tiến độ](PROGRESS.md), rồi cập nhật [nhật ký thay đổi](CHANGELOG.md) nếu người dùng thấy được sự khác biệt.
 
 ## Tiếp nhận lỗi từ người thử

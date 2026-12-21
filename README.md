@@ -12,7 +12,9 @@ A project by Dong Duong Tech
 
 NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho người Việt đã quen dùng Windows. Chúng tôi muốn bạn có thể bật máy, gõ tiếng Việt, tìm tài liệu và cài ứng dụng mà không cần mở Terminal.
 
-**NOVIRA 0.1 đang được phát triển.** [Preview 10 R7](docs/novira-r7-source.md) đã qua bước cài đặt và khởi động lại trên hai máy ảo BIOS và UEFI. Kiểm thử máy thật và đánh giá bảo mật vẫn đang tiếp tục. Kho này chia sẻ mã nguồn và tài liệu. Chưa có ISO công khai để tải về.
+**NOVIRA 0.1 Preview 10 R7** là bản thử gần nhất. R7 đã cài đặt và khởi động lại trên hai máy ảo BIOS và UEFI. Kiểm thử máy thật và đánh giá bảo mật vẫn đang tiếp tục. Chưa có ISO công khai để tải về.
+
+**R8 đang thử nghiệm trên bản sao R7.** Dự án giữ Linux Mint 22.3 và Ubuntu 24.04 LTS. Sau khi cập nhật các gói bảo mật, máy ảo UEFI 2 nhân, 4 GiB RAM đã chạy Linux 7.0 HWE khi dùng đồng hồ ảo. Lượt khởi động mặc định còn bị màn hình đen. Xem [kết quả theo bản dựng](docs/tinh-trang.md) và [mục lục tài liệu](docs/README.md).
 
 R7 giữ Bridge của R6, có thể dùng cả mạng nội bộ khi mở Zalo. [Field 3](docs/novira-r7-source.md) là bộ thử riêng sau R7 cho Zalo PC và App Center. Bộ thử đưa mục tải vào **Ứng dụng Windows**, cho chọn quyền truy cập tài liệu và thiết bị theo phiên.
 
@@ -27,9 +29,9 @@ R7 giữ Bridge của R6, có thể dùng cả mạng nội bộ khi mở Zalo. 
 
 Tùy ứng dụng. Khi bạn nhấp đúp một tệp EXE hoặc MSI, **NOVIRA Windows Bridge** sẽ hỏi trước khi chạy. Bridge dùng Wine và mặc định dành một thư mục cấu hình riêng cho mỗi ứng dụng. Thư mục này không cách ly ứng dụng khỏi dữ liệu cá nhân.
 
-Trong R5, mở **Kho ứng dụng → Ứng dụng Windows** để xem các ứng dụng Bridge nhận diện được. Bản vá riêng `qa2` sửa lỗi danh sách bỏ sót một số bản cài. Mục này chỉ đọc thông tin trên máy và chưa cho cập nhật ứng dụng.
+Trong R7, mở **Kho ứng dụng → Ứng dụng Windows** để xem các bản cài mà Bridge nhận diện được. [Tình trạng từng ứng dụng](docs/tinh-trang.md#bridge) phân biệt chức năng có sẵn với bản vá đang thử riêng.
 
-**Lưu ý khi dùng Zalo PC.** Trong [bài thử nâng cấp từ 26.11.11 lên 26.11.12](docs/architecture/novira-bridge-updates.md), bộ cài đã tự mở trình gỡ bản cũ và hỏi xóa dữ liệu. Chúng tôi chưa xác nhận quy trình nâng cấp an toàn cho dữ liệu thật. Hãy xem [tiến độ kiểm thử](PROGRESS.md) trước khi dùng NOVIRA cho công việc hằng ngày.
+Trong [bài thử nâng cấp từ 26.11.11 lên 26.11.12](docs/architecture/novira-bridge-updates.md), bộ cài đã tự mở trình gỡ bản cũ và hỏi xóa dữ liệu. Chúng tôi chưa xác nhận quy trình nâng cấp an toàn cho dữ liệu thật. Hãy xem [tiến độ kiểm thử](PROGRESS.md) trước khi dùng NOVIRA cho công việc hằng ngày.
 
 ## Máy nào phù hợp?
 
