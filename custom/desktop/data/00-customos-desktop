@@ -82,6 +82,7 @@ home=['<Super>e','XF86Explorer']
 screensaver=['<Super>l','<Control><Alt>l','XF86ScreenSaver']
 
 [org/cinnamon/desktop/keybindings]
+show-desklets=@as []
 looking-glass-keybinding=@as []
 custom-list=['custom0','custom1','custom2','customos-settings','customos-system-monitor']
 
@@ -89,6 +90,11 @@ custom-list=['custom0','custom1','custom2','customos-settings','customos-system-
 name='Flameshot'
 command='flameshot gui'
 binding=['<Super><Shift>s']
+
+[org/cinnamon/desktop/keybindings/custom-keybindings/custom1]
+name='Screenshot'
+command='/usr/bin/novira-screenshot'
+binding=['Print']
 
 [org/cinnamon/desktop/keybindings/custom-keybindings/customos-settings]
 name='Settings'

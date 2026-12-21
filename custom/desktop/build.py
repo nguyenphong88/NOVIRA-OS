@@ -12,7 +12,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 PACKAGE = 'customos-desktop-defaults'
-VERSION = '0.1.12~dev1'
+VERSION = '0.1.13~dev1'
 PROFILE = 'user-db:user\nsystem-db:customos\nsystem-db:local\n'
 
 
@@ -235,7 +235,7 @@ def stage(root, dconf):
 Version: {VERSION}
 Architecture: all
 Maintainer: Dong Duong Tech <novira@localhost>
-Depends: dpkg (>= 1.19.0), dconf-service, cinnamon, nemo, python-nemo, customos-branding, gnome-system-monitor, flameshot, python3-gi, gir1.2-gtk-3.0, zenity, ca-certificates
+Depends: dpkg (>= 1.19.0), dconf-service, cinnamon, nemo, python-nemo, customos-branding, gnome-system-monitor, flameshot, python3-gi, gir1.2-gtk-3.0, libnotify-bin, zenity, ca-certificates
 Section: x11
 Priority: optional
 Description: NOVIRA Windows-inspired Cinnamon desktop defaults
@@ -253,6 +253,8 @@ Description: NOVIRA Windows-inspired Cinnamon desktop defaults
         subprocess.run([str(dconf), 'compile', str(database), tmp], check=True)
     database.chmod(0o644)
     write(root, 'usr/share/customos/desktop/00-customos-desktop', defaults)
+    write(root, 'usr/bin/novira-screenshot',
+          Path(__file__).with_name('screenshot.py').read_text(encoding='utf-8'), 0o755)
     # Register a native page without changing Cinnamon's own modules. Keep the
     # command and desktop ID available for users with existing launchers.
     write(root, 'usr/share/cinnamon/cinnamon-settings/modules/cs_novira.py', appearance_source())

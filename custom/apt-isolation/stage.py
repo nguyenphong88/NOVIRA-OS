@@ -29,11 +29,14 @@ def pinned(target):
     return data
 
 
-def offline(root, writing):
+def offline(root, writing, *, allow_absent=False):
     if not root.is_absolute() or root == Path(root.anchor) or root.resolve(strict=True) != root:
         raise ValueError('expected canonical absolute offline path')
     target = root / SOURCE
-    if target.resolve(strict=True) != target:
+    if allow_absent and not os.path.lexists(target):
+        if target.parent.resolve(strict=True) != target.parent or not target.parent.is_dir():
+            raise ValueError('redirected sources directory')
+    elif target.resolve(strict=True) != target:
         raise ValueError('redirected source')
     if writing:
         marker = root.parent / 'INTEGRATED'
@@ -43,7 +46,8 @@ def offline(root, writing):
         if os.name == 'posix':
             for part in (Path('etc'), SOURCE.parent.parent, SOURCE.parent, SOURCE):
                 live = Path('/') / part
-                if (root / part).is_mount() or (live.exists() and live.samefile(root / part)):
+                if (root / part).is_mount() or (live.exists() and (root / part).exists()
+                                                and live.samefile(root / part)):
                     raise ValueError('mounted or live APT path')
     return target
 

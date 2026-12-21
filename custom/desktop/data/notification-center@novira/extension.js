@@ -539,6 +539,10 @@ function schedule() {
 function init() {}
 function enable() {
     loadPrefs();
+    Main.keybindingManager.addHotKey('novira-task-search', '<Super>s', () => {
+        if (!search) attach();
+        if (search) search.openSearch();
+    });
     try {
         const lib = require('/usr/share/cinnamon/applets/calendar@cinnamon.org/calendar.js');
         if (typeof lib.caramosLunar === 'function' && typeof lib.caramosLunarText === 'function') lunar = lib;
@@ -547,6 +551,7 @@ function enable() {
     if (!attach()) schedule();
 }
 function disable() {
+    Main.keybindingManager.removeHotKey('novira-task-search');
     if (watch) global.settings.disconnect(watch);
     if (pending) GLib.source_remove(pending);
     pending = watch = 0;

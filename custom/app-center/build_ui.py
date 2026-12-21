@@ -8,7 +8,7 @@ import subprocess
 from build import write
 
 PACKAGE = 'customos-app-center-ui'
-VERSION = '0.1.9~dev1'
+VERSION = '0.1.9~dev1+zalo1'
 ICON = 'usr/share/icons/hicolor/scalable/apps/customos-app-center.svg'
 BASE = 'usr/lib/python3/dist-packages/caramos_app_center'
 DESKTOP = 'usr/share/applications/caramos-app-center.desktop'
@@ -198,7 +198,7 @@ def stage(root, upstream):
 Version: {VERSION}
 Architecture: all
 Maintainer: CustomOS Project <customos@localhost>
-Depends: caramos-app-center (= 1.2.0), customos-app-catalog (= 0.1.4~dev1), customos-branding, python3
+Depends: novira-bridge-inventory (>= 0.1~qa3), novira-windows-bridge (>= 0.1~lab12.32+r7.2+novira.font1.tz1.cpu1.field2), customos-desktop-defaults (>= 0.1.13~dev1), caramos-app-center (= 1.2.0), customos-app-catalog (= 0.1.4~dev1), customos-branding, python3
 Section: admin
 Priority: optional
 Description: Checked CustomOS branding and local catalog UI adapter
@@ -209,10 +209,12 @@ Description: Checked CustomOS branding and local catalog UI adapter
     src = Path(__file__).with_name('src')
     write(root, f'{BASE}/customos_policy.py', (src / 'customos_policy.py').read_text(encoding='utf-8'))
     write(root, f'{BASE}/ui/novira_craft.py', (src / 'novira_craft.py').read_text(encoding='utf-8'))
-    for name in ('novira_windows.py', 'bridge_client.py'):
+    for name in ('novira_windows.py', 'bridge_client.py', 'zalo_store.py'):
         write(root, f'{BASE}/ui/{name}', (src / name).read_text(encoding='utf-8'))
     write(root, ICON, (src / 'app-center.svg').read_text(encoding='utf-8'))
     paths = [('/' + DESKTOP) if name == 'desktop' else f'/{BASE}/{name}' for name in HASHES]
+    # R7's desktop package owns the old menu entry. Restore it on removal.
+    paths.append('/usr/share/applications/novira-get-zalo.desktop')
     path_list = ' '.join(paths)
     write(root, 'DEBIAN/preinst', f'''#!/bin/sh
 set -eu

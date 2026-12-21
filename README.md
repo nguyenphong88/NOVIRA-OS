@@ -12,7 +12,9 @@ A project by Dong Duong Tech
 
 NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho người Việt đã quen dùng Windows. Chúng tôi muốn bạn có thể bật máy, gõ tiếng Việt, tìm tài liệu và cài ứng dụng mà không cần mở Terminal.
 
-**NOVIRA 0.1 đang được phát triển.** [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) đã qua bước cài đặt và khởi động lại trên hai máy ảo BIOS và UEFI. Chúng tôi vẫn đang thử trên máy thật và kiểm tra bảo mật. Kho này chia sẻ mã nguồn và tài liệu. Chưa có ISO công khai để tải về.
+**NOVIRA 0.1 đang được phát triển.** [Preview 10 R7](docs/novira-r7-source.md) đã qua bước cài đặt và khởi động lại trên hai máy ảo BIOS và UEFI. Kiểm thử máy thật và đánh giá bảo mật vẫn đang tiếp tục. Kho này chia sẻ mã nguồn và tài liệu. Chưa có ISO công khai để tải về.
+
+R7 giữ Bridge của R6, có thể dùng cả mạng nội bộ khi mở Zalo. [Field 3](docs/novira-r7-source.md) là bộ thử riêng sau R7 cho Zalo PC và App Center. Bộ thử đưa mục tải vào **Ứng dụng Windows**, cho chọn quyền truy cập tài liệu và thiết bị theo phiên.
 
 ## Một vòng quanh màn hình làm việc
 

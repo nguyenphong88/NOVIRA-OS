@@ -1,11 +1,12 @@
 """Personal Windows applications. Only Bridge may manage their data or versions."""
 from datetime import datetime
+import os
 from threading import Thread
 
 from gi.repository import Adw, GLib, Gtk
 
 from ..i18n import prefers_vietnamese
-from . import bridge_client
+from . import bridge_client, zalo_store
 from .common import boxed_list, clamp, label, page_box, scrolled, secondary, themed_image
 
 
@@ -17,6 +18,8 @@ class WindowsApps(Adw.Bin):
     def __init__(self):
         super().__init__()
         self.loading = False
+        self.action = None
+        self.failed = False
         self.button = Gtk.Button(icon_name='view-refresh-symbolic',
                                  tooltip_text=tr('Làm mới danh sách', 'Refresh list'))
         self.button.connect('clicked', lambda *_: self.refresh())
@@ -39,15 +42,17 @@ class WindowsApps(Adw.Bin):
     def _read(self):
         try:
             rows = bridge_client.inventory()
+            folder = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)
+            state = zalo_store.status(rows, os.getuid(), folder)
         except FileNotFoundError:
             GLib.idle_add(self._show, None, True)
         except Exception:
             # Do not leak paths, installer metadata or stderr in a GTK dialog.
             GLib.idle_add(self._show, None, False)
         else:
-            GLib.idle_add(self._show, rows, False)
+            GLib.idle_add(self._show, rows, False, state)
 
-    def _show(self, rows, missing):
+    def _show(self, rows, missing, state=None):
         self.loading = False
         self.button.set_sensitive(True)
         if rows is None:
@@ -57,23 +62,87 @@ class WindowsApps(Adw.Bin):
             self.view.set_content(Adw.StatusPage(icon_name='dialog-warning-symbolic', title=title,
                 description=tr('Kiểm tra NOVIRA Bridge rồi chọn Làm mới.',
                                'Check NOVIRA Bridge and refresh the list.')))
-        elif not rows:
-            self.view.set_content(Adw.StatusPage(icon_name='application-x-executable-symbolic',
-                title=tr('Chưa có ứng dụng Windows', 'No Windows apps yet'),
-                description=tr('Mở tệp EXE hoặc MSI bằng NOVIRA Bridge để cài ứng dụng.',
-                               'Open an EXE or MSI with NOVIRA Bridge to install an app.')))
         else:
             body = page_box()
-            summary = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-            summary.append(label(tr('Đã cài qua NOVIRA Bridge', 'Installed with NOVIRA Bridge'), 'title-2'))
-            summary.append(secondary(tr('Bản thử này chỉ hiển thị ứng dụng của bạn. Chưa thể cập nhật tại đây.',
-                                        'This preview lists your apps. Updates are not yet available here.')))
-            body.append(summary)
+            body.append(label(tr('Ứng dụng Windows', 'Windows apps'), 'title-2'))
             listing = boxed_list()
+            listing.append(self._zalo(state))
             for item in rows:
+                if item['install_id'] in zalo_store.identities(os.getuid()) and state != 'multiple':
+                    continue
                 listing.append(self._row(item))
             body.append(listing)
+            body.append(secondary(tr('Các phiên bản được kiểm tra theo danh mục NOVIRA trên máy.',
+                                     'Versions are checked against the local NOVIRA catalog.')))
             self.view.set_content(scrolled(clamp(body)))
+        if getattr(self, 'pending', False):
+            self.pending = False
+            self.refresh()
+        return GLib.SOURCE_REMOVE
+
+    def _zalo(self, state):
+        v = zalo_store.VERSION
+        info = {
+            'download': tr('Tải từ zalo.me · 214 MB', 'Download from zalo.me · 214 MB'),
+            'install': tr('Đã tải và xác minh bộ cài', 'Installer downloaded and verified'),
+            'installed': tr('Đã cài đặt', 'Installed'),
+            'upgrade': tr('Đã cài 26.11.11 · Có bản mới ' + v + '. Chưa cho nâng cấp vì có bước gỡ bản cũ.',
+                          'Installed 26.11.11 · New version ' + v + '. Upgrade blocked to protect existing data.'),
+            'busy': tr('Đang dùng Bridge. Thoát Zalo bằng Ctrl+Q rồi làm mới.',
+                       'Bridge is busy. Quit Zalo with Ctrl+Q and refresh.'),
+            'missing': tr('Thiếu thư mục Tải xuống', 'Downloads folder unavailable'),
+            'invalid': tr('Tệp trùng tên chưa được xác minh. Kiểm tra thư mục Tải xuống.',
+                          'Unverified file with the same name. Check Downloads.'),
+            'unknown': tr('Chưa xác minh được bản cài', 'Unverified installation'),
+            'multiple': tr('Có nhiều hồ sơ. Kiểm tra trong Bridge.', 'Multiple profiles. Check Bridge.'),
+        }[state]
+        if state in ('download', 'install', 'installed'):
+            info = v + ' · ' + info
+        line = Gtk.Box(spacing=14, margin_top=12, margin_bottom=12, margin_start=16, margin_end=16)
+        line.append(themed_image('internet-chat', 'mail-message-new-symbolic', size=36))
+        details = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, hexpand=True)
+        details.append(label('Zalo PC', 'heading'))
+        details.append(secondary(info))
+        if self.failed:
+            details.append(secondary(tr('Không mở được trình tải hoặc Bridge.', 'Could not start downloader or Bridge.')))
+        line.append(details)
+        if self.action:
+            line.append(Gtk.Spinner(spinning=True))
+        elif state in zalo_store.COMMANDS:
+            caption = tr('Tải về', 'Download') if state == 'download' else tr('Cài đặt', 'Install')
+            button = Gtk.Button(label=caption, valign=Gtk.Align.CENTER)
+            button.add_css_class('suggested-action')
+            button.connect('clicked', self._start, state)
+            line.append(button)
+        return Gtk.ListBoxRow(child=line, activatable=False, selectable=False)
+
+    def _start(self, button, action):
+        if self.loading or self.action:
+            return
+        self.action = action
+        self.failed = False
+        button.set_sensitive(False)
+        button.set_label(tr('Đang tải…', 'Downloading…') if action == 'download' else tr('Đang mở Bridge…', 'Opening Bridge…'))
+        Thread(target=self._launch, args=(action,), daemon=True).start()
+
+    def _launch(self, action):
+        try:
+            rows = bridge_client.inventory()
+            folder = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)
+            if zalo_store.status(rows, os.getuid(), folder) == action:
+                zalo_store.launch(action)
+        except Exception:
+            GLib.idle_add(self._finish, True)
+        else:
+            GLib.idle_add(self._finish, False)
+
+    def _finish(self, failed):
+        self.action = None
+        self.failed = failed
+        if self.loading:
+            self.pending = True
+        else:
+            self.refresh()
         return GLib.SOURCE_REMOVE
 
     def _row(self, item):

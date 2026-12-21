@@ -27,3 +27,8 @@
 /custom/app-center/stage_fonts.py text eol=lf
 /custom/app-center/inventory/*.py text eol=lf
 /custom/desktop/landscapes.sha256 text eol=lf
+
+/custom/windows-bridge/field3/* text eol=lf
+/custom/app-center/inventory/control text eol=lf
+/custom/desktop/field-policy.sh text eol=lf
+/custom/desktop/screenshot.py text eol=lf

@@ -18,6 +18,11 @@ from bridge_updates import stable_id
 # Match both the prefix key and reviewed main executable. Do not trust .name,
 # registry strings, shortcut commands, or user-controlled filenames as metadata.
 KNOWN = {
+    # Older Bridge packages have no ZALO_OLD_SETUP constant. This is a
+    # read-only identity, never an instruction to run an older installer.
+    '65ccc7667d2da32a8eaea8cb26b793573455bed9e61e893cf699a52236831c9f':
+        ('Zalo PC', '26.11.11', 'users/wine/AppData/Local/Programs/Zalo/Zalo-26.11.11/Zalo.exe',
+         '5418ecca846d74eb66ced594a2f90e89effa6c841caa82ca42c8492d0482aa54'),
     pins.ZALO_SETUP: ('Zalo PC', '26.11.12',
                       'users/wine/AppData/Local/Programs/Zalo/Zalo-26.11.12/Zalo.exe',
                       '7d5e8900760f998ae965294ae86c434d27b254fcdba668a84c3d7ec176890641'),

@@ -1,0 +1,7 @@
+Package: novira-bridge-inventory
+Version: 0.1~qa3
+Architecture: all
+Maintainer: NOVIRA <novira@localhost>
+Depends: python3, novira-windows-bridge (>= 0.1~lab12.21)
+Description: Read-only Windows app inventory for NOVIRA App Center
+ Reads the current account's Bridge installations without starting Wine.

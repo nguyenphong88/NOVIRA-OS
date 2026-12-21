@@ -6,13 +6,15 @@
 
 A project by Dong Duong Tech
 
-[Tiếng Việt](README.md) · [Test results in Vietnamese](docs/compatibility/novira-preview10-r5.md) · [Contributing](CONTRIBUTING_EN.md)
+[Tiếng Việt](README.md) · [Test results in Vietnamese](docs/novira-r7-source.md) · [Contributing](CONTRIBUTING_EN.md)
 
 </div>
 
 NOVIRA is a free, open-source Linux distribution for people in Vietnam who are used to Windows. We want everyday tasks like typing in Vietnamese, finding a document or installing an app to feel familiar from the first boot.
 
-**Version 0.1 is in development.** [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) installed and booted from disk in both BIOS and UEFI virtual machines. Hardware testing and security reviews are ongoing. This repository contains source code and documentation. There is no public ISO download yet.
+**Version 0.1 is in development.** [Preview 10 R7](docs/novira-r7-source.md) installed and booted from disk in both BIOS and UEFI virtual machines. Hardware testing and security reviews are ongoing. This repository contains source code and documentation. There is no public ISO download yet.
+
+The separate [Field 3 trial](docs/novira-r7-source.md) adds a Zalo PC card to App Center and per-session access to documents and devices.
 
 ## Using the desktop
 
