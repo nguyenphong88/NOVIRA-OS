@@ -23,6 +23,20 @@ Chúng tôi bắt đầu S1, B4, D6 và Q1 song song. Nhóm kiểm thử dùng b
 
 Bản vá GridCraft chỉ được xem xét lại khi di chuyển đúng số ô, giữ đủ dữ liệu và hoàn tác chính xác. Với Bridge, chúng tôi ưu tiên Zalo, HTKK và iTaxViewer trước UltraViewer.
 
+## Mạng văn phòng
+
+Một phòng kế toán có thể lưu chứng từ trên máy Windows, mở bảng tính từ NOVIRA và in qua máy nối USB ở bàn bên. Chúng tôi sẽ kiểm tra từng bước riêng. Thấy tên máy trong danh sách chưa đủ để xác nhận có thể mở tệp hay in ra giấy.
+
+| Việc | Tình huống cần thử | Điều kiện để ghi nhận đạt |
+| --- | --- | --- |
+| N1 · Mở tài liệu dùng chung | Từ trình quản lý tệp của NOVIRA, tìm máy trong mạng hoặc nhập thẳng địa chỉ thư mục. Thử với Windows 10 và 11, Linux, macOS và ổ lưu trữ mạng (NAS) hỗ trợ SMB | Ghi riêng kết quả tìm máy và kết nối trực tiếp. Mở, sửa, lưu lại tệp có dấu theo đúng quyền. Máy bên kia đọc được đúng bản vừa lưu |
+| N2 · Chia sẻ từ NOVIRA | Chọn một thư mục, cho một tài khoản chỉ đọc và một tài khoản được ghi. Thử từ Windows, một máy NOVIRA khác, Linux và macOS | Người lạ không vào được. Người chỉ đọc không sửa hay xóa được. Dừng chia sẻ rồi thử lại cả phiên đang mở và kết nối mới. Tệp gốc còn nguyên |
+| N3 · Máy in dùng chung | NOVIRA in qua máy Windows, qua máy Linux và trực tiếp tới máy in mạng. Thử chiều ngược lại khi NOVIRA chia sẻ máy in USB cho các máy khác | Ghi riêng từng chiều, hệ điều hành, mẫu máy và cách kết nối. Kiểm tra bản in tiếng Việt nhiều trang trên giấy, quyền in, hủy lệnh và nối lại sau mất mạng. Không in trùng |
+
+**Lượt đầu trên R8 Field 4.** Nhóm kiểm thử ghi kết quả N1–N3 trên bản cài gốc, ưu tiên Windows 10/11. Nhóm hệ thống kiểm tra những gì cần cài thêm khi muốn chia sẻ. Nhóm giao diện kiểm tra xem người dùng có tìm được thư mục, nhận ra quyền của mình và biết cách dừng chia sẻ hay không. Sau mỗi lần nâng cấp, chúng tôi sẽ lặp lại các bước trên máy 2 nhân, RAM 4 GiB.
+
+**Bảo vệ dữ liệu.** Dùng thư mục và tài khoản thử. Kiểm tra hai máy cùng sửa một tệp, ngắt mạng trong khi lưu và kết nối lại sau khi khởi động. Nếu ứng dụng không hỗ trợ sửa đồng thời, phải cảnh báo hoặc mở chỉ đọc để tránh ghi đè. Kiểm tra việc chuyển từ mạng văn phòng sang Wi-Fi công cộng. Không tự chia sẻ thư mục cá nhân hoặc máy in.
+
 ## QA độc lập và bàn giao
 
 | Ca | Đối chứng bắt buộc | Điều kiện chặn bàn giao |

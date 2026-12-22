@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 23/12/2026 · Mạng văn phòng · N1–N3
+
+Chỉ cập nhật tài liệu. Bạn không cần cài thêm gói hay đổi quyền truy cập. Chúng tôi đã đối chiếu [danh sách gói của R8 Field 4](docs/tinh-trang.md#mạng-văn-phòng). Các bước thử chia sẻ và in trên máy thật vẫn đang chờ thực hiện.
+
 ## 23/12/2026 · Tài liệu · Lộ trình NOVIRA 0.1
 
 Bạn không cần cài thêm gói hoặc cài lại máy. Lần cập nhật này chỉ thay đổi tài liệu. Nếu đang thử R8, hãy [kiểm tra phiên bản](docs/tinh-trang.md) trước khi so sánh với kết quả của chúng tôi.

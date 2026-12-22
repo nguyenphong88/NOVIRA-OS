@@ -39,6 +39,12 @@ Máy ảo UEFI được cấp 2 nhân và 4 GiB RAM. Lượt đầu dừng ở m
 
 **Thiết bị rời** còn lỗi trên máy ảo. Hệ thống nhận USB và CD thử nhưng báo lỗi phân quyền khi tự gắn. Chưa xác nhận trên phần cứng thật.
 
+## Mạng văn phòng
+
+**Chưa xác nhận đầy đủ trên R8 Field 4.** Danh sách gói trên ISO có công cụ truy cập thư mục SMB, tiện ích chia sẻ của Nemo và hệ thống in CUPS. Gói máy chủ Samba chưa có trong danh sách này. Vì thế, chúng tôi sẽ thử riêng việc truy cập thư mục trên máy khác và việc cho máy khác truy cập thư mục trên NOVIRA.
+
+Chúng tôi cũng sẽ thử máy in cắm vào máy Windows, máy in cắm vào NOVIRA và máy in có kết nối mạng riêng. Xem [cách kiểm tra từng trường hợp](r8-field4-plan.md#mạng-văn-phòng).
+
 ## Bridge
 
 **Zalo trên R8 Field 4.** Chúng tôi đã thử được camera và chuyển kho dữ liệu sang Documents/Zalo trên máy thật. ZaloCap hoạt động khi cài Files5.2. Với Files6.ole2, hai nút **Màn hình nền** và **Tài liệu Zalo** mở đúng thư mục đã cấp quyền trong hộp mở và lưu tệp của Zalo. Hộp chọn thư mục chuyển kho vẫn dùng giao diện cũ. Các ứng dụng Windows khác chưa có hai nút này.

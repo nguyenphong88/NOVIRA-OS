@@ -6,6 +6,7 @@
 | --- | --- |
 | NOVIRA hướng đến ai? | [Mục tiêu và phạm vi](../PROJECT.md) |
 | Máy của tôi đang dùng bản nào? Files6 có sẵn trong ISO không? | [Cách phân biệt các bản thử](tinh-trang.md) |
+| Dùng chung thư mục và máy in với Windows được chưa? | [Mạng văn phòng](tinh-trang.md#mạng-văn-phòng) |
 | Zalo PC, HTKK và iTaxViewer dùng được đến đâu? | [Ứng dụng Windows](tinh-trang.md#bridge) |
 | Lỗi phím mũi tên trong GridCraft đã hết chưa? | [Ứng dụng văn phòng](tinh-trang.md#gridcraft) |
 | Chúng tôi đang sửa gì? | [Việc đang làm](../TASKS.md) và [kế hoạch thử trên R8](r8-field4-plan.md) |

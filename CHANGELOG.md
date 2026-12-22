@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 23/12/2026 · Mạng văn phòng · N1–N3
+
+Đưa [chia sẻ thư mục và máy in](docs/r8-field4-plan.md#mạng-văn-phòng) vào lộ trình 0.1. Tách việc truy cập máy khác, chia sẻ từ NOVIRA và kiểm tra bản in thật. Ưu tiên đối chiếu với Windows 10 và 11.
+
 ## 23/12/2026 · Tài liệu · Lộ trình NOVIRA 0.1
 
 - Cập nhật trang giới thiệu tiếng Việt và tiếng Anh theo R8 Field 4. Bổ sung [cách phân biệt phiên bản ISO và Bridge](docs/tinh-trang.md).

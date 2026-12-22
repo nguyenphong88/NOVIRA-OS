@@ -11,6 +11,14 @@
 | D6 · Giao diện | Chỉnh tỷ lệ toàn màn hình và cỡ chữ ở hai nơi dễ khiến giao diện quá lớn | Trên laptop 14 inch Full HD, đổi giữa 100% và 125%, cắm thêm màn hình rồi đăng nhập lại mà không bị phóng hai lần |
 | Q1 · Kiểm thử | Thiếu kết quả đối chiếu giữa ISO cũ và từng gói cài thêm | Ghi phiên bản, các bước thử và kết quả của ba mục trên trước khi áp dụng bản sửa |
 
+## Mạng văn phòng
+
+Ngay trong lượt đối chiếu Q1, chúng tôi sẽ kiểm tra ba tình huống trên bản cài R8 Field 4. [Kế hoạch thử](docs/r8-field4-plan.md#mạng-văn-phòng) ghi rõ từng chiều kết nối và cách kiểm tra dữ liệu.
+
+- [ ] **N1.** Từ NOVIRA, tìm và mở thư mục do máy Windows, Linux, macOS hoặc NAS chia sẻ.
+- [ ] **N2.** Từ máy khác, mở thư mục do NOVIRA chia sẻ. Kiểm tra quyền chỉ đọc, quyền ghi và thu hồi quyền.
+- [ ] **N3.** In qua máy khác, chia sẻ máy in từ NOVIRA và in trực tiếp qua mạng. Xác nhận từng đường in bằng bản in thật.
+
 ## Sau lượt đầu
 
 - **Hệ thống (S2).** Kiểm tra từng bước từ khi chọn Google đến lúc trình duyệt mở và trả kết quả về Cài đặt. Thử cả hủy đăng nhập và mất mạng.
