@@ -29,6 +29,12 @@ Một lỗi có thể liên quan đến nhiều thành phần. Chẳng hạn, Br
 4. **Kiểm tra đường quay lại.** Với gói cập nhật, kiểm tra nâng cấp, phục hồi và dữ liệu giữ lại. Với ISO mới, thử cài, tháo bộ cài và khởi động từ đĩa. Khi thay gói, chúng tôi kiểm tra lại những phần bị ảnh hưởng.
 5. **Công bố kết quả theo phiên bản.** [Nhật ký thay đổi](../CHANGELOG.md) ghi điều người dùng có thể nhận thấy. [Nhật ký cập nhật](../UPDATELOG.md) ghi cách áp dụng và quay lại bản trước. Chúng tôi chỉ công bố hỗ trợ cho cấu hình và phiên bản đã xác minh.
 
+## Chúng tôi chia việc thế nào?
+
+Trước mỗi lượt, nhóm điều phối kiểm tra hạn mức dùng chung và dành đủ thời gian để kiểm tra kết quả, lưu thay đổi và quay lại bản cũ nếu cần. Khi nguồn lực có hạn, chúng tôi ưu tiên lỗi có thể làm mất dữ liệu, sau đó đến lỗi khiến bạn không thể tiếp tục công việc.
+
+Chẳng hạn, khi kiểm tra lỗi gỡ ứng dụng, một nhóm có thể thử bản cũ trong lúc nhóm khác rà cách nhận diện ứng dụng. Nếu chưa đủ thời gian cho cả lượt nâng cấp và phục hồi, chúng tôi lưu kết quả của từng nhóm, ghi rõ bước còn thiếu và hoãn nâng cấp. Trước khi tiếp tục, chúng tôi đối chiếu lại phiên bản và hạn mức hiện có.
+
 ## Cách viết tài liệu NOVIRA
 
 Dùng “chúng tôi” khi kể lại việc đã làm và “bạn” khi hướng dẫn thao tác. Khi cần ghi tên tập thể, dùng **Novira team**. Ưu tiên mô tả một tình huống cụ thể, cách kiểm tra và giới hạn còn lại. Giữ nguyên tên tác giả, giấy phép, định danh kỹ thuật và nguồn trích dẫn. Ghi rõ mốc thời gian để người đọc phân biệt kết quả cũ với tình trạng hiện tại.
