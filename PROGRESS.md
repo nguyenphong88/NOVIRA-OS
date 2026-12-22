@@ -1,5 +1,7 @@
 # NOVIRA đang ở đâu?
 
+**23/12/2026 · Kết quả thử riêng.** Chúng tôi đã thử trang Thông tin hệ thống dự phòng khi MintReport thay đổi và cách nhận diện tên HWiNFO, 7-Zip. Các bài thử mô phỏng cho kết quả bước đầu, chưa kiểm tra trên máy đã cài. Việc gỡ ứng dụng, tỷ lệ 125% và chia sẻ trong mạng văn phòng vẫn cần kiểm tra. Các thay đổi này chưa có trong ISO.
+
 **23/12/2026 · R8 Field 4 trên máy thật**
 
 Bản vá Bridge Files6.ole2 cho phép kéo nhiều tệp liên tiếp từ màn hình nền vào Zalo. Hai nút trong hộp chọn tệp mở đúng thư mục. Vùng nhận tệp đôi lúc hiện chậm. [Cách kiểm tra phiên bản](docs/tinh-trang.md) giúp phân biệt gói cài thêm với bộ cài gốc.

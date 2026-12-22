@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 23/12/2026 · Điều phối · Đối chứng đợt đầu R8
+
+Ghi [kết quả thử riêng](PROGRESS.md) cho Thông tin hệ thống và tên ứng dụng Windows. Chưa xác nhận ứng dụng biến mất khỏi danh sách sau khi gỡ.
+
 ## 23/12/2026 · Điều phối · Chọn việc theo hạn mức
 
 Bổ sung [cách chia việc và bàn giao](docs/field-work.md#chúng-tôi-chia-việc-thế-nào) khi chưa thể hoàn thành toàn bộ lượt kiểm thử.

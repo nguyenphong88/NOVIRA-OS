@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 23/12/2026 · Điều phối · Đối chứng đợt đầu R8
+
+R8 Field 4 vẫn giữ nguyên. Chưa có gói cập nhật để cài trong lượt này. Không cần thay đổi cấu hình hoặc cài lại máy.
+
 ## 23/12/2026 · Điều phối · Chọn việc theo hạn mức
 
 Chỉ cập nhật quy trình làm việc của Novira team. Bạn không cần cài gói hay thay đổi cấu hình. Những bước kiểm thử còn thiếu vẫn được ghi riêng theo từng phiên bản.
