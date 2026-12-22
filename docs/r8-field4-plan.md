@@ -6,16 +6,32 @@ Giữ nền Mint 22.3 và Ubuntu 24.04 LTS. Mốc kế tiếp của 0.1 là cậ
 
 Chủ dự án đã thử Bridge Files6.ole2 trên máy thật. Kéo thả nhiều lần được, đôi lúc vùng nhận hiện chậm. Hai nút Màn hình nền và Tài liệu Zalo hoạt động trong hộp tệp hỗ trợ của Zalo đã cài, theo quyền từng thư mục. Chưa áp cho ứng dụng khác hoặc hộp chuyển kho. Giữ bản này để đối chiếu, đo độ trễ riêng trước khi đổi thêm.
 
-| Thứ tự | Phụ trách | Kết quả phải có trước khi đi tiếp |
+| Mốc | Phụ trách | Kết quả phải có trước khi đi tiếp |
 | --- | --- | --- |
 | 1 · S1 | Xử lý lỗi | Bảo toàn nhấp đúp và Thông tin hệ thống qua cập nhật Mint trên máy đã cài |
 | 1 · B4 | Windows Bridge | Tên và trạng thái sau gỡ nhất quán giữa Bridge, Start và App Center, không xóa dữ liệu |
+| 1 · D6 | Desktop & UX | So sánh 100% và 125% trên màn hình 14 inch, một đường chỉnh giao diện, không phóng hai lần |
+| 1 · Q1 | QA & Release | Bảng ca thử độc lập, kết quả bản cũ cho S1, B4, D6 và danh sách điều kiện còn thiếu |
 | 2 · S2 | Xử lý lỗi | Từ Google mở được trình duyệt, quay lại được hoặc báo lỗi có thể xử lý |
 | 2 · B3 | Windows Bridge | Sau B4, gọn màn quản lý và kiểm tra đường cập nhật trước khi bỏ mục tải trùng |
-| 3 · D6 → D5 → D7 | Xử lý lỗi | Một nơi chỉnh giao diện, phím tắt theo ngữ cảnh, hoàn tác an toàn |
-| 4 · Tích hợp | Điều phối | Kiểm nâng và hạ từng gói, thử kết hợp, chạy lại kiểm tra cài đặt và phục hồi của 0.1 |
+| 2 · D5 → D7 | Desktop & UX | Rà xung đột phím theo ngữ cảnh, hoàn tác đúng thao tác trong Nemo |
+| 2 · Q2 | QA & Release | Kiểm từng gói đã nhận, nâng và hạ trên bản sao, thử kết hợp và phục hồi |
+| 3 · Q3 | QA & Release | Khi có ISO ứng viên, kiểm gói trong ảnh, Live, hệ đã cài và sau cập nhật |
+| Xuyên suốt | Điều phối | Giao việc, giữ phần dùng chung, duyệt gói, dựng ISO khi đủ điều kiện và sao lưu |
 
-Hai task làm song song theo đúng phạm vi trên. Điều phối giữ App Center chung, nhật ký, kiểm tra tích hợp và xuất GitHub. Mỗi task giao một thay đổi nhỏ có phép thử, nêu cả trường hợp thất bại. Giữ GridCraft ở nhánh riêng đến khi đối chứng không bỏ bước, đủ giá trị và Undo. Giữ UltraViewer sau Zalo, HTKK và iTaxViewer.
+Sau khi xác nhận quota tuần đã làm mới, điều phối giao S1, B4, D6 và Q1 cùng lượt. Q1 bắt đầu từ bản cũ, không phải đợi bản sửa. Mỗi nhóm đi tiếp khi xong mốc của mình. Q2 nhận từng gói khi có đủ phiên bản, băm và cách hoàn tác. Lỗi nghiêm trọng chặn gói liên quan. Giữ GridCraft ở nhánh riêng đến khi đối chứng không bỏ bước, đủ giá trị và Undo. Giữ UltraViewer sau Zalo, HTKK và iTaxViewer.
+
+## QA độc lập và bàn giao
+
+| Ca | Đối chứng bắt buộc | Điều kiện chặn bàn giao |
+| --- | --- | --- |
+| Q1 · S1 | Cùng hệ đã cài trước nâng, sau nâng và sau đăng nhập mới. So lúc thay từng gói và cả đợt | Mất nhấp đúp, sai nhận diện, hiện lại nút tải dữ liệu |
+| Q1 · B4 | Cài ngoài, gỡ, hủy, giữ dữ liệu, cài lại HWiNFO và 7-Zip. Kiểm cả hai danh sách | Xóa nhầm, cấp nhầm quyền, ứng dụng còn chạy nhưng bị ẩn hoặc đã gỡ vẫn hiện |
+| Q1 · D6 | Màn đơn, màn ngoài, quay lại tỷ lệ cũ và đăng nhập lại | Phóng hai lần, mất tùy chọn, không thể hoàn tác |
+| Q2 · Từng gói | Kiểm phiên bản, băm, dữ liệu giả trước và sau nâng, hạ, khởi động lại. Đối chiếu đường OTA riêng nếu có bản thử được phép | Gói không khớp, thiếu phục hồi, thay đổi dữ liệu ngoài phạm vi |
+| Q3 · Ảnh cài | Đối chiếu danh sách gói và băm với bản đã thử. Thử BIOS, UEFI và nhánh dự phòng trên 2 nhân, 4 GiB, tháo ISO trước khi khởi động từ đĩa | Sai bản, không khởi động, lỗi hồi quy hoặc thiếu kết quả thuộc phạm vi phát hành |
+
+Mỗi ca ghi bản gốc, bản cần kiểm, môi trường, bước thử, kỳ vọng, thực tế, bằng chứng, kết quả và người nhận lỗi. Mặc định **chưa chạy**. Tách lỗi đã tái hiện khỏi lỗi đã sửa. QA chuyển ca lỗi cho bên sửa và chạy lại đúng bản mới. Đánh giá OTA không cho phép bật kênh, ký hay phát hành.
 
 ## S1 · Chống mất tùy chỉnh sau cập nhật
 

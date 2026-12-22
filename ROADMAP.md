@@ -1,6 +1,6 @@
 # Lộ trình NOVIRA OS
 
-**23/12/2026** · [Kế hoạch sau R8 Field 4](docs/r8-field4-plan.md) sắp xếp lại công việc 0.1. Ưu tiên giữ tùy chỉnh sau nâng Mint và gỡ ứng dụng Windows an toàn, sau đó hoàn thiện tài khoản và thao tác desktop. Kiểm từng gói trên máy đã cài trước khi hợp nhất vào ISO.
+**23/12/2026** · [Kế hoạch sau R8 Field 4](docs/r8-field4-plan.md) chia việc 0.1 thành bốn phần chạy song song dưới một đầu mối điều phối. Ưu tiên giữ tùy chỉnh sau nâng Mint, gỡ ứng dụng Windows an toàn, hợp nhất tỷ lệ hiển thị và kiểm thử độc lập từ bản cũ. Kiểm từng gói trên máy đã cài trước khi hợp nhất vào ISO.
 
 Điều chúng tôi muốn biết trước khi phát hành 0.1 là liệu một người quen dùng Windows có thể tự cài NOVIRA, làm xong một ngày công việc và lấy lại dữ liệu khi gặp sự cố hay không.
 

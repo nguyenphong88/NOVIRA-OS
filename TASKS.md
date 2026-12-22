@@ -3,9 +3,12 @@
 ## 23/12/2026 · [Đợt sau R8 Field 4](docs/r8-field4-plan.md)
 
 - [x] Chủ dự án xác nhận Files6.ole2 kéo được nhiều tệp và hai lối vào thư mục hoạt động. Chưa đóng vấn đề đôi lúc hiển thị chậm.
-- [ ] Xử lý lỗi · S1 kiểm tra sau nâng Mint, S2 đăng nhập Google, tiếp theo D6 giao diện, D5 phím tắt và D7 hoàn tác trong Nemo.
+- [x] Tách Desktop & UX và QA & Release sang hai nhánh riêng. Cả hai đã nhận phạm vi và đang chờ điều phối sau khi quota tuần làm mới.
+- [ ] Xử lý lỗi · S1 giữ nhấp đúp và Thông tin hệ thống sau nâng Mint, S2 đăng nhập Google. Bàn giao bằng chứng trước và sau nâng cấp.
 - [ ] Bridge · B4 đối soát tên và gỡ ứng dụng, tiếp theo B3 giao diện, mục tải Zalo và hồi quy HTKK → iTaxViewer.
-- [ ] Điều phối · Đối chiếu bản kê App Center, nâng/hạ từng gói và các điều kiện còn mở của 0.1 trước khi gộp ISO. Dùng [quy trình điều phối](docs/field-work.md).
+- [ ] Desktop & UX · D6 thống nhất giao diện và tỷ lệ, D5 phím tắt theo tiêu điểm, D7 hoàn tác trong Nemo.
+- [ ] QA & Release · Q1 lập bảng thử và ghi kết quả bản cũ, Q2 thử nâng/hạ và phục hồi, Q3 kiểm ISO khi có ứng viên.
+- [ ] Điều phối · Chốt điểm tích hợp App Center, xếp lượt máy ảo, đối chiếu kết quả QA, chọn gói hoặc ISO và sao lưu phần đã duyệt. Dùng [quy trình điều phối](docs/field-work.md).
 
 ## Ưu tiên ngày 22/12/2026
 

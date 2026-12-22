@@ -1,5 +1,10 @@
 # Những thay đổi của NOVIRA OS
 
+## 23/12/2026 · Điều phối · Năm task
+
+- Tạo NOVIRA Desktop & UX phụ trách D6, D5, D7 và NOVIRA QA & Release phụ trách Q1–Q3. Mỗi task có nhánh riêng và đã xác nhận chờ giao việc.
+- Cập nhật [kế hoạch](docs/r8-field4-plan.md) và [kỹ năng phối hợp](docs/field-work.md) cho bốn luồng song song, một điều phối và tối đa một máy ảo nặng. Tách vai trò kiểm thử khỏi quyền phát hành.
+
 ## 23/12/2026 · R8 Field 4 · Kế hoạch và điều phối
 
 - Ghi nhận Files6.ole2 đã kéo thả nhiều lượt trên máy thật và mở đúng hai thư mục riêng của Zalo. Theo dõi độ trễ hiển thị còn lại.

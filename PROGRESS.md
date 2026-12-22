@@ -1,5 +1,7 @@
 # NOVIRA đang ở đâu?
 
+**23/12/2026 · Phân công năm task.** Desktop & UX và QA & Release đã có nhánh và thư mục riêng. Hai task đang chờ. [Lượt song song đầu tiên](docs/r8-field4-plan.md) gồm S1, B4, D6 và Q1, do điều phối khởi động sau khi kiểm tra quota tuần mới. Chưa chạy máy ảo hoặc tạo gói trong lượt chuẩn bị này.
+
 **23/12/2026 · [Sau R8 Field 4](docs/r8-field4-plan.md)**. Trên máy thật, chủ dự án xác nhận Files6.ole2 kéo thả nhiều lần được, đôi lúc hiển thị chậm. Hai nút thư mục của Zalo hoạt động. Sau cập nhật Mint có báo cáo mất nhấp đúp và giao diện Thông tin hệ thống. Hai task đã đối chiếu mã, ưu tiên tái hiện S1 và B4. Chưa có gói sửa mới hoặc ISO mới trong đợt này.
 
 **22/12/2026 · [R7, Field 3 và bản thử R8](docs/tinh-trang.md)**
