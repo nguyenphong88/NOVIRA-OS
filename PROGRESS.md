@@ -1,5 +1,7 @@
 # NOVIRA đang ở đâu?
 
+**23/12/2026 · [Sau R8 Field 4](docs/r8-field4-plan.md)**. Trên máy thật, chủ dự án xác nhận Files6.ole2 kéo thả nhiều lần được, đôi lúc hiển thị chậm. Hai nút thư mục của Zalo hoạt động. Sau cập nhật Mint có báo cáo mất nhấp đúp và giao diện Thông tin hệ thống. Hai task đã đối chiếu mã, ưu tiên tái hiện S1 và B4. Chưa có gói sửa mới hoặc ISO mới trong đợt này.
+
 **22/12/2026 · [R7, Field 3 và bản thử R8](docs/tinh-trang.md)**
 
 R7 đã cài mới và khởi động lại trên máy ảo BIOS và UEFI. Bộ thử Field 3 cho Zalo và App Center được kiểm tra riêng. Bản sao hệ R7 đã nhận các gói bảo mật, giữ Mint 22.3 và Ubuntu 24.04 LTS. Máy UEFI 2 nhân, 4 GiB RAM chạy được nhân Linux 7.0.0-44 khi dùng đồng hồ ảo. Lượt mặc định dừng ở màn hình đen. Chưa dựng ISO R8.

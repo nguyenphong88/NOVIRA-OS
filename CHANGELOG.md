@@ -1,5 +1,11 @@
 # Những thay đổi của NOVIRA OS
 
+## 23/12/2026 · R8 Field 4 · Kế hoạch và điều phối
+
+- Ghi nhận Files6.ole2 đã kéo thả nhiều lượt trên máy thật và mở đúng hai thư mục riêng của Zalo. Theo dõi độ trễ hiển thị còn lại.
+- [Kế hoạch tích hợp](docs/r8-field4-plan.md) xếp S1 bảo toàn tùy chỉnh Mint và B4 kiểm kê, gỡ ứng dụng lên trước. S2, B3 và D5–D7 có ca thử riêng cho Google, Bridge, phím tắt, tỷ lệ hiển thị và hoàn tác xóa.
+- Thêm [quy trình phân công và sao lưu](docs/field-work.md). Đây là mốc tài liệu và phân tích, chưa có bản sửa hệ thống mới.
+
 Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem lỗi nào còn ảnh hưởng đến công việc của bạn, đọc [tiến độ hiện tại](PROGRESS.md).
 
 ## [Preview 10 R5](docs/compatibility/novira-preview10-r5.md) · Đang thử nghiệm
