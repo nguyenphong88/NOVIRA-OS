@@ -1,15 +1,20 @@
 # Những thay đổi của NOVIRA OS
 
-## 23/12/2026 · Điều phối · Năm task
+## 23/12/2026 · Tài liệu · Lộ trình NOVIRA 0.1
 
-- Tạo NOVIRA Desktop & UX phụ trách D6, D5, D7 và NOVIRA QA & Release phụ trách Q1–Q3. Mỗi task có nhánh riêng và đã xác nhận chờ giao việc.
-- Cập nhật [kế hoạch](docs/r8-field4-plan.md) và [kỹ năng phối hợp](docs/field-work.md) cho bốn luồng song song, một điều phối và tối đa một máy ảo nặng. Tách vai trò kiểm thử khỏi quyền phát hành.
+- Cập nhật trang giới thiệu tiếng Việt và tiếng Anh theo R8 Field 4. Bổ sung [cách phân biệt phiên bản ISO và Bridge](docs/tinh-trang.md).
+- Sắp xếp các lỗi mới theo [mục tiêu của bản 0.1](ROADMAP.md), giữ lại kết quả cũ để đối chiếu. Bổ sung [hướng dẫn báo lỗi và cách viết tài liệu](docs/field-work.md).
+
+## 23/12/2026 · Phân công kiểm thử và giao diện
+
+- Desktop & UX phụ trách giao diện, tỷ lệ hiển thị, phím tắt và hoàn tác thao tác tệp. QA & Release kiểm tra độc lập từ bản cũ đến gói cập nhật và ISO.
+- [Kế hoạch R8](docs/r8-field4-plan.md) nêu kết quả cần có trước khi chuyển sang bước tiếp theo.
 
 ## 23/12/2026 · R8 Field 4 · Kế hoạch và điều phối
 
-- Ghi nhận Files6.ole2 đã kéo thả nhiều lượt trên máy thật và mở đúng hai thư mục riêng của Zalo. Theo dõi độ trễ hiển thị còn lại.
+- Khi thử Files6.ole2 trên máy thật, chúng tôi đã kéo thả tệp nhiều lần vào Zalo và mở được cả hai thư mục đã cấp quyền. Vùng nhận tệp đôi lúc vẫn hiện chậm.
 - [Kế hoạch tích hợp](docs/r8-field4-plan.md) xếp S1 bảo toàn tùy chỉnh Mint và B4 kiểm kê, gỡ ứng dụng lên trước. S2, B3 và D5–D7 có ca thử riêng cho Google, Bridge, phím tắt, tỷ lệ hiển thị và hoàn tác xóa.
-- Thêm [quy trình phân công và sao lưu](docs/field-work.md). Đây là mốc tài liệu và phân tích, chưa có bản sửa hệ thống mới.
+- Thêm [hướng dẫn báo lỗi và kiểm tra bản sửa](docs/field-work.md). Đây là mốc tài liệu và phân tích, chưa có bản sửa hệ thống mới.
 
 Các bản Preview dưới đây dùng cho thử nghiệm nội bộ. Để xem lỗi nào còn ảnh hưởng đến công việc của bạn, đọc [tiến độ hiện tại](PROGRESS.md).
 

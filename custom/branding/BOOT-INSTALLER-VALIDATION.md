@@ -67,7 +67,7 @@ Local ignored artifacts under `custom/branding/build/boot-final/`:
 Host hashes independently match guest SHA256. Guest build and final log are
 under `/home/builder/customos-branding-boot-final/`; source is in
 `revision1/custom/branding/`, output in its `build/runtime/` and `build/live/`.
-No staged rootfs/native checkout installation was performed by this agent.
+No staged rootfs/native checkout installation was performed during this check.
 
 Next coordinator step: review the three source/test changes and this report,
 checkpoint them, then integrate only when sufficient quota exists for a full

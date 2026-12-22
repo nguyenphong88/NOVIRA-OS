@@ -1,19 +1,26 @@
 # Lộ trình NOVIRA OS
 
-**23/12/2026** · [Kế hoạch sau R8 Field 4](docs/r8-field4-plan.md) chia việc 0.1 thành bốn phần chạy song song dưới một đầu mối điều phối. Ưu tiên giữ tùy chỉnh sau nâng Mint, gỡ ứng dụng Windows an toàn, hợp nhất tỷ lệ hiển thị và kiểm thử độc lập từ bản cũ. Kiểm từng gói trên máy đã cài trước khi hợp nhất vào ISO.
+Chúng tôi muốn người quen dùng Windows có thể tự cài NOVIRA, làm trọn một ngày công việc và lấy lại dữ liệu khi gặp sự cố. Đó là cách chúng tôi đánh giá bản 0.1.
 
-Điều chúng tôi muốn biết trước khi phát hành 0.1 là liệu một người quen dùng Windows có thể tự cài NOVIRA, làm xong một ngày công việc và lấy lại dữ liệu khi gặp sự cố hay không.
+## Từ R8 Field 4 đến bản 0.1
 
-Sau R3B, ưu tiên [đăng nhập, quản lý tệp và hiển thị trên laptop](docs/compatibility/novira-after-r3b.md). Thử Bridge độc lập song song. Tiếp theo đo lại hiệu năng, xử lý lỗi, kiểm tra nguồn cập nhật, sao lưu và khôi phục. Chỉ bật cài OTA khi có đường quay lui đã thử.
+R8 Field 4 đang được thử trên máy thật. Các phản hồi mới giúp chúng tôi chọn việc cần làm trước trong [phạm vi ban đầu](PROJECT.md). Chưa có ngày phát hành ổn định.
 
-[Preview 9](docs/preview-9.md) đã đi qua bước cài và khởi động từ đĩa trên máy ảo. Việc tiếp theo là kiểm tra những tình huống dễ gặp khi dùng máy hằng ngày. Chưa có ngày phát hành ổn định.
+| Mục tiêu của 0.1 | Việc làm trước | Bước tiếp theo |
+| --- | --- | --- |
+| Cài máy và cập nhật an toàn | Giữ nhấp đúp và Thông tin hệ thống sau khi nâng Mint (S1). Tiếp tục theo dõi màn hình đen UEFI và quyền USB | Thử đăng nhập Google (S2), kiểm tra thiết bị, cập nhật và phục hồi bằng Timeshift |
+| Làm việc trên laptop | Đưa các tùy chọn giao diện về một nơi, tránh phóng to hai lần (D6) | Kiểm tra phím tắt (D5), hoàn tác xóa tệp (D7), Start, tìm kiếm, thông báo, lịch âm và tiếng Việt |
+| Quản lý ứng dụng | Hiện đúng tên và trạng thái sau khi gỡ ứng dụng Windows (B4) | Sắp xếp lại Bridge và App Center (B3), thử Zalo, HTKK và iTaxViewer. Kiểm tra danh mục ngoại tuyến và nguồn tải |
+| Công việc văn phòng | Kiểm tra lỗi bỏ bước trong GridCraft và khả năng gõ tiếng Việt | Thử mở, sửa, in và xuất PDF, kiểm tra phông tùy chọn, ArtCraft và Mister Download Manager |
+| Xác nhận bản sửa | Đo kết quả trên bản cũ (Q1) | Thử nâng và quay lại từng gói (Q2), sau đó đối chiếu đúng ISO và máy đã cài (Q3) |
 
-## Bản thử kế tiếp
+[Việc đang làm](TASKS.md) ghi thứ tự và các lỗi còn mở. [Kế hoạch R8](docs/r8-field4-plan.md) mô tả cách thử từng thay đổi. [Kết quả theo bản dựng](docs/tinh-trang.md) cho biết có thể dùng được gì hôm nay.
 
-1. **Cài xong, khởi động lại và tắt máy.** Đưa các thay đổi về EFI, màn hình khởi động và cách thoát USB Live vào cùng một ảnh cài đặt. Thử từ lúc bật máy đến khi tháo USB, sau đó khởi động từ ổ vừa cài. Đối chiếu riêng hiện tượng nháy màn hình trên laptop.
-2. **Ứng dụng Windows trong App Center.** [NOV-010](docs/architecture/novira-bridge-updates.md) bắt đầu bằng danh sách bản cài và trạng thái phiên bản. Bridge phụ trách quyền mạng, nâng cấp và khôi phục. Thử Zalo PC với tệp nhận và gửi mẫu, kiểm tra lối tắt sau khi khởi động lại. Dùng 7-Zip đối chiếu EXE và MSI, sau đó kiểm tra HTKK, iTaxViewer và UltraViewer.
-3. **Hoàn thiện màn hình làm việc.** Kiểm tra Start, tìm kiếm, thông báo, lịch âm, thẻ ổ đĩa, phím tắt và tỷ lệ hiển thị trên màn hình nhỏ. Chuyển qua lại giữa tiếng Việt và tiếng Anh để phát hiện chỗ còn lẫn ngôn ngữ.
-4. **Kiểm tra phần mềm đi kèm.** Xác minh nguồn tải, quyền truy cập và kết nối mạng của từng thành phần. Thử quản lý thiết bị trên máy có phần cứng khác nhau và kiểm tra lựa chọn cài phông chữ.
+## Khi nào cần ISO mới?
+
+Với lỗi có thể sửa bằng một gói riêng, chúng tôi ưu tiên thử trên máy đã cài, kiểm tra dữ liệu rồi thử quay về phiên bản trước. Khi thay đổi ảnh hưởng đến quá trình khởi động, trình cài đặt hoặc thiết lập của tài khoản mới, chúng tôi dựng lại ISO và thử từ đầu. Các gói đã ổn định cũng được gộp vào lần dựng kế tiếp. Chỉ bật cập nhật tự động khi đã kiểm tra nguồn, chữ ký và cách phục hồi.
+
+Có thể xem lại [Preview 9](docs/preview-9.md), [các ưu tiên sau R3B](docs/compatibility/novira-after-r3b.md) và [yêu cầu cập nhật ứng dụng Windows](docs/architecture/novira-bridge-updates.md) để đối chiếu các quyết định trước đây.
 
 ## Khi nào 0.1 đủ dùng?
 

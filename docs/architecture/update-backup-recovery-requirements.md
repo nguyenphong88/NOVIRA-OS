@@ -1,6 +1,6 @@
 # Update, catalog, backup and recovery requirement ledger
 
-Recorded 2026-12-09 from the [owner's exact addendum](update-backup-recovery-addendum.md), which is preserved byte-for-byte from the supplied attachment. This extends [PROJECT.md](../../PROJECT.md) and all original v0.1 acceptance criteria. Status here means requirements recorded, **not implemented or accepted**.
+Recorded 2026-12-09 from the [original project addendum](update-backup-recovery-addendum.md), which is preserved byte-for-byte from the supplied attachment. This extends [PROJECT.md](../../PROJECT.md) and all original v0.1 acceptance criteria. Status here means requirements recorded, **not implemented or accepted**.
 
 Baseline remains a prerequisite: unchanged-source CaramOS must build before deep customization. Recovery inspection subsequently confirmed build completed at 18:01:41+07:00 before the later WHPX guest panic; host ISO SHA256 matches the recorded build checksum. This is build/integrity evidence only. Runtime, update, snapshot and restore acceptance remain separate and NOT RUN in this ledger.
 
@@ -8,7 +8,7 @@ Baseline remains a prerequisite: unchanged-source CaramOS must build before deep
 
 Priority v0.1 means delivery/gating work after baseline; v0.2/v0.3 means future implementation with architectural boundaries prepared now. Tool selection remains conditional on source, license, dependency and installer audits. Timeshift, Restic, Clonezilla and Btrfs are requested candidates; listing them is not verified compatibility.
 
-| ID | Owner addendum section | Requirement and boundary | Priority |
+| ID | Section of the original addendum | Requirement and boundary | Priority |
 | --- | --- | --- | --- |
 | UBR-U01 | 1 | Reuse audited caramos-ota; independent CustomOS packages, APT/DPKG and migration ledger; minor upgrade without ISO reinstall | v0.1 architecture + VM update |
 | UBR-U02 | 1 | Independent Mint/Ubuntu, CustomOS system, and application/App Center update sources; preserve official security updates; isolate identity/endpoints/timers/package names/channels/keys | v0.1 |

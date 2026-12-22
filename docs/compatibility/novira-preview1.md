@@ -17,7 +17,7 @@ Bản phát triển cục bộ ngày 12/12/2026, dựa trên CaramOS Cinnamon. �
 - Lỗi đọc khi tắt Live tái hiện trên dev7. Xem biên bản dưới đây.
 
 ## Thoát Live USB trên máy thật
-Chủ dự án ghi nhận nháy hình khi chờ tháo USB. Video 7,1 giây có sọc ngang và bóng logo lặp dọc tại giây 4,67, thông báo tháo phương tiện vẫn hiện phía dưới. Chưa xác định GPU, đường xuất hình, nguyên nhân hoặc kết quả sau Enter. Không đồng nhất với lỗi đọc sr0 trên máy ảo. Không đưa video cá nhân vào Git.
+Màn hình nháy trong lúc chờ tháo USB. Video 7,1 giây có sọc ngang và bóng logo lặp dọc tại giây 4,67, thông báo tháo phương tiện vẫn hiện phía dưới. Chưa xác định GPU, đường xuất hình, nguyên nhân hoặc kết quả sau Enter. Không đồng nhất với lỗi đọc sr0 trên máy ảo. Không đưa video cá nhân vào Git.
 
 Bản sửa thử cho lần dựng kế tiếp dừng cập nhật sprite khi Plymouth hiển thị thông báo, độc lập với trạng thái hỏi mật khẩu. Bất kỳ thông báo nào cũng tạm dừng chuyển động cho tới khi được ẩn. Cần kiểm tra Casper, ẩn/hiện thông báo, khởi động bình thường và tắt máy trên VM rồi thử lại trên cùng máy thật. Chưa xác nhận hết nháy.
 

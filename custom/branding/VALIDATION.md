@@ -1,6 +1,6 @@
 # Branding validation
 
-2026-12-09. No package was installed into a live system or baseline rootfs by this module task. No ISO was changed. Builder commands ran as unprivileged `builder` only inside `/home/builder/customos-branding-validation/`; no packages or host components were installed.
+2026-12-09. No package was installed into a live system or baseline rootfs by these checks. No ISO was changed. Builder commands ran as unprivileged `builder` only inside `/home/builder/customos-branding-validation/`; no packages or host components were installed.
 
 | Check | Actual result |
 |---|---|

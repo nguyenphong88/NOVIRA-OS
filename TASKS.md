@@ -1,39 +1,41 @@
 # Việc đang làm
 
-## 23/12/2026 · [Đợt sau R8 Field 4](docs/r8-field4-plan.md)
+**Cập nhật ngày 23/12/2026.** Chúng tôi đang thử R8 Field 4. Nếu gặp lỗi mất dữ liệu, sự cố bảo mật hoặc không khởi động được máy, chúng tôi ưu tiên xử lý trước các thay đổi giao diện.
 
-- [x] Chủ dự án xác nhận Files6.ole2 kéo được nhiều tệp và hai lối vào thư mục hoạt động. Chưa đóng vấn đề đôi lúc hiển thị chậm.
-- [x] Tách Desktop & UX và QA & Release sang hai nhánh riêng. Cả hai đã nhận phạm vi và đang chờ điều phối sau khi quota tuần làm mới.
-- [ ] Xử lý lỗi · S1 giữ nhấp đúp và Thông tin hệ thống sau nâng Mint, S2 đăng nhập Google. Bàn giao bằng chứng trước và sau nâng cấp.
-- [ ] Bridge · B4 đối soát tên và gỡ ứng dụng, tiếp theo B3 giao diện, mục tải Zalo và hồi quy HTKK → iTaxViewer.
-- [ ] Desktop & UX · D6 thống nhất giao diện và tỷ lệ, D5 phím tắt theo tiêu điểm, D7 hoàn tác trong Nemo.
-- [ ] QA & Release · Q1 lập bảng thử và ghi kết quả bản cũ, Q2 thử nâng/hạ và phục hồi, Q3 kiểm ISO khi có ứng viên.
-- [ ] Điều phối · Chốt điểm tích hợp App Center, xếp lượt máy ảo, đối chiếu kết quả QA, chọn gói hoặc ISO và sao lưu phần đã duyệt. Dùng [quy trình điều phối](docs/field-work.md).
+## Bốn việc có thể làm song song
 
-## Ưu tiên ngày 22/12/2026
+| Hạng mục | Vấn đề cần giải quyết | Khi nào có thể chuyển sang bước tiếp theo? |
+| --- | --- | --- |
+| S1 · Hệ thống | Sau khi cập nhật Mint, một nhấp lại mở mục cài đặt và trang thông tin trở về giao diện Mint | Thử trên hệ đã cài, cập nhật từng gói và cả đợt, rồi đăng nhập lại. Kiểm tra nhấp đúp, logo, phiên bản và nút tải báo cáo |
+| B4 · Windows Bridge | HWiNFO và 7-Zip hiện tên chung. Sau khi gỡ vẫn có tên trong danh sách | Cả Bridge và App Center phản ánh đúng kết quả gỡ, hủy và cài lại. Dữ liệu giữ lại vẫn mở được |
+| D6 · Giao diện | Chỉnh tỷ lệ toàn màn hình và cỡ chữ ở hai nơi dễ khiến giao diện quá lớn | Trên laptop 14 inch Full HD, đổi giữa 100% và 125%, cắm thêm màn hình rồi đăng nhập lại mà không bị phóng hai lần |
+| Q1 · Kiểm thử | Thiếu kết quả đối chiếu giữa ISO cũ và từng gói cài thêm | Ghi phiên bản, các bước thử và kết quả của ba mục trên trước khi áp dụng bản sửa |
 
-- [x] R8 · Cập nhật các gói đã chọn trên bản sao R7 và xác nhận nhân 7.0 HWE nhận đủ hai CPU trên máy ảo 4 GiB RAM dùng đồng hồ ảo.
-- [ ] Tìm nguyên nhân màn hình đen khi khởi động UEFI ở cấu hình mặc định. Thử lại khởi động nguội và nhân dự phòng.
-- [ ] Đối chiếu lỗi UDisks khi gắn thiết bị rời trên R7 và R8. Kiểm tra lại Thông tin hệ thống trên bản cài mới.
-- [ ] Chạy lại các bước Live, cài mới, khởi động lại, kiểm tra máy thật và bảo mật trên đúng ISO mới.
-- [ ] Zalo · Kiểm tra gõ trong chat, chuyển tệp, thiết bị âm thanh và hình ảnh trên Field 3. Hoàn tất quy trình cài mới HTKK và iTaxViewer.
-- [ ] GridCraft · Tách lỗi tiêu điểm khi mở bảng mới và lỗi phím mũi tên sau nhập số. Kiểm tra địa chỉ ô, nội dung và hoàn tác trên ứng dụng thật.
+## Sau lượt đầu
 
-Theo dõi [kết quả theo bản dựng](docs/tinh-trang.md).
+- **Hệ thống (S2).** Kiểm tra từng bước từ khi chọn Google đến lúc trình duyệt mở và trả kết quả về Cài đặt. Thử cả hủy đăng nhập và mất mạng.
+- **Bridge (B3).** Đơn giản hóa danh sách ứng dụng và giữ đường mở Zalo quen thuộc. Chỉ bỏ mục tải trùng khi đã có cách cập nhật thay thế. Cài mới HTKK, xuất XML mẫu, mở và in bằng iTaxViewer. UltraViewer xếp sau ba ứng dụng này.
+- **Giao diện (D5, D7).** Kiểm tra Win+P với màn hình ngoài, Alt+F4 trên nền desktop và trong ứng dụng. Bổ sung Hoàn tác khi chuyển tệp vào thùng rác.
+- **Kiểm thử (Q2, Q3).** Thử nâng và hạ từng gói, kiểm lại dữ liệu. Sau khi tích hợp, đối chiếu các gói trên ISO, trong phiên Live và trên máy đã cài.
 
-## Ghi chép từ các mốc trước
+## Những việc vẫn cần hoàn thành trước bản 0.1
 
-Các mục bên dưới phản ánh tình trạng tại ngày ghi. Xem danh sách ưu tiên ở đầu trang để chọn việc đang cần làm.
+- [ ] Lặp lại khởi động nguội BIOS và UEFI sau khi tháo bộ cài. Kiểm tra màn hình đen, nhân dự phòng, quyền gắn USB và máy in thật.
+- [ ] Kiểm tra bộ gõ, dữ liệu và phím mũi tên trong GridCraft. Xác nhận từng ô giữ đúng giá trị sau khi nhập, di chuyển và hoàn tác.
+- [ ] Đo thời gian hiện vùng nhận tệp của Zalo. Trên máy thật, Files6.ole2 đã nhận nhiều lượt kéo và mở đúng hai thư mục. Cần kiểm tra lại sau nâng cấp.
+- [ ] Hoàn thành [các điều kiện của bản 0.1](ROADMAP.md), gồm hiệu năng trên máy 4 GB, danh mục ứng dụng, phục hồi, bảo mật và quyền riêng tư.
 
-Cập nhật ngày 19/12/2026. Các mục dưới đây còn mở. Khi hoàn tất một mục, hãy ghi rõ phiên bản và kết quả vào [tiến độ](PROGRESS.md), rồi cập nhật [nhật ký thay đổi](CHANGELOG.md) nếu người dùng thấy được sự khác biệt.
+Xem [kế hoạch thử chi tiết](docs/r8-field4-plan.md) và [kết quả theo bản dựng](docs/tinh-trang.md).
 
 ## Tiếp nhận lỗi từ người thử
 
-Chủ dự án báo lỗi trong chat điều phối. Điều phối ghi mã lỗi, bản thử, bước tái hiện, kết quả mong đợi và tác động nếu đã biết. Chỉ chuyển thông tin cần thiết, loại bỏ mật khẩu, mã QR và dữ liệu cá nhân. Ưu tiên nguy cơ mất dữ liệu, bảo mật và lỗi chặn cài đặt hoặc khởi động trước các chỉnh sửa giao diện.
+Bạn hãy ghi phiên bản NOVIRA, gói cài thêm, các bước ngắn nhất để gặp lỗi, điều bạn mong đợi và điều thực tế xảy ra. Nếu sự cố chỉ xuất hiện trên một máy, hãy thêm mẫu máy và thiết bị liên quan. Không gửi mật khẩu, mã QR hoặc nội dung trò chuyện.
 
-- **NOVIRA OS — Xử lý lỗi** nhận lỗi hệ điều hành, tìm nguyên nhân và thử bản sửa trên nhánh riêng. Với lỗi liên quan đến ứng dụng Windows, chat này chỉ xử lý phần hệ điều hành đã được phân công.
-- **NOVIRA Windows Bridge** phụ trách EXE/MSI, Wine, môi trường từng ứng dụng, lối tắt và cập nhật ứng dụng Windows.
-- **Điều phối** nhận lại commit, bằng chứng, giới hạn và cách quay lui. Điều phối rà soát mã, kiểm tra tích hợp trên VM và theo dõi bản ISO chứa thay đổi. Lỗi chỉ gặp trên phần cứng vẫn chờ kiểm tra trên thiết bị tương ứng. Bản sửa trên nhánh riêng chưa được tính là đã có trong ISO.
+Chúng tôi ghi lại cách tái hiện, chuyển lỗi đến nhóm phụ trách và kiểm tra lại trên đúng phiên bản. Một thay đổi có trong mã nguồn có thể chưa nằm trong ISO bạn đang dùng. Xem [cách chúng tôi kiểm tra bản sửa](docs/field-work.md).
+
+## Ghi chép từ các mốc trước
+
+Các bảng và danh sách bên dưới lưu kết quả tại thời điểm thử từng bản. Trạng thái cũ giúp đối chiếu lỗi tái phát. Danh sách đầu trang phản ánh thứ tự ưu tiên hiện tại.
 
 | Mã | Hiện tượng | Phụ trách | Trạng thái |
 | --- | --- | --- | --- |
@@ -86,7 +88,7 @@ Xem [biên bản sau R3B](docs/compatibility/novira-after-r3b.md) để dựng l
 
 ### Windows Bridge
 
-Ưu tiên của task độc lập `codex/novira-bridge` được ghi trong [yêu cầu cập nhật và ca kiểm thử](docs/architecture/novira-bridge-updates.md).
+Xem các mục tiêu của Windows Bridge trong [yêu cầu cập nhật và ca kiểm thử](docs/architecture/novira-bridge-updates.md).
 
 - [ ] **P0 · Mạng.** Cấp và thu hồi theo ứng dụng, tách quyền tự cập nhật, kiểm tra cả tiến trình con và trường hợp không áp dụng được chính sách.
 - [ ] **P0 · Nâng cấp.** Nhận diện bản đang cài bằng ID ổn định, xử lý tự cập nhật và bộ cài EXE/MSI mới. Kiểm tra nguồn, giữ dữ liệu và các lối tắt kể cả khi đổi đường dẫn.

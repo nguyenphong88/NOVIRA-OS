@@ -4,7 +4,7 @@
 
 ## Thay đổi cho Preview 7
 
-Gói `customos-app-center-ui 0.1.6~dev1` giữ nguyên catalog 0.1.3~dev1 và helper đặc quyền. 51 mục gốc cộng ArtCraft và Mister Download Manager. Tách 9 mục chủ dự án đã ẩn khỏi 4 mục tạm ẩn vì phụ thuộc hoặc cần kiểm chứng. Còn 40 mục để duyệt. Giữ nguyên dữ liệu, thông tin gỡ và khả năng quản lý phần mềm đã cài. Đây là chính sách hiển thị. Metadata, recipe gốc và các launcher khác cần được tính riêng khi kiểm thử đường cài bằng danh sách hoặc liên kết trực tiếp.
+Gói `customos-app-center-ui 0.1.6~dev1` giữ nguyên catalog 0.1.3~dev1 và helper đặc quyền. 51 mục gốc cộng ArtCraft và Mister Download Manager. Chúng tôi ẩn 9 mục theo lựa chọn danh mục. Bốn mục khác tạm ẩn vì còn thiếu gói phụ thuộc hoặc cần kiểm chứng. Còn 40 mục để duyệt. Giữ nguyên dữ liệu, thông tin gỡ và khả năng quản lý phần mềm đã cài. Đây là chính sách hiển thị. Metadata, recipe gốc và các launcher khác cần được tính riêng khi kiểm thử đường cài bằng danh sách hoặc liên kết trực tiếp.
 
 | Thành phần | Bằng chứng trong mã gốc | Xử lý |
 |---|---|---|

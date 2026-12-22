@@ -2,7 +2,7 @@
 
 ## 0.1.1 persistent Live-integrity policy
 
-The same source builds a separate `customos-live-integrity-policy` binary package containing a systemd drop-in for the inherited `casper-md5check.service`: `ConditionKernelCommandLine=boot=casper`. Keep this small policy installed on the disk target even when the Live-only `customos-installer` package is removed. It does not replace the original checksum command, mask the unit, or add an existence condition that could silently skip a genuine Live integrity failure. Configure/remove/purge only reload systemd unit definitions; no service is started/restarted/enabled. Actual Live and installed service behavior still requires master VM validation. See the 0.1.1 entry in VALIDATION.md.
+The same source builds a separate `customos-live-integrity-policy` binary package containing a systemd drop-in for the inherited `casper-md5check.service`: `ConditionKernelCommandLine=boot=casper`. Keep this small policy installed on the disk target even when the Live-only `customos-installer` package is removed. It does not replace the original checksum command, mask the unit, or add an existence condition that could silently skip a genuine Live integrity failure. Configure/remove/purge only reload systemd unit definitions; no service is started/restarted/enabled. Actual Live and installed service behavior still requires testing in the integration VM. See the 0.1.1 entry in VALIDATION.md.
 
 Standalone `customos-installer` Debian package, added only after the original CaramOS baseline build. It reuses `/usr/bin/ubiquity gtk_ui`; it does not fork Ubiquity, implement partitioning or contain reboot commands.
 
@@ -29,7 +29,7 @@ dpkg-buildpackage -us -uc -b
 
 Use a native Linux checkout to retain symlinks/executable metadata. `debian/rules` installs the Python payload executable and creates fixed symlink entry points; source files need not be executable on the Windows checkout. Package build dependencies are declared in `debian/control`. The generated package is a local review artifact, not a signed repository release.
 
-## Post-baseline integration owned by master
+## Integration after the baseline build
 
 1. Review source/tests and build package in the dedicated Linux builder; validate sudoers syntax with `visudo -cf` and inspect package ownership/modes/symlink targets. Do not install this on the Windows host.
 2. Install only into a disposable CustomOS live rootfs/VM after successful baseline. Select `customos-installer.desktop` as the live installer shortcut via a separate reviewed integration change. This package intentionally does not overwrite upstream's `ubiquity.desktop` or system source. Avoid exposing two confusing installer shortcuts in the final live UI.

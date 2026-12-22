@@ -32,7 +32,7 @@ Ngày 18/12/2026, dev33 BIOS WHPX, 2 vCPU, RAM 4 GiB, ổ trống NVR33INSTALL 6
 
 ## Hồ sơ dựng
 
-Tệp xuất ra ổ E có 5.603.514.368 byte. SHA-256 khớp bản dựng. Công cụ kiểm tra trên máy chủ xác nhận manifest, chính sách gỡ gói khi cài và checksum metadata. Biên bản của task Bridge `f237267` xác nhận đúng mã băm DEB. Kiểm tra kết nối dùng đầu nhận giả trên dev26 không chứng minh QR Internet hoạt động qua gói này.
+Tệp xuất ra ổ E có 5.603.514.368 byte. SHA-256 khớp bản dựng. Công cụ kiểm tra trên máy chủ xác nhận manifest, chính sách gỡ gói khi cài và checksum metadata. Biên bản của nhóm Bridge `f237267` xác nhận đúng mã băm DEB. Kiểm tra kết nối dùng đầu nhận giả trên dev26 không chứng minh QR Internet hoạt động qua gói này.
 
 Trên dev29, ổ ghi số 6 dùng ổ số 5 làm nền chỉ đọc. Tạo p10-r3b-check từ thư mục gói app, custom, live7b, scaled, gói quản lý thiết bị, Mesa i386 và guest-p9-smoke.sh của R3. Cập nhật các script dựng, kiểm tra và custom/windows-bridge/check_iso.py. Chép đúng bốn gói đã ghim trong guest-r3b-wine.sh rồi chạy script đó dưới tài khoản builder. Không chạy trình cài đặt của WineHQ trên máy chủ.
 

@@ -58,6 +58,6 @@ Bốn gói nội bộ ở artifacts/customos/after-r3b-internal có SHA256SUMS �
 
 Đã đối chiếu 39.492 byte và SHA-256 `81baee457bfb6c4f67dd198645f227ff83867f3e59875c3364be7c5283bd90a9` của DEB amd64. Mã chỉ lấy biểu tượng lối tắt mới từ MSI CRM 5.0.8 khi khớp cả bộ cài, tệp thực thi và biểu tượng. Giữ lối tắt cũ. Lỗi SQL vẫn mở. Chưa cài gói này trên VM. Thử nghiệm Nemo ở trên thuộc lab12.23.
 
-Theo bàn giao, dev26 đang tạm dừng qua QMP sau khi không phản hồi. Giữ nguyên VM cho đến khi chủ dự án duyệt phương án khôi phục. Không dùng máy này để thử đăng nhập.
+Theo bàn giao, dev26 đang tạm dừng qua QMP sau khi không phản hồi. Giữ nguyên máy ảo cho đến khi phương án khôi phục được phê duyệt. Không dùng máy này để thử đăng nhập.
 
 Tiếp theo thử nâng cấp greeter trên bản sao, kiểm tra các gói thay thế PPA, rồi chạy lại rà soát [trước phát hành](../security/novira-release-review.md) trên đúng ISO và hệ đã cài.

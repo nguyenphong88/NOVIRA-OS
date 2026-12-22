@@ -1,6 +1,6 @@
 # Approved NOVIRA production identity
 
-The owner approved the cleaned revision4 composition: geometric drum clockwise,
+We approved the revised composition in revision 4: geometric drum clockwise,
 two cyan rims counter-clockwise, wide silver wordmark with a detached A middle,
 a shared traveling cyan highlight, and only the lower navy/cobalt/cyan silk sheets.
 The rejected diagonal ribbon tips and artificial A point-light are absent.
@@ -51,9 +51,9 @@ The official product name is **NOVIRA** and brand credit is **A project by Dong 
 
 ## Preserved references
 
-- Owner concept: `novira_materials/07_latest_reference.png`, visually inspected. `README_Codex.md` correctly identifies it as an AI-stylized raster reference, not a verified Ngọc Lũ drawing or production spritesheet. Its animal/human arrangement is not copied into the drum master.
+- Original design reference: `novira_materials/07_latest_reference.png`, visually inspected. `README_Codex.md` correctly identifies it as an AI-stylized raster reference, not a verified Ngọc Lũ drawing or production spritesheet. Its animal/human arrangement is not copied into the drum master.
 - Engraving reference: [Commons NgocLu.gif](https://commons.wikimedia.org/wiki/File:NgocLu.gif), [preserved page revision](https://commons.wikimedia.org/w/index.php?title=File:NgocLu.gif&oldid=934748709), [original binary](https://upload.wikimedia.org/wikipedia/commons/8/87/NgocLu.gif). The downloaded 486×487 GIF is preserved as `sources/NgocLu.gif`, SHA256 `2a7a44c4d5493eb32dbc6fa7870e6df6a0ca7c18dd164e5cb65aeda2a6fe86f2`. Commons attributes the edit to Paris 16, dated 2008-03-22, identifies the ancient Ngọc Lũ work and labels the reproduction PD-Art / Public Domain Mark 1.0. Its template also requests more precise underlying-work parameters; retain that provenance limitation rather than claiming an independent legal certification. Ancient work/reproduction source status does not license unrelated modern concept graphics or fonts automatically.
-- The owner/master supplied a National Museum of History scientific PDF as additional historical reference. Retrieval through this agent's web tool failed. This agent does not claim to have independently verified its text about decorative-band counts or every motif. The detailed source trace is therefore described as an engraving-derived drawing, not a measured archaeological facsimile.
+- We could not retrieve the scientific paper from the National Museum of History. We therefore could not independently verify the number of decorative bands or every motif. Our drawing follows an engraving and should not be treated as a measured archaeological reproduction.
 
 The copied source bytes remain separate from newly authored GPL-3.0-or-later module/layout code. Preserve Commons/Paris 16 credit in distribution attribution. No Microsoft asset/font, third-party proprietary wordmark or AI-generated independent animation frame is included.
 

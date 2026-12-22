@@ -2,7 +2,7 @@
 
 Executed as unprivileged builder in
 `/home/builder/customos-branding-completion/revision-2`; no package installed into
-the builder/baseline/staged rootfs and no boot-media files changed by this agent.
+the builder/baseline/staged rootfs and no boot-media files changed during this check.
 Input template was actual pre-runtime CustomOS staged rootfs based on pinned
 CaramOS1.5.4.5. Source normalized to LF in a separate transfer archive. Parent
 controls Git and all integration/VM acceptance.
@@ -23,7 +23,7 @@ independently matched on Windows. Native path:
 revision-2/custom/branding/build/runtime-012-final/. Log tests-runtime-012.log is
 beside the artifact. Runtime0.1.0/0.1.1 and their hashes below are historical;
 Live0.1.0 and desktop0.1.1 hashes remain current. Actual rebuilt-initrd/boot gate
-remains root-owned and NOT RUN by this agent. Code frozen after this artifact.
+remains root-owned and NOT RUN during this check. Code frozen after this artifact.
 
 ## Runtime0.1.1 alternatives correction (superseded)
 
@@ -45,7 +45,7 @@ SHA256 `081a3f7772f4f1d1a9ee12c086be67919f14bafe79a393b83b4511056dbdd099`.
 Log: tests-alternatives-final.log beside the artifact. Native artifact is under
 revision-2/custom/branding/build/runtime-alternatives-final/. Live0.1.0 and
 desktop0.1.1 artifacts/hashes below remain unchanged. Runtime0.1.0 is superseded.
-No actual rootfs, initrd or global alternatives database changed by this agent.
+No actual rootfs, initrd or global alternatives database changed during this check.
 Root still must upgrade/runtime-check and regenerate/inspect the actual initrd.
 
 - Branding suite: **14 tests PASS**,11.156s. Includes actual source shape/compile,

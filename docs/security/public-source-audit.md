@@ -10,7 +10,7 @@ Only the reviewed inventory reader from the independent Bridge work is included.
 
 ## Historical preflight
 
-Snapshot: 2026-12-11, root HEAD `68c53342b12cd0aa8fa8f38b042a27c91cedf96f`. Working changes continued concurrently; repeat this preflight on the final commit and intended ref before pushing. The owner authorized source publication to their GitHub, creating a public repository if absent. Root coordinates publication. This report does not authorize ISO, VM, evidence-artifact or secret publication, or upstream messages/pushes.
+Snapshot: 2026-12-11, root HEAD `68c53342b12cd0aa8fa8f38b042a27c91cedf96f`. Working changes continued concurrently; repeat this preflight on the final commit and intended ref before pushing. Publication was approved for source code only, in the designated NOVIRA GitHub repository. The approval included creating that repository if necessary. The release coordinator handles publication. This report does not authorize ISO, VM, evidence-artifact or secret publication, or upstream messages/pushes.
 
 ## Scope and execution
 
@@ -52,11 +52,11 @@ Private-key match paths (public upstream test/documentation content):
 | Downloaded icons/cursors/fonts | Existing hooks fetch Tela, Bibata and Be Vietnam Pro; earlier security audit records mutable sources/license-retention gaps and Microsoft font-EULA preseed | Scripts being public does not complete binary/font/ISO redistribution compliance. Pin/review dependencies and retain their notices before a release; no Microsoft commercial assets in NOVIRA branding. |
 | ArtCraft / Mister | Integration requires their own upstream audits. Existing ArtCraft audit identifies separate brand/trademark terms | Plain application naming/generic icons until logo rights verified. Do not claim root GPL relicenses an upstream launcher or logo. |
 | Supplied NOVIRA materials | README explicitly identifies raster/AI concepts, reconstructed approximate layers, unverified historical accuracy; no independent material-license/provenance declaration found | **OPEN rights/provenance item for publishing these materials.** Preserve locally. Resolve rights/license or exclude from the actual published branch/history; removing only a HEAD file is insufficient if it is ancestral. Current audited HEAD does not contain these materials. |
-| New NOVIRA source/assets | Owner requests free/open-source project with upstream credit | State an explicit license for project-owned code/original assets and preserve all third-party exceptions. Ownership intent cannot grant rights over material the owner does not control. Do not assert a full ISO license-compliance PASS from this source audit. |
+| New NOVIRA source/assets | We intend to publish open source and credit upstream contributors | State an explicit license for project-owned code/original assets and preserve all third-party exceptions. We cannot grant rights to third-party material beyond the terms of its license. Do not assert a full ISO license-compliance PASS from this source audit. |
 
 ## Publication gates
 
-1. Root selects the owner's destination and exact source ref; do not push all branches/tags or rewrite upstream history.
+1. The release coordinator verifies the approved destination and exact source revision. Never push all branches or tags or rewrite upstream history.
 2. Guard inherited automation so source publication cannot release/upload ISOs or invoke upstream operational services.
 3. Add clear derivative attribution and project-owned license notices; preserve all upstream/component exceptions. Exclude unresolved materials from the actual source history being published or document a valid rights/license resolution.
 4. Scan final tracked/staged/history content and large blobs again after integration, confirm ignored artifacts remain outside the public ref, then publish only the authorized source.

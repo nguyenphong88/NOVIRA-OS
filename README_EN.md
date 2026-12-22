@@ -12,11 +12,11 @@ A project by Dong Duong Tech
 
 NOVIRA is a free, open-source Linux distribution for people in Vietnam who are used to Windows. We want everyday tasks like typing in Vietnamese, finding a document or installing an app to feel familiar from the first boot.
 
-**NOVIRA 0.1 Preview 10 R7** is the latest internal test image. It installed and booted from disk in both BIOS and UEFI virtual machines. Hardware testing and security reviews are ongoing. There is no public ISO download yet.
+**We’re testing NOVIRA 0.1 Preview 10 R8 Field 4.** It runs Cinnamon on Linux Mint 22.3 and Ubuntu 24.04 LTS. We’ve installed it and booted from disk in BIOS and UEFI virtual machines. Some boots still stall on a black screen. There’s no public ISO download yet.
 
-**R8 is in testing on a copy of an R7 installation.** It retains Linux Mint 22.3 and Ubuntu 24.04 LTS. After security updates, a two-core UEFI virtual machine with 4 GiB of RAM booted Linux 7.0 HWE using a virtual clock. The default boot attempt stalled at a black screen. See [results by build](docs/tinh-trang.md) in Vietnamese.
+When reporting an issue, please include any patches you installed. For example, **Files6.ole2** is a separate Bridge update. On a physical machine, we could drag several files from the desktop into Zalo in succession, though the drop area sometimes took a moment to appear.
 
-The separate [Field 3 trial](docs/novira-r7-source.md) adds a Zalo PC card to App Center and per-session access to documents and devices.
+[Results by build](docs/tinh-trang.md) · [Roadmap](ROADMAP.md) · [Documentation](docs/README.md) (in Vietnamese)
 
 ## Using the desktop
 
@@ -28,7 +28,7 @@ Fcitx5 and Lotus handle Vietnamese input. The wallpaper collection is available 
 
 NOVIRA Windows Bridge asks before opening an EXE or MSI through Wine. Each application gets a separate Wine prefix by default. A prefix is not a security sandbox.
 
-In R7, open **App Center → Windows apps** to see installations recognized by Bridge. [Application status](docs/tinh-trang.md#bridge) distinguishes R7 features from separate trials. Automatic Windows app updates remain unavailable.
+Open **App Center → Windows apps** to see the list. HWiNFO and 7-Zip may appear under a generic name, and an entry may remain after you uninstall an app. See [application status](docs/tinh-trang.md#bridge) for details. Automatic Windows app updates remain unavailable.
 
 **Zalo PC users should take care.** During our [26.11.11 to 26.11.12 upgrade test](docs/architecture/novira-bridge-updates.md), the installer opened the old version’s uninstaller and asked whether to delete user data. We have yet to verify a safe upgrade for real accounts. See the [progress notes](PROGRESS.md) before relying on NOVIRA for everyday work.
 

@@ -1,6 +1,6 @@
 # Independent application catalog: source audit và thiết kế
 
-Ngày 2026-12-09, Asia/Saigon. Căn cứ: addendum `C:\Users\phong\.codex\attachments\73003bdf-6ca3-4060-b058-f2a8bdd011c2\Pasted text.txt`, source App Center đã pin `2ff73bb661424c253ba75f758a4896db6b18abd5`. Đây là **audit và thiết kế đề xuất**, chưa phải tính năng đã triển khai. Không sửa executable, submodule, catalog, recipe hoặc build pipeline trong bước này. Baseline ISO vẫn là cổng trước implementation.
+Ngày 09/12/2026, chúng tôi đối chiếu [yêu cầu cập nhật và phục hồi](update-backup-recovery-addendum.md) với mã nguồn App Center tại `2ff73bb661424c253ba75f758a4896db6b18abd5`. Đây là đề xuất thiết kế. Lần rà soát này không thay đổi ứng dụng, mô-đun con, danh mục, quy tắc cài đặt hay quy trình dựng. Cần dựng thành công ISO gốc trước khi triển khai.
 
 ## Source hiện tại: đường đi và quyền sở hữu
 
@@ -87,14 +87,14 @@ UI giữ một generation/digest cho suốt install plan; helper lấy cùng act
 
 | Chủ module đề xuất | File/source seam hiện có | Kiểm thử cần thêm hoặc mở rộng |
 |---|---|---|
-| App Center agent | `catalog.py`, `ui/app.py`, `inventory.py`, `webview.py`, `ui/common.py`, `ui/search.py`, `ui/window.py`, `plan.py`, `applist.py`, `classify.py` | `tests/test_app_center_catalog.py` (`ValidationTests`), `test_install_links.py`, `test_app_center_logic.py`, `test_applist.py`, `test_inventory.py`, `test_classify.py`: schema/version/architectures/hidden/deprecated/removed app, UI-helper generation mismatch |
-| Security/core agent | executable-owned catalog activation/loader module mới; `helper.py`, `helper_actions.py`, `protected.py`, `debian/control`, `debian/install` | `test_helper_actions.py`, `test_protected.py`, `test_app_center_packaging.py`: untrusted path/env/symlink, executable metadata refused, lock, active atomicity, root helper never reads user cache, package ownership transition |
+| App Center | `catalog.py`, `ui/app.py`, `inventory.py`, `webview.py`, `ui/common.py`, `ui/search.py`, `ui/window.py`, `plan.py`, `applist.py`, `classify.py` | `tests/test_app_center_catalog.py` (`ValidationTests`), `test_install_links.py`, `test_app_center_logic.py`, `test_applist.py`, `test_inventory.py`, `test_classify.py`: schema/version/architectures/hidden/deprecated/removed app, UI-helper generation mismatch |
+| Bảo mật và hệ thống | executable-owned catalog activation/loader module mới; `helper.py`, `helper_actions.py`, `protected.py`, `debian/control`, `debian/install` | `test_helper_actions.py`, `test_protected.py`, `test_app_center_packaging.py`: untrusted path/env/symlink, executable metadata refused, lock, active atomicity, root helper never reads user cache, package ownership transition |
 | Catalog maintainer | package data mới; không sửa recipes/helper | validator fixtures: add/edit/hide/category/icons/featured, invalid targets, duplicate IDs, retired/tombstone semantics, catalog-only package upgrade không đổi executable |
-| QA/release agent | VM/APT repository fixture, package transactions | invalid InRelease/key/hash, expired repo, offline LKG, malformed/incompatible candidate, interrupted download/activation, rollback/replay, old→new và skip versions, installed app survives hard removal; kiểm tra apt/dpkg audit clean |
+| Kiểm thử | VM/APT repository fixture, package transactions | invalid InRelease/key/hash, expired repo, offline LKG, malformed/incompatible candidate, interrupted download/activation, rollback/replay, old→new và skip versions, installed app survives hard removal; kiểm tra apt/dpkg audit clean |
 
 `test_apps_api.py` có seam FakeOpener/Clock và tests strip install_command/cache/stale/malformed; tận dụng kiểu injection đó cho validator/fetch fixtures, không đổi website cache thành trusted catalog. `scan_cache.py` atomic replace là tham khảo cơ chế ghi, không kế thừa chính sách bỏ qua lỗi cho activation quan trọng. Tests phải chứng minh hành vi từ chối và bảo toàn active/installed apps, không chỉ assert constants hoặc đường dẫn.
 
-Không nhiều agent sửa cùng parser/helper/packaging đồng thời. App Center agent owns parser/UI; Security/core review root policy và package ownership trên commit riêng, QA dùng fixtures riêng. Master tích hợp sau baseline và review diff. Tài liệu này không cấp quyền publish repository/signing key; hạ tầng signed APT có thể chuẩn bị và kiểm thử local trong VM, public publication cần project owner.
+Chúng tôi tách phần đọc danh mục và giao diện khỏi phần kiểm tra quyền hệ thống. Mỗi tệp chỉ có một nhóm sửa trong cùng thời điểm. Nhóm kiểm thử dùng dữ liệu mẫu riêng. Sau khi đối chiếu với bản gốc, chúng tôi rà soát từng thay đổi trước khi tích hợp. Việc thử kho APT có chữ ký trong máy ảo không cấp quyền công bố kho hay khóa ký. Phát hành công khai cần được phê duyệt riêng.
 
 ## Trạng thái
 

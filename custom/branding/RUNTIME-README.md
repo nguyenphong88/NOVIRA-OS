@@ -71,7 +71,7 @@ All adapted source bytes are recorded in package inputs.json. Preinst verifies
 their exact current/retained hashes before any diversion, refuses foreign
 diversions or occupied backups, and retains the originals. Remove/purge restores
 retained files; arbitrary root writers are outside this package boundary. No
-baseline/staged rootfs or host was modified by this agent's package build/tests.
+baseline/staged rootfs or host was modified during package builds or tests.
 
 `apply_boot.py --iso-tree STAGED_ISO_TREE --assets RUNTIME_ASSET_DIRECTORY
 --backup NEW_OUTSIDE_DIRECTORY` changes display labels/countdown and original

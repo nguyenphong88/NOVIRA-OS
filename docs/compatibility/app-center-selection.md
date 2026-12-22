@@ -8,7 +8,7 @@ Ngoài gói, chờ xác minh nguồn, giấy phép và backend trước khi hi�
 
 ## Bản gốc trước khi duyệt
 
-Ngày đối chiếu 13/12/2026. Đây là phiếu lựa chọn để chủ dự án duyệt trước khi thay đổi danh mục.
+Ngày 13/12/2026, chúng tôi lập danh sách này để xem xét từng ứng dụng trước khi thay đổi danh mục.
 
 Mở `artifacts/qa/catalog-review/novira-apps.html` bằng trình duyệt trên máy. Bắt đầu ở **Gói gốc**, lọc theo nhóm hoặc tìm tên không dấu. Chọn **Hiện**, **Ẩn** hoặc để **Chưa chọn**. Chuyển sang **Tìm kiếm VNLF** nếu muốn đề xuất thêm ứng dụng. Nhấn **Xuất toàn bộ CSV** trước khi đóng để giữ kết quả, kể cả khi đang lọc. Trình duyệt có thể hạn chế lưu lựa chọn khi mở tệp trực tiếp. Bản `novira-apps.csv` trong cùng thư mục là phiếu trắng có thể sửa bằng bảng tính.
 

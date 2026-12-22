@@ -37,7 +37,7 @@ Tái lập với tên đích chưa tồn tại trên máy dựng. Sau đó chuy�
 
 ## Preview 10 R3B · 18/12/2026 · BLOCKED
 
-Chủ dự án yêu cầu [ảnh thử Bridge riêng](../compatibility/novira-preview10-r3b.md). SHA-256 bắt đầu bằng `08b2b59e`. Đối chiếu 2.220 gói với cùng dữ liệu USN như R3. Danh sách 352 gói dưới ngưỡng khớp hoàn toàn, trong đó có 19 gói mức High. 1.599 gói không khớp quy tắc. Không dùng số liệu này để chứng nhận Bridge, WineHQ hoặc ứng dụng tải sau. Tệp cục bộ `artifacts/qa/p10/r3b-live-usn.json`.
+Chúng tôi kiểm tra [ảnh thử Bridge riêng](../compatibility/novira-preview10-r3b.md). SHA-256 bắt đầu bằng `08b2b59e`. Đối chiếu 2.220 gói với cùng dữ liệu USN như R3. Danh sách 352 gói dưới ngưỡng khớp hoàn toàn, trong đó có 19 gói mức High. 1.599 gói không khớp quy tắc. Không dùng số liệu này để chứng nhận Bridge, WineHQ hoặc ứng dụng tải sau. Tệp cục bộ `artifacts/qa/p10/r3b-live-usn.json`.
 
 Phiên thử dev33 không có card mạng. Lab12.20 có lựa chọn riêng cho QR Zalo qua TLS 443 đến wpa.zaloapp.com, stc-chat.zdn.vn và qr-id.zaloapp.com. Giữ mặc định ngoại tuyến. Chưa xác nhận lưu lượng thật, thu hồi khi đang kết nối, cập nhật cùng tên miền, quyền truy cập trong phiên X11 hay tính an toàn của EXE. Không cấp quyền ký, tải tài liệu hoặc tự cập nhật. Kiểm tra lại đang dùng đúng runtime và nguồn cập nhật trước khi phân phối. Không xuất bản ảnh này.
 

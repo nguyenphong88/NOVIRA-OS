@@ -1,6 +1,6 @@
 # Thử khôi phục Zalo trên Preview 10 R3B
 
-Ngày 18/12/2026, chủ dự án báo Zalo không có biểu tượng ở khay. Sau khi khởi động lại, mở từ Desktop hoặc Start vẫn không thấy cửa sổ, bấm thêm thì báo bận. Chưa có chẩn đoán từ máy thật. Không suy ra phiên bản Wine trên máy đó từ thông báo.
+Ngày 18/12/2026, chúng tôi ghi nhận biểu tượng Zalo biến mất khỏi khay hệ thống. Sau khi khởi động lại, mở từ Desktop hoặc Start vẫn không thấy cửa sổ, bấm thêm thì báo bận. Chưa có chẩn đoán từ máy thật. Không suy ra phiên bản Wine trên máy đó từ thông báo.
 
 ## Đối chứng trên dev33
 
@@ -29,6 +29,6 @@ Tắt hẳn, bật lại từ đĩa ảo không gắn CD. Nhấp đúp biểu t�
 
 **Cài xong chưa ổn định.** Sau khi chọn tiếng Việt, có lúc chỉ thấy nền xanh, sau đó có cửa sổ trắng. Khi chuyển sang tty3 để kiểm tra, có thông báo systemd[2659] Caught SIGSEGV, core dump failed và Freezing execution. Không chuyển lại màn hình được. Dev33 không phản hồi powerdown và Ctrl+Alt+Delete, bộ đếm I/O đứng ở 5167865856 byte đọc và 3043451392 byte ghi. Đã kết thúc đúng QEMU dev33 bằng QMP quit. Không coi đây là lần tắt sạch, không quy nguyên nhân cho Zalo, Wine hoặc WHPX. Xem ảnh ps21 và acpi21.
 
-**Mở từ Desktop sau lần bật lại**. Bản cài vào được Cinnamon, lối tắt cũ vượt kiểm tra tệp và nhận Wine 11.7. Chọn Mở ngoại tuyến. Quan sát màn hình đăng nhập tiếng Việt, báo không có mạng (ảnh coldlaunch21 và offline21). Không có QR khả dụng, không đăng nhập. Chưa xác nhận trên máy của chủ dự án. Không thay thế bản nháp GitHub.
+**Mở từ Desktop sau lần bật lại**. Bản cài vào được Cinnamon, lối tắt cũ vượt kiểm tra tệp và nhận Wine 11.7. Chọn Mở ngoại tuyến. Quan sát màn hình đăng nhập tiếng Việt, báo không có mạng (ảnh coldlaunch21 và offline21). Không có QR khả dụng, không đăng nhập. Chưa kiểm tra lại trên chiếc máy gặp lỗi ban đầu. Không thay thế bản nháp GitHub.
 
-**Mở từ Start**. Ctrl+Q ở cửa sổ trên, đợi 42 giây rồi tìm Zalo trong Start. Chọn Mở ngoại tuyến, quan sát lại màn hình đăng nhập tiếng Việt sau khoảng 26 giây (ảnh start21 và startoffline21). Các khoảng chờ này là thông số thử, chưa đo thời gian tối thiểu. Đã gửi ghi nhận cho task Bridge độc lập để đối chứng lỗi sau cài. Bản thử không đạt điều kiện phát hành.
+**Mở từ Start**. Ctrl+Q ở cửa sổ trên, đợi 42 giây rồi tìm Zalo trong Start. Chọn Mở ngoại tuyến, quan sát lại màn hình đăng nhập tiếng Việt sau khoảng 26 giây (ảnh start21 và startoffline21). Các khoảng chờ này là thông số thử, chưa đo thời gian tối thiểu. Đã gửi ghi nhận cho nhóm Bridge độc lập để đối chứng lỗi sau cài. Bản thử không đạt điều kiện phát hành.

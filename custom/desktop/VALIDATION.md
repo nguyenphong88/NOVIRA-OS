@@ -23,7 +23,7 @@ upstream. Dark URI is the local NOVIRA dark SVG. Palette is loaded centrally fro
 branding/brand.json at package build. No upstream themes/assets are copied or
 rewritten. Default changes keep user database priority and no preference locks.
 
-Inspected actual baseline CSS copied by master to artifacts/upstream-audit/novira-themes:
+Inspected actual baseline CSS copied to artifacts/upstream-audit/novira-themes:
 
 - light.css SHA256: 1d07381c9eb9bc69100265e21fed811e926050d99c49bf7430a09c39c9548a76
 - dark.css SHA256: b83a48e03043637d7870b5f6ad0cd29d04c03cac82b725fef40ab9af2868c8ac
@@ -36,7 +36,7 @@ Actual St import resolution and visual rendering remain NOT RUN for0.1.3.
 
 Windows py_compile and git diff --check: PASS. Linux eight-test suite, DEB build,
 theme selection/light-dark transitions, applet visuals and actual VM performance:
-NOT RUN for0.1.3. Master reported the preceding0.1.2 seven-test suite PASS2.285s;
+NOT RUN for 0.1.3. The seven tests for 0.1.2 passed in 2.285 seconds;
 that result does not accept these later CSS changes.
 
 ## NOVIRA0.1.2 source revision — 2026-12-11

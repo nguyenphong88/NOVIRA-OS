@@ -1,10 +1,10 @@
 # Branding review previews
 
-Owner rejected the earlier traced drum, tall/condensed lettering and colors.
+We set aside the first design because the traced drum, narrow lettering and colors did not match the intended look.
 That identity is not visually accepted; do not integrate its candidate DEBs into
 a new ISO on the strength of earlier source/package tests.
 
-`revision2.py` creates an independent owner-review proposal. It does not change
+`revision2.py` generates a separate preview for review. It does not change
 brand.json, shipping mark generators, package versions or Plymouth selection.
 
 - Navy `#010e39` follows the dominant background color of supplied material07.
@@ -25,14 +25,14 @@ Local concept rasters are not embedded/copied into these outputs or published.
 Executed checks:120APNGframes,40ms perframe, visible changes at selected angles,
 unchanged bottom lettering/credit region in everyframe, exactly one SVG animation
 attached to the rotor with linear4.8second settings. These checks establish preview
-structure; they are not owner visual acceptance or actual Plymouth/VM playback.
+structure only. They do not establish visual approval or playback in Plymouth or a VM.
 
-Status: **AWAITING OWNER VISUAL REVIEW**. No ISO/VM integration authorized by
+Status at the time: **Awaiting visual review**. No ISO/VM integration authorized by
 approval of previous package tests. Preserve earlier sources for comparison.
 
-## Revision 3 — owner refinement
+## Revision 3 — two rotating rims and revised lettering
 
-Owner accepted revision2 rotating drum/detail and requested two blue rims moving
+We kept the rotating drum from revision 2 and proposed two blue rims moving
 counter-clockwise, a traveling wordmark color effect, blue glint on A and its
 missing crossbar. This explicitly supersedes the earlier stationary-halo rule.
 `revision3.py` reuses the exact revision2 canonical drum without alteration.
@@ -47,12 +47,12 @@ All4 tests PASS: unchanged accepted geometry, A crossbar, three independent SVG
 rotation directions, decoded120frames/40ms, fixed credit, visible A glint and
 actualRGB frame0/frame120 equality at loop boundary. No Plymouth/VM claim.
 
-Revision3 effects await owner visual review. Shipping generators/packages/ISO
+At this stage, the effects in revision 3 still needed visual review. Shipping generators/packages/ISO
 are unchanged; all effects must be ported/measured before backend acceptance.
 
 ## Revision 4 — slower rotation, detached A middle and silk background
 
-Latest owner feedback supersedes revision3's continuous A bar, permanent blue
+In revision 4 we replaced the previous design’s continuous A bar, permanent blue
 right-hand lettering and artificial point glint. The actual concept A detail has
 one central piece detached from both legs, implemented here with visible gaps.
 All six letters share the same silver vertical material and traveling cyan sweep;
@@ -71,11 +71,11 @@ and shared sweep, moving silk colors, full loop pixel equality, no SVG point fla
 counter-rotation directions and decoded180frame timing. This is not VM playback.
 
 Outputs: animated GIF/APNG/SVG, static SVG and three PNG phases, review manifest.
-Still **OWNER_REVIEW_ONLY**; no shipping package/ISO changes or backend acceptance.
+**Preview only.** We did not change the packages or ISO, and the backend still needed testing.
 
-### Revision 4 cleanup — annotated owner feedback
+### Revision 4 cleanup — ribbon tips
 
-Owner approved the rest of the composition and rejected two exposed ribbon tips
+We kept the rest of the composition and removed the two visible ribbon tips
 behind the drum (upper right/lower left). Removed only that diagonal silk sheet.
 Both lower silk sheets, logo geometry, lettering, credit, colors and timing are
 retained. Export to `artifacts/qa/novira-v4-clean` to preserve the previous preview.

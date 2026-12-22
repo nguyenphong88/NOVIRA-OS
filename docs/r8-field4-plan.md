@@ -1,25 +1,27 @@
 # Sau R8 Field 4 · Kế hoạch ngày 23/12/2026
 
-Giữ nền Mint 22.3 và Ubuntu 24.04 LTS. Mốc kế tiếp của 0.1 là cập nhật được máy đang dùng mà không phải cài lại hoặc mất thiết lập. Bảng này bổ sung [lộ trình](../ROADMAP.md) và [việc đang làm](../TASKS.md). Các phép thử mới bên dưới đều **chưa chạy**.
+Giữ nền Mint 22.3 và Ubuntu 24.04 LTS. Mốc kế tiếp của 0.1 là cập nhật được máy đang dùng mà không phải cài lại hoặc mất thiết lập. Bảng này bổ sung [lộ trình](../ROADMAP.md) và [việc đang làm](../TASKS.md). Chúng tôi đã mô phỏng một số lỗi ở S1 và B4. Các bước kiểm tra dưới đây trên máy đã cài vẫn **chưa chạy**.
 
 ## Mốc đã xác nhận và thứ tự thực hiện
 
-Chủ dự án đã thử Bridge Files6.ole2 trên máy thật. Kéo thả nhiều lần được, đôi lúc vùng nhận hiện chậm. Hai nút Màn hình nền và Tài liệu Zalo hoạt động trong hộp tệp hỗ trợ của Zalo đã cài, theo quyền từng thư mục. Chưa áp cho ứng dụng khác hoặc hộp chuyển kho. Giữ bản này để đối chiếu, đo độ trễ riêng trước khi đổi thêm.
+Trên máy thật, chúng tôi đã kéo thả nhiều tệp liên tiếp vào Zalo với Bridge Files6.ole2. Vùng nhận đôi lúc hiện chậm. Hai nút Màn hình nền và Tài liệu Zalo chỉ xuất hiện trong hộp tệp được hỗ trợ của Zalo đã cài, tùy quyền thư mục. Hộp chuyển kho và các ứng dụng khác vẫn giữ giao diện cũ. Chúng tôi sẽ dùng bản này để đo độ trễ khi thử bản sửa tiếp theo.
 
 | Mốc | Phụ trách | Kết quả phải có trước khi đi tiếp |
 | --- | --- | --- |
-| 1 · S1 | Xử lý lỗi | Bảo toàn nhấp đúp và Thông tin hệ thống qua cập nhật Mint trên máy đã cài |
-| 1 · B4 | Windows Bridge | Tên và trạng thái sau gỡ nhất quán giữa Bridge, Start và App Center, không xóa dữ liệu |
-| 1 · D6 | Desktop & UX | So sánh 100% và 125% trên màn hình 14 inch, một đường chỉnh giao diện, không phóng hai lần |
+| 1 · S1 | Hệ thống | Bảo toàn nhấp đúp và Thông tin hệ thống qua cập nhật Mint trên máy đã cài |
+| 1 · B4 | Windows Bridge | Bridge, Start và App Center hiển thị đúng tên và cùng ghi nhận khi gỡ ứng dụng. Dữ liệu vẫn còn |
+| 1 · D6 | Desktop & UX | So sánh 100% và 125% trên màn hình 14 inch, chỉnh tỷ lệ ở một nơi, tránh phóng to hai lần |
 | 1 · Q1 | QA & Release | Bảng ca thử độc lập, kết quả bản cũ cho S1, B4, D6 và danh sách điều kiện còn thiếu |
-| 2 · S2 | Xử lý lỗi | Từ Google mở được trình duyệt, quay lại được hoặc báo lỗi có thể xử lý |
-| 2 · B3 | Windows Bridge | Sau B4, gọn màn quản lý và kiểm tra đường cập nhật trước khi bỏ mục tải trùng |
+| 2 · S2 | Hệ thống | Từ Google mở được trình duyệt, quay lại được hoặc báo lỗi có thể xử lý |
+| 2 · B3 | Windows Bridge | Sau B4, sắp xếp lại danh sách ứng dụng và thử cập nhật Zalo trước khi bỏ mục tải trùng |
 | 2 · D5 → D7 | Desktop & UX | Rà xung đột phím theo ngữ cảnh, hoàn tác đúng thao tác trong Nemo |
 | 2 · Q2 | QA & Release | Kiểm từng gói đã nhận, nâng và hạ trên bản sao, thử kết hợp và phục hồi |
 | 3 · Q3 | QA & Release | Khi có ISO ứng viên, kiểm gói trong ảnh, Live, hệ đã cài và sau cập nhật |
 | Xuyên suốt | Điều phối | Giao việc, giữ phần dùng chung, duyệt gói, dựng ISO khi đủ điều kiện và sao lưu |
 
-Sau khi xác nhận quota tuần đã làm mới, điều phối giao S1, B4, D6 và Q1 cùng lượt. Q1 bắt đầu từ bản cũ, không phải đợi bản sửa. Mỗi nhóm đi tiếp khi xong mốc của mình. Q2 nhận từng gói khi có đủ phiên bản, băm và cách hoàn tác. Lỗi nghiêm trọng chặn gói liên quan. Giữ GridCraft ở nhánh riêng đến khi đối chứng không bỏ bước, đủ giá trị và Undo. Giữ UltraViewer sau Zalo, HTKK và iTaxViewer.
+Chúng tôi bắt đầu S1, B4, D6 và Q1 song song. Nhóm kiểm thử dùng bản cũ để ghi kết quả đối chiếu, sau đó thử từng gói khi có phiên bản, mã kiểm tra và hướng dẫn hoàn tác. Nếu phát hiện lỗi nghiêm trọng, chúng tôi tạm dừng tích hợp gói liên quan.
+
+Bản vá GridCraft chỉ được xem xét lại khi di chuyển đúng số ô, giữ đủ dữ liệu và hoàn tác chính xác. Với Bridge, chúng tôi ưu tiên Zalo, HTKK và iTaxViewer trước UltraViewer.
 
 ## QA độc lập và bàn giao
 
@@ -36,8 +38,8 @@ Mỗi ca ghi bản gốc, bản cần kiểm, môi trường, bước thử, k�
 ## S1 · Chống mất tùy chỉnh sau cập nhật
 
 1. Tạo bản sao R8 Field 4 đã cài, lưu điểm phục hồi đã thử. So bản gốc và bản có công cụ nhấp đúp r8.2. Ghi phiên bản gói, chủ sở hữu tệp, băm, Exec và tiến trình thực khi mở từ Start, Win+I và Cài đặt. So trước cập nhật, ngay sau, sau đăng xuất và sau khởi động nguội. Không kết luận từ bản Live.
-2. Thử cài lại cùng phiên bản, sau đó cập nhật thật từng gói Cinnamon và MintReport rồi cập nhật cùng đợt. Phân biệt tệp bị thay, lối vào bị đổi, cửa sổ cũ còn chạy và mã mới không tương thích. Công cụ nhấp đúp hiện chỉ xử lý nguồn đã nhận diện. Trình mở Thông tin hệ thống hiện có đường quay về MintReport gốc.
-3. Ưu tiên gói NOVIRA sở hữu điểm vào riêng và trang thông tin tối thiểu có thể hoạt động độc lập. Đọc đúng bản dựng NOVIRA, bản nền, kernel đang chạy và Cinnamon thực tế. Giữ công cụ chẩn đoán riêng. Nếu Mint đổi API, vẫn có trang cục bộ và nút sao chép, không tự mở giao diện tải lên. Không sửa tên bản nền để đánh lừa APT.
+2. Thử cài lại cùng phiên bản, sau đó cập nhật thật từng gói Cinnamon và MintReport rồi cập nhật cùng đợt. Phân biệt tệp bị thay, lối vào bị đổi, cửa sổ cũ còn chạy và mã mới không tương thích. Công cụ nhấp đúp hiện chỉ xử lý nguồn đã nhận diện. Khi gặp lỗi, Thông tin hệ thống có thể mở lại MintReport gốc.
+3. Ưu tiên đóng gói trang Thông tin hệ thống riêng để NOVIRA có thể mở trang này ngay cả khi MintReport thay đổi. Đọc đúng bản dựng NOVIRA, bản nền, kernel đang chạy và Cinnamon thực tế. Giữ công cụ chẩn đoán riêng. Nếu Mint đổi API, vẫn có trang cục bộ và nút sao chép, không tự mở giao diện tải lên. Không sửa tên bản nền để đánh lừa APT.
 4. Với lưới Settings, dùng cơ chế cấu hình được hỗ trợ nếu có. Nếu cần bản dẫn xuất, tạo trong vùng gói NOVIRA, theo phiên bản đã kiểm. Sau giao dịch dpkg, kiểm lại các tệp và điểm vào liên quan, cập nhật nguyên tử, chạy lặp an toàn. Lúc đăng nhập chỉ kiểm và báo một lần nếu có sai lệch. Nguồn lạ phải giữ đường mở Settings an toàn, thông báo cần tương thích và giữ cập nhật bảo mật hoạt động. Không ghi đè mù hoặc khóa phiên bản Mint.
 5. Nghiệm thu bằng chuột và touchpad. Một nhấp chỉ chọn, hai nhấp mở đúng một mục, Enter vẫn mở. Kiểm logo, tên, phiên bản, sao chép, không có nút Pastebin. Thử nguồn lạ, thiếu tệp, dpkg bận và gỡ gói. Không coi băm khớp là đủ.
 

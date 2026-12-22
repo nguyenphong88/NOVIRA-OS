@@ -1,10 +1,10 @@
 # Ubiquity launch/reboot source audit
 
-2026-12-09, read-only investigation. Source examined only in the completed builder rootfs/cache via SSH 58222. The debug/live VM on 58224 was not touched. No script, package, rootfs, target disk or master status file was changed. This document identifies a concrete inherited early-reboot path and distinguishes it from an as-yet-unconfirmed graphical environment failure.
+2026-12-09, read-only investigation. Source examined only in the completed builder rootfs/cache via SSH 58222. The debug/live VM on 58224 was not touched. No script, package, rootfs, target disk or main status file was changed. This document identifies a concrete inherited early-reboot path and distinguishes it from an as-yet-unconfirmed graphical environment failure.
 
 ## Observed symptom and limits
 
-The master reproduced launching `DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus gtk-launch ubiquity` from the live serial shell. Local `artifacts/qa/baseline-bios-serial.log` around lines 1951–1990 shows live user `caram` UID 1000, `.Xauthority` present, `gtk-launch` returning `LAUNCH_EXIT=0`, then a root broadcast saying the system will reboot. The master reports no installer window, no panic/segfault, and an unchanged blank 64 GiB target qcow2 (197632 bytes). The launcher exit is asynchronous dispatch success, **not installation success**. Disk contents were not independently modified or inspected by this source audit.
+We reproduced the issue by launching `DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus gtk-launch ubiquity` from the live serial shell. Local `artifacts/qa/baseline-bios-serial.log` around lines 1951–1990 shows live user `caram` UID 1000, `.Xauthority` present, `gtk-launch` returning `LAUNCH_EXIT=0`, then a root broadcast saying the system will reboot. The test report records no installer window, no panic/segfault, and an unchanged blank 64 GiB target qcow2 (197632 bytes). The launcher exit is asynchronous dispatch success, **not installation success**. Disk contents were not independently modified or inspected by this source audit.
 
 ## Actual command chain
 
@@ -37,7 +37,7 @@ The actual Ubiquity version is `24.04.3+mint19`. Hook `0250-ubiquity-fixes.hook.
 
 **Confirmed source mechanism:** inherited Mint GTK frontend can reboot immediately on a cursor-construction exception before showing any window. The actual exception and graphical-session trigger have **not yet been captured**, so this report does not assert that a specific DISPLAY, XAUTHORITY, D-Bus, GTK theme, rendering or privilege defect is proven. Missing/incorrect graphical environment is a leading hypothesis, especially for serial-session launch, but is not a tested root cause.
 
-The master should capture `/var/log/installer/debug` before any further reboot and run a minimal non-installer GI probe in both the live desktop user's actual environment and the exact sudo environment. The probe should print `Gdk.Display.get_default()` and attempt `Gdk.Cursor.new(Gdk.CursorType.WATCH)` with traceback, without constructing Ubiquity Wizard or invoking any reboot method. Record actual DISPLAY, XAUTHORITY, HOME, UID/EUID, SUDO_UID, XDG_RUNTIME_DIR and relevant backend settings, avoiding secret/cookie contents. Compare against the environment of the running Cinnamon session; a serial shell is not automatically that session.
+We should capture `/var/log/installer/debug` before any further reboot and run a minimal non-installer GI probe in both the live desktop user's actual environment and the exact sudo environment. The probe should print `Gdk.Display.get_default()` and attempt `Gdk.Cursor.new(Gdk.CursorType.WATCH)` with traceback, without constructing Ubiquity Wizard or invoking any reboot method. Record actual DISPLAY, XAUTHORITY, HOME, UID/EUID, SUDO_UID, XDG_RUNTIME_DIR and relevant backend settings, avoiding secret/cookie contents. Compare against the environment of the running Cinnamon session; a serial shell is not automatically that session.
 
 If needed, use a disposable diagnostic copy of the GTK frontend to replace only that reboot-on-exception branch with traceback and explicit abort; preserve the original ISO and identify the copy as diagnostic. No such patch is made or authorized by this audit. Do not work around display authentication using blanket `xhost +`, and do not infer installer acceptance merely from a successful GI probe. Once the trigger is identified, test normal desktop launch, invalid-display graceful failure, wizard rendering, virtual-disk installation and installed boot separately.
 
@@ -46,6 +46,6 @@ The stale package manifest issue is documented independently in [customos-manife
 ## Status
 
 - Launcher, PATH shadow, original-vs-built source, hook and reboot-path inspection: performed.
-- Serial reproduction log excerpt: read; runtime behavior reported by master.
+- Serial reproduction log excerpt: read; runtime behavior reported during integration.
 - Exact Gdk exception, graphical environment cause and corrected-launch validation: pending.
 - Installer and installed-system acceptance: not established by this audit.

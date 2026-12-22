@@ -8,7 +8,7 @@ The official product is NOVIRA, a project by Dong Duong Tech.
 
 ## Local UHD build and appearance
 
-For the owner build, copy the eight approved PNG files from
+For the internal test build, copy the eight approved PNG files from
 `artifacts/novira-landscapes/UHD` to the Linux build guest, then
 `export NOVIRA_UHD_DIR=/absolute/path/to/UHD` before **both** branding
 and desktop builds. Build fresh package roots, bump the branding version and

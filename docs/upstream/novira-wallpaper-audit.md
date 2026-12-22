@@ -1,6 +1,6 @@
 # NOVIRA wallpaper source audit
 
-Scope: static inspection of the pinned Windows checkout and existing CustomOS adapters on 2026-12-11. No VM, network-capture or newly built package acceptance is claimed by this report. Owner requests a few simple bundled static defaults; live wallpaper belongs to a later optional App Center application.
+Scope: static inspection of the pinned Windows checkout and existing CustomOS adapters on 2026-12-11. No VM, network-capture or newly built package acceptance is claimed by this report. We plan to ship a small selection of static wallpapers. Live wallpapers may follow as an optional App Center download.
 
 ## Findings
 

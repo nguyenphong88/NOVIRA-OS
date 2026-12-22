@@ -82,7 +82,7 @@ Không gọi bộ cài đó ở chế độ im lặng để bỏ qua câu hỏi.
 | UPD-03 | Mất mạng, hết dung lượng, dừng giữa chừng, hai cập nhật đồng thời, bản mới không mở. Thử phục hồi và đối chiếu dữ liệu. | NOT RUN |
 | UPD-04 | Sau reboot, mở từ Start, Desktop, taskbar và tệp liên kết. Gỡ một bản không mất dữ liệu của bản còn lại. | NOT RUN |
 
-Task Bridge lưu mã, kiểm thử và báo cáo trên `codex/novira-bridge`. Ghi commit, phiên bản gói, SHA-256, Wine, môi trường, phiên bản trước và sau, từng kết quả và lỗi còn lại. Tách kết quả mô phỏng, ứng dụng thật trong VM và thiết bị thật. Nhóm ISO kiểm tra lại gói trên hệ thống đích trước khi tích hợp. Không suy rộng kết quả thử ngoại tuyến sang quyền mạng.
+Nhóm Bridge lưu mã, kiểm thử và báo cáo trên `codex/novira-bridge`. Ghi commit, phiên bản gói, SHA-256, Wine, môi trường, phiên bản trước và sau, từng kết quả và lỗi còn lại. Tách kết quả mô phỏng, ứng dụng thật trong VM và thiết bị thật. Nhóm ISO kiểm tra lại gói trên hệ thống đích trước khi tích hợp. Không suy rộng kết quả thử ngoại tuyến sang quyền mạng.
 
 ## P2 · Tích hợp hệ thống
 

@@ -1,18 +1,35 @@
-# NOVIRA 0.1 · Tiến độ ngày 22/12/2026
+# NOVIRA 0.1 · Kết quả thử nghiệm ngày 23/12/2026
 
-**Preview 10 R7 là ISO thử nghiệm gần nhất.** Chưa có ISO công khai. Các gói thử riêng cần được kiểm tra trên đúng phiên bản trước khi đưa vào bộ cài.
+**R8 Field 4 là bản ISO nội bộ đang thử trên máy thật.** Chúng tôi chưa phát hành ISO công khai. Nếu bạn cài thêm Bridge, hai máy dùng cùng ISO có thể hoạt động khác nhau.
 
-| Bản dựng | Đã kiểm tra | Còn cần kiểm tra |
+## Cách kiểm tra bản đang dùng
+
+Trên R8 Field 4, mở Terminal và chạy hai lệnh sau. Lệnh đầu cho biết bộ cài ban đầu. Lệnh sau cho biết phiên bản Bridge hiện có trên máy.
+
+```sh
+cat /etc/novira-bridge-build
+dpkg-query -W novira-windows-bridge
+```
+
+Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `files6.ole2`, máy đã nhận bản vá riêng. Khi báo lỗi, bạn chỉ cần ghi hai phiên bản và thao tác gây lỗi.
+
+| Bản thử | Đã kiểm tra | Còn cần kiểm tra |
 | --- | --- | --- |
-| R7 | Cài mới và khởi động lại từ đĩa trên máy ảo BIOS và UEFI, 2 nhân, 4 GiB RAM | Phần cứng thật, độ ổn định và bảo mật |
-| Field 3 cho R7 | Cài ba gói thử rồi khôi phục ba gói gốc trên R7 Live ngoại tuyến | Tải và cài qua App Center, nhập tiếng Việt trong chat, chuyển tệp và chất lượng cuộc gọi trên thiết bị thật |
-| R8 | Trên bản sao R7 đã cài, APT nâng 340 gói và thêm 6 gói, gồm nhân Linux 7.0 HWE. Không gỡ gói nào | Xử lý màn hình đen khi khởi động UEFI mặc định rồi thử bộ cài mới |
+| R8 Field 4 và Bridge Files6.ole2 | Kéo nhiều tệp liên tiếp vào Zalo trên máy thật. Hộp chọn tệp mở được hai thư mục đã cấp quyền | Đo thời gian chờ vùng nhận tệp và kiểm tra lại sau khi nâng cấp |
+| ISO R8 Field 4 | Cài và khởi động lại từ đĩa trên máy ảo BIOS và UEFI. Máy BIOS đọc, ghi được tệp trên USB giả lập | Màn hình đen không liên tục, USB thật, lỗi sau cập nhật Mint và đánh giá bảo mật |
+| R8 thử trên bản sao R7 | Nâng 340 gói, thêm 6 gói, gồm Linux 7.0 HWE. Không gỡ gói nào | Kết quả này chỉ áp dụng cho bản sao R7 |
+| [Field 3 cho R7](novira-r7-source.md) | Cài ba gói thử rồi khôi phục ba gói gốc trên R7 Live ngoại tuyến | Chưa kiểm tra đầy đủ tải ứng dụng, gõ và gọi trên cấu hình này |
+| R7 | Cài mới và khởi động lại từ đĩa trên máy ảo BIOS và UEFI, 2 nhân, 4 GiB RAM | Độ ổn định, phần cứng và bảo mật |
 
 ## R7
 
 Trên máy ảo BIOS, nhóm thử đã kiểm tra tìm kiếm bằng `Super + S`, tự lưu ảnh khi nhấn `Print Screen`, nhấp đúp trong Cài đặt hệ thống và bỏ nút tải báo cáo lên mạng. Tab PPA không còn mục CaramOS. Một số gói nền vẫn mang phiên bản tùy chỉnh từ dự án gốc.
 
 ## R8
+
+Sau khi cập nhật Mint trên máy đã cài, chúng tôi nhận được phản hồi rằng một lần nhấp lại mở mục trong Cài đặt hệ thống. Trang Thông tin hệ thống cũng trở về giao diện Mint và hiện nút tải lên Pastebin. [Kế hoạch kiểm tra](r8-field4-plan.md) tách hai lỗi này để kiểm tra từng gói cập nhật.
+
+### Lượt thử đầu tiên trên bản sao R7
 
 Giữ Linux Mint 22.3 và Ubuntu 24.04 LTS. Đợt thử dùng 344 gói từ Ubuntu Noble Security cùng Firefox và gói ngôn ngữ từ Mint. Kiểm tra trạng thái cài đặt và phụ thuộc đã đạt. Phạm vi này chưa bao quát mọi ứng dụng và nguồn phần mềm.
 
@@ -24,6 +41,10 @@ Máy ảo UEFI được cấp 2 nhân và 4 GiB RAM. Lượt đầu dừng ở m
 
 ## Bridge
 
+**Zalo trên R8 Field 4.** Chúng tôi đã thử được camera và chuyển kho dữ liệu sang Documents/Zalo trên máy thật. ZaloCap hoạt động khi cài Files5.2. Với Files6.ole2, hai nút **Màn hình nền** và **Tài liệu Zalo** mở đúng thư mục đã cấp quyền trong hộp mở và lưu tệp của Zalo. Hộp chọn thư mục chuyển kho vẫn dùng giao diện cũ. Các ứng dụng Windows khác chưa có hai nút này.
+
+**Các lần thử trước trên R7 và các gói riêng**
+
 | Ứng dụng | Kết quả và giới hạn |
 | --- | --- |
 | Zalo PC 26.11.12 | R7 nhận diện ứng dụng đã cài. Field 3 bổ sung thẻ tải trong App Center và lựa chọn quyền theo phiên. Ở bản thử riêng dùng thiết bị âm thanh ảo, phía nhận đã thấy cả cuộc gọi thoại và video. Chưa xác nhận truyền âm thanh và hình ảnh bằng thiết bị thật. |
@@ -31,7 +52,7 @@ Máy ảo UEFI được cấp 2 nhân và 4 GiB RAM. Lượt đầu dừng ở m
 | iTaxViewer 2.9.3 | Một cấu hình thử đã mở tờ khai và lưu PDF. Còn lỗi với hồ sơ mới và thao tác bàn phím trong chế độ thường. |
 | UltraViewer | Chưa xác nhận điều khiển từ xa ổn định. Ưu tiên hiện tại là Zalo, HTKK và iTaxViewer. |
 
-**Lưu ý về Zalo.** Trong Field 3, gõ có dấu đã hiện trực tiếp ở ô email thử. Phím `Ctrl + Alt + S` gọi Flameshot để chọn vùng, `Esc` để hủy. Nút chụp tích hợp của Zalo vẫn lỗi. Khi bật ổ D, ứng dụng đọc được toàn bộ thư mục Tài liệu và ghi được thư mục con Zalo. Khi cấp mạng, ứng dụng có thể truy cập cả mạng nội bộ.
+**Riêng với Field 3.** Trong lần thử này,, gõ có dấu đã hiện trực tiếp ở ô email thử. Phím `Ctrl + Alt + S` gọi Flameshot để chọn vùng, `Esc` để hủy. Nút chụp tích hợp của Zalo vẫn lỗi. Khi bật ổ D, ứng dụng đọc được toàn bộ thư mục Tài liệu và ghi được thư mục con Zalo. Khi cấp mạng, ứng dụng có thể truy cập cả mạng nội bộ.
 
 Chưa bật nâng cấp tự động Zalo. Bộ cài 26.11.12 từng gọi trình gỡ 26.11.11 và hỏi xóa dữ liệu. Xem [quy trình đánh giá cập nhật](architecture/novira-bridge-updates.md).
 

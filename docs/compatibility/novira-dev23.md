@@ -20,7 +20,7 @@ APT completed rc=0 with warnings on unreachable remote fallback sources. Local p
 
 ## Lab11
 
-Owner observed lab9.1 on hardware. Zalo downloaded and installed, Wine configuration visible, shortcut present in Start, app failed to open. Treat as FAILED. dev11 and dev13 had also not established launch. Current experiment selects the single versioned main program when unambiguous, tries software rendering for Zalo, waits on wineserver in its private namespace, uses no display for initialization only, and keeps user confirmation. No sign-in, network access or real data in QA.
+Field feedback for lab9.1 came from a physical machine. Zalo downloaded and installed, Wine configuration visible, shortcut present in Start, app failed to open. Treat as FAILED. dev11 and dev13 had also not established launch. Current experiment selects the single versioned main program when unambiguous, tries software rendering for Zalo, waits on wineserver in its private namespace, uses no display for initialization only, and keeps user confirmation. No sign-in, network access or real data in QA.
 
 Linux unit tests 40/40. Lab11 DEB SHA-256 43dfc52a29f4457e00ebc9879f41d2cc3c4336e9f4a55df690d9a3946c1c9223. Verified CD, dry run and upgrade from lab10 in Live. Bridge uses a new 3200 MiB tmpfs for test prefixes because the remaining Live root overlay was 2.1 GiB. GIO MSI confirmation followed by Cancel, zero prefix files and no wineserver. Nemo double click on ZaloSetup-26.11.12.exe (dddef07c11683561c6abe19c07bbc6202214136325d6b4b39311587a16a15eb8), confirmed x86 prompt. Native preparation window observed, both kernel32 and msiexec files created. Evidence dev23-msi11.png, dev23-zalo11-confirm.png, dev23-zalo11-init2.png.
 
@@ -36,7 +36,7 @@ Live VM Linux 40/40 tests before DEB, ace8aa806ee5050785a8c52cb8bf074a3cb2d7fdf5
 
 ## 2026-12-16 • Zalo launch FAILED and lab11.2
 
-Preview 7 offline Live, 2 vCPU, 8 GiB. Lab11 produced matching Desktop and Start entries for Zalo-26.11.12/Zalo.exe. After upgrading to lab11.1, gio launch of the Start entry with confirmation and --disable-gpu yielded Wine 9 virtual_setup_exception stack overflow, CrBrowserMain Zl after 6m51 and an unmapped 420x644 window. No usable UI. No login attempted. This reproduces the symptom without proving the cause on the owner's laptop. Local filtered evidence in artifacts/qa/dev23-results.log.
+Preview 7 offline Live, 2 vCPU, 8 GiB. Lab11 produced matching Desktop and Start entries for Zalo-26.11.12/Zalo.exe. After upgrading to lab11.1, gio launch of the Start entry with confirmation and --disable-gpu yielded Wine 9 virtual_setup_exception stack overflow, CrBrowserMain Zl after 6m51 and an unmapped 420x644 window. No usable UI. No login attempted. This reproduces the symptom without proving the cause on the original test laptop. Local filtered evidence in artifacts/qa/dev23-results.log.
 
 The group size for the 256px DIB was 8232 instead of 270376 bytes. Lab11.2 accepts this truncated length only for a matching checked layout. The new module with the unchanged installed decoder extracted a 256px PNG from the installed Zalo.exe. tools/customos/qa-zalo-shortcut.py used a temporary destination and substituted Desktop directory, compared both entries and validated the executable Desktop file, name and PNG reference. Exit 0, 14809 bytes, PNG SHA-256 0857c8226a4a35e7caa8fcc0874200a02d18fa6e41b20443f731eb07f1c15b7d.
 

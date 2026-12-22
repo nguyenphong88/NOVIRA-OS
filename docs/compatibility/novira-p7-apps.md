@@ -1,6 +1,6 @@
 # Rà soát ứng dụng cài sẵn sau Preview 7
 
-Ngày 16/12/2026. Chủ dự án ghi nhận nhãn cài đặt, logo Thông tin hệ thống và Chuyển dữ liệu sai trên máy thật. ISO Preview 7 hiện hành vẫn còn các lỗi này.
+Ngày 16/12/2026. Khi thử trên máy thật, chúng tôi nhận thấy nhãn cài đặt, logo Thông tin hệ thống và Chuyển dữ liệu hiển thị sai. ISO Preview 7 hiện hành vẫn còn các lỗi này.
 
 ## Bằng chứng
 

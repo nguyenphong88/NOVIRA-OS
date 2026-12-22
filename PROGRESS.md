@@ -1,12 +1,18 @@
 # NOVIRA đang ở đâu?
 
-**23/12/2026 · Phân công năm task.** Desktop & UX và QA & Release đã có nhánh và thư mục riêng. Hai task đang chờ. [Lượt song song đầu tiên](docs/r8-field4-plan.md) gồm S1, B4, D6 và Q1, do điều phối khởi động sau khi kiểm tra quota tuần mới. Chưa chạy máy ảo hoặc tạo gói trong lượt chuẩn bị này.
+**23/12/2026 · R8 Field 4 trên máy thật**
 
-**23/12/2026 · [Sau R8 Field 4](docs/r8-field4-plan.md)**. Trên máy thật, chủ dự án xác nhận Files6.ole2 kéo thả nhiều lần được, đôi lúc hiển thị chậm. Hai nút thư mục của Zalo hoạt động. Sau cập nhật Mint có báo cáo mất nhấp đúp và giao diện Thông tin hệ thống. Hai task đã đối chiếu mã, ưu tiên tái hiện S1 và B4. Chưa có gói sửa mới hoặc ISO mới trong đợt này.
+Bản vá Bridge Files6.ole2 cho phép kéo nhiều tệp liên tiếp từ màn hình nền vào Zalo. Hai nút trong hộp chọn tệp mở đúng thư mục. Vùng nhận tệp đôi lúc hiện chậm. [Cách kiểm tra phiên bản](docs/tinh-trang.md) giúp phân biệt gói cài thêm với bộ cài gốc.
+
+Sau cập nhật Mint, một số tùy chỉnh trong Cài đặt hệ thống và Thông tin hệ thống đã trở về mặc định. Chúng tôi cũng đang kiểm tra vì sao một số ứng dụng Windows hiện tên chung hoặc vẫn còn trong danh sách sau khi gỡ. Khi mô phỏng thay đổi của MintReport, chúng tôi thấy NOVIRA mở lại giao diện gốc. Chúng tôi cũng tái hiện được lỗi tên ứng dụng và lỗi danh sách sau khi gỡ bằng dữ liệu mẫu. Cần đối chiếu với máy đã cài trước khi kết luận nguyên nhân.
+
+[Các việc tiếp theo](TASKS.md) gồm sửa lỗi sau cập nhật, quản lý ứng dụng Windows, thống nhất tỷ lệ hiển thị và kiểm thử độc lập. Chưa có ISO mới thay Field 4.
+
+## Các mốc trước đây
 
 **22/12/2026 · [R7, Field 3 và bản thử R8](docs/tinh-trang.md)**
 
-R7 đã cài mới và khởi động lại trên máy ảo BIOS và UEFI. Bộ thử Field 3 cho Zalo và App Center được kiểm tra riêng. Bản sao hệ R7 đã nhận các gói bảo mật, giữ Mint 22.3 và Ubuntu 24.04 LTS. Máy UEFI 2 nhân, 4 GiB RAM chạy được nhân Linux 7.0.0-44 khi dùng đồng hồ ảo. Lượt mặc định dừng ở màn hình đen. Chưa dựng ISO R8.
+R7 đã cài mới và khởi động lại trên máy ảo BIOS và UEFI. Bộ thử Field 3 cho Zalo và App Center được kiểm tra riêng. Bản sao hệ R7 đã nhận các gói bảo mật, giữ Mint 22.3 và Ubuntu 24.04 LTS. Máy UEFI 2 nhân, 4 GiB RAM chạy được nhân Linux 7.0.0-44 khi dùng đồng hồ ảo. Lượt mặc định dừng ở màn hình đen. Tại thời điểm thử trên bản sao R7, chúng tôi chưa dựng ISO R8.
 
 **19/12/2026 · Mã nguồn R5 và kiểm thử Bridge riêng**
 

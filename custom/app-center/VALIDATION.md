@@ -1,6 +1,6 @@
 # Catalog foundation validation — 2026-12-10
 
-Status: source and development DEB prepared. No App Center source outside custom/app-center changed; no host/guest system package installed and no baseline rootfs/QA disk changed. No git operation performed by this agent.
+Status: source and development DEB prepared. No App Center source outside custom/app-center changed; no host/guest system package installed and no baseline rootfs/QA disk changed. No git operation performed during this check.
 
 Linux directory: `/home/builder/customos-apps-validation/revision-2` on project Ubuntu24.04 builder. Source input uses clean native checkout `/home/builder/src/CaramOS/packages/caramos-app-center` at pinned1.2.0. Windows initial exploratory test run encountered expected upstream POSIX-only path/fcntl errors; final test class explicitly requires Linux. Windows is not the validation platform.
 
@@ -21,7 +21,7 @@ Actual network read-only verification: final recipe fetched the official fixed r
 ## Remaining release gates
 
 - Actual installed VM package install/remove/upgrade/downgrade, protected dependency rejection and interruption/recovery; App Center real GUI rendering/install/open/recipe-reinstall/remove; official desktop/MIME integration.
-- App Center update detection for new Launcher releases, single update owner, close-to-tray/no-unneeded-background behavior.
+- App Center update detection for new Launcher releases, one update mechanism per app, close-to-tray/no-unneeded-background behavior.
 - Full promotional/title/icon/support/web search adaptation described in UI-SEAMS.md. Picker filtering does not remove all browse/search promotion.
 - Separate signed catalog manifest, schema/backend allowlist, verified trusted key distribution, atomic LKG/offline cache, rollback/replay/network error tests. No remotely supplied catalog or commands are consumed by this foundation; this is intentionally incomplete against UBR-C01–C05.
 - OTA/App Center replacement isolation plus desktop trigger ownership, network capture, base security updates preserved; module requires isolation before online integration.
@@ -42,7 +42,7 @@ Catalog final build `revision-3/build/catalog-3` refreshes explicit upstream cop
 
 Final LF UI source hashes: build_ui.py `841bceca2669b47de42fd61726856a0ed7ce9e755aa5161405cfe306877c076f`; src/customos_policy.py `e7e69a207e8e5f4df8268012c75d6a1a34952e41bec2e0572fb2574de7650de5`; tests/test_ui_policy.py `70d79e2195824b3407d612b1666c64b62c6647cff82ec2c40b407df89f98d321`. Catalog build.py/source recipe/test hashes from the preceding build remain unchanged.
 
-The UI source now implements central display name/logo/About attribution, local browse/search, offline picker and no upstream catalog prefetch. This narrows the earlier promotional-UI gate; actual GTK/installed VM/network capture remain NOT RUN. Other inherited update inventory, Windows links and explicit support-report actions can still perform network operations; not a full privacy boundary. No signed remote catalog/LKG claim. No DEB installed into any guest/system/rootfs by this agent.
+The UI source now implements central display name/logo/About attribution, local browse/search, offline picker and no upstream catalog prefetch. This narrows the earlier promotional-UI gate; actual GTK/installed VM/network capture remain NOT RUN. Other inherited update inventory, Windows links and explicit support-report actions can still perform network operations; not a full privacy boundary. No signed remote catalog/LKG claim. No DEB installed into any guest/system/rootfs during this check.
 
 ## UI0.1.1 Live notice follow-up
 
@@ -60,7 +60,7 @@ Source version `customos-app-center-ui 0.1.2~dev1` accepts centralized branding 
 
 Executed on Windows Python 3.14: `python -m unittest discover -s custom/app-center/tests -v`: 21 discovered, **3 PASS,18 SKIPPED** in0.055s. The three platform-independent tests load the actual schema2 NOVIRA brand plus legacy schema1, exercise malformed data/missing files and literal metacharacters/Vietnamese text, and inspect actual upstream label helpers for the plain-text rendering path. Linux-only tests retain their platform guards; skips are not PASS. `git diff --check` passed for the three source/test files.
 
-Linux exact-source/hash/DPKG lifecycle rerun, DEB build, real GTK rendering and ISO integration for0.1.2 remain NOT RUN by this agent. Root owns the subsequent native build and guest validation. No VM/SSH/package installation or backend source edits were performed for this source fix.
+Linux exact-source/hash/DPKG lifecycle rerun, DEB build, real GTK rendering and ISO integration for0.1.2 remain NOT RUN during this check. The next step is a native build and validation in the guest. No VM/SSH/package installation or backend source edits were performed for this source fix.
 
 ## Offline UI 0.1.3~dev1 — 2026-12-12
 

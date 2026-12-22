@@ -1,13 +1,13 @@
 # Preview 5 · Phản hồi máy thật ngày 14/12/2026
 
-Nguồn là chủ dự án. Máy báo lỗi tắt nguồn là Dell Latitude 7480, Core i5, RAM 8 GB, ổ 256 GB. Chưa rõ GPU, driver, chế độ khởi động và tình trạng nháy ở từng phiên Live hoặc đã cài. Không suy rộng sang máy khác. Giữ số gốc để đối chiếu với [tiến độ sau Preview 5](novira-preview6-work.md).
+Chúng tôi ghi nhận lỗi tắt nguồn trên Dell Latitude 7480, Core i5, RAM 8 GB, ổ 256 GB. Chưa rõ GPU, driver, chế độ khởi động và tình trạng nháy ở từng phiên Live hoặc đã cài. Không suy rộng sang máy khác. Giữ số gốc để đối chiếu với [tiến độ sau Preview 5](novira-preview6-work.md).
 
 ## P0 · Ưu tiên an toàn dữ liệu
 
 1. **Quay lại trong bộ cài.** Ở trang có ba lựa chọn song song Windows, cài sạch và tùy chọn, chọn cài sạch rồi quay lại một bước thì không tiếp tục được. Hiện phải lùi hai bước. Tái hiện trên bản sao đĩa ảo có bố cục tương ứng, thử chuyển cả ba lựa chọn. Kiểm tra nút Tiếp tục, đích chọn và nội dung xác nhận. Không để lựa chọn xóa đĩa cũ còn hiệu lực sau khi đổi phương án. Không thử trên phân vùng thật.
 9. **Xóa nhầm.** Menu chuột phải mặc định chỉ cho chuyển vào Thùng rác, phím Delete cũng vậy. Ẩn xóa vĩnh viễn khỏi menu thường. Shift+Delete yêu cầu xác nhận rõ. Kiểm tra khôi phục, nhiều tệp, NTFS, USB, thư mục mạng và nơi không có thùng rác. Không âm thầm chuyển thành xóa vĩnh viễn.
 
-## P1 · Các nhóm có thể triển khai song song sau khi có quota
+## P1 · Các hạng mục có thể thực hiện song song
 
 ### Desktop và Nemo
 

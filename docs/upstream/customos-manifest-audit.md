@@ -1,6 +1,6 @@
 # Built ISO package manifest audit
 
-Read-only audit on builder SSH port 58222, 2026-12-09. No debug/live VM, source, code, rootfs or project status documents were changed. ISO inspected: `CaramOS-1.5.4.5-cinnamon-amd64.iso`, SHA256 `dfd426c80c6e35aece37e168a04be6626c2af26ba94c1dcf54c78dac96342e91`. Baseline build success and BIOS Live Cinnamon were reported by the master; this audit independently checks package metadata, not installer acceptance.
+Read-only audit on builder SSH port 58222, 2026-12-09. No debug/live VM, source, code, rootfs or project status documents were changed. ISO inspected: `CaramOS-1.5.4.5-cinnamon-amd64.iso`, SHA256 `dfd426c80c6e35aece37e168a04be6626c2af26ba94c1dcf54c78dac96342e91`. Baseline build success and BIOS Live Cinnamon were reported separately; this audit independently checks package metadata, not installer acceptance.
 
 ## Verified mismatch
 
@@ -55,7 +55,7 @@ Therefore the stale LibreOffice lines do **not by themselves reinstall LibreOffi
 | Removal policy digest unchanged; absent desktop file stays absent | REQUIRED after fix |
 | Repeated repack generates deterministic metadata; wrong/residual status cannot enter full inventory | REQUIRED after fix |
 | All manifest hashes covered by regenerated ISO md5sum; final SHA256 recorded | REQUIRED after fix |
-| VM install/reboot with Fcitx5/Lotus/CaramOS packages retained; live-only installer packages removed; no LibreOffice returned | REQUIRED, master owns runtime QA |
+| VM install/reboot with Fcitx5/Lotus/CaramOS packages retained; live-only installer packages removed; no LibreOffice returned | REQUIRED, requires runtime testing during integration |
 | Legacy desktop/minimal-policy fixture for an edition that actually uses it | REQUIRED if that path is supported |
 
 This report does not authorize modifications to upstream source or physical disks. Only this audit document was written.

@@ -27,7 +27,7 @@ No Timeshift or general pre-update system snapshot integration was found by text
 
 Source evidence: current upstream feed `packages/caramos-ota/etc/apt/sources.list.d/caramos-ppa.sources` points at Launchpad `vietnamlinuxfamily/caram-os`, noble, scoped keyring. `caramos_ota/app_center.py` downloads signed latest.json from upstream GitHub releases, validates manifest fields and SHA256 and only installs newer versions. Keep equivalent trust checks while replacing distribution-specific identity/endpoints/package names/timers/keys in CustomOS, and test upstream package updates cannot overwrite CustomOS files. Signed metadata authenticity, dependency resolution, architecture and version compatibility are separate checks. Pin and verify selected package artifacts; do not treat HTTPS alone as package signing.
 
-No private release key belongs in source or ISO. Use a temporary test repository and ephemeral test key in isolated VM to test valid/invalid signatures before any real release. Keep published stable keys controlled by project owner; no public publish was authorized.
+No private release key belongs in source or ISO. Use a temporary test repository and ephemeral test key in isolated VM to test valid/invalid signatures before any real release. Keep published stable keys under the control of the designated release authority; no public publish was authorized.
 
 ## Privacy / endpoint inventory
 

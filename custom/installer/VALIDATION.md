@@ -11,9 +11,9 @@ Unsigned review artifacts under `/home/builder/customos-installer-validation/`, 
 - `customos-installer_0.1.1_all.deb`: SHA256 `a990adc48877aeee8dbb9e8e36393ddc8f2a4f5c5a717e1bdf79948d87e02047`.
 - `customos-live-integrity-policy_0.1.1_all.deb`: SHA256 `d10f3e0e530016abdc258668a60f6ccc86fd036b1f427db818ec8318fe684b4a`.
 
-No package installed or active unit changed by this task. Actual genuine Live positive condition/check execution, installed condition skip rather than failure, and package removal/update behavior remain **NOT RUN** and required before integration acceptance. The 0.1.0 history below remains intact.
+No package installed or active unit changed during these tests. Actual genuine Live positive condition/check execution, installed condition skip rather than failure, and package removal/update behavior remain **NOT RUN** and required before integration acceptance. The 0.1.0 history below remains intact.
 
-Master checks after final build: Windows source SHA256 matched the packaged LF source identity `8bdd8bc80f24b08f62c8174bb254a3f06f4dd8ef29f4422f6a5c7599544772bc`; downloaded DEB independently matched `5922e01d010a433f576fc5f2c850f08cf1cbab1d25c04dfb0f8559afce9547f5`. Running this source as the ordinary builder user on the installed Ubuntu builder rejected the non-Live environment with exit1, before installer launch. No package was installed by that check.
+Final build checks. Windows source SHA256 matched the packaged LF source identity `8bdd8bc80f24b08f62c8174bb254a3f06f4dd8ef29f4422f6a5c7599544772bc`; downloaded DEB independently matched `5922e01d010a433f576fc5f2c850f08cf1cbab1d25c04dfb0f8559afce9547f5`. Running this source as the ordinary builder user on the installed Ubuntu builder rejected the non-Live environment with exit1, before installer launch. No package was installed by that check.
 
 Independent final static review found no remaining confirmed privilege-escalation blocker in this revision, while retaining explicit runtime limits: noninteractive sudo relies on the upstream Live policy/cached authentication; probe and privileged installer environments differ; X11 and user-owned cookies are not sandboxes. Actual Live normal launch, negative cases and removal remain NOT RUN. This is not security certification or release acceptance.
 

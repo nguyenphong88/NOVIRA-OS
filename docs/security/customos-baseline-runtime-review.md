@@ -1,12 +1,12 @@
 # Baseline downloaded runtime code review
 
-Date: 2026-12-09, Asia/Saigon. Review target: completed baseline rootfs `/home/builder/src/CaramOS/build/squashfs` inside the isolated project build VM, accessed read-only over SSH localhost:58222. CaramOS source pin: `0da43babd28467a667dfd05e55ad8fff3ac862c6`. Review performed after the master reported baseline build completion; guest manifest time `2026-12-09T11:17:18.953960+00:00` (18:17:18 local).
+Date: 2026-12-09, Asia/Saigon. Review target: completed baseline rootfs `/home/builder/src/CaramOS/build/squashfs` inside the isolated project build VM, accessed read-only over SSH localhost:58222. CaramOS source pin: `0da43babd28467a667dfd05e55ad8fff3ac862c6`. Review performed after the baseline build was reported complete; guest manifest time `2026-12-09T11:17:18.953960+00:00` (18:17:18 local).
 
 This is a bounded static review before first offline Live boot, not full security certification, malware clearance, dynamic network audit or acceptance of CustomOS. No applet, action, remote script, physical disk operation or document was executed by this review. No guest/source modifications were made. File transfer/hash verification is completed; the earlier quota-blocked attempt alone was not considered evidence.
 
 ## Snapshot and integrity evidence
 
-Ignored evidence under `artifacts/upstream-audit/runtime-review/` contains actual copies of Cinnamenu, weather, CaramOS control-center/help/printer applets, installed extensions, Nemo actions, system panel dconf and user skeleton .config. `guest-manifest.json` records relative guest path, bytes and SHA256. `snapshot-verification.json` confirms **709 files checked, zero mismatches** between copies and a subsequent read of the stable completed rootfs. This verifies the reviewed snapshot, not equivalence to a separately re-extracted ISO filesystem. The master must preserve ISO checksum/build provenance and repeat if rootfs changes.
+Ignored evidence under `artifacts/upstream-audit/runtime-review/` contains actual copies of Cinnamenu, weather, CaramOS control-center/help/printer applets, installed extensions, Nemo actions, system panel dconf and user skeleton .config. `guest-manifest.json` records relative guest path, bytes and SHA256. `snapshot-verification.json` confirms **709 files checked, zero mismatches** between copies and a subsequent read of the stable completed rootfs. This verifies the reviewed snapshot, not equivalence to a separately re-extracted ISO filesystem. We must preserve ISO checksum/build provenance and repeat if rootfs changes.
 
 Selected SHA256 anchors:
 
@@ -26,7 +26,7 @@ Actual panel dconf enables Cinnamenu, grouped-window-list, systray, caramos-prin
 
 Installed extensions found are Blur Overview 2.0.0 and Cinnamon Dynamic Wallpaper 2.4. Owning Cinnamon XML `org.cinnamon.gschema.xml` defines `enabled-extensions` default `[]`; no enabling override or skeleton entry was found in inspected config. This is configuration evidence, not observation of loaded extensions. Watermark was not present in final copied extension directory despite an install attempt in build hook.
 
-Autostart inventory includes App Center --first-run, Driver Check --autostart, OTA notifier --autostart, theme apply, Lotus, CaramOS lab session, plus Mint update/report and desktop services. Listing an autostart entry does not establish that OnlyShowIn/conditions permit it or that its helper ran; helper chains outside copied applets need separate audit. An offline boot should use an isolated VM without writable host shares/passthrough and dummy users/data, under the master's VM configuration.
+Autostart inventory includes App Center --first-run, Driver Check --autostart, OTA notifier --autostart, theme apply, Lotus, CaramOS lab session, plus Mint update/report and desktop services. Listing an autostart entry does not establish that OnlyShowIn/conditions permit it or that its helper ran; helper chains outside copied applets need separate audit. An offline boot should use an isolated VM without writable host shares/passthrough and dummy users/data, under the recorded VM configuration.
 
 ## Cinnamenu findings
 
@@ -68,6 +68,6 @@ Upstream OTA stats defaults ON without readable STATS=no and contacts `/api/acti
 
 ## Disposition
 
-Proceed only with the master's planned isolated **offline** Live VM baseline smoke and dummy user data. Do not enable optional weather/extensions, invoke disk-format actions, run arbitrary root menu commands or use hostile-file action tests during that smoke. This is a limited risk disposition based on reviewed paths, not a guarantee that the full OS is safe.
+Proceed only with the planned isolated **offline** Live VM baseline smoke and dummy user data. Do not enable optional weather/extensions, invoke disk-format actions, run arbitrary root menu commands or use hostile-file action tests during that smoke. This is a limited risk disposition based on reviewed paths, not a guarantee that the full OS is safe.
 
 Remaining release gates: exact ISO/rootfs equivalence or re-extraction evidence; effective loaded applet/extensions/defaults; no-network startup observation; downstream autostart/helper audit; Nemo filename handling tests/remediation; constrained calculator handling; privacy-consent defaults; dependency pinning/licenses; CustomOS update/telemetry isolation; update/restore and functional acceptance tests. No runtime behavior PASS is assigned by static review.

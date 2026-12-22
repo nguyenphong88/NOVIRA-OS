@@ -12,11 +12,11 @@ A project by Dong Duong Tech
 
 NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho người Việt đã quen dùng Windows. Chúng tôi muốn bạn có thể bật máy, gõ tiếng Việt, tìm tài liệu và cài ứng dụng mà không cần mở Terminal.
 
-**NOVIRA 0.1 Preview 10 R7** là bản thử gần nhất. R7 đã cài đặt và khởi động lại trên hai máy ảo BIOS và UEFI. Kiểm thử máy thật và đánh giá bảo mật vẫn đang tiếp tục. Chưa có ISO công khai để tải về.
+**Chúng tôi đang thử nghiệm NOVIRA 0.1 Preview 10 R8 Field 4.** Bản này dùng Cinnamon trên Linux Mint 22.3 và Ubuntu 24.04 LTS. Chúng tôi đã cài và khởi động lại trên máy ảo BIOS và UEFI. Trên một số lượt thử, màn hình vẫn đen khi khởi động. Chưa có ISO công khai để tải về.
 
-**R8 đang thử nghiệm trên bản sao R7.** Dự án giữ Linux Mint 22.3 và Ubuntu 24.04 LTS. Sau khi cập nhật các gói bảo mật, máy ảo UEFI 2 nhân, 4 GiB RAM đã chạy Linux 7.0 HWE khi dùng đồng hồ ảo. Lượt khởi động mặc định còn bị màn hình đen. Xem [kết quả theo bản dựng](docs/tinh-trang.md) và [mục lục tài liệu](docs/README.md).
+Nếu bạn đang thử R8, hãy ghi cả tên bản vá khi báo lỗi. Chẳng hạn, **Files6.ole2** là gói Bridge cài thêm. Với gói này, chúng tôi đã kéo liên tiếp nhiều tệp từ màn hình nền vào Zalo trên máy thật. Đôi lúc vùng nhận tệp hiện hơi chậm.
 
-R7 giữ Bridge của R6, có thể dùng cả mạng nội bộ khi mở Zalo. [Field 3](docs/novira-r7-source.md) là bộ thử riêng sau R7 cho Zalo PC và App Center. Bộ thử đưa mục tải vào **Ứng dụng Windows**, cho chọn quyền truy cập tài liệu và thiết bị theo phiên.
+[Xem kết quả từng bản](docs/tinh-trang.md) · [Những việc cần làm trước bản 0.1](ROADMAP.md) · [Mục lục tài liệu](docs/README.md)
 
 ## Một vòng quanh màn hình làm việc
 
@@ -29,7 +29,7 @@ R7 giữ Bridge của R6, có thể dùng cả mạng nội bộ khi mở Zalo. 
 
 Tùy ứng dụng. Khi bạn nhấp đúp một tệp EXE hoặc MSI, **NOVIRA Windows Bridge** sẽ hỏi trước khi chạy. Bridge dùng Wine và mặc định dành một thư mục cấu hình riêng cho mỗi ứng dụng. Thư mục này không cách ly ứng dụng khỏi dữ liệu cá nhân.
 
-Trong R7, mở **Kho ứng dụng → Ứng dụng Windows** để xem các bản cài mà Bridge nhận diện được. [Tình trạng từng ứng dụng](docs/tinh-trang.md#bridge) phân biệt chức năng có sẵn với bản vá đang thử riêng.
+Mở **Kho ứng dụng → Ứng dụng Windows** để xem danh sách. Một số ứng dụng như HWiNFO và 7-Zip có thể hiện tên chung hoặc vẫn còn trong danh sách sau khi gỡ. Xem [kết quả thử từng ứng dụng](docs/tinh-trang.md#bridge).
 
 Trong [bài thử nâng cấp từ 26.11.11 lên 26.11.12](docs/architecture/novira-bridge-updates.md), bộ cài đã tự mở trình gỡ bản cũ và hỏi xóa dữ liệu. Chúng tôi chưa xác nhận quy trình nâng cấp an toàn cho dữ liệu thật. Hãy xem [tiến độ kiểm thử](PROGRESS.md) trước khi dùng NOVIRA cho công việc hằng ngày.
 

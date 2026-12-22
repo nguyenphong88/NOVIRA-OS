@@ -1,17 +1,19 @@
 # Tài liệu NOVIRA OS
 
-**Bản thử gần nhất là Preview 10 R7.** R8 đang được kiểm thử trên bản sao R7. Dự án chưa phát hành ISO công khai.
+**Chúng tôi đang thử R8 Field 4 trên máy thật.** Một số tính năng của Zalo cần bản vá Bridge cài thêm. Chưa có ISO công khai.
 
 | Bạn muốn biết | Đọc ở đâu |
 | --- | --- |
 | NOVIRA hướng đến ai? | [Mục tiêu và phạm vi](../PROJECT.md) |
-| R7 đã kiểm tra những gì? R8 thay đổi gì? | [Tiến độ R7 và R8](tinh-trang.md) |
+| Máy của tôi đang dùng bản nào? Files6 có sẵn trong ISO không? | [Cách phân biệt các bản thử](tinh-trang.md) |
 | Zalo PC, HTKK và iTaxViewer dùng được đến đâu? | [Ứng dụng Windows](tinh-trang.md#bridge) |
 | Lỗi phím mũi tên trong GridCraft đã hết chưa? | [Ứng dụng văn phòng](tinh-trang.md#gridcraft) |
-| Bản tiếp theo cần sửa gì? | [Tiến độ](../PROGRESS.md) và [việc đang làm](../TASKS.md) |
+| Chúng tôi đang sửa gì? | [Việc đang làm](../TASKS.md) và [kế hoạch thử trên R8](r8-field4-plan.md) |
 | Muốn thay đổi giao diện hoặc danh mục ứng dụng? | [Thiết kế](../DESIGN.md) và [quyết định kỹ thuật](../DECISIONS.md) |
 | Cần chuẩn bị gì để gửi mã? | [Đóng góp](../CONTRIBUTING.md) |
 | Dự án kiểm tra bản phát hành như thế nào? | [Bảo mật và quyền riêng tư](security/novira-release-review.md) |
+
+[Lộ trình](../ROADMAP.md) giải thích điều kiện phát hành. [Nhật ký thay đổi](../CHANGELOG.md) ghi những điểm mới. [Hướng dẫn cập nhật](../UPDATELOG.md) cho biết khi nào cần cài thêm gói.
 
 ## Tra cứu kỹ thuật
 

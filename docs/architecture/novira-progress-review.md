@@ -19,7 +19,7 @@ Nếu loại riêng Bridge khỏi thang điểm, các nhóm còn lại đạt 46
 
 ## Sai lệch và cách xử lý
 
-1. Các bổ sung được chủ dự án duyệt gồm NOVIRA, Bridge sớm, Mister, ảnh 4K và phục hồi. Đường kỹ thuật Cinnamon/Mint, ứng dụng native và APT vẫn giữ nguyên. Tiến độ bị lệch về tạo preview trước khi khép thử nghiệm cài lại và nâng cấp. Không cộng kết quả dev5 hay Preview 5 cho Preview 7.
+1. Chúng tôi thống nhất bổ sung NOVIRA, Bridge sớm, Mister, ảnh 4K và phục hồi. Đường kỹ thuật Cinnamon/Mint, ứng dụng native và APT vẫn giữ nguyên. Tiến độ bị lệch về tạo preview trước khi khép thử nghiệm cài lại và nâng cấp. Không cộng kết quả dev5 hay Preview 5 cho Preview 7.
 2. ROADMAP và các dòng TASKS cũ chưa theo kịp dev6 và dev22. Giữ lịch sử, lấy báo cáo gần nhất của đúng ISO làm căn cứ. Xem PROGRESS.md ngày 12/12 và 16/12.
 3. Lỗi CRLF lab9 lọt vì kiểm tra checksum và chạy unittest chưa gọi trực tiếp hai launcher. Từ lab9.1 giữ LF, kiểm tra shebang, bắt buộc thử launcher trên Linux.
 4. PPA CaramOS còn cấp Fcitx5 và Fastfetch. Cần đối chiếu phiên bản, nguồn ký thay thế và kiểm thử gõ trước khi chuyển. Tắt ticket không chứng minh toàn hệ không có kết nối ra ngoài.

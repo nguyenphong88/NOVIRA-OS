@@ -25,7 +25,7 @@ Actual tree names differ from some high-level documentation: `build/squashfs` is
 
 Use an isolated Ubuntu 24.04 x86-64 VM with its own Linux ext4 filesystem, a virtual disk, network access and root restricted to the guest. Keep source, extracted rootfs and caches on that filesystem. Transfer the Windows checkout by Git clone/bundle into the guest, then check out the recorded commit and initialize pinned submodules. A Windows checkout is useful for audit but is not the rootfs workspace: Unix permissions, executable bits, ownership, symlinks and device entries must survive extraction and overlay copying.
 
-WSL2 with source under the Linux filesystem can be evaluated after authorized host setup; it has not been tested here. Do not build directly under `/mnt/e/customOS`. Do not enable Windows features or install virtualization software without the owner's permission.
+WSL2 with source under the Linux filesystem can be evaluated after authorized host setup; it has not been tested here. Do not build directly under `/mnt/e/customOS`. Do not enable Windows features or install virtualization software without permission from the person responsible for the host.
 
 The upstream Docker recipe uses Ubuntu 24.04, `privileged: true`, the repository mounted at `/app`, and `/dev:/dev`. It requires a functioning Linux Docker engine with loop/mount/chroot support; Docker availability alone does not prove the recipe works on Windows. A privileged container can access its Linux host's devices, so the dedicated Linux VM is the preferred boundary. No physical disk is needed for ISO build or installer QA.
 

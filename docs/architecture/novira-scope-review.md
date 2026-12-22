@@ -9,7 +9,7 @@ So sánh yêu cầu đầu tiên với các bổ sung đến b9a5527. Đối chi
 | App Center | Kế thừa, thêm ArtCraft | Thêm Mister, lọc theo phiếu, thay icon, tách gói danh mục. Kiểm thử cài, cập nhật, gỡ và ngôn ngữ riêng. |
 | EXE/MSI | Nghiên cứu sau khi ổn định v0.1 | Đã đưa Bridge giai đoạn 1 lên trước để thử. Thêm Wine32, kiến trúc kép, xác nhận, MIME, prefix và kiểm thử từng ứng dụng. Đây là thay đổi lớn nhất cho vòng tích hợp hiện tại. |
 | Cập nhật và phục hồi | Cô lập OTA, giữ cập nhật bảo mật, chuẩn bị rollback | Thêm kiểm thử Timeshift và thiết kế danh mục ký số. Restic, USB phục hồi và reset đầy đủ thuộc các mốc sau. |
-| Phát hành | Không công khai | Được công khai mã nguồn đã kiểm tra trên GitHub của chủ dự án. ISO, khóa, ảnh đĩa, bộ cài thử và tài nguyên chưa rõ quyền vẫn giữ riêng. |
+| Phát hành | Không công khai | Được công khai mã nguồn đã kiểm tra trong kho GitHub của NOVIRA. ISO, khóa, ảnh đĩa, bộ cài thử và tài nguyên chưa rõ quyền vẫn giữ riêng. |
 
 ## Thứ tự kiểm chứng
 

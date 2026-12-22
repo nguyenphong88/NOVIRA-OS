@@ -34,7 +34,7 @@ Sau khi tắt hẳn, khởi động lại không gắn ISO hoặc đĩa QA. Firm
 
 R4 dùng lab12.21. Đối chứng về Zalo chạy trên dev33 trước khi dựng, không tính là kết quả của R4. Gói lab12.24 chưa được nhập vào nhánh ISO.
 
-Theo biên bản nhánh codex/novira-bridge ở các mốc 217fff9, 2b22e7a, 89b8d40, dev26 được khôi phục trên lớp ghi riêng, đĩa gốc giữ nguyên băm. Sau nâng từ lab12.23 lên lab12.24, 134/134 bài kiểm tra Linux đạt. CRM mở đến trước đăng nhập, ảnh Start đúng, Desktop còn lưu ảnh cũ trong phiên. HTKK mở lại hồ sơ mẫu. iTaxViewer thoát khi mở XML, UltraViewer chưa đạt. Lần khởi động lạnh thứ hai dừng ở đăng nhập do kiểm duyệt tự động chưa cho phép công cụ nhập mật khẩu QA. Dev26 đã tắt sạch, hai lớp đĩa kiểm tra không lỗi. Chỉ task Bridge tiếp tục trên lớp khôi phục.
+Theo biên bản nhánh codex/novira-bridge ở các mốc 217fff9, 2b22e7a, 89b8d40, dev26 được khôi phục trên lớp ghi riêng, đĩa gốc giữ nguyên băm. Sau nâng từ lab12.23 lên lab12.24, 134/134 bài kiểm tra Linux đạt. CRM mở đến trước đăng nhập, ảnh Start đúng, Desktop còn lưu ảnh cũ trong phiên. HTKK mở lại hồ sơ mẫu. iTaxViewer thoát khi mở XML, UltraViewer chưa đạt. Lần khởi động lạnh thứ hai dừng ở đăng nhập do kiểm duyệt tự động chưa cho phép công cụ nhập mật khẩu QA. Dev26 đã tắt sạch, hai lớp đĩa kiểm tra không lỗi. Chỉ nhóm Bridge tiếp tục trên lớp khôi phục.
 
 ## Kiểm tra Zalo trên R4 sau lần cài BIOS
 
@@ -44,7 +44,7 @@ Tắt bằng menu hệ điều hành. Bật lại không ISO và không CD phụ
 
 **Chặn xác nhận độ ổn định.** Sau khi Zalo đã đóng và không còn tiến trình khớp bộ lọc, bước mở serial và kiểm kê ban đầu thành công. Khoảng 21 giờ 42, trước khi chạy thử APT, Linux không còn phản hồi phím, chuyển VT, serial hoặc yêu cầu tắt ACPI. Hai mẫu đếm I/O QMP cùng 1.237.881.856 byte đọc và 80.332.800 byte ghi trên ổ qa, CPU tiến trình host vẫn tăng. Chưa biết nguyên nhân. QMP đã dừng dev34. Lưu trạng thái RAM thất bại vì WHPX báo thiếu hỗ trợ di chuyển trạng thái CPU. Tệp checkpoint-58248.json chỉ ghi lỗi. Không tự chạy lại, không sửa đĩa đang bị khóa. Bước kế tiếp là xác nhận quyền đóng riêng dev34, kiểm tra lại PID/cổng rồi dùng lớp ghi mới để đọc nhật ký phiên trước.
 
-**Nhánh Bridge riêng.** Task Bridge báo dev26 đã dùng mật khẩu QA được chủ duyệt, lab12.24 mở từ hai lối tắt sau khi bật lại. Theo báo cáo b4a9194, lab12.25 đưa cửa sổ bị che lên trước từ Desktop và khôi phục cửa sổ thu nhỏ từ Start trên dev26 P9. PID không đổi, Ctrl+Q thoát. Nhóm ISO đã kiểm tra băm gói 41.152 byte `e397ba22f06c53dc3e474ae67410a948b21f56c602f32bf5bd4b04836bb5248a`, đối chiếu 12 tệp và xác nhận dev35 có libXRes.so.1 amd64. Cần thử lại với X11, khi không nhận diện được cửa sổ và khi có nhiều cửa sổ trên bản sao R4. Chưa nhập nhánh, chưa thay gói trên R4 hay duyệt mạng.
+**Nhánh Bridge riêng.** Theo kết quả thử bằng thông tin xác thực đã được phê duyệt trên dev26, lab12.24 mở từ hai lối tắt sau khi bật lại. Theo báo cáo b4a9194, lab12.25 đưa cửa sổ bị che lên trước từ Desktop và khôi phục cửa sổ thu nhỏ từ Start trên dev26 P9. PID không đổi, Ctrl+Q thoát. Nhóm ISO đã kiểm tra băm gói 41.152 byte `e397ba22f06c53dc3e474ae67410a948b21f56c602f32bf5bd4b04836bb5248a`, đối chiếu 12 tệp và xác nhận dev35 có libXRes.so.1 amd64. Cần thử lại với X11, khi không nhận diện được cửa sổ và khi có nhiều cửa sổ trên bản sao R4. Chưa nhập nhánh, chưa thay gói trên R4 hay duyệt mạng.
 
 ### Bàn giao dev26 tại 52485b2
 
