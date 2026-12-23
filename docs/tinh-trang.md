@@ -33,9 +33,10 @@ Sau khi cập nhật Mint trên máy đã cài, chúng tôi nhận được ph�
 
 | Tình huống | Đã kiểm tra | Còn cần xác nhận |
 | --- | --- | --- |
-| Cập nhật Cinnamon | Danh sách gói trong Field 4 thiếu thành phần giúp khôi phục nhấp đúp khi Cinnamon thay tệp | Thử nâng cấp trên bản đã cài và kiểm tra lại bằng chuột, bàn di |
+| Cập nhật Cinnamon | Trên R8 Live, gói thử nhận được tín hiệu cập nhật khi tệp đã có bản vá nhấp đúp. Sau khi hoàn tác, cả hai tệp được kiểm tra đều khớp bản ban đầu | Thử nâng Cinnamon trên hệ đã cài và kiểm tra lại bằng chuột, bàn di |
 | Thông tin hệ thống | Trong mô phỏng, nếu MintReport thay đổi hoặc thiếu tệp, trang NOVIRA vẫn hiện thông tin và có nút Sao chép | Mở từ Cài đặt sau khi nâng Mint thật |
-| Ứng dụng Windows | App Center nhận ra HWiNFO và 7-Zip ở các vị trí cài đặt đã thử. Tên hiển thị không cho biết phiên bản có thể cập nhật | Sau khi xóa tệp chạy trong mô phỏng vẫn còn một dòng tên chung. Cần thử gỡ, hủy và cài lại |
+| Gỡ 7-Zip 26.06 | Trên máy ảo, chúng tôi chạy trực tiếp trình gỡ của 7-Zip và mô phỏng bước xác nhận. Sau khi gỡ, cả hai danh sách đều trống. Cài lại chỉ có một dòng | Thao tác từ đầu đến cuối trong giao diện Bridge, kiểm tra lối tắt và khởi động lại |
+| Gỡ HWiNFO | Với hồ sơ giả, hủy thì ứng dụng vẫn hiện. Xác nhận gỡ thì dòng đó biến mất. Cài lại chỉ hiện một lần | Thử với bộ cài HWiNFO thật và hồ sơ có sẵn |
 | Laptop 14 inch Full HD | Khi mô phỏng chuyển tỷ lệ toàn màn hình lên 125%, phần phóng chữ và thanh tác vụ tự động được bỏ đi để tránh phóng hai lần | Thử trên máy thật với một màn hình, sau đó cắm thêm màn hình ngoài |
 
 Đây là kết quả thử trên mã đang phát triển. Chưa có ISO hay bản cập nhật công khai cho các thay đổi này.

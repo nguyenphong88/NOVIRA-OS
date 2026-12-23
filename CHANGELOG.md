@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 23/12/2026 · Gỡ ứng dụng Windows và kiểm tra nhấp đúp
+
+Bản thử xử lý trường hợp 7-Zip đã gỡ nhưng vẫn hiện trong danh sách vì Wine còn giữ bản sao trình gỡ. Bridge hỏi lại trước khi ẩn ứng dụng và giữ thư mục dữ liệu. Chúng tôi cũng đã kiểm tra gói duy trì nhấp đúp trong Cài đặt hệ thống trên R8 Live.
+
 ## 23/12/2026 · Hệ thống · S1
 
 Thử trang thông tin cục bộ khi MintReport thay đổi. Phát hiện bản Field 4 thiếu thành phần duy trì nhấp đúp sau cập nhật Cinnamon.

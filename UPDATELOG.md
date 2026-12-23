@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 23/12/2026 · Gỡ ứng dụng Windows và kiểm tra nhấp đúp
+
+Các thay đổi đang thử riêng trên máy ảo. Bạn chưa cần cài gì. Chúng tôi đã thử khôi phục trình kiểm kê cũ và gỡ gói duy trì nhấp đúp. Bản sửa gỡ 7-Zip vẫn cần kiểm tra qua giao diện và sau khi khởi động lại. Nếu còn một dòng thừa, hãy giữ nguyên thư mục ứng dụng để tránh mất dữ liệu.
+
 ## 23/12/2026 · Hệ thống · S1
 
 Chưa có gói mới để cài. Chúng tôi sẽ kiểm tra từng thay đổi trên máy đã cài và thử lại sau khi cập nhật Mint.

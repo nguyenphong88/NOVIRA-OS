@@ -1,5 +1,7 @@
 # NOVIRA đang ở đâu?
 
+**23/12/2026 · [Thử gỡ ứng dụng trên R8 Live](docs/tinh-trang.md#r8).** Chúng tôi đã cài 7-Zip, gỡ rồi cài lại trên máy ảo 2 nhân, RAM 4 GB. Sau khi xác nhận gỡ, cả Bridge và App Center đều bỏ 7-Zip khỏi danh sách. Khi cài lại, mỗi danh sách chỉ có một dòng. Tệp dữ liệu mẫu vẫn còn. Với HWiNFO, chúng tôi mới thử bằng dữ liệu giả.
+
 **23/12/2026 · Sau khi ghép các bản sửa.** Trong mô phỏng, trang Thông tin hệ thống vẫn mở được khi MintReport thay đổi. App Center đã hiện đúng tên HWiNFO và 7-Zip ở các vị trí cài đặt đã thử. Chúng tôi cũng đã thử chuyển tỷ lệ màn hình từ 100% lên 125% rồi về 100%. [Kết quả và giới hạn](docs/tinh-trang.md#r8) giúp bạn phân biệt thay đổi đang thử với tính năng có sẵn trong ISO.
 
 **23/12/2026 · Kết quả thử riêng.** Chúng tôi đã thử trang Thông tin hệ thống dự phòng khi MintReport thay đổi và cách nhận diện tên HWiNFO, 7-Zip. Các bài thử mô phỏng cho kết quả bước đầu, chưa kiểm tra trên máy đã cài. Việc gỡ ứng dụng, tỷ lệ 125% và chia sẻ trong mạng văn phòng vẫn cần kiểm tra. Các thay đổi này chưa có trong ISO.
