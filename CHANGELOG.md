@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 24/12/2026 · Khi ứng dụng đã gỡ vẫn còn trong danh sách
+
+Trong bản thử B4.4, Bridge cho phép ẩn hồ sơ trống còn sót lại sau khi gỡ ứng dụng. Bridge kiểm tra lại hồ sơ trước khi bạn xác nhận và giữ nguyên tệp dữ liệu. App Center tự cập nhật danh sách khi nhận thay đổi từ Bridge.
+
 ## 23/12/2026 · Gỡ ứng dụng Windows và kiểm tra nhấp đúp
 
 Bản thử xử lý trường hợp 7-Zip đã gỡ nhưng vẫn hiện trong danh sách vì Wine còn giữ bản sao trình gỡ. Bridge hỏi lại trước khi ẩn ứng dụng và giữ thư mục dữ liệu. Chúng tôi cũng đã kiểm tra gói duy trì nhấp đúp trong Cài đặt hệ thống trên R8 Live.

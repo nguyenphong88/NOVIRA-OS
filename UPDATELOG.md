@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 24/12/2026 · Khi ứng dụng đã gỡ vẫn còn trong danh sách
+
+Chúng tôi đang thử riêng trên máy ảo R8. Nếu bạn còn thấy tên ứng dụng đã gỡ, hãy giữ nguyên thư mục Wine. Trong bản thử, bạn có thể mở Bridge → Quản lý, kiểm tra tên và mã hồ sơ rồi chọn **Ẩn hồ sơ trống đã gỡ…**. Chỉ xác nhận khi đã gỡ ứng dụng cuối cùng trong hồ sơ đó. Cài lại bằng cùng bộ cài sẽ làm mục này hiện lại. Khi quay về bản cũ, dòng thừa có thể xuất hiện lại.
+
 ## 23/12/2026 · Gỡ ứng dụng Windows và kiểm tra nhấp đúp
 
 Các thay đổi đang thử riêng trên máy ảo. Bạn chưa cần cài gì. Chúng tôi đã thử khôi phục trình kiểm kê cũ và gỡ gói duy trì nhấp đúp. Bản sửa gỡ 7-Zip vẫn cần kiểm tra qua giao diện và sau khi khởi động lại. Nếu còn một dòng thừa, hãy giữ nguyên thư mục ứng dụng để tránh mất dữ liệu.
