@@ -1,5 +1,21 @@
 # Những thay đổi của NOVIRA OS
 
+## 23/12/2026 · Hệ thống · S1
+
+Thử trang thông tin cục bộ khi MintReport thay đổi. Phát hiện bản Field 4 thiếu thành phần duy trì nhấp đúp sau cập nhật Cinnamon.
+
+## 23/12/2026 · App Center · B4
+
+Thử nhận diện HWiNFO và 7-Zip. Danh sách ứng dụng sau khi gỡ vẫn cần kiểm tra.
+
+## 23/12/2026 · Giao diện · D6
+
+Thử dùng mục Màn hình của Cinnamon để chỉnh tỷ lệ toàn giao diện. Cỡ chữ và thanh tác vụ vẫn có thể chỉnh riêng.
+
+## 23/12/2026 · Kiểm thử · Q1
+
+Ghi [kết quả sau khi ghép bản sửa](docs/tinh-trang.md#r8) và những bước còn cần kiểm tra trên máy thật.
+
 ## 23/12/2026 · Điều phối · Đối chứng đợt đầu R8
 
 Ghi [kết quả thử riêng](PROGRESS.md) cho Thông tin hệ thống và tên ứng dụng Windows. Chưa xác nhận ứng dụng biến mất khỏi danh sách sau khi gỡ.

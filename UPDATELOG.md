@@ -1,5 +1,21 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 23/12/2026 · Hệ thống · S1
+
+Chưa có gói mới để cài. Chúng tôi sẽ kiểm tra từng thay đổi trên máy đã cài và thử lại sau khi cập nhật Mint.
+
+## 23/12/2026 · App Center · B4
+
+Nếu vẫn thấy tên ứng dụng sau khi gỡ, hãy giữ lại dữ liệu và ghi phiên bản Bridge khi báo lỗi. Không cần xóa thư mục ứng dụng bằng tay.
+
+## 23/12/2026 · Giao diện · D6
+
+Đang thử trên cấu hình mô phỏng. Bản đang dùng trên máy của bạn không thay đổi.
+
+## 23/12/2026 · Kiểm thử · Q1
+
+Chưa phát hành ISO mới. Không cần cài lại máy để theo dõi đợt thử này.
+
 ## 23/12/2026 · Điều phối · Đối chứng đợt đầu R8
 
 R8 Field 4 vẫn giữ nguyên. Chưa có gói cập nhật để cài trong lượt này. Không cần thay đổi cấu hình hoặc cài lại máy.

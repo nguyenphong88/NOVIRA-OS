@@ -29,6 +29,17 @@ Trên máy ảo BIOS, nhóm thử đã kiểm tra tìm kiếm bằng `Super + S`
 
 Sau khi cập nhật Mint trên máy đã cài, chúng tôi nhận được phản hồi rằng một lần nhấp lại mở mục trong Cài đặt hệ thống. Trang Thông tin hệ thống cũng trở về giao diện Mint và hiện nút tải lên Pastebin. [Kế hoạch kiểm tra](r8-field4-plan.md) tách hai lỗi này để kiểm tra từng gói cập nhật.
 
+### Các thay đổi đang thử sau Field 4
+
+| Tình huống | Đã kiểm tra | Còn cần xác nhận |
+| --- | --- | --- |
+| Cập nhật Cinnamon | Danh sách gói trong Field 4 thiếu thành phần giúp khôi phục nhấp đúp khi Cinnamon thay tệp | Thử nâng cấp trên bản đã cài và kiểm tra lại bằng chuột, bàn di |
+| Thông tin hệ thống | Trong mô phỏng, nếu MintReport thay đổi hoặc thiếu tệp, trang NOVIRA vẫn hiện thông tin và có nút Sao chép | Mở từ Cài đặt sau khi nâng Mint thật |
+| Ứng dụng Windows | App Center nhận ra HWiNFO và 7-Zip ở các vị trí cài đặt đã thử. Tên hiển thị không cho biết phiên bản có thể cập nhật | Sau khi xóa tệp chạy trong mô phỏng vẫn còn một dòng tên chung. Cần thử gỡ, hủy và cài lại |
+| Laptop 14 inch Full HD | Khi mô phỏng chuyển tỷ lệ toàn màn hình lên 125%, phần phóng chữ và thanh tác vụ tự động được bỏ đi để tránh phóng hai lần | Thử trên máy thật với một màn hình, sau đó cắm thêm màn hình ngoài |
+
+Đây là kết quả thử trên mã đang phát triển. Chưa có ISO hay bản cập nhật công khai cho các thay đổi này.
+
 ### Lượt thử đầu tiên trên bản sao R7
 
 Giữ Linux Mint 22.3 và Ubuntu 24.04 LTS. Đợt thử dùng 344 gói từ Ubuntu Noble Security cùng Firefox và gói ngôn ngữ từ Mint. Kiểm tra trạng thái cài đặt và phụ thuộc đã đạt. Phạm vi này chưa bao quát mọi ứng dụng và nguồn phần mềm.
