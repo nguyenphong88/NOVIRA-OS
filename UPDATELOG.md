@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 24/12/2026 · R8 Field 5 · F5-P1
+
+Bạn chưa cần cài thêm gì ở bước này. Chúng tôi còn phải thử nâng trực tiếp từ Field 4, cài mới và khởi động lại trên máy ảo trước khi giao bản thử.
+
 ## 24/12/2026 · Tên ứng dụng Windows trong App Center
 
 Chúng tôi đã thử nâng và hạ đồng thời Bridge và trình kiểm kê trên R8 Live. Khi mở lại danh sách, ứng dụng đã cài có thể hiện tên mới mà vẫn giữ mã bản cài. Khi quay về bộ cũ, bạn có thể thấy lại tên chung. Bản thử chưa được xác nhận trên máy thật.

@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 24/12/2026 · R8 Field 5 · F5-P1
+
+Chúng tôi đã kiểm tra bộ gói cho Bridge, App Center, camera và tính năng nhấp đúp trong Cài đặt hệ thống. Bước kiểm tra mới giúp phát hiện gói cũ hoặc bị bỏ sót trước khi tạo ISO.
+
 ## 24/12/2026 · Tên ứng dụng Windows trong App Center
 
 Bridge B4.6 và App Center đọc tên do ứng dụng đăng ký trong Wine. Bạn không cần chờ chúng tôi thêm từng tên vào danh mục. Nếu không xác định được tên, App Center vẫn giữ mục “Ứng dụng Windows”. Các chương trình dùng chung một hồ sơ được nhóm trên cùng một dòng.
