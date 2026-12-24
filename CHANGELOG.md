@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 24/12/2026 · Bridge B4.5 và kiểm tra nhấp đúp
+
+Trong bản thử B4.5, ứng dụng đã gỡ vẫn ẩn khi thứ tự ổ đĩa thay đổi trên máy ảo dùng ext4. Khi bạn ẩn một hồ sơ trống, Bridge hỏi riêng trước khi chuyển từng lối tắt cũ vào Thùng rác.
+
 ## 24/12/2026 · Khi ứng dụng đã gỡ vẫn còn trong danh sách
 
 Trong bản thử B4.4, Bridge cho phép ẩn hồ sơ trống còn sót lại sau khi gỡ ứng dụng. Bridge kiểm tra lại hồ sơ trước khi bạn xác nhận và giữ nguyên tệp dữ liệu. App Center tự cập nhật danh sách khi nhận thay đổi từ Bridge.

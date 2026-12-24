@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 24/12/2026 · Bridge B4.5 và kiểm tra nhấp đúp
+
+Chúng tôi đã thử B4.5 trên bản sao hệ đã cài. Nếu quay về Bridge cũ, bạn có thể thấy lại dòng ứng dụng đã gỡ. Để lấy lại lối tắt, mở Thùng rác và chọn Khôi phục. Gói giữ nhấp đúp được thử riêng và chưa có trong ISO Field 4.
+
 ## 24/12/2026 · Khi ứng dụng đã gỡ vẫn còn trong danh sách
 
 Chúng tôi đang thử riêng trên máy ảo R8. Nếu bạn còn thấy tên ứng dụng đã gỡ, hãy giữ nguyên thư mục Wine. Trong bản thử, bạn có thể mở Bridge → Quản lý, kiểm tra tên và mã hồ sơ rồi chọn **Ẩn hồ sơ trống đã gỡ…**. Chỉ xác nhận khi đã gỡ ứng dụng cuối cùng trong hồ sơ đó. Cài lại bằng cùng bộ cài sẽ làm mục này hiện lại. Khi quay về bản cũ, dòng thừa có thể xuất hiện lại.

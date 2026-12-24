@@ -27,6 +27,8 @@ Trên máy ảo BIOS, nhóm thử đã kiểm tra tìm kiếm bằng `Super + S`
 
 ## R8
 
+Field 4 thiếu gói tự phục hồi nhấp đúp. Sau khi bổ sung riêng gói này trên máy ảo, chúng tôi kiểm tra được mã xử lý nhấp đúp sau mỗi lần khởi động. Vẫn cần nâng Cinnamon rồi thử lại bằng chuột.
+
 Sau khi cập nhật Mint trên máy đã cài, chúng tôi nhận được phản hồi rằng một lần nhấp lại mở mục trong Cài đặt hệ thống. Trang Thông tin hệ thống cũng trở về giao diện Mint và hiện nút tải lên Pastebin. [Kế hoạch kiểm tra](r8-field4-plan.md) tách hai lỗi này để kiểm tra từng gói cập nhật.
 
 ### Các thay đổi đang thử sau Field 4
@@ -35,7 +37,7 @@ Sau khi cập nhật Mint trên máy đã cài, chúng tôi nhận được ph�
 | --- | --- | --- |
 | Cập nhật Cinnamon | Trên R8 Live, gói thử nhận được tín hiệu cập nhật khi tệp đã có bản vá nhấp đúp. Sau khi hoàn tác, cả hai tệp được kiểm tra đều khớp bản ban đầu | Thử nâng Cinnamon trên hệ đã cài và kiểm tra lại bằng chuột, bàn di |
 | Thông tin hệ thống | Trong mô phỏng, nếu MintReport thay đổi hoặc thiếu tệp, trang NOVIRA vẫn hiện thông tin và có nút Sao chép | Mở từ Cài đặt sau khi nâng Mint thật |
-| Gỡ 7-Zip 26.06 | Trên R8 Live, chúng tôi đã thử hủy rồi gỡ qua giao diện với Bridge B4.3. Với B4.4, phép thử tự động cài, gỡ và cài lại cho kết quả một mục, không còn mục nào rồi trở lại một mục. Tệp mẫu vẫn còn | Thử lại qua giao diện B4.4 trên hệ đã cài, kiểm tra lối tắt và khởi động lại |
+| Gỡ 7-Zip 26.06 | Trên R8 Live với B4.4, hủy giữ nguyên ứng dụng. Sau khi gỡ qua giao diện, App Center tự bỏ dòng 7-Zip. Trên bản sao đã cài, B4.5 qua phép thử tự động gỡ, giữ tệp mẫu và chuyển lối tắt vào Thùng rác. Ứng dụng vẫn ẩn sau khi bật lại và đổi thứ tự ổ | Thử toàn bộ qua giao diện B4.5 trên máy thật |
 | Gỡ HWiNFO | Với hồ sơ giả lập, Bridge từ chối ẩn khi còn chương trình. Sau khi gỡ, bấm Hủy vẫn giữ dòng cũ. Khi xác nhận ẩn, App Center tự bỏ dòng đó | Kiểm tra lỗi mã 1 bằng trình gỡ HWiNFO thật và hồ sơ có sẵn |
 | Laptop 14 inch Full HD | Khi mô phỏng chuyển tỷ lệ toàn màn hình lên 125%, phần phóng chữ và thanh tác vụ tự động được bỏ đi để tránh phóng hai lần | Thử trên máy thật với một màn hình, sau đó cắm thêm màn hình ngoài |
 
