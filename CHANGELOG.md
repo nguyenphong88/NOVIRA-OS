@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 24/12/2026 · Tài liệu · Phạm vi Field 5
+
+Bổ sung [bảng phiên bản dự kiến](docs/tinh-trang.md#r8-field-5), kết quả kiểm tra tĩnh và [các bước thử còn lại](TASKS.md).
+
 ## 24/12/2026 · R8 Field 5 · F5-P1
 
 Chúng tôi đã kiểm tra bộ gói cho Bridge, App Center, camera và tính năng nhấp đúp trong Cài đặt hệ thống. Bước kiểm tra mới giúp phát hiện gói cũ hoặc bị bỏ sót trước khi tạo ISO.

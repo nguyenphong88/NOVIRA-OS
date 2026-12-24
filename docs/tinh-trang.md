@@ -1,4 +1,4 @@
-# NOVIRA 0.1 · Kết quả thử nghiệm ngày 23/12/2026
+# NOVIRA 0.1 · Kết quả thử nghiệm ngày 24/12/2026
 
 **R8 Field 4 là bản ISO nội bộ đang thử trên máy thật.** Chúng tôi chưa phát hành ISO công khai. Nếu bạn cài thêm Bridge, hai máy dùng cùng ISO có thể hoạt động khác nhau.
 
@@ -11,7 +11,7 @@ cat /etc/novira-bridge-build
 dpkg-query -W novira-windows-bridge
 ```
 
-Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `files6.ole2`, máy đã nhận bản vá riêng. Khi báo lỗi, bạn chỉ cần ghi hai phiên bản và thao tác gây lỗi.
+Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `files6.ole2` hoặc `files6.ole2.b4.6`, bạn đang dùng Field 4 với bản vá riêng. Khi báo lỗi, bạn chỉ cần ghi hai phiên bản và thao tác gây lỗi.
 
 | Bản thử | Đã kiểm tra | Còn cần kiểm tra |
 | --- | --- | --- |
@@ -20,6 +20,22 @@ Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `
 | R8 thử trên bản sao R7 | Nâng 340 gói, thêm 6 gói, gồm Linux 7.0 HWE. Không gỡ gói nào | Kết quả này chỉ áp dụng cho bản sao R7 |
 | [Field 3 cho R7](novira-r7-source.md) | Cài ba gói thử rồi khôi phục ba gói gốc trên R7 Live ngoại tuyến | Chưa kiểm tra đầy đủ tải ứng dụng, gõ và gọi trên cấu hình này |
 | R7 | Cài mới và khởi động lại từ đĩa trên máy ảo BIOS và UEFI, 2 nhân, 4 GiB RAM | Độ ổn định, phần cứng và bảo mật |
+
+## R8 Field 5
+
+**Chưa có ISO Field 5.** Chúng tôi đã kiểm tra sáu gói dự kiến dùng cho bản cài mới và đối chiếu danh sách gói với ISO Field 4.
+
+| Thành phần | Phiên bản dự kiến | Thay đổi so với Field 4 |
+| --- | --- | --- |
+| Windows Bridge | B4.6 | Nâng cấp |
+| Trình kiểm kê ứng dụng Windows | QA6 | Nâng cấp |
+| Giao diện App Center | B4.1 | Nâng cấp |
+| Gói duy trì nhấp đúp trong Cài đặt hệ thống | 0.1~r8.2 | Bổ sung |
+| Hai thư viện camera 32 bit, `libv4l-0t64:i386` và `libv4lconvert0t64:i386` | 1.26.1-4build3 | Bổ sung |
+
+15 bài kiểm tra tĩnh đã đạt. Trong đó, chúng tôi thử thay từng tệp trong 59 tệp của Bridge, trình kiểm kê và giao diện App Center để xác nhận công cụ phát hiện sai lệch.
+
+Tiếp theo, chúng tôi sẽ thử nâng và hạ gói trên bản sao Field 4. Khi có ISO mới, chúng tôi sẽ đối chiếu các gói trong ảnh và trên hệ đã cài, thử khởi động BIOS và UEFI trên máy ảo 2 nhân, RAM 4 GiB, rồi kiểm tra lại sau cập nhật Mint.
 
 ## R7
 

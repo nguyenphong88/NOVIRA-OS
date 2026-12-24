@@ -1,15 +1,15 @@
 # Việc đang làm
 
-**Cập nhật ngày 23/12/2026.** Chúng tôi đang thử R8 Field 4. Nếu gặp lỗi mất dữ liệu, sự cố bảo mật hoặc không khởi động được máy, chúng tôi ưu tiên xử lý trước các thay đổi giao diện.
+**Cập nhật ngày 24/12/2026.** Chúng tôi đang thử R8 Field 4 trên máy thật và đã kiểm tra [sáu gói dự kiến cho Field 5](docs/tinh-trang.md#r8-field-5). Lỗi mất dữ liệu, sự cố bảo mật và lỗi khởi động vẫn được ưu tiên.
 
 ## Bốn việc có thể làm song song
 
 | Hạng mục | Vấn đề cần giải quyết | Khi nào có thể chuyển sang bước tiếp theo? |
 | --- | --- | --- |
 | S1 · Hệ thống | Sau khi cập nhật Mint, một nhấp lại mở mục cài đặt và trang thông tin trở về giao diện Mint | Thử trên hệ đã cài, cập nhật từng gói và cả đợt, rồi đăng nhập lại. Kiểm tra nhấp đúp, logo, phiên bản và nút tải báo cáo |
-| B4 · Windows Bridge | HWiNFO và 7-Zip hiện tên chung. Sau khi gỡ vẫn có tên trong danh sách | Cả Bridge và App Center phản ánh đúng kết quả gỡ, hủy và cài lại. Dữ liệu giữ lại vẫn mở được |
+| B4 · Windows Bridge | Bridge và App Center đã nhận tên ứng dụng ngoài danh mục trên R8 Live | Thử trên hệ đã cài. Kiểm tra cả hai danh sách sau khi hủy, gỡ, cài lại và khởi động lại. Mở lại dữ liệu đã giữ |
 | D6 · Giao diện | Chỉnh tỷ lệ toàn màn hình và cỡ chữ ở hai nơi dễ khiến giao diện quá lớn | Trên laptop 14 inch Full HD, đổi giữa 100% và 125%, cắm thêm màn hình rồi đăng nhập lại mà không bị phóng hai lần |
-| Q1 · Kiểm thử | Thiếu kết quả đối chiếu giữa ISO cũ và từng gói cài thêm | Ghi phiên bản, các bước thử và kết quả của ba mục trên trước khi áp dụng bản sửa |
+| Q2 · Kiểm thử nâng cấp | Chưa thử nâng trực tiếp từ Field 4 lên cả bộ gói mới | Nâng trên bản sao, khởi động lại rồi thử quay về bộ cũ. So phiên bản, lối tắt và dữ liệu sau mỗi bước |
 
 ## Mạng văn phòng
 
