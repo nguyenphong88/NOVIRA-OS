@@ -42,7 +42,7 @@ Một phòng kế toán có thể lưu chứng từ trên máy Windows, mở b�
 | Ca | Đối chứng bắt buộc | Điều kiện chặn bàn giao |
 | --- | --- | --- |
 | Q1 · S1 | Cùng hệ đã cài trước nâng, sau nâng và sau đăng nhập mới. So lúc thay từng gói và cả đợt | Mất nhấp đúp, sai nhận diện, hiện lại nút tải dữ liệu |
-| Q1 · B4 | Cài ngoài, gỡ, hủy, giữ dữ liệu, cài lại HWiNFO và 7-Zip. Kiểm cả hai danh sách | Xóa nhầm, cấp nhầm quyền, ứng dụng còn chạy nhưng bị ẩn hoặc đã gỡ vẫn hiện |
+| Q1 · B4 | Cài ứng dụng ngoài danh mục có tên khác tên tệp. So tên và mã bản cài ở hai nơi. Thử hủy, gỡ, giữ dữ liệu và cài lại | Xóa nhầm, cấp nhầm quyền, ứng dụng còn chạy nhưng bị ẩn hoặc đã gỡ vẫn hiện |
 | Q1 · D6 | Màn đơn, màn ngoài, quay lại tỷ lệ cũ và đăng nhập lại | Phóng hai lần, mất tùy chọn, không thể hoàn tác |
 | Q2 · Từng gói | Kiểm phiên bản, băm, dữ liệu giả trước và sau nâng, hạ, khởi động lại. Đối chiếu đường OTA riêng nếu có bản thử được phép | Gói không khớp, thiếu phục hồi, thay đổi dữ liệu ngoài phạm vi |
 | Q3 · Ảnh cài | Đối chiếu danh sách gói và băm với bản đã thử. Thử BIOS, UEFI và nhánh dự phòng trên 2 nhân, 4 GiB, tháo ISO trước khi khởi động từ đĩa | Sai bản, không khởi động, lỗi hồi quy hoặc thiếu kết quả thuộc phạm vi phát hành |
@@ -59,7 +59,7 @@ Mỗi ca ghi bản gốc, bản cần kiểm, môi trường, bước thử, k�
 
 ## B4 · Tên ứng dụng và gỡ cài đặt
 
-Trong bản kiểm kê hiện tại, cả khóa hồ sơ và EXE phải khớp danh sách đã xác minh mới hiện tên. HWiNFO và 7-Zip nằm ngoài danh sách đó. Việc quét thấy drive_c vẫn có thể sinh một dòng dù đã gỡ EXE. Mã thoát được lấy trước câu hỏi dọn lối tắt. Chưa tái hiện trực tiếp trình gỡ HWiNFO.
+HWiNFO và 7-Zip là ví dụ về ứng dụng ngoài danh mục. Bridge và App Center cần đọc tên do bộ cài đăng ký trong Wine. Chỉ dùng tên để hiển thị. Khi nhiều ứng dụng dùng chung một hồ sơ, giữ một mã bản cài và không tự gỡ theo tên. Sau khi gỡ, đối chiếu các tệp còn lại trước khi ẩn mục. Một mã thoát hoặc một thư mục còn sót chưa đủ để kết luận.
 
 - Tái hiện HWiNFO và 7-Zip từ bộ cài bên ngoài, so thêm một ứng dụng portable và hai ứng dụng trùng tên. Theo dõi đường đi từ nhận diện, bản kê Bridge đến mục hiển thị trong App Center. Giữ định danh ổn định theo hồ sơ và ứng dụng, độc lập với tên và phiên bản.
 - Ưu tiên DisplayName của bản cài đã đối chiếu, rồi ProductName hoặc FileDescription của EXE chính, tên lối tắt hợp lệ và cuối cùng tên tệp dễ nhận biết. Lọc ký tự điều khiển, độ dài và tên chung. Không chạy EXE để đọc tên. Đọc lại mục cũ mà không cài mới hay tạo bản trùng.

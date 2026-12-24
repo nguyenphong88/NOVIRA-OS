@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 24/12/2026 · Tên ứng dụng Windows trong App Center
+
+Chúng tôi đã thử nâng và hạ đồng thời Bridge và trình kiểm kê trên R8 Live. Khi mở lại danh sách, ứng dụng đã cài có thể hiện tên mới mà vẫn giữ mã bản cài. Khi quay về bộ cũ, bạn có thể thấy lại tên chung. Bản thử chưa được xác nhận trên máy thật.
+
 ## 24/12/2026 · Bridge B4.5 và kiểm tra nhấp đúp
 
 Chúng tôi đã thử B4.5 trên bản sao hệ đã cài. Nếu quay về Bridge cũ, bạn có thể thấy lại dòng ứng dụng đã gỡ. Để lấy lại lối tắt, mở Thùng rác và chọn Khôi phục. Gói giữ nhấp đúp được thử riêng và chưa có trong ISO Field 4.

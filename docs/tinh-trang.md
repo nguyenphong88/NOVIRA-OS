@@ -37,6 +37,7 @@ Sau khi cập nhật Mint trên máy đã cài, chúng tôi nhận được ph�
 | --- | --- | --- |
 | Cập nhật Cinnamon | Trên R8 Live, gói thử nhận được tín hiệu cập nhật khi tệp đã có bản vá nhấp đúp. Sau khi hoàn tác, cả hai tệp được kiểm tra đều khớp bản ban đầu | Thử nâng Cinnamon trên hệ đã cài và kiểm tra lại bằng chuột, bàn di |
 | Thông tin hệ thống | Trong mô phỏng, nếu MintReport thay đổi hoặc thiếu tệp, trang NOVIRA vẫn hiện thông tin và có nút Sao chép | Mở từ Cài đặt sau khi nâng Mint thật |
+| Tên ứng dụng Windows ngoài danh mục | Trên máy ảo R8 Live, cả Bridge và App Center đều hiện “Sổ tay Mùa Thu” và “7-Zip 26.06 (x64)”. Khi thiếu tên, chúng tôi chỉ dùng tên thư mục nếu có một lựa chọn rõ ràng. Tên trùng với Zalo không cấp quyền cập nhật | Thử thêm ứng dụng trên máy đã cài, kể cả bộ cài không ghi tên |
 | Gỡ 7-Zip 26.06 | Trên R8 Live với B4.4, hủy giữ nguyên ứng dụng. Sau khi gỡ qua giao diện, App Center tự bỏ dòng 7-Zip. Trên bản sao đã cài, B4.5 qua phép thử tự động gỡ, giữ tệp mẫu và chuyển lối tắt vào Thùng rác. Ứng dụng vẫn ẩn sau khi bật lại và đổi thứ tự ổ | Thử toàn bộ qua giao diện B4.5 trên máy thật |
 | Gỡ HWiNFO | Với hồ sơ giả lập, Bridge từ chối ẩn khi còn chương trình. Sau khi gỡ, bấm Hủy vẫn giữ dòng cũ. Khi xác nhận ẩn, App Center tự bỏ dòng đó | Kiểm tra lỗi mã 1 bằng trình gỡ HWiNFO thật và hồ sơ có sẵn |
 | Laptop 14 inch Full HD | Khi mô phỏng chuyển tỷ lệ toàn màn hình lên 125%, phần phóng chữ và thanh tác vụ tự động được bỏ đi để tránh phóng hai lần | Thử trên máy thật với một màn hình, sau đó cắm thêm màn hình ngoài |

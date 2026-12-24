@@ -1,5 +1,7 @@
 # NOVIRA đang ở đâu?
 
+**24/12/2026 · [Nhận tên ứng dụng Windows](docs/tinh-trang.md#r8).** Trên R8 Live, chúng tôi đã thử một ứng dụng có tên tiếng Việt và 7-Zip. Bridge B4.6 và App Center cùng hiển thị tên mà bộ cài đăng ký, kể cả khi tên tệp khác hẳn. Đây là bộ thử riêng, chưa có trong ISO.
+
 **24/12/2026 · [Kiểm tra sau khi khởi động lại](docs/tinh-trang.md#r8).** B4.5 đã giữ đúng danh sách sau khi đổi thứ tự ổ trên máy ảo. Chúng tôi cũng xác nhận Field 4 thiếu gói phục hồi nhấp đúp sau cập nhật Cinnamon.
 
 **24/12/2026 · [Gỡ ứng dụng Windows](docs/tinh-trang.md#r8).** Chúng tôi đã thử hủy và gỡ 7-Zip qua giao diện trên máy ảo. Với hồ sơ HWiNFO giả lập, App Center tự bỏ dòng đã ẩn và hiện lại khi có ứng dụng. Vẫn cần thử trình gỡ HWiNFO thật trên máy đã cài NOVIRA.
