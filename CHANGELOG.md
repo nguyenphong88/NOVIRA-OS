@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Mạng văn phòng · Thử chia sẻ với Windows
+
+[Kết quả trên mạng thử](docs/tinh-trang.md#mạng-văn-phòng) ghi rõ máy nào chia sẻ, máy nào mở tệp và điều gì xảy ra khi ngắt kết nối. Bổ sung các tình huống còn cần máy thật và máy in.
+
 ## 26/12/2026 · Khôi phục tệp trên máy ảo
 
 Đã thử lấy lại hai tệp hệ thống từ bản chụp Timeshift. Sau khi khởi động lại ở chế độ chỉ đọc, hai tệp khớp với bản chụp và tệp mẫu trong thư mục cá nhân vẫn còn. Chưa kiểm khôi phục toàn bộ hệ thống.

@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Mạng văn phòng · Thử chia sẻ với Windows
+
+Cập nhật hai trang giới thiệu, tiến độ, danh sách công việc và kết quả thử Field 5. Chỉ thay tài liệu. Các gói thử chưa có trong ISO. Người đang dùng Field 5 không cần cài thêm gì để đọc tài liệu này.
+
 ## 26/12/2026 · Khôi phục tệp trên máy ảo
 
 Bổ sung [phạm vi thử phục hồi](docs/tinh-trang.md#sau-khi-cài-field-5) từ mốc 6302499. Tài liệu không thay đổi hệ thống của bạn. Không có gói cài đặt đi kèm.

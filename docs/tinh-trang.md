@@ -106,9 +106,17 @@ Máy ảo UEFI được cấp 2 nhân và 4 GiB RAM. Lượt đầu dừng ở m
 
 ## Mạng văn phòng
 
-**Field 5 đã có công cụ truy cập thư mục SMB, tiện ích chia sẻ của Nemo và hệ thống in CUPS.** Máy thử chưa có gói máy chủ Samba. Việc thấy mục chia sẻ trong menu chưa chứng minh người dùng Windows có thể mở thư mục trên NOVIRA.
+**Windows đã mở và sửa được tệp trên NOVIRA trong mạng thử riêng.** Chúng tôi cài thêm Samba và hai tiện ích thử trên bản sao Field 5. Máy Windows dùng một ứng dụng khách SMB. Kết nối dùng SMB 3.1.1 có mã hóa. Chúng tôi tạo tệp có tên tiếng Việt, sửa tài liệu từ NOVIRA rồi mở lại trên Windows để kiểm tra nội dung.
 
-Chúng tôi cũng sẽ thử máy in cắm vào máy Windows, máy in cắm vào NOVIRA và máy in có kết nối mạng riêng. Xem [cách kiểm tra từng trường hợp](r8-field4-plan.md#mạng-văn-phòng).
+Trong lần thử đầu, sau khi tắt chia sẻ, máy đã kết nối vẫn có thể ghi tệp. Bản thử tiếp theo ngắt cả phiên đang mở. Khi kiểm tra lại từ Windows, cả phiên cũ và kết nối mới đều bị từ chối. Tệp gốc còn nguyên.
+
+| Công việc | Đã kiểm tra | Việc cần thử tiếp |
+| --- | --- | --- |
+| Mở tài liệu từ NOVIRA | Nhập đường dẫn vào hộp kết nối, đăng nhập và mở thư mục Samba trong Tệp | Dùng Windows 10 và 11 làm máy chủ, tìm máy theo tên, thử quyền khi hai người cùng sửa |
+| Chia sẻ từ NOVIRA | Chặn khách, kiểm tra quyền chỉ đọc và quyền sửa, thu hồi quyền | Thử File Explorer trên mạng thật, nhiều tài khoản, máy Linux, macOS và NAS |
+| In tài liệu | Windows đọc đúng tệp in mẫu từ thư mục chung. Mẫu PDF hai trang qua Pango và CUPS giữ được chữ tiếng Việt | Đối chiếu giấy thật khi in qua Windows, USB và máy in mạng |
+
+Field 5 gốc có công cụ truy cập thư mục SMB và CUPS. Máy chủ Samba và những tiện ích thử trên chưa được tích hợp vào ISO. [Xem các tình huống mạng văn phòng](r8-field4-plan.md#mạng-văn-phòng).
 
 ## Bridge
 

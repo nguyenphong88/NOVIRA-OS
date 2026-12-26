@@ -13,10 +13,10 @@
 
 ## Mạng văn phòng
 
-Chúng tôi đã [kiểm tra các thành phần có sẵn trên Field 5](docs/tinh-trang.md#mạng-văn-phòng). Ba bước sau cần thiết bị và mạng thử riêng. [Kế hoạch thử](docs/r8-field4-plan.md#mạng-văn-phòng) ghi rõ từng chiều kết nối và cách kiểm tra dữ liệu.
+Chúng tôi đã [đọc, ghi và thu hồi quyền từ máy Windows](docs/tinh-trang.md#mạng-văn-phòng) trong mạng thử cách ly với NOVIRA làm máy chủ. [Kế hoạch thử](docs/r8-field4-plan.md#mạng-văn-phòng) còn các tình huống sau.
 
 - [ ] **N1.** Từ NOVIRA, tìm và mở thư mục do máy Windows, Linux, macOS hoặc NAS chia sẻ.
-- [ ] **N2.** Từ máy khác, mở thư mục do NOVIRA chia sẻ. Kiểm tra quyền chỉ đọc, quyền ghi và thu hồi quyền.
+- [ ] **N2.** Kiểm tra qua File Explorer trên mạng thật, thử nhiều tài khoản có quyền khác nhau và xác nhận thu hồi quyền sau khi khởi động lại.
 - [ ] **N3.** In qua máy khác, chia sẻ máy in từ NOVIRA và in trực tiếp qua mạng. Xác nhận từng đường in bằng bản in thật.
 
 ## Sau lượt đầu

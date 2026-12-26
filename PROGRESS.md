@@ -1,5 +1,7 @@
 # NOVIRA đang ở đâu?
 
+**26/12/2026 · [Mạng văn phòng](docs/tinh-trang.md#mạng-văn-phòng).** Chúng tôi đã thử mở tài liệu giữa Windows và NOVIRA, sửa lỗi phiên cũ vẫn có thể ghi sau khi dừng chia sẻ và kiểm tra lại trên mạng riêng. Còn chiều Windows làm máy chủ và các trường hợp in ra giấy.
+
 **26/12/2026 · [Kết quả sau khi cài Field 5](docs/tinh-trang.md#sau-khi-cài-field-5).** Máy ảo UEFI có 2.126 gói trước khi thử nâng cấp. Khi gỡ 7-Zip rồi khởi động lại trên cả Bridge B4.6 và B4.7, ứng dụng còn lại và tệp thử vẫn nguyên vẹn. Gói Desktop thử riêng khôi phục được hai tệp. Phần in văn bản tiếng Việt còn lỗi mất dấu trong bản PDF do CUPS tạo.
 
 **26/12/2026 · [R8 Field 5](docs/tinh-trang.md#r8-field-5).** Đã cài mới và khởi động từ đĩa trên máy ảo BIOS và UEFI. Một lần khởi động BIOS bị đen màn hình. Chúng tôi vẫn cần kiểm tra trên máy thật. Bản cài dùng nội bộ.
