@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 27/12/2026 · Văn phòng · Biểu tượng và kiểm tra bản dựng
+
+Bổ sung bốn SVG do Novira team vẽ, cập nhật PROGRESS.md và docs/tinh-trang.md. Đây là tài liệu và hình xem trước. Không có gói ứng dụng để cài hay gỡ, không thay tệp và cài đặt trên máy của bạn.
+
 ## 27/12/2026 · Văn phòng · Bốn nhánh thử riêng
 
 Cập nhật PROGRESS.md và docs/tinh-trang.md. Chưa phân phối ứng dụng mới hoặc cập nhật hệ thống. Người dùng không cần cài lại, gỡ hay khôi phục tệp.

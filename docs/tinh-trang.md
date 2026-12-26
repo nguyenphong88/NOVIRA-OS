@@ -193,15 +193,26 @@ Chưa bật nâng cấp tự động Zalo. Bộ cài 26.11.12 từng gọi trìn
 
 Chúng tôi đang duy trì bốn nhánh riêng dựa trên [WordCraft 0.22.0](https://github.com/storytold/wordcraft/tree/v0.22.0), [GridCraft 0.20.0](https://github.com/storytold/gridcraft/tree/v0.20.0), [PdfCraft 0.23.2](https://github.com/storytold/pdfcraft/tree/v0.23.2) và [DeckCraft 0.21.0](https://github.com/storytold/deckcraft/tree/v0.21.0) của nhóm ArtCraft. Mỗi nhánh giữ lịch sử và ghi công tác giả gốc. Các thay đổi do Novira team thực hiện.
 
-- **Văn bản.** Khi thử gõ tiếng Việt, chúng tôi kiểm tra cả chữ đang ghép dấu trước khi bấm cách và chữ đã lưu trong tài liệu. Nếu chỉ kiểm tra tệp đã lưu, rất dễ bỏ sót lỗi chữ hiện ngoài trang.
-- **Bảng tính.** Khi bạn gõ số rồi bấm phím mũi tên hai lần, chúng tôi kiểm tra cả ô đích và giá trị đã ghi. [Kết quả chuyển ô](#gridcraft) ở bên dưới.
-- **PDF và trình chiếu.** Chúng tôi kiểm tra chú thích, lưu bản sao PDF, gõ trong hộp văn bản và mở lại tệp trình chiếu.
+| Văn bản | Bảng tính | PDF | Trình chiếu |
+| :---: | :---: | :---: | :---: |
+| ![Trang giấy và bút chì](../custom/office/icons/novira-writer.svg) | ![Bảng và ô chọn](../custom/office/icons/novira-sheets.svg) | ![Tài liệu PDF](../custom/office/icons/novira-pdf.svg) | ![Bảng trình chiếu](../custom/office/icons/novira-slides.svg) |
+
+Chúng tôi đã dựng thử cả bốn ứng dụng trên Linux và kiểm tra từng biểu tượng trong tệp thực thi. Cả 28 bài kiểm tra tự động được chọn đều đạt. Các kết quả dưới đây chưa thay thế việc thử bản cài trên máy thật.
+
+- **Văn bản.** Trên WordCraft 0.22.0 gốc trong máy ảo Field 6, cả `choongf` và `choofng` đều hiện “chồng” ngay trên dòng trước khi bấm cách. Nhánh NOVIRA đã qua bài kiểm tra sửa dấu và giữ phụ âm cuối. Còn cần kiểm VNI, gõ trực tiếp rồi lưu và mở lại DOCX trên bản mới.
+- **Bảng tính.** Chúng tôi đã sửa lỗi chuyển đủ hai ô nhưng đôi khi Ctrl+S không lưu. Xem [cách thử và giới hạn](#gridcraft).
+- **PDF.** Đã tìm chữ, tô sáng, thêm chú thích, mở lại bản sao và tạo tệp in bằng công cụ dòng lệnh. Tệp gốc giữ nguyên. Chưa in ra giấy.
+- **Trình chiếu.** Bài thử gõ tiếng Việt, di chuyển trong hộp văn bản và mở lại PPTX đã đạt.
 
 Trong mã thử, chúng tôi đã bỏ mục Discord và dùng tên mặc định `Novira` cho người chưa đặt tên. Tên này có thể xuất hiện trên bình luận mới hoặc trong thông tin người sửa cuối, tùy ứng dụng. Bạn vẫn có thể dùng tên riêng.
 
 Bản xem trước của Kho ứng dụng hiển thị bốn mục riêng thay cho lời mời cài Launcher. Chưa thể tải các bản này. Bạn không cần gỡ ứng dụng đã cài. Chúng tôi đang kiểm tra cách dùng [FontCraft](https://github.com/storytold/fontcraft/tree/v0.2.0) khi bạn muốn bổ sung phông chữ.
 
 ## GridCraft
+
+**Kết quả mới nhất.** Có trường hợp con trỏ đã tới đúng ô nhưng lưới không còn nhận phím sau khi đóng ô nhập. Trong tám tình huống thử, Ctrl+S ghi được tệp ở sáu tình huống trước khi sửa và cả tám sau khi sửa. Trên bản có ghi sự kiện trong máy ảo Field 6, nhập `77` ở F4 rồi nhấn → hai lần đã tới H4. Nhấn ↓ hai lần từ F4 đã tới F6. Cả hai lượt đều lưu, hoàn tác và mở lại đúng. Mỗi hướng mới thử một lần trên giao diện. Chưa đưa bản sửa vào ISO.
+
+### Các lượt đối chứng trước đó
 
 Trong GridCraft 0.20.0 trên Field 6, chúng tôi nhập `77` ở F4 rồi nhấn hai lần phím → hoặc ↓ cách nhau 40 mili giây. Khi ứng dụng nhận cả hai lần nhấn trong cùng một lượt xử lý, cả ba lần thử đều đi thiếu một ô. Bản sửa thử vẫn dừng ở G4 hoặc F5. Lần ứng dụng nhận hai phím ↓ ở hai lượt riêng, con trỏ đến đúng F6.
 

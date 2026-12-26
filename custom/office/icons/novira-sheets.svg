@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later | Novira team -->
+  <title>NOVIRA Bảng tính</title>
+  <defs>
+    <linearGradient id="green" x2=".35" y2="1">
+      <stop stop-color="#03cba3"/><stop offset=".48" stop-color="#009a79"/><stop offset="1" stop-color="#025052"/>
+    </linearGradient>
+    <linearGradient id="ink" x2=".2" y2="1">
+      <stop stop-color="#083e57"/><stop offset="1" stop-color="#010e39"/>
+    </linearGradient>
+    <linearGradient id="cell" x2="0" y2="1">
+      <stop stop-color="#fff0a0"/><stop offset="1" stop-color="#ffb22e"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="7" width="56" height="52" rx="8" fill="url(#ink)"/>
+  <rect x="4.75" y="6.75" width="54.5" height="48.5" rx="7.25" fill="url(#green)" stroke="#67ffdd" stroke-width="1.5"/>
+  <path fill="url(#ink)" d="M6 14a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v5H6Z"/>
+  <path stroke="#8ffff3" stroke-width="3.5" stroke-linecap="round" d="M13 13.5h12"/>
+  <circle cx="51" cy="13.5" r="2.3" fill="#ffc34c"/>
+  <path fill="#f4fffb" d="M12 24h10v6H12zm14 0h12v6H26zm16 0h10v6H42zM12 34h10v6H12zm0 10h10v6H12zm14 0h12v6H26zm16 0h10v6H42z"/>
+  <path fill="#9affdc" d="M26 34h12v6H26zm16 0h10v6H42z"/>
+  <rect x="23.75" y="31.75" width="18.5" height="11.5" rx="1.8" fill="url(#cell)" stroke="#012e42" stroke-width="2.5"/>
+  <rect x="39" y="40" width="7" height="7" rx="1.5" fill="#ffc34c" stroke="#012e42" stroke-width="2"/>
+</svg>

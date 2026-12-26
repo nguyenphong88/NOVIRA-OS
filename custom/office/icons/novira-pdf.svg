@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later | Novira team -->
+  <title>NOVIRA PDF</title>
+  <defs>
+    <linearGradient id="red" x2=".45" y2="1">
+      <stop stop-color="#ff7067"/><stop offset=".5" stop-color="#e62c46"/><stop offset="1" stop-color="#a30d42"/>
+    </linearGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#193462"/><stop offset="1" stop-color="#010e39"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".25" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#d4ebff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ink)" d="M18 3h22l15 15v36a7 7 0 0 1-7 7H18a7 7 0 0 1-7-7V10a7 7 0 0 1 7-7Z"/>
+  <path fill="url(#paper)" stroke="#78dafa" stroke-width="1.5" d="M18 3.75h21.5l14.75 15V51A6.25 6.25 0 0 1 48 57.25H18A6.25 6.25 0 0 1 11.75 51V10A6.25 6.25 0 0 1 18 3.75Z"/>
+  <path fill="#5875a8" opacity=".35" d="M38 4v11a7 7 0 0 0 7 7h9v-4Z"/>
+  <path fill="#ffc34c" d="M39 4v10a5 5 0 0 0 5 5h10Z"/>
+  <path fill="#233d66" d="M19 13h14v3H19zm0 6h10v3H19z"/>
+  <path fill="#790934" d="m4 45 7 9v-6h44v5l5-7V33H4Z"/>
+  <rect x="4" y="26" width="56" height="23" rx="4.5" fill="url(#red)" stroke="#ff8b8a" stroke-width="1.2"/>
+  <path fill="#fff" fill-rule="evenodd" d="M11 30h7.5a5.5 5.5 0 0 1 0 11H15v4h-4Zm4 3.5v4h3a2 2 0 0 0 0-4ZM26 30h6.5a7.5 7.5 0 0 1 0 15H26Zm4 3.5v8h2a4 4 0 0 0 0-8ZM42.5 30H54v3.6h-7.5V36H53v3.5h-6.5V45h-4Z"/>
+</svg>

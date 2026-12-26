@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later | Novira team -->
+  <title>NOVIRA Văn bản</title>
+  <defs>
+    <linearGradient id="blue" x2=".34" y2="1">
+      <stop stop-color="#159cff"/><stop offset=".52" stop-color="#1462cd"/><stop offset="1" stop-color="#092364"/>
+    </linearGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#123678"/><stop offset="1" stop-color="#010e39"/>
+    </linearGradient>
+    <linearGradient id="nib" x2=".8" y2="1">
+      <stop stop-color="#fff4ba"/><stop offset=".5" stop-color="#ffc34c"/><stop offset="1" stop-color="#ed891c"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ink)" d="M14 4h23l15 15v35a7 7 0 0 1-7 7H14a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7Z"/>
+  <path fill="url(#blue)" stroke="#51dfff" stroke-width="1.5" d="M14 3.75h22.5l14.75 15V51a6.25 6.25 0 0 1-6.25 6.25H14A6.25 6.25 0 0 1 7.75 51V10A6.25 6.25 0 0 1 14 3.75Z"/>
+  <path fill="#022768" opacity=".34" d="M35 5v11c0 4 3 7 7 7h9v-5Z"/>
+  <path fill="#b6f4ff" d="M36 4v10a5 5 0 0 0 5 5h10Z"/>
+  <path fill="none" stroke="#f5fcff" stroke-width="4" stroke-linecap="round" d="M17 17h9M17 27h22M17 36h14M17 45h6"/>
+  <g transform="translate(-2 0) rotate(39 45 40)">
+    <path fill="url(#ink)" d="M37 20a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v29l-6 13a2.2 2.2 0 0 1-4 0l-6-13Z"/>
+    <path fill="#04c7fd" d="M39.5 26h11v21h-11z"/>
+    <path fill="#b4fbff" d="M39.5 26h3.5v21h-3.5Z"/>
+    <path fill="url(#nib)" d="M39.5 20a3.5 3.5 0 0 1 3.5-3.5h4a3.5 3.5 0 0 1 3.5 3.5v3h-11ZM40 49h10l-5 10Z"/>
+  </g>
+</svg>

@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 27/12/2026 · Văn phòng · Biểu tượng và kiểm tra bản dựng
+
+Thêm [bốn biểu tượng NOVIRA](docs/tinh-trang.md#ứng-dụng-văn-phòng) và kết quả thử trên Linux. Bản Bảng tính thử đã nhận lại phím lưu sau khi chuyển ô nhanh.
+
 ## 27/12/2026 · Văn phòng · Bốn nhánh thử riêng
 
 Ghi kết quả kiểm chuyển ô và cách hiển thị tên mặc định Novira. Giới thiệu bốn mục văn phòng trong giao diện xem trước.
