@@ -25,6 +25,10 @@ Xem kết quả của [Field 6](#r8-field-6) hoặc [Field 5](#r8-field-5). Bả
 
 ## R8 Field 6
 
+**Nút Hoàn tác đang thử riêng.** Trong cửa sổ Tệp rộng 800 pixel, nút chữ bị khuất. Chúng tôi đổi sang biểu tượng mũi tên cong ngay bên trái ô tìm kiếm. Khi thử trên máy ảo, chúng tôi đưa hai tệp vào Thùng rác, nhấp nút để lấy lại cả hai, rồi làm lại với một tệp ngay trong cửa sổ đó. Cả tên và nội dung đều được giữ nguyên. Nút này làm cùng việc với Ctrl+Z. Nếu bạn đổi tên tệp sau khi xóa, thao tác được hoàn tác trước là lần đổi tên.
+
+**Hộp nguồn trên màn hình nền.** Trong lượt thử mới, Alt+F4 mở được hộp nhưng bàn phím vẫn điều khiển màn hình nền. Khi chúng tôi nhấp vào thanh tiêu đề, hộp nhận rồi mất tiêu điểm và đóng lại. Trong lúc chờ bản sửa, bạn vẫn có thể tắt máy từ menu chính.
+
 Field 6 có thêm hai tiện ích để mở thư mục trên máy Windows và chia sẻ thư mục từ NOVIRA. Bạn tự chọn lúc nào bật chia sẻ. Nếu muốn cài Zalo PC, bạn có thể tải bộ cài riêng trong Kho ứng dụng.
 
 Bản cài có 2.238 gói, gồm Bridge B4.8, App Center B4.1, công cụ nhận diện ứng dụng Windows QA6 và gói Desktop .18. Phiên bản nhân Linux là `7.0.0-44-generic`.

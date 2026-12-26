@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Hoàn tác trong cửa sổ Tệp và thử phím nguồn
+
+Trong bản thử riêng, nút Hoàn tác nằm bên trái ô tìm kiếm. Trên máy ảo, chúng tôi đã khôi phục hai tệp rồi khôi phục riêng một tệp trong cùng cửa sổ. Hộp nguồn vẫn có lúc không nhận phím.
+
 ## 26/12/2026 · NOVIRA 0.1 · Thử cài và gỡ các gói phím tắt
 
 Bổ sung kết quả thử gói Win+P và bản xem trước Alt+F4. Phân biệt lúc máy vẫn nạp dữ liệu với lúc không vào được desktop.
