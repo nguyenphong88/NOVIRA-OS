@@ -2,9 +2,15 @@
 
 Trong bài này, bạn sẽ viết một ghi chú bằng tiếng Việt, mở lại để kiểm tra dấu rồi chụp màn hình. Cả ba việc đều làm được khi máy không có mạng.
 
-Bài viết dành cho **NOVIRA 0.1 Preview 10 R8 Field 6**, bản thử nội bộ chưa có ISO công khai. Nếu máy của bạn trông khác hình minh họa, hãy [xem mình đang dùng bản nào](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng).
+Các ảnh trong bài được chụp trên máy ảo UEFI đã cài **NOVIRA 0.1 Preview 10 R8 Field 6**. Đây là bản thử nội bộ, chưa có ISO công khai. Nếu giao diện trên máy bạn khác với ảnh chụp, hãy [kiểm tra phiên bản](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng).
 
-**Lần đầu vào NOVIRA**, nếu Kho ứng dụng (App Center) hỏi bạn muốn cài thêm gì, hãy chọn **Để sau**. Trình soạn thảo Xed và bộ gõ tiếng Việt đã có sẵn. Trong bài này, `Win` là phím có biểu tượng Windows, còn gọi là `Super` trên Linux.
+## Lần đầu mở máy
+
+Nếu Kho ứng dụng (App Center) hiện trang **Chọn những ứng dụng bạn cần**, hãy bấm **Để sau** ở góc trên bên phải. Bạn đã có sẵn trình soạn thảo Xed và bộ gõ tiếng Việt để làm bài này.
+
+![App Center đang mở mục Gợi ý với nút Để sau ở góc trên bên phải và mục Ứng dụng Windows ở cột trái](images/field6-kho-ung-dung.png)
+
+Khi cần cài thêm phần mềm, hãy mở lại **Kho ứng dụng** từ biểu tượng túi có chữ **N** trên thanh tác vụ. Trong bài này, `Win` là phím có biểu tượng Windows, còn gọi là `Super` trên Linux.
 
 ## Phút 1–3 · Viết ghi chú đầu tiên
 
@@ -13,9 +19,11 @@ Bài viết dành cho **NOVIRA 0.1 Preview 10 R8 Field 6**, bản thử nội b�
 3. Bấm vào trang trống. Nếu dùng Telex, gõ `Tieengs Vieetj` rồi nhấn phím cách. Bạn sẽ thấy **Tiếng Việt**. Xuống dòng và gõ thêm “Họp lúc 9 giờ”.
 4. Nhấn `Ctrl + S`, chọn thư mục **Tài liệu** (Documents) và lưu với tên `Ghi chú cuộc họp.txt`. Nếu đã có tệp cùng tên, chọn tên mới để giữ bản cũ.
 
-![Ví dụ Telex trong Xed. Gõ ee để tạo ê, s thêm dấu sắc và j thêm dấu nặng](images/go-telex.svg)
+**Chữ vẫn chưa có dấu?** Kiểm tra biểu tượng **V** rồi mở **Cài đặt Lotus → Tổng quan**. Trong phần **Nhập liệu**, xem dòng **Kiểu gõ**. Ảnh dưới đang chọn **Telex**. Nếu quen dùng **VNI**, hãy đổi ở dòng này, giữ **Bảng mã** là **Unicode**, rồi thử gõ lại trong Xed.
 
-**Chữ vẫn chưa có dấu?** Kiểm tra lại biểu tượng **V** và kiểu gõ trong Cài đặt Lotus. Ví dụ trên dùng Telex. Nếu bạn quen dùng VNI, cứ thử gõ cùng câu theo cách quen thuộc. Khi chúng tôi thử trên máy ảo Field 6, tệp đã lưu giữ đúng dấu với cả Telex và VNI.
+![Cài đặt Lotus ở mục Tổng quan. Phần Nhập liệu hiển thị kiểu gõ Telex, chế độ Gạch chân và bảng mã Unicode](images/field6-go-tieng-viet.png)
+
+Khi thử trên máy ảo Field 6, chúng tôi gõ “chồng tiếng Việt” bằng cả Telex và VNI. Hai tệp đều giữ đúng dấu sau khi lưu.
 
 ## Phút 4–6 · Tìm lại ghi chú và mở hai cửa sổ cạnh nhau
 
@@ -23,15 +31,11 @@ Bài viết dành cho **NOVIRA 0.1 Preview 10 R8 Field 6**, bản thử nội b�
 2. Mở **Tài liệu**, nhấp đúp vào `Ghi chú cuộc họp.txt` và đọc lại hai dòng vừa gõ. Nếu không thấy tệp, kiểm tra thư mục bạn đã chọn khi lưu.
 3. Khi đang ở Xed, nhấn `Win + ←`. Bấm vào cửa sổ Nemo rồi nhấn `Win + →`. Bạn sẽ thấy nội dung ghi chú bên trái và thư mục chứa tệp bên phải.
 
-![Minh họa Xed ở nửa trái màn hình và Nemo ở nửa phải, cùng hiển thị tên Ghi chú cuộc họp.txt](images/hai-cua-so.svg)
-
 **Lỡ đưa nhầm tệp vào Thùng rác?** Quay lại Nemo và nhấn ngay `Ctrl + Z` để hoàn tác thao tác vừa rồi. Nếu bạn đã làm việc khác sau đó, hãy mở **Thùng rác** và tìm đúng tệp cần khôi phục. Cách này không áp dụng cho tệp đã xóa vĩnh viễn.
 
 ## Phút 7–10 · Chụp màn hình và tìm lại ảnh
 
 Trước khi chụp, hãy đóng hoặc che cửa sổ có thông tin riêng tư.
-
-![Print Screen lưu ảnh toàn màn hình vào Screenshots. Win + Shift + S cho phép chọn một vùng để sao chép hoặc lưu](images/chup-man-hinh.svg)
 
 **Để chụp cả hai cửa sổ**, nhấn `Print Screen` một lần. Khi thấy thông báo **Đã lưu ảnh màn hình**, nhấn `Win + E`, vào **Ảnh** (Pictures) rồi mở **Screenshots**. Tìm tệp PNG có giờ chụp trong tên. Bạn cũng có thể dán ngay ảnh bằng `Ctrl + V` vào ứng dụng hỗ trợ hình ảnh.
 
@@ -54,7 +58,13 @@ Trước khi chụp, hãy đóng hoặc che cửa sổ có thông tin riêng tư
 
 ## Tùy chỉnh chỗ làm việc
 
-- **Đổi hình nền khi không có mạng.** Nhấn `Win + I`, mở **Hình nền** và chọn một ảnh trong bộ sưu tập Việt Nam. Trong lưới Cài đặt hệ thống, một nhấp chọn biểu tượng. Nhấp đúp hoặc nhấn Enter để mở.
+Nhấn `Win + I` để mở **Cài đặt Hệ thống**. Nếu chưa biết mục mình cần nằm ở đâu, hãy gõ tên vào ô **Tìm kiếm** phía trên bên phải.
+
+![Cài đặt Hệ thống với mục Hiệu ứng được chọn màu xanh và mục Hình nền ngay bên phải trong hàng Diện mạo](images/field6-cai-dat.png)
+
+Trong ảnh, **Hiệu ứng** có nền xanh vì đã được nhấp một lần. Để mở mục đang chọn, nhấn **Enter** hoặc nhấp đúp vào biểu tượng.
+
+- **Đổi hình nền.** Nhấp đúp vào **Hình nền** ngay bên phải **Hiệu ứng**. Bộ ảnh Việt Nam có sẵn trên máy nên bạn có thể chọn ảnh khi không có mạng.
 - **Chữ và biểu tượng quá nhỏ.** Mở **Màn hình** để xem các mức tỷ lệ máy hỗ trợ. Nếu có 125%, thử mức này và kiểm tra cả thanh tác vụ lẫn cửa sổ. Chỉnh từng mục một để tránh phóng lớn hai lần.
 - **Cần xem ngày âm.** Mở lịch trên thanh tác vụ và bật tùy chọn âm lịch nếu cần.
 

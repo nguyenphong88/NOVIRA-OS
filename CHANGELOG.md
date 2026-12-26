@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Tài liệu · Ảnh chụp NOVIRA R8 Field 6
+
+Thay bốn sơ đồ bằng ảnh chụp trực tiếp trên máy ảo Field 6. [Trang giới thiệu](README.md) hiển thị màn hình làm việc. [Bài thực hành](docs/huong-dan-su-dung.md) chỉ vị trí nút **Để sau** trong App Center, cách chọn Telex hoặc VNI trong Lotus và cách mở mục đang chọn trong Cài đặt Hệ thống.
+
 ## 26/12/2026 · Thử lại Hoàn tác và khôi phục hệ thống
 
 Trong bản thử riêng trên Field 6, nút Hoàn tác đã trả lại một tệp và một nhóm hai tệp ngay sau lần xóa đầu tiên. Trên Field 5, chúng tôi đã vào lại Cinnamon sau khi phục hồi hệ thống từ Timeshift.

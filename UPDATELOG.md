@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Tài liệu · Ảnh chụp NOVIRA R8 Field 6
+
+Cập nhật hai trang giới thiệu và hướng dẫn tiếng Việt. Bốn ảnh PNG lấy từ phiên máy ảo UEFI đã cài Field 6 ngày 26/12/2026. Đã đối chiếu từng ảnh với tệp gốc, rà thông tin hiển thị, kiểm tra văn bản thay thế và liên kết nội bộ. Không chạy lại máy ảo, thử trên máy thật hoặc thay đổi ISO. Người dùng không cần cài thêm gói nào. Để trở về bốn sơ đồ ở mốc `03662c83`, hãy hoàn tác riêng commit tài liệu này bằng Git. Dữ liệu người dùng không bị ảnh hưởng.
+
 ## 26/12/2026 · Thử lại Hoàn tác và khôi phục hệ thống
 
 Chúng tôi thử với tệp mẫu trong một thẻ của trình quản lý tệp. Khi trùng tên giữa chừng, mô phỏng cho thấy chỉ một phần nhóm có thể được khôi phục. Vẫn cần kiểm tra thêm trước khi đưa tính năng vào bản cài. Máy ảo dùng bản đã phục hồi vào được Cinnamon trong lần thử thứ hai. Kết quả này chỉ áp dụng cho Field 5.

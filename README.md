@@ -18,13 +18,16 @@ NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho ngư
 
 ## Một vòng quanh màn hình làm việc
 
-![Minh họa thanh tác vụ NOVIRA với ô tìm kiếm bên trái, nút V để bật tắt bộ gõ và đồng hồ mở lịch bên phải](docs/images/thanh-tac-vu.svg)
+![Màn hình NOVIRA với Kho ứng dụng và Tệp bên trái, ô Tìm kiếm cạnh Start và biểu tượng V gần đồng hồ](docs/images/field6-man-hinh.png)
 
-- **Tìm ứng dụng.** Nhấn `Win + S` rồi gõ tên ứng dụng. Nếu cần thêm chỗ trên thanh tác vụ, bạn có thể thu gọn ô tìm kiếm thành biểu tượng hoặc ẩn đi.
-- **Gõ tiếng Việt.** Nếu biểu tượng bộ gõ đang là **A**, bấm vào đó để chuyển sang **V**. [Thử gõ một dòng trong Xed](docs/huong-dan-su-dung.md) trước khi mở tài liệu của bạn.
-- **Xem ngày âm.** Bấm vào đồng hồ để mở lịch. Bạn có thể bật thêm ngày âm nếu thường xuyên cần tra cứu.
+*Ảnh chụp NOVIRA R8 Field 6 trên máy ảo UEFI. Hai biểu tượng đĩa F6QA và TEST6 chỉ có trong phiên thử này.*
 
-Bạn cũng có thể [đổi hình nền](docs/huong-dan-su-dung.md#tùy-chỉnh-chỗ-làm-việc) từ bộ ảnh Việt Nam có sẵn, kể cả khi máy chưa kết nối mạng.
+- **Tìm ứng dụng.** Bấm ô **Tìm kiếm** cạnh nút Start ở góc dưới bên trái hoặc nhấn `Win + S`, rồi gõ tên ứng dụng.
+- **Mở thư mục cá nhân.** Nhấp đúp vào **Tệp** trên màn hình nền hoặc nhấn `Win + E`. Muốn xem các ổ đĩa, hãy mở **Máy tính**.
+- **Gõ tiếng Việt.** Nhìn sang bên phải thanh tác vụ. Nếu bạn thấy chữ **A**, bấm vào đó để chuyển sang **V**. Bạn có thể [thử gõ một dòng trong Xed](docs/huong-dan-su-dung.md).
+- **Xem ngày âm.** Bấm vào đồng hồ để mở lịch và bật tùy chọn âm lịch.
+
+Thích một cảnh khác ngoài vịnh Hạ Long? Bạn có thể [đổi hình nền](docs/huong-dan-su-dung.md#tùy-chỉnh-chỗ-làm-việc) trong bộ ảnh Việt Nam có sẵn ngay cả khi máy chưa kết nối mạng.
 
 ## Làm việc với tài liệu
 
@@ -36,7 +39,7 @@ Nếu tệp nằm trên máy Windows trong cùng mạng, bạn có thể dùng *
 
 Tùy ứng dụng. Khi bạn nhấp đúp vào bộ cài EXE hoặc MSI, **NOVIRA Windows Bridge** sẽ hỏi trước khi chạy qua Wine. Mặc định mỗi ứng dụng có thư mục cấu hình riêng và vẫn có thể truy cập dữ liệu cá nhân. Chỉ mở bộ cài từ nguồn bạn tin cậy.
 
-Vào **Kho ứng dụng → Ứng dụng Windows** để xem các chương trình đã cài qua Bridge. Zalo PC có thẻ tải riêng. Bạn có thể [xem kết quả thử Zalo, HTKK và iTaxViewer](docs/tinh-trang.md#bridge) trước khi cài.
+Mở [Kho ứng dụng](docs/huong-dan-su-dung.md#lần-đầu-mở-máy), chọn **Ứng dụng Windows** ở cột trái để xem các chương trình đã cài qua Bridge. Zalo PC có thẻ tải riêng. Bạn có thể [xem kết quả thử Zalo, HTKK và iTaxViewer](docs/tinh-trang.md#bridge) trước khi cài.
 
 **Lưu ý khi nâng cấp Zalo PC.** Khi chúng tôi [thử nâng từ 26.11.11 lên 26.11.12](docs/architecture/novira-bridge-updates.md), bộ cài tự mở trình gỡ bản cũ và hỏi có xóa dữ liệu hay không. Nếu chưa có bản sao lưu, hãy hủy thao tác. Chúng tôi chưa kiểm chứng việc giữ dữ liệu thật qua lần nâng cấp này.
 

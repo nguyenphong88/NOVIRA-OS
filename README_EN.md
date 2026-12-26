@@ -20,7 +20,9 @@ Field 6 includes Windows Bridge B4.8 and tools for opening and sharing folders o
 
 ## Using the desktop
 
-![Illustration of the Vietnamese desktop panel with search on the left, the V input switch and the calendar on the right](docs/images/thanh-tac-vu.svg)
+![NOVIRA desktop with the App Center and Files shortcuts on the left, search beside Start and the V input switch near the clock](docs/images/field6-man-hinh.png)
+
+*Screenshot from an R8 Field 6 UEFI virtual machine. F6QA and TEST6 are discs attached for this test.*
 
 Press `Win + S` to search for an app or `Win + E` to open the Nemo file manager. On Linux, the Windows key is also called Super. On the right, click **A** to switch to Vietnamese input (**V**), or click the clock to open the calendar and enable lunar dates.
 
