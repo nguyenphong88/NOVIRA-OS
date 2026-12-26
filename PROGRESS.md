@@ -1,5 +1,7 @@
 # NOVIRA đang ở đâu?
 
+**26/12/2026 · [Kiểm tra gói phím tắt trong phiên Live](docs/tinh-trang.md#r8-field-6).** Cả hai gói đã cài và gỡ được trên máy ảo. Win+P mở đúng bảng Hiển thị và có thể trả về mặc định. Chúng tôi vẫn đang kiểm tra hiện tượng lặp phím, khoảng đen khi khởi động và các trường hợp xung đột khi khôi phục tệp. ISO mới nhất vẫn là R8 Field 6.
+
 **26/12/2026 · [Phím tắt, Hoàn tác và khởi động UEFI](docs/tinh-trang.md#r8-field-6).** Trên bản thử riêng, Alt+F4 đã mở hộp nguồn 8/8 lần. Win+P mở được bảng Hiển thị trên máy ảo có một hoặc hai màn hình. Chúng tôi đang kiểm tra phím bị lặp khi máy chậm, việc khôi phục tệp khi có ứng dụng khác cùng sửa và lỗi màn hình đen lúc khởi động. Các thay đổi này chưa có trong ISO Field 6.
 
 **26/12/2026 · [Thử lại trên máy ảo](docs/tinh-trang.md#r8-field-6).** Bản thử Hoàn tác trả lại đúng một tệp và một nhóm hai tệp. Một số lần khởi động UEFI vẫn dừng ở màn hình đen. Riêng trên [Field 5](docs/tinh-trang.md#r8-field-5), chúng tôi đã vào lại Cinnamon sau khi phục hồi bằng Timeshift. Bản cài mới nhất vẫn là Field 6.

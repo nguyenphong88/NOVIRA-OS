@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · NOVIRA 0.1 · Thử cài và gỡ các gói phím tắt
+
+Cập nhật PROGRESS.md và docs/tinh-trang.md. Các bước cài, trả phím và gỡ diễn ra trong phiên Live trên máy ảo. Chưa thay ISO, chưa thử máy thật. Không cần thao tác cập nhật trên máy đang dùng.
+
 ## 26/12/2026 · NOVIRA 0.1 · Phím tắt và khởi động UEFI
 
 Đã đối chiếu kết quả trên máy ảo trong PROGRESS.md và docs/tinh-trang.md. Phân biệt tính năng có sẵn trong Field 6 với các bản thử riêng. Chưa xác nhận trên máy thật. Chỉ cập nhật tài liệu, không cần cài đặt hay hoàn nguyên hệ thống.

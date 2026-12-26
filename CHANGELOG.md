@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · NOVIRA 0.1 · Thử cài và gỡ các gói phím tắt
+
+Bổ sung kết quả thử gói Win+P và bản xem trước Alt+F4. Phân biệt lúc máy vẫn nạp dữ liệu với lúc không vào được desktop.
+
 ## 26/12/2026 · NOVIRA 0.1 · Phím tắt và khởi động UEFI
 
 Cập nhật kết quả thử Alt+F4, Win+P và Hoàn tác. Thêm cách chọn bố cục khi Win+P không chuyển về chế độ nhân đôi và dấu hiệu cần ghi lại khi gặp màn hình đen.

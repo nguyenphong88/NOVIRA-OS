@@ -51,7 +51,9 @@ Bản cài có 2.238 gói, gồm Bridge B4.8, App Center B4.1, công cụ nhận
 
 **Hoàn tác sau lần xóa đầu tiên.** Trong bản thử riêng, chúng tôi đã khôi phục đúng một tệp rồi thử lại thành công với hai tệp mà không cần mở menu chuột phải trước. Nếu một ứng dụng khác sửa tệp hoặc tạo tệp trùng tên đúng lúc khôi phục, nội dung có thể thay đổi hoặc chỉ một phần nhóm được trả về. Vì vậy, chúng tôi chưa đưa nút mới vào bản cài.
 
-**Khởi động UEFI.** Ba bản sao máy ảo đều vào được Cinnamon. Một máy có lúc chỉ hiện màn hình đen rồi tự chạy tiếp. Ở một lần bị kẹt trước đó, chúng tôi xác nhận máy đã chạy đến trình khởi động GRUB. Chưa rõ máy dừng ở đâu sau bước này. Nếu gặp tình trạng tương tự trên máy thật, hãy ghi lại dòng cuối cùng trên màn hình, thời gian chờ và việc có cắm màn hình phụ hay không.
+**Khởi động UEFI.** Có lần máy ảo hiện màn hình đen hơn 54 giây trong khi vẫn đọc và ghi dữ liệu, rồi tự vào màn hình làm việc. Trong phiên Live, chúng tôi cũng thấy màn hình chuyển từ màu đen sang con trỏ rồi mới hiện thanh tác vụ. Ở một lần khác, máy đã chạy tới trình khởi động GRUB nhưng không vào được desktop. Chúng tôi chưa xác định chính xác bước bị kẹt. Nếu gặp tình trạng này trên máy thật, hãy ghi lại dòng cuối cùng trên màn hình, thời gian chờ và việc có cắm màn hình phụ hay không.
+
+**Gói phím tắt thử riêng.** Trong phiên Live, chúng tôi đã cài và gỡ cả hai gói. Khi mới cài, Win+P vẫn hoạt động theo thiết lập của Cinnamon. Sau khi bật tùy chọn, phím này mở bảng **Hiển thị**. Chọn **Hoàn nguyên** để trả phím về mặc định trước khi gỡ. Gói Alt+F4 chỉ dùng để xem trước, chưa cho phép tắt máy.
 
 Chúng tôi còn cần thử Field 6 trên máy thật, truyền tệp giữa hai máy và in ra giấy. Kết quả [thử với Windows trên Field 5](#mạng-văn-phòng) chỉ áp dụng cho phiên bản và bộ gói của lần thử đó.
 
