@@ -13,6 +13,8 @@ dpkg-query -W novira-windows-bridge
 
 Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `files6.ole2` hoặc `files6.ole2.b4.6`, bạn đang dùng Field 4 với bản vá riêng. Khi báo lỗi, bạn chỉ cần ghi hai phiên bản và thao tác gây lỗi.
 
+Xem kết quả của [Field 6](#r8-field-6) hoặc [Field 5](#r8-field-5). Bảng dưới đây tóm tắt các bản cũ hơn.
+
 | Bản thử | Đã kiểm tra | Còn cần kiểm tra |
 | --- | --- | --- |
 | R8 Field 4 và Bridge Files6.ole2 | Kéo nhiều tệp liên tiếp vào Zalo trên máy thật. Hộp chọn tệp mở được hai thư mục đã cấp quyền | Đo thời gian chờ vùng nhận tệp và kiểm tra lại sau khi nâng cấp |
@@ -23,7 +25,9 @@ Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `
 
 ## R8 Field 6
 
-**Bản cài này có gì?** Bridge B4.8, App Center B4.1, trình kiểm kê QA6 và gói Desktop .18 đã có trong ảnh. Chúng tôi cũng đã tích hợp hai tiện ích mở và chia sẻ thư mục trong mạng văn phòng. Tổng cộng có 2.238 gói, dùng nhân Linux 7.0.0-44-generic. Zalo PC vẫn cần tải riêng nếu bạn muốn dùng.
+Field 6 có thêm hai tiện ích để mở thư mục trên máy Windows và chia sẻ thư mục từ NOVIRA. Bạn tự chọn lúc nào bật chia sẻ. Nếu muốn cài Zalo PC, bạn có thể tải bộ cài riêng trong Kho ứng dụng.
+
+Bản cài có 2.238 gói, gồm Bridge B4.8, App Center B4.1, công cụ nhận diện ứng dụng Windows QA6 và gói Desktop .18. Phiên bản nhân Linux là `7.0.0-44-generic`.
 
 | Bước | Kết quả trên máy ảo 2 nhân, RAM 4 GiB |
 | --- | --- |
@@ -32,11 +36,15 @@ Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `
 | Kiểm tra chia sẻ sau khi cài | Dịch vụ tắt và chưa có thư mục nào được chia sẻ. |
 | Bật rồi tắt chia sẻ trong phiên Live | Lần đầu bị từ chối. Sau khi nạp lại cấu hình dịch vụ, thao tác thành công trong mạng ảo trên cùng máy. |
 
-**Dùng thử trên máy UEFI.** Trong Xed, chúng tôi gõ “chồng tiếng Việt” bằng Telex rồi bằng VNI. Cả hai tệp đều giữ đúng dấu sau khi lưu và đóng. Trong Nemo, Ctrl+Z khôi phục được tệp vừa xóa. Nút Hoàn tác cũng trả lại đúng nội dung, nhưng chỉ thấy nút sau khi đã mở menu chuột phải của tệp.
+**Khi dùng máy ảo UEFI, chúng tôi gặp gì?**
 
-Win+S tìm được ứng dụng. Win+I mở Cài đặt hệ thống. Một nhấp vào Hiệu ứng chỉ chọn biểu tượng. Chúng tôi mở được bằng nhấp đúp ở lần thử thứ hai. Alt+F4 đóng được cửa sổ ứng dụng, nhưng chưa hiện hộp nguồn trên nền desktop. Còn phải kiểm Win+P với hai màn hình.
+- **Gõ tiếng Việt trong Xed.** Chúng tôi gõ “chồng tiếng Việt” hai lần, một lần bằng Telex và một lần bằng VNI. Sau khi lưu và đóng Xed, cả hai tệp đều giữ đúng dấu.
+- **Tìm và mở ứng dụng.** `Win + S` tìm được Nemo. `Win + E` mở thư mục cá nhân ở lần thử lại. Lần đầu, cửa sổ dòng lệnh nhận nhiều chữ `e`.
+- **Khôi phục tệp trong Nemo.** Lần đầu đưa tệp vào Thùng rác, chúng tôi không thấy nút **Hoàn tác** nhưng nhấn `Ctrl + Z` thì tệp trở về chỗ cũ. Ở lần thử sau, chúng tôi mở rồi đóng menu chuột phải trước khi xóa. Lần đó nút xuất hiện và khôi phục đúng tệp.
+- **Mở Cài đặt hệ thống.** `Win + I` mở được lưới biểu tượng. Nhấp một lần chỉ chọn **Hiệu ứng**. Chúng tôi phải thử nhấp đúp lần thứ hai mới mở được mục này.
+- **Đóng cửa sổ.** `Alt + F4` đóng được ứng dụng. Khi đang ở màn hình nền, nhấn tổ hợp này vẫn chưa hiện hộp thoại tắt máy. Chúng tôi chưa thử `Win + P` với hai màn hình.
 
-**Hai phép thử riêng ngoài ISO.** Tiện ích in thử tạo được PDF tiếng Việt hai trang. Chúng tôi đã xem từng trang và kiểm tra tệp sau khi gỡ tiện ích. Khi thử cập nhật danh mục, bản thử từ chối dữ liệu sai chữ ký và giữ danh mục đã nhận trước đó. Hai tính năng thử này chưa được đưa vào bản cài.
+**Những gì chưa có trong bản cài.** Tiện ích in thử tạo được PDF tiếng Việt hai trang. Chúng tôi đã xem từng trang và kiểm tra tệp sau khi gỡ tiện ích. Khi thử cập nhật danh mục, bản thử từ chối dữ liệu sai chữ ký và giữ danh mục đã nhận trước đó.
 
 Chúng tôi còn cần thử Field 6 trên máy thật, truyền tệp giữa hai máy và in ra giấy. Kết quả [thử với Windows trên Field 5](#mạng-văn-phòng) chỉ áp dụng cho phiên bản và bộ gói của lần thử đó.
 

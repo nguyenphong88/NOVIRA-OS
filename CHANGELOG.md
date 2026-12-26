@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Tài liệu · Làm quen với NOVIRA qua hình minh họa
+
+[Trang giới thiệu](README.md) và [hướng dẫn 10 phút](docs/huong-dan-su-dung.md) có thêm bốn hình minh họa. Bạn có thể xem cách bật bộ gõ, gõ Telex, đặt hai cửa sổ cạnh nhau và tìm ảnh vừa chụp. Bảng phím tắt bổ sung `Win + S`. Phần nâng cấp Zalo PC nêu rõ khi nào cần dừng để giữ dữ liệu.
+
 ## 26/12/2026 · Field 6 · Kiểm tra sau cài đặt
 
 [Cả BIOS và UEFI](docs/tinh-trang.md#r8-field-6) đã vào Cinnamon sau khi tháo ISO. Đã đối chiếu tệp gõ bằng Telex và VNI, hoàn tác trong Nemo và các phím tắt còn lỗi.

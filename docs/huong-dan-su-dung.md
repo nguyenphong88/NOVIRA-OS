@@ -1,35 +1,47 @@
 # 10 phút làm quen với NOVIRA OS
 
-Bạn vừa chuyển từ Windows và cần soạn một ghi chú trước giờ họp? Hãy thử tạo một tệp tiếng Việt, mở lại từ thư mục đã lưu rồi chụp màn hình. Bạn có thể làm cả ba việc khi không có mạng.
+Trong bài này, bạn sẽ viết một ghi chú bằng tiếng Việt, mở lại để kiểm tra dấu rồi chụp màn hình. Cả ba việc đều làm được khi máy không có mạng.
 
-Hướng dẫn dành cho **NOVIRA 0.1 Preview 10 R8 Field 6**, bản thử nội bộ của Dong Duong Tech. NOVIRA dùng giao diện Cinnamon trên Linux Mint 22.3 và Ubuntu 24.04 LTS. Chưa có ISO công khai. Nếu đang dùng bản khác, hãy [kiểm tra phiên bản](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng) trước khi đối chiếu.
+Bài viết dành cho **NOVIRA 0.1 Preview 10 R8 Field 6**, bản thử nội bộ chưa có ISO công khai. Nếu máy của bạn trông khác hình minh họa, hãy [xem mình đang dùng bản nào](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng).
 
-## Phút 1–3 · Tìm ứng dụng và gõ tiếng Việt
+**Lần đầu vào NOVIRA**, nếu Kho ứng dụng (App Center) hỏi bạn muốn cài thêm gì, hãy chọn **Để sau**. Trình soạn thảo Xed và bộ gõ tiếng Việt đã có sẵn. Trong bài này, `Win` là phím có biểu tượng Windows, còn gọi là `Super` trên Linux.
 
-1. Bấm ô tìm kiếm cạnh **Start**, gõ `Xed` và mở trình soạn thảo văn bản. Nếu đã ẩn ô tìm kiếm, mở Start rồi gõ tên ứng dụng.
-2. Nhìn biểu tượng bộ gõ trên thanh tác vụ. Nếu đang hiện **A**, bấm vào đó để chuyển sang **V**. NOVIRA dùng Fcitx5 và Lotus để gõ tiếng Việt.
-3. Với kiểu gõ Telex, nhập `Tieengs Vieetj` rồi nhấn phím cách. Bạn sẽ thấy **Tiếng Việt**. Gõ thêm một dòng ghi chú, chẳng hạn “Họp lúc 9 giờ”.
-4. Nhấn `Ctrl + S`, chọn **Tài liệu** hoặc **Documents** và lưu với tên `Ghi chú cuộc họp.txt`. Nếu đã có tệp cùng tên, chọn tên mới để giữ bản cũ.
+## Phút 1–3 · Viết ghi chú đầu tiên
 
-**Chữ vẫn không có dấu?** Bấm lại vào vùng soạn thảo và kiểm tra biểu tượng V. Nếu Xed gõ đúng nhưng một ứng dụng Windows gõ sai, hãy ghi lại tên ứng dụng và chuỗi phím thử. Đừng dùng nội dung công việc để minh họa lỗi.
+1. Nhấn `Win + S` hoặc bấm ô tìm kiếm cạnh **Start**. Gõ `Xed` rồi mở trình soạn thảo văn bản.
+2. Nhìn sang bên phải thanh tác vụ. Nếu biểu tượng bộ gõ đang là **A**, bấm vào đó để chuyển sang **V**.
+3. Bấm vào trang trống. Nếu dùng Telex, gõ `Tieengs Vieetj` rồi nhấn phím cách. Bạn sẽ thấy **Tiếng Việt**. Xuống dòng và gõ thêm “Họp lúc 9 giờ”.
+4. Nhấn `Ctrl + S`, chọn thư mục **Tài liệu** (Documents) và lưu với tên `Ghi chú cuộc họp.txt`. Nếu đã có tệp cùng tên, chọn tên mới để giữ bản cũ.
 
-## Phút 4–6 · Tìm lại tệp và đối chiếu hai cửa sổ
+![Ví dụ Telex trong Xed. Gõ ee để tạo ê, s thêm dấu sắc và j thêm dấu nặng](images/go-telex.svg)
 
-1. Đóng Xed sau khi lưu. Nhấn `Win + E` để mở trình quản lý tệp Nemo. Phím có biểu tượng Windows còn được gọi là **Super** trên Linux.
-2. Mở thư mục vừa chọn, nhấp đúp vào `Ghi chú cuộc họp.txt` và kiểm tra cả hai dòng còn đủ dấu. Nếu không thấy tệp, kiểm tra lại thư mục đã chọn khi lưu.
-3. Nhấn `Win + ←` trong cửa sổ văn bản. Chọn cửa sổ Nemo rồi nhấn `Win + →`. Cách này cũng tiện khi bạn cần đọc tài liệu bên cạnh một bảng tính.
-4. Trước khi chép nhiều tệp, chọn **Máy tính** trong Nemo. Thanh dung lượng cho biết mỗi ổ còn bao nhiêu chỗ trống.
+**Chữ vẫn chưa có dấu?** Kiểm tra lại biểu tượng **V** và kiểu gõ trong Cài đặt Lotus. Ví dụ trên dùng Telex. Nếu bạn quen dùng VNI, cứ thử gõ cùng câu theo cách quen thuộc. Khi chúng tôi thử trên máy ảo Field 6, tệp đã lưu giữ đúng dấu với cả Telex và VNI.
 
-## Phút 7–10 · Chụp màn hình và tìm ảnh vừa lưu
+## Phút 4–6 · Tìm lại ghi chú và mở hai cửa sổ cạnh nhau
 
-Đóng hoặc che các cửa sổ chứa thông tin riêng tư. Nhấn `Print Screen` một lần. Khi thông báo **Đã lưu ảnh màn hình** xuất hiện, mở thư mục **Ảnh** hoặc **Pictures** rồi vào **Screenshots**. Ảnh PNG có ngày giờ trong tên. Bạn cũng có thể dán ảnh bằng `Ctrl + V` vào ứng dụng hỗ trợ hình ảnh.
+1. Đóng Xed sau khi lưu. Nhấn `Win + E` để mở trình quản lý tệp Nemo.
+2. Mở **Tài liệu**, nhấp đúp vào `Ghi chú cuộc họp.txt` và đọc lại hai dòng vừa gõ. Nếu không thấy tệp, kiểm tra thư mục bạn đã chọn khi lưu.
+3. Khi đang ở Xed, nhấn `Win + ←`. Bấm vào cửa sổ Nemo rồi nhấn `Win + →`. Bạn sẽ thấy nội dung ghi chú bên trái và thư mục chứa tệp bên phải.
 
-Nếu chỉ muốn lấy một phần cửa sổ, nhấn `Win + Shift + S`, kéo chọn vùng rồi chọn sao chép hoặc lưu trong Flameshot. Nếu thông báo cho biết ảnh chưa lưu được, thử dán ảnh trước khi sao chép nội dung khác.
+![Minh họa Xed ở nửa trái màn hình và Nemo ở nửa phải, cùng hiển thị tên Ghi chú cuộc họp.txt](images/hai-cua-so.svg)
+
+**Lỡ đưa nhầm tệp vào Thùng rác?** Quay lại Nemo và nhấn ngay `Ctrl + Z` để hoàn tác thao tác vừa rồi. Nếu bạn đã làm việc khác sau đó, hãy mở **Thùng rác** và tìm đúng tệp cần khôi phục. Cách này không áp dụng cho tệp đã xóa vĩnh viễn.
+
+## Phút 7–10 · Chụp màn hình và tìm lại ảnh
+
+Trước khi chụp, hãy đóng hoặc che cửa sổ có thông tin riêng tư.
+
+![Print Screen lưu ảnh toàn màn hình vào Screenshots. Win + Shift + S cho phép chọn một vùng để sao chép hoặc lưu](images/chup-man-hinh.svg)
+
+**Để chụp cả hai cửa sổ**, nhấn `Print Screen` một lần. Khi thấy thông báo **Đã lưu ảnh màn hình**, nhấn `Win + E`, vào **Ảnh** (Pictures) rồi mở **Screenshots**. Tìm tệp PNG có giờ chụp trong tên. Bạn cũng có thể dán ngay ảnh bằng `Ctrl + V` vào ứng dụng hỗ trợ hình ảnh.
+
+**Để chụp riêng hai dòng ghi chú**, nhấn `Win + Shift + S`, kéo chuột quanh phần chữ trong Xed rồi chọn sao chép hoặc lưu trong Flameshot. Nếu chỉ chọn sao chép, hãy dán ảnh trước khi sao chép nội dung khác.
 
 ## Phím tắt
 
 | Bạn muốn làm gì? | Phím mặc định |
 | --- | --- |
+| Tìm ứng dụng | `Win + S` |
 | Mở thư mục cá nhân | `Win + E` |
 | Mở Cài đặt hệ thống | `Win + I` |
 | Xem màn hình nền | `Win + D` |
@@ -37,6 +49,8 @@ Nếu chỉ muốn lấy một phần cửa sổ, nhấn `Win + Shift + S`, kéo
 | Lưu ảnh toàn màn hình | `Print Screen` |
 | Chọn vùng chụp | `Win + Shift + S` |
 | Khóa màn hình khi rời bàn | `Win + L` |
+
+Đây là các phím mặc định. [Kết quả thử trên Field 6](tinh-trang.md#r8-field-6) ghi rõ những thao tác đã kiểm tra. Chẳng hạn, `Alt + F4` đóng được cửa sổ đang mở nhưng chưa gọi được hộp thoại tắt máy khi ở màn hình nền.
 
 ## Tùy chỉnh chỗ làm việc
 
@@ -46,19 +60,19 @@ Nếu chỉ muốn lấy một phần cửa sổ, nhấn `Win + Shift + S`, kéo
 
 ## Ứng dụng Windows
 
-Mở **Kho ứng dụng (App Center) → Ứng dụng Windows**. Trên Field 6, thẻ Zalo PC cho phép tải bộ cài riêng. Việc thấy thẻ tải chưa có nghĩa là Zalo đã được cài.
+Mở **Kho ứng dụng → Ứng dụng Windows** để xem ứng dụng đã cài qua Bridge. Trên Field 6, bạn có thể thấy thẻ Zalo PC ngay cả khi chưa cài. Thẻ này cho phép bạn tải bộ cài riêng.
 
 Nếu đã có bộ cài EXE hoặc MSI từ nguồn tin cậy, hãy nhấp đúp vào tệp. **NOVIRA Windows Bridge** sẽ hỏi trước khi chạy qua Wine. Kiểm tra tên tệp và quyền được yêu cầu. Bạn có thể hủy ở bước này. Chỉ thử bằng dữ liệu mẫu vì một ứng dụng chạy qua Wine vẫn có thể truy cập những tệp bạn cho phép.
 
-- **Không thấy tên quen thuộc?** App Center ưu tiên tên do chương trình đăng ký trong Wine. Tên có thể kèm phiên bản hoặc hiện thành “Ứng dụng Windows”. Nếu chưa xác định đúng mục, hãy dừng trước khi gỡ.
+- **Không nhận ra tên ứng dụng?** App Center ưu tiên tên do chương trình đăng ký trong Wine. Tên có thể kèm phiên bản hoặc hiện thành “Ứng dụng Windows”. Nếu chưa xác định đúng mục, hãy dừng trước khi gỡ.
 - **Muốn đính kèm tệp trong Zalo?** Khi đã cấp quyền, hai nút **Màn hình nền** và **Tài liệu Zalo** trong hộp mở hoặc lưu tệp đưa bạn đến thư mục tương ứng. Hai nút này dành riêng cho Zalo. Hộp chuyển kho dữ liệu có giao diện khác.
 - **Bộ cài hỏi xóa dữ liệu cũ?** Hãy hủy thao tác nếu chưa có bản sao lưu. Xem [kết quả thử từng ứng dụng](tinh-trang.md#bridge) trước khi nâng phiên bản.
 
 ## Chia sẻ tài liệu
 
-**Tệp nằm trên máy Windows.** Trên NOVIRA, chọn **Mở thư mục Windows** và nhập địa chỉ thư mục do người quản lý mạng cung cấp. Đăng nhập trong hộp thoại của hệ thống. Không cần bật chia sẻ trên NOVIRA khi chỉ mở thư mục của máy khác.
+**Bạn muốn lấy tệp từ máy Windows?** Trên NOVIRA, chọn **Mở thư mục Windows** và nhập địa chỉ thư mục do người quản lý mạng cung cấp. Đăng nhập trong hộp thoại của hệ thống. Không cần bật chia sẻ trên NOVIRA khi chỉ mở thư mục của máy khác.
 
-**Tệp nằm trên NOVIRA.** Chỉ thử trong mạng riêng được phép. Dùng một thư mục mới chứa bản sao của tệp ghi chú, tránh chia sẻ cả thư mục cá nhân.
+**Bạn muốn cho máy khác đọc tệp trên NOVIRA?** Chỉ thử trong mạng riêng được phép. Dùng một thư mục mới chứa bản sao của tệp ghi chú, tránh chia sẻ cả thư mục cá nhân.
 
 1. Chọn **Chia sẻ thư mục trên mạng nội bộ → Mở Mạng và chia sẻ** rồi vào thẻ **Chia sẻ**. Chọn thư mục thử và bắt đầu với quyền chỉ đọc.
 2. Làm theo hướng dẫn trên màn hình nếu được yêu cầu thiết lập tài khoản chia sẻ. Quay lại cửa sổ chia sẻ, kiểm tra đúng kết nối mạng riêng rồi chọn **Bật đến khi khởi động lại**.
@@ -70,7 +84,9 @@ Nếu đã có bộ cài EXE hoặc MSI từ nguồn tin cậy, hãy nhấp đú
 
 Ghi phiên bản NOVIRA, phiên bản ứng dụng, thao tác vừa thực hiện, kết quả mong đợi và điều bạn thực sự thấy. Nếu đang chạy thử từ USB, ghi thêm **Live**. Nếu đã cài lên ổ đĩa, ghi **đã cài**.
 
-> Ví dụ minh họa — R8 Field 6, đã cài. Tôi nhấn Print Screen trong Xed. Máy báo đã lưu nhưng tôi chưa thấy tệp mới trong Pictures/Screenshots.
+> Ví dụ minh họa
+>
+> Tôi dùng R8 Field 6 đã cài lên ổ đĩa. Khi đang mở Xed, tôi nhấn Print Screen. Máy báo đã lưu nhưng tôi không thấy ảnh mới trong Pictures/Screenshots.
 
 Che tên người dùng, địa chỉ mạng và nội dung tài liệu trong ảnh minh họa. Không gửi mật khẩu, mã QR hoặc lịch sử trò chuyện.
 

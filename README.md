@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/novira.svg" alt="" width="112" height="112">
+<img src="docs/novira.svg" alt="Biểu trưng NOVIRA OS" width="112" height="112">
 
 # NOVIRA OS
 
@@ -10,38 +10,39 @@ A project by Dong Duong Tech
 
 </div>
 
-NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho người Việt đã quen dùng Windows. Bạn có thể dùng phím Windows để mở thư mục, đặt hai tài liệu cạnh nhau và tìm ứng dụng ngay trên thanh tác vụ. Bộ gõ tiếng Việt và hình nền Việt Nam có sẵn trên máy.
+NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho người Việt đã quen dùng Windows. Bạn có thể tìm ứng dụng ngay cạnh nút Start, mở thư mục bằng `Win + E` và gõ tiếng Việt ngay khi vào máy.
 
-**[10 phút làm quen với NOVIRA](docs/huong-dan-su-dung.md)** · [Phím tắt](docs/huong-dan-su-dung.md#phím-tắt) · [Thử ứng dụng Windows](docs/huong-dan-su-dung.md#ứng-dụng-windows)
+**[10 phút làm quen với NOVIRA](docs/huong-dan-su-dung.md)** · [Tra phím tắt](docs/huong-dan-su-dung.md#phím-tắt) · [Dùng ứng dụng Windows](docs/huong-dan-su-dung.md#ứng-dụng-windows) · [Tất cả tài liệu](docs/README.md)
 
-**NOVIRA 0.1 Preview 10 R8 Field 6 đang được thử nội bộ.** Chúng tôi đã cài bằng cả BIOS và UEFI trên máy ảo hai nhân, RAM 4 GiB và vào lại Cinnamon sau khi tháo ISO. Chưa có ISO công khai để tải về.
-
-[Xem kết quả từng bản](docs/tinh-trang.md#r8-field-6) · [Lộ trình](ROADMAP.md) · [Mục lục tài liệu](docs/README.md)
+> **Đã có bản tải về chưa?** NOVIRA 0.1 Preview 10 R8 Field 6 đang được [thử nội bộ](docs/tinh-trang.md#r8-field-6). Chúng tôi chưa phát hành ISO công khai.
 
 ## Một vòng quanh màn hình làm việc
 
-- **Tìm ứng dụng** ngay cạnh nút Start. Bạn có thể để ô tìm kiếm trên thanh tác vụ, thu gọn thành biểu tượng hoặc ẩn đi.
-- **Mở thư mục** bằng `Super + E` (phím có biểu tượng Windows trên nhiều bàn phím). Trong mục Máy tính, thanh dung lượng cho biết mỗi ổ còn trống bao nhiêu.
-- **Xem lại thông báo** và bật âm lịch nếu cần. Bộ hình nền Việt Nam nằm sẵn trên máy, dùng được khi không có mạng.
-- **Gõ tiếng Việt** với Fcitx5 và Lotus. Chúng tôi đang kiểm tra riêng từng ứng dụng vì bộ gõ có thể hoạt động khác nhau giữa trình duyệt, trình soạn thảo và ứng dụng Windows.
+![Minh họa thanh tác vụ NOVIRA với ô tìm kiếm bên trái, nút V để bật tắt bộ gõ và đồng hồ mở lịch bên phải](docs/images/thanh-tac-vu.svg)
+
+- **Tìm ứng dụng.** Nhấn `Win + S` rồi gõ tên ứng dụng. Nếu cần thêm chỗ trên thanh tác vụ, bạn có thể thu gọn ô tìm kiếm thành biểu tượng hoặc ẩn đi.
+- **Gõ tiếng Việt.** Nếu biểu tượng bộ gõ đang là **A**, bấm vào đó để chuyển sang **V**. [Thử gõ một dòng trong Xed](docs/huong-dan-su-dung.md) trước khi mở tài liệu của bạn.
+- **Xem ngày âm.** Bấm vào đồng hồ để mở lịch. Bạn có thể bật thêm ngày âm nếu thường xuyên cần tra cứu.
+
+Bạn cũng có thể [đổi hình nền](docs/huong-dan-su-dung.md#tùy-chỉnh-chỗ-làm-việc) từ bộ ảnh Việt Nam có sẵn, kể cả khi máy chưa kết nối mạng.
 
 ## Làm việc với tài liệu
 
-Đang đối chiếu hai bảng số liệu? Mở hai cửa sổ, nhấn `Win + ←` ở cửa sổ đầu rồi `Win + →` ở cửa sổ còn lại. Nhấn `Print Screen` để lưu ảnh vào thư mục **Screenshots** bên trong thư mục ảnh. Bạn cũng có thể dán ảnh bằng `Ctrl + V`.
+Khi cần đối chiếu hai bảng số liệu, hãy nhấn `Win + ←` ở cửa sổ đầu rồi `Win + →` ở cửa sổ còn lại. Muốn gửi riêng một phần bảng cho đồng nghiệp? Nhấn `Win + Shift + S`, kéo chọn vùng cần chụp rồi sao chép ảnh.
 
-Nếu tài liệu nằm trên máy Windows, Field 6 có tiện ích **Mở thư mục Windows**. Khi cần chia sẻ theo chiều ngược lại, bạn có thể [bật chia sẻ tạm thời](docs/huong-dan-su-dung.md#chia-sẻ-tài-liệu). Chúng tôi đang kiểm tra tính năng này trong mạng thử riêng.
+Nếu tệp nằm trên máy Windows trong cùng mạng, bạn có thể dùng **Mở thư mục Windows**. Nếu đồng nghiệp cần lấy tệp từ máy của bạn, Field 6 có tùy chọn [chia sẻ tạm thời](docs/huong-dan-su-dung.md#chia-sẻ-tài-liệu). Chúng tôi vẫn đang thử chuyển tệp giữa hai máy trên bản này.
 
 ## Phần mềm Windows có chạy được không?
 
-Tùy ứng dụng. Khi bạn nhấp đúp một tệp EXE hoặc MSI, **NOVIRA Windows Bridge** sẽ hỏi trước khi chạy. Bridge dùng Wine và mặc định dành một thư mục cấu hình riêng cho mỗi ứng dụng. Thư mục này không cách ly ứng dụng khỏi dữ liệu cá nhân.
+Tùy ứng dụng. Khi bạn nhấp đúp vào bộ cài EXE hoặc MSI, **NOVIRA Windows Bridge** sẽ hỏi trước khi chạy qua Wine. Mặc định mỗi ứng dụng có thư mục cấu hình riêng và vẫn có thể truy cập dữ liệu cá nhân. Chỉ mở bộ cài từ nguồn bạn tin cậy.
 
-Mở **Kho ứng dụng → Ứng dụng Windows** để xem các chương trình đã cài qua Bridge. App Center lấy tên mà chương trình đăng ký trong Wine khi có đủ thông tin. Zalo PC có thẻ tải riêng. [Xem kết quả thử từng ứng dụng](docs/tinh-trang.md#bridge).
+Vào **Kho ứng dụng → Ứng dụng Windows** để xem các chương trình đã cài qua Bridge. Zalo PC có thẻ tải riêng. Bạn có thể [xem kết quả thử Zalo, HTKK và iTaxViewer](docs/tinh-trang.md#bridge) trước khi cài.
 
-Trong [bài thử nâng cấp từ 26.11.11 lên 26.11.12](docs/architecture/novira-bridge-updates.md), bộ cài đã tự mở trình gỡ bản cũ và hỏi xóa dữ liệu. Chúng tôi chưa xác nhận quy trình nâng cấp an toàn cho dữ liệu thật. Hãy xem [tiến độ kiểm thử](PROGRESS.md) trước khi dùng NOVIRA cho công việc hằng ngày.
+**Lưu ý khi nâng cấp Zalo PC.** Khi chúng tôi [thử nâng từ 26.11.11 lên 26.11.12](docs/architecture/novira-bridge-updates.md), bộ cài tự mở trình gỡ bản cũ và hỏi có xóa dữ liệu hay không. Nếu chưa có bản sao lưu, hãy hủy thao tác. Chúng tôi chưa kiểm chứng việc giữ dữ liệu thật qua lần nâng cấp này.
 
 ## Máy nào phù hợp?
 
-Chúng tôi đang tối ưu cho máy x86-64 hai nhân, RAM 4 GB. Nếu thường mở trình duyệt và tài liệu cùng lúc, cấu hình khuyến nghị là CPU bốn nhân, RAM 8 GB và SSD. Đây là mục tiêu thiết kế. [Nhật ký thử nghiệm](PROGRESS.md) ghi rõ cấu hình nào đã được kiểm tra.
+NOVIRA hướng đến máy x86-64 hai nhân, RAM 4 GB. Chúng tôi đã [cài Field 6 bằng cả BIOS và UEFI](docs/tinh-trang.md#r8-field-6) trên máy ảo hai nhân, RAM 4 GiB và vào lại Cinnamon sau khi tháo ISO. Nếu thường mở trình duyệt và tài liệu cùng lúc, cấu hình khuyến nghị là CPU bốn nhân, RAM 8 GB và SSD. Chúng tôi còn cần thử Field 6 trên máy thật.
 
 ## Cùng phát triển NOVIRA
 

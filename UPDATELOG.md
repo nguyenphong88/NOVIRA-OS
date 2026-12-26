@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Tài liệu · Làm quen với NOVIRA qua hình minh họa
+
+Sửa hai trang giới thiệu, [mục lục](docs/README.md), bài thực hành và [kết quả Field 6](docs/tinh-trang.md#r8-field-6). Đối chiếu hướng dẫn với kết quả thử trên máy ảo UEFI, ghi rõ các thao tác phải thử lại. Bốn hình là sơ đồ vẽ riêng có mô tả thay thế. Đã kiểm tra liên kết nội bộ, cấu trúc SVG và xem bản hiển thị của từng hình. Chỉ cập nhật tài liệu, không chạy lại máy ảo, thử máy thật hay dựng ISO trong đợt này.
+
 ## 26/12/2026 · Field 6 · Kiểm tra sau cài đặt
 
 Cập nhật phần giới thiệu, [tiến độ](PROGRESS.md), [bảng kiểm](docs/tinh-trang.md#r8-field-6) và [việc còn lại](TASKS.md). Tách kết quả thử in PDF và danh mục có chữ ký khỏi tính năng trên ISO. Chưa thử LAN và máy in thật. Đợt cập nhật này chỉ sửa tài liệu.

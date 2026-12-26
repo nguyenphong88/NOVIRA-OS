@@ -1,13 +1,13 @@
 # Tài liệu NOVIRA OS
 
-**Mới dùng NOVIRA?** Bắt đầu với [10 phút làm quen](huong-dan-su-dung.md). Hướng dẫn có bài thực hành gõ tiếng Việt, lưu và mở lại tài liệu, phím tắt và cách thử ứng dụng Windows.
+**Bạn mới chuyển từ Windows?** Thử [viết và lưu một ghi chú trong 10 phút](huong-dan-su-dung.md). Nếu đang cần làm một việc cụ thể, bạn có thể mở thẳng [bảng phím tắt](huong-dan-su-dung.md#phím-tắt), [cách đính kèm tệp trong Zalo](huong-dan-su-dung.md#ứng-dụng-windows) hoặc [cách chia sẻ thư mục](huong-dan-su-dung.md#chia-sẻ-tài-liệu).
 
 [R8 Field 6](tinh-trang.md#r8-field-6) đang được thử nội bộ. Nếu bạn dùng bản cũ có cài thêm gói, hãy ghi cả phiên bản NOVIRA và Bridge khi báo lỗi.
 
 | Bạn muốn biết | Đọc ở đâu |
 | --- | --- |
 | NOVIRA hướng đến ai? | [Mục tiêu và phạm vi](../PROJECT.md) |
-| Máy của tôi đang dùng bản nào? Files6 có sẵn trong ISO không? | [Cách phân biệt các bản thử](tinh-trang.md) |
+| Làm sao biết máy đang dùng bản NOVIRA và Bridge nào? | [Hai lệnh kiểm tra phiên bản](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng) |
 | Dùng chung thư mục và máy in với Windows được chưa? | [Mạng văn phòng](tinh-trang.md#mạng-văn-phòng) |
 | Zalo PC, HTKK và iTaxViewer dùng được đến đâu? | [Ứng dụng Windows](tinh-trang.md#bridge) |
 | Lỗi phím mũi tên trong GridCraft đã hết chưa? | [Ứng dụng văn phòng](tinh-trang.md#gridcraft) |

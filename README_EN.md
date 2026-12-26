@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/novira.svg" alt="" width="112" height="112">
+<img src="docs/novira.svg" alt="NOVIRA OS logo" width="112" height="112">
 
 # NOVIRA OS
 
@@ -20,7 +20,9 @@ Field 6 includes Windows Bridge B4.8 and tools for opening and sharing folders o
 
 ## Using the desktop
 
-Cinnamon puts Start and search on the bottom panel. Keep the search box, switch to an icon or hide it. Press `Super + E` to open Nemo and check the space left on each drive. The notification panel includes a calendar with optional Vietnamese lunar dates.
+![Illustration of the Vietnamese desktop panel with search on the left, the V input switch and the calendar on the right](docs/images/thanh-tac-vu.svg)
+
+Press `Win + S` to search for an app or `Win + E` to open the Nemo file manager. On Linux, the Windows key is also called Super. On the right, click **A** to switch to Vietnamese input (**V**), or click the clock to open the calendar and enable lunar dates.
 
 Fcitx5 and Lotus handle Vietnamese input. The wallpaper collection is available offline. We are targeting dual-core x86-64 PCs with 4 GB of RAM. For a browser and office applications running together, we recommend four cores, 8 GB and an SSD. These are design targets, not benchmark results.
 
