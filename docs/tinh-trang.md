@@ -1,10 +1,10 @@
 # NOVIRA 0.1 · Kết quả thử nghiệm ngày 26/12/2026
 
-**R8 Field 5 là bản cài nội bộ mới nhất.** Chúng tôi ghi riêng kết quả trên máy ảo và trên máy thật. Chưa có bản ISO công khai.
+**R8 Field 6 là bản cài nội bộ mới nhất.** Chưa có ISO công khai. Nếu bạn đang thử NOVIRA, hãy xem [hướng dẫn sử dụng](huong-dan-su-dung.md) và đối chiếu đúng phiên bản trước khi báo lỗi.
 
 ## Cách kiểm tra bản đang dùng
 
-Trên Field 4 hoặc Field 5, mở Terminal và chạy hai lệnh sau. Lệnh đầu cho biết bộ cài ban đầu. Lệnh sau cho biết phiên bản Bridge hiện có trên máy.
+Trên Field 4, Field 5 hoặc Field 6, mở Terminal và chạy hai lệnh sau. Lệnh đầu cho biết bản cài ban đầu. Lệnh sau cho biết phiên bản Bridge hiện có trên máy.
 
 ```sh
 cat /etc/novira-bridge-build
@@ -20,6 +20,18 @@ Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `
 | R8 thử trên bản sao R7 | Nâng 340 gói, thêm 6 gói, gồm Linux 7.0 HWE. Không gỡ gói nào | Kết quả này chỉ áp dụng cho bản sao R7 |
 | [Field 3 cho R7](novira-r7-source.md) | Cài ba gói thử rồi khôi phục ba gói gốc trên R7 Live ngoại tuyến | Chưa kiểm tra đầy đủ tải ứng dụng, gõ và gọi trên cấu hình này |
 | R7 | Cài mới và khởi động lại từ đĩa trên máy ảo BIOS và UEFI, 2 nhân, 4 GiB RAM | Độ ổn định, phần cứng và bảo mật |
+
+## R8 Field 6
+
+**Bản cài này có gì?** Bridge B4.8, App Center B4.1, trình kiểm kê QA6 và gói Desktop .18 đã có trong ảnh. Chúng tôi cũng đã tích hợp hai tiện ích mở và chia sẻ thư mục trong mạng văn phòng. Tổng cộng có 2.238 gói, dùng nhân Linux 7.0.0-44-generic. Zalo PC vẫn cần tải riêng nếu bạn muốn dùng.
+
+| Bước | Kết quả trên máy ảo 2 nhân, RAM 4 GiB |
+| --- | --- |
+| Cài bằng BIOS, tháo ISO và bật lại | Vào được Cinnamon. App Center hiện thẻ tải Zalo. |
+| Kiểm tra chia sẻ sau khi cài | Dịch vụ tắt và chưa có thư mục nào được chia sẻ. |
+| Bật rồi tắt chia sẻ trong phiên Live | Lần đầu bị từ chối. Sau khi nạp lại cấu hình dịch vụ, thao tác thành công trong mạng ảo trên cùng máy. |
+
+Chúng tôi còn cần thử Field 6 trên máy thật, kiểm tra UEFI và truyền tệp giữa hai máy. Kết quả [thử với Windows trên Field 5](#mạng-văn-phòng) chỉ áp dụng cho phiên bản và bộ gói của lần thử đó.
 
 ## R8 Field 5
 
@@ -126,7 +138,7 @@ Trong lần thử đầu, sau khi tắt chia sẻ, máy đã kết nối vẫn c
 | Chia sẻ từ NOVIRA | Chặn khách, kiểm tra quyền chỉ đọc và quyền sửa, thu hồi quyền | Thử File Explorer trên mạng thật, nhiều tài khoản, máy Linux, macOS và NAS |
 | In tài liệu | Windows đọc đúng tệp in mẫu từ thư mục chung. Mẫu PDF hai trang qua Pango và CUPS giữ được chữ tiếng Việt | Đối chiếu giấy thật khi in qua Windows, USB và máy in mạng |
 
-Field 5 gốc có công cụ truy cập thư mục SMB và CUPS. Máy chủ Samba và những tiện ích thử trên chưa được tích hợp vào ISO. [Xem các tình huống mạng văn phòng](r8-field4-plan.md#mạng-văn-phòng).
+Field 5 gốc có công cụ truy cập thư mục SMB và CUPS. Từ [Field 6](#r8-field-6), ảnh cài có thêm máy chủ Samba cùng tiện ích chia sẻ. [Xem các tình huống mạng văn phòng](r8-field4-plan.md#mạng-văn-phòng).
 
 ## Bridge
 

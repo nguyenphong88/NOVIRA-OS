@@ -1,6 +1,6 @@
 # Việc đang làm
 
-**Cập nhật ngày 26/12/2026.** Đã tích hợp [sáu gói vào Field 5](docs/tinh-trang.md#r8-field-5). Chúng tôi tiếp tục ưu tiên lỗi mất dữ liệu, sự cố bảo mật và lỗi khởi động.
+**Cập nhật ngày 26/12/2026.** [Field 6](docs/tinh-trang.md#r8-field-6) đã khởi động từ đĩa sau khi cài bằng BIOS trên máy ảo. Chúng tôi còn cần kiểm tra UEFI, thử máy thật và đối chiếu lại các thao tác trong [hướng dẫn sử dụng](docs/huong-dan-su-dung.md).
 
 ## Bốn việc có thể làm song song
 

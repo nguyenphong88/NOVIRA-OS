@@ -1,6 +1,8 @@
 # Tài liệu NOVIRA OS
 
-**[R8 Field 5](tinh-trang.md#r8-field-5) đang được thử nội bộ.** Khi báo lỗi, hãy ghi cả phiên bản NOVIRA lẫn phiên bản Bridge. [Các gói thử sau Field 5](tinh-trang.md#sau-khi-cài-field-5) có thể khác với bản đi kèm ISO.
+**Mới dùng NOVIRA?** Bắt đầu với [10 phút làm quen](huong-dan-su-dung.md). Hướng dẫn có bài thực hành gõ tiếng Việt, lưu và mở lại tài liệu, phím tắt và cách thử ứng dụng Windows.
+
+[R8 Field 6](tinh-trang.md#r8-field-6) đang được thử nội bộ. Nếu bạn dùng bản cũ có cài thêm gói, hãy ghi cả phiên bản NOVIRA và Bridge khi báo lỗi.
 
 | Bạn muốn biết | Đọc ở đâu |
 | --- | --- |

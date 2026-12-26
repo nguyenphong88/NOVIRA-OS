@@ -12,13 +12,11 @@ A project by Dong Duong Tech
 
 NOVIRA is a free, open-source Linux distribution for people in Vietnam who are used to Windows. We want everyday tasks like typing in Vietnamese, finding a document or installing an app to feel familiar from the first boot.
 
-**We’re testing NOVIRA 0.1 Preview 10 R8 Field 5 internally.** It runs Cinnamon on Linux Mint 22.3 and Ubuntu 24.04 LTS. Our [latest tests](docs/tinh-trang.md#sau-khi-cài-field-5) cover how Bridge and App Center identify Windows apps, handle a canceled uninstall and retain test data after removal. There’s no public ISO download yet.
+**NOVIRA 0.1 Preview 10 R8 Field 6 is in internal testing.** It runs Cinnamon on Linux Mint 22.3 and Ubuntu 24.04 LTS. We installed it in BIOS mode on a two-core virtual machine with 4 GiB of RAM and booted into Cinnamon after removing the ISO. There is no public ISO download yet.
 
-**Sharing files with Windows.** In an [isolated test network](docs/tinh-trang.md#mạng-văn-phòng), a Windows SMB client read and wrote files on NOVIRA. After we stopped sharing, both existing and new connections lost access. These tools are still being tested separately.
+Field 6 includes Windows Bridge B4.8 and tools for opening and sharing folders on a local network. We are still testing file transfers between computers on this build.
 
-Bridge B4.6 in Field 5 includes the **Files6.ole2** changes. On a physical machine running Field 4 with that patch, we could drag several files from the desktop into Zalo in succession. The drop area sometimes took a moment to appear. Please include both the NOVIRA and Bridge versions when reporting an issue.
-
-[Results by build](docs/tinh-trang.md) · [Roadmap](ROADMAP.md) · [Documentation](docs/README.md) (in Vietnamese)
+[Getting started in Vietnamese](docs/huong-dan-su-dung.md) · [Results by build](docs/tinh-trang.md#r8-field-6) · [Roadmap](ROADMAP.md) · [Documentation](docs/README.md)
 
 ## Using the desktop
 
@@ -30,7 +28,7 @@ Fcitx5 and Lotus handle Vietnamese input. The wallpaper collection is available 
 
 NOVIRA Windows Bridge asks before opening an EXE or MSI through Wine. Each application gets a separate Wine prefix by default. A prefix is not a security sandbox.
 
-Open **App Center → Windows apps** to see the list. HWiNFO and 7-Zip may appear under a generic name, and an entry may remain after you uninstall an app. See [application status](docs/tinh-trang.md#bridge) for details. Automatic Windows app updates remain unavailable.
+Open **App Center → Windows apps** to see applications installed through Bridge. App Center displays the name registered in Wine when available. Zalo PC has a separate download card. Check [application status](docs/tinh-trang.md#bridge) before trying an installer.
 
 **Zalo PC users should take care.** During our [26.11.11 to 26.11.12 upgrade test](docs/architecture/novira-bridge-updates.md), the installer opened the old version’s uninstaller and asked whether to delete user data. We have yet to verify a safe upgrade for real accounts. See the [progress notes](PROGRESS.md) before relying on NOVIRA for everyday work.
 

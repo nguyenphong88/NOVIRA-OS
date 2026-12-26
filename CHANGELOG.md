@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Hướng dẫn làm quen với NOVIRA OS
+
+Thêm [bài thực hành 10 phút](docs/huong-dan-su-dung.md), bảng phím tắt và hướng dẫn tìm ảnh chụp, mở tệp trong Zalo, dùng chung tài liệu với Windows. Cập nhật trang giới thiệu tiếng Việt và tiếng Anh theo bản thử R8 Field 6.
+
 ## 26/12/2026 · Quay lại trạng thái gói trước nâng
 
 Trên bản sao thử, máy ảo đã khởi động lại vào dòng lệnh sau khi phục hồi từ bản chụp Timeshift. Chưa kiểm tra đăng nhập đồ họa và cứu hộ bằng USB.

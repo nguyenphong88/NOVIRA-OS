@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Hướng dẫn làm quen với NOVIRA OS
+
+Đợt này chỉ thay đổi tài liệu. Bạn có thể đọc hướng dẫn ngay trên GitHub. Nếu đang dùng Field 5 trở về trước, một số mục trong hướng dẫn có thể chưa có trên máy. [Kiểm tra bản đang dùng](docs/tinh-trang.md#cách-kiểm-tra-bản-đang-dùng) trước khi đối chiếu.
+
 ## 26/12/2026 · Quay lại trạng thái gói trước nâng
 
 Bổ sung kết quả phục hồi sau khi nâng 16 gói vào tiến độ và trang tình trạng thử nghiệm. Chỉ cập nhật tài liệu. Không có gói cài mới hoặc thay đổi OTA.
