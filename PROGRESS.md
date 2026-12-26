@@ -1,5 +1,7 @@
 # NOVIRA đang ở đâu?
 
+**26/12/2026 · [Phím tắt, Hoàn tác và khởi động UEFI](docs/tinh-trang.md#r8-field-6).** Trên bản thử riêng, Alt+F4 đã mở hộp nguồn 8/8 lần. Win+P mở được bảng Hiển thị trên máy ảo có một hoặc hai màn hình. Chúng tôi đang kiểm tra phím bị lặp khi máy chậm, việc khôi phục tệp khi có ứng dụng khác cùng sửa và lỗi màn hình đen lúc khởi động. Các thay đổi này chưa có trong ISO Field 6.
+
 **26/12/2026 · [Thử lại trên máy ảo](docs/tinh-trang.md#r8-field-6).** Bản thử Hoàn tác trả lại đúng một tệp và một nhóm hai tệp. Một số lần khởi động UEFI vẫn dừng ở màn hình đen. Riêng trên [Field 5](docs/tinh-trang.md#r8-field-5), chúng tôi đã vào lại Cinnamon sau khi phục hồi bằng Timeshift. Bản cài mới nhất vẫn là Field 6.
 
 **26/12/2026 · [R8 Field 6](docs/tinh-trang.md#r8-field-6).** Chúng tôi đã thử cả BIOS và UEFI trên máy ảo hai nhân, RAM 4 GiB, tháo ISO và khởi động vào Cinnamon. Đã kiểm tra gõ Telex và VNI trong Xed. Alt+F4 trên nền desktop vẫn chưa hiện hộp nguồn. Bản này có Bridge B4.8 và các tiện ích chia sẻ thư mục. [Hướng dẫn làm quen](docs/huong-dan-su-dung.md) dành cho người đang thử nội bộ. Chưa có ISO công khai.

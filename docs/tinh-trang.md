@@ -42,13 +42,16 @@ Bản cài có 2.238 gói, gồm Bridge B4.8, App Center B4.1, công cụ nhận
 - **Tìm và mở ứng dụng.** `Win + S` tìm được Nemo. `Win + E` mở thư mục cá nhân ở lần thử lại. Lần đầu, cửa sổ dòng lệnh nhận nhiều chữ `e`.
 - **Khôi phục tệp trong Nemo.** Lần đầu đưa tệp vào Thùng rác, chúng tôi không thấy nút **Hoàn tác** nhưng nhấn `Ctrl + Z` thì tệp trở về chỗ cũ. Ở lần thử sau, chúng tôi mở rồi đóng menu chuột phải trước khi xóa. Lần đó nút xuất hiện và khôi phục đúng tệp.
 - **Mở Cài đặt hệ thống.** `Win + I` mở được lưới biểu tượng. Nhấp một lần chỉ chọn **Hiệu ứng**. Chúng tôi phải thử nhấp đúp lần thứ hai mới mở được mục này.
-- **Đóng cửa sổ.** `Alt + F4` đóng được ứng dụng. Khi đang ở màn hình nền, nhấn tổ hợp này vẫn chưa hiện hộp thoại tắt máy. Chúng tôi chưa thử `Win + P` với hai màn hình.
+- **Đóng cửa sổ.** `Alt + F4` đóng được ứng dụng. Trên màn hình nền của Field 6, tổ hợp này chưa mở được hộp thoại tắt máy.
+- **Dùng hai màn hình.** Trên máy ảo, `Win + P` chuyển từ nhân đôi sang mở rộng. Hai lần nhấn tiếp theo vẫn để màn hình ở chế độ mở rộng. Nếu gặp tình trạng này, bạn có thể mở **Cài đặt hệ thống → Hiển thị** để chọn lại bố cục.
 
 **Những gì chưa có trong bản cài.** Tiện ích in thử tạo được PDF tiếng Việt hai trang. Chúng tôi đã xem từng trang và kiểm tra tệp sau khi gỡ tiện ích. Khi thử cập nhật danh mục, bản thử từ chối dữ liệu sai chữ ký và giữ danh mục đã nhận trước đó.
 
-**Hoàn tác sau lần xóa đầu tiên.** Trong một cửa sổ thử chỉ mở một thẻ, chúng tôi đã xóa rồi khôi phục thành công một tệp, sau đó thử lại với hai tệp. Tên và nội dung đều khớp. Khi mô phỏng tình huống có tệp trùng tên xuất hiện giữa chừng, chỉ một phần nhóm được khôi phục. Chúng tôi đang kiểm tra thêm trước khi đưa thay đổi này vào bản cài.
+**Phím tắt đang thử riêng.** Sau khi sửa cách nhận phím trên màn hình nền, chúng tôi mở được hộp nguồn trong cả tám lần thử `Alt + F4`, kể cả lần đầu. Trên máy ảo, có lúc phải chờ vài giây. Các lần thử này chưa gọi lệnh tắt máy. Một tùy chọn khác cho phép dùng `Win + P` để mở thẳng bảng **Hiển thị** rồi tự chọn bố cục. Bảng mở được với một và hai màn hình ảo. Trong một lần máy phản hồi chậm, cửa sổ đang dùng còn nhận nhiều chữ `p`.
 
-**Khởi động UEFI.** Một số lần bật lại máy ảo bị dừng ở màn hình đen. Máy vào lại được Cinnamon ở lần khởi động sau. Nếu gặp hiện tượng tương tự trên máy thật, hãy ghi lại dòng cuối cùng trước khi màn hình tắt và cho biết máy có đang nối màn hình phụ hay không.
+**Hoàn tác sau lần xóa đầu tiên.** Trong bản thử riêng, chúng tôi đã khôi phục đúng một tệp rồi thử lại thành công với hai tệp mà không cần mở menu chuột phải trước. Nếu một ứng dụng khác sửa tệp hoặc tạo tệp trùng tên đúng lúc khôi phục, nội dung có thể thay đổi hoặc chỉ một phần nhóm được trả về. Vì vậy, chúng tôi chưa đưa nút mới vào bản cài.
+
+**Khởi động UEFI.** Ba bản sao máy ảo đều vào được Cinnamon. Một máy có lúc chỉ hiện màn hình đen rồi tự chạy tiếp. Ở một lần bị kẹt trước đó, chúng tôi xác nhận máy đã chạy đến trình khởi động GRUB. Chưa rõ máy dừng ở đâu sau bước này. Nếu gặp tình trạng tương tự trên máy thật, hãy ghi lại dòng cuối cùng trên màn hình, thời gian chờ và việc có cắm màn hình phụ hay không.
 
 Chúng tôi còn cần thử Field 6 trên máy thật, truyền tệp giữa hai máy và in ra giấy. Kết quả [thử với Windows trên Field 5](#mạng-văn-phòng) chỉ áp dụng cho phiên bản và bộ gói của lần thử đó.
 

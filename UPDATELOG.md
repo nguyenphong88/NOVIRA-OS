@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · NOVIRA 0.1 · Phím tắt và khởi động UEFI
+
+Đã đối chiếu kết quả trên máy ảo trong PROGRESS.md và docs/tinh-trang.md. Phân biệt tính năng có sẵn trong Field 6 với các bản thử riêng. Chưa xác nhận trên máy thật. Chỉ cập nhật tài liệu, không cần cài đặt hay hoàn nguyên hệ thống.
+
 ## 26/12/2026 · Tài liệu · Ảnh chụp NOVIRA R8 Field 6
 
 Cập nhật hai trang giới thiệu và hướng dẫn tiếng Việt. Bốn ảnh PNG lấy từ phiên máy ảo UEFI đã cài Field 6 ngày 26/12/2026. Đã đối chiếu từng ảnh với tệp gốc, rà thông tin hiển thị, kiểm tra văn bản thay thế và liên kết nội bộ. Không chạy lại máy ảo, thử trên máy thật hoặc thay đổi ISO. Người dùng không cần cài thêm gói nào. Để trở về bốn sơ đồ ở mốc `03662c83`, hãy hoàn tác riêng commit tài liệu này bằng Git. Dữ liệu người dùng không bị ảnh hưởng.

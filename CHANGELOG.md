@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · NOVIRA 0.1 · Phím tắt và khởi động UEFI
+
+Cập nhật kết quả thử Alt+F4, Win+P và Hoàn tác. Thêm cách chọn bố cục khi Win+P không chuyển về chế độ nhân đôi và dấu hiệu cần ghi lại khi gặp màn hình đen.
+
 ## 26/12/2026 · Tài liệu · Ảnh chụp NOVIRA R8 Field 6
 
 Thay bốn sơ đồ bằng ảnh chụp trực tiếp trên máy ảo Field 6. [Trang giới thiệu](README.md) hiển thị màn hình làm việc. [Bài thực hành](docs/huong-dan-su-dung.md) chỉ vị trí nút **Để sau** trong App Center, cách chọn Telex hoặc VNI trong Lotus và cách mở mục đang chọn trong Cài đặt Hệ thống.
