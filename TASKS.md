@@ -7,13 +7,13 @@
 | Hạng mục | Vấn đề cần giải quyết | Khi nào có thể chuyển sang bước tiếp theo? |
 | --- | --- | --- |
 | S1 · Hệ thống | Sau khi cập nhật Mint, một nhấp lại mở mục cài đặt và trang thông tin trở về giao diện Mint | Thử trên hệ đã cài, cập nhật từng gói và cả đợt, rồi đăng nhập lại. Kiểm tra nhấp đúp, logo, phiên bản và nút tải báo cáo |
-| B4 · Windows Bridge | Bridge và App Center đã nhận tên ứng dụng ngoài danh mục trên R8 Live | Thử trên hệ đã cài. Kiểm tra cả hai danh sách sau khi hủy, gỡ, cài lại và khởi động lại. Mở lại dữ liệu đã giữ |
+| B4 · Windows Bridge | Trên Field 5, 7-Zip vẫn có mặt sau khi hủy gỡ. Khi gỡ xong và khởi động lại, hai danh sách đều bỏ 7-Zip và giữ ứng dụng còn lại | Thử cài lại, gỡ một ứng dụng trong môi trường dùng chung và kiểm tra trường hợp trình gỡ trả mã 1. Đối chiếu mã bản cài ở cả hai nơi |
 | D6 · Giao diện | Chỉnh tỷ lệ toàn màn hình và cỡ chữ ở hai nơi dễ khiến giao diện quá lớn | Trên laptop 14 inch Full HD, đổi giữa 100% và 125%, cắm thêm màn hình rồi đăng nhập lại mà không bị phóng hai lần |
 | Q2 · Kiểm thử nâng cấp | Đã thử nâng và hạ bộ gói trên bản sao có nền R8 thử nghiệm | Lặp lại trên bản cài sạch từ ISO Field 4, so phiên bản, lối tắt và dữ liệu qua mỗi lần khởi động |
 
 ## Mạng văn phòng
 
-Ngay trong lượt đối chiếu Q1, chúng tôi sẽ kiểm tra ba tình huống trên bản cài R8 Field 4. [Kế hoạch thử](docs/r8-field4-plan.md#mạng-văn-phòng) ghi rõ từng chiều kết nối và cách kiểm tra dữ liệu.
+Chúng tôi đã [kiểm tra các thành phần có sẵn trên Field 5](docs/tinh-trang.md#mạng-văn-phòng). Ba bước sau cần thiết bị và mạng thử riêng. [Kế hoạch thử](docs/r8-field4-plan.md#mạng-văn-phòng) ghi rõ từng chiều kết nối và cách kiểm tra dữ liệu.
 
 - [ ] **N1.** Từ NOVIRA, tìm và mở thư mục do máy Windows, Linux, macOS hoặc NAS chia sẻ.
 - [ ] **N2.** Từ máy khác, mở thư mục do NOVIRA chia sẻ. Kiểm tra quyền chỉ đọc, quyền ghi và thu hồi quyền.
@@ -21,9 +21,9 @@ Ngay trong lượt đối chiếu Q1, chúng tôi sẽ kiểm tra ba tình huố
 
 ## Sau lượt đầu
 
-- **Hệ thống (S2).** Kiểm tra từng bước từ khi chọn Google đến lúc trình duyệt mở và trả kết quả về Cài đặt. Thử cả hủy đăng nhập và mất mạng.
+- **Hệ thống (S2).** Máy ảo chọn Firefox cho HTTPS dù hồ sơ mặc định còn trỏ đến Chrome. Cần thử mở trình duyệt từ nút Đăng nhập Google, nhận kết quả, hủy đăng nhập và mất mạng.
 - **Bridge (B3).** Đơn giản hóa danh sách ứng dụng và giữ đường mở Zalo quen thuộc. Chỉ bỏ mục tải trùng khi đã có cách cập nhật thay thế. Cài mới HTKK, xuất XML mẫu, mở và in bằng iTaxViewer. UltraViewer xếp sau ba ứng dụng này.
-- **Giao diện (D5, D7).** Kiểm tra Win+P với màn hình ngoài, Alt+F4 trên nền desktop và trong ứng dụng. Bổ sung Hoàn tác khi chuyển tệp vào thùng rác.
+- **Giao diện (D5, D7).** Kiểm tra Win+P với màn hình ngoài, Alt+F4 trên nền desktop và trong ứng dụng. Đã thử hai lượt Hoàn tác bằng tệp mẫu. Cần nhấn Delete trong cửa sổ quản lý tệp và thử khi trùng tên.
 - **Kiểm thử (Q2, Q3).** Thử nâng và hạ từng gói, kiểm lại dữ liệu. Sau khi tích hợp, đối chiếu các gói trên ISO, trong phiên Live và trên máy đã cài.
 
 ## Những việc vẫn cần hoàn thành trước bản 0.1

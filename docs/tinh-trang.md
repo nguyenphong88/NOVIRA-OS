@@ -49,6 +49,28 @@ Trên cả hai hệ đã cài, 59 tệp của Bridge và App Center khớp bản
 
 Chúng tôi còn thử nâng và hạ sáu gói trên một bản sao R8 có bộ gói của Field 4. Sau khi hạ gói và khởi động lại, danh sách gói và 37 tệp khớp ban đầu. Vẫn cần thử trên máy cài từ ISO Field 4, cập nhật Mint thực tế và kiểm tra phần cứng. Kết quả này chưa xác nhận nâng cấp tự động cho người dùng.
 
+### Sau khi cài Field 5
+
+**Khi hủy hoặc gỡ ứng dụng, danh sách có đúng không?** Chúng tôi thử 7-Zip và ứng dụng mẫu Sổ tay Mùa Thu trên bản sao đã cài. Bridge B4.6 và App Center đọc được cả hai tên. Hủy gỡ giữ nguyên 7-Zip và lối tắt. Sau khi gỡ 7-Zip, xác nhận dọn lối tắt và khởi động lại, hai danh sách chỉ còn Sổ tay Mùa Thu. Tệp mẫu vẫn nguyên vẹn. Chúng tôi chưa kiểm tra trình gỡ HWiNFO trên máy thật.
+
+**Bản gốc khác các gói thử ở đâu?** ISO vẫn chứa Bridge B4.6. Trên một bản sao khác, chúng tôi đã nâng lên B4.7, hạ về B4.6 rồi nâng lại. B4.7 dùng chung cách hiển thị mã bản cài với App Center. Bài thử hủy và gỡ 7-Zip cũng đạt trên B4.7.
+
+**Nếu hai ứng dụng dùng chung một môi trường Wine thì sao?** Chúng tôi đã cài 7-Zip và ứng dụng mẫu trong cùng môi trường, rồi mô phỏng việc gỡ ứng dụng mẫu. Sau khi làm mới danh sách và khởi động lại, 7-Zip, lối tắt và tệp thử vẫn còn. Ứng dụng mẫu không có trình gỡ riêng, nên còn phải thử với hai phần mềm có trình gỡ đầy đủ.
+
+**Các gói trên máy có khớp bộ cài không?** Trước khi thử gói mới, hai bản sao của cùng một đĩa UEFI đều có 2.126 gói. Đủ 2.121 gói dự kiến sau khi loại các thành phần chỉ dùng để cài. Máy giữ thêm năm gói ngôn ngữ và khởi động. Không phát hiện chênh lệch phiên bản so với danh sách gốc.
+
+**Vì sao đăng nhập Google chưa mở trình duyệt?** Cấu hình cũ trỏ tới Chrome, nhưng máy ảo vẫn chọn được Firefox cho liên kết HTTPS. Chúng tôi đã kiểm tra các ứng dụng nhận kết quả đăng nhập trong phiên ngoại tuyến. Còn phải thử đăng nhập thực để xác định bước gặp lỗi.
+
+**Có cần thay đổi trình duyệt không?** Nếu liên kết mở đúng, bạn cứ giữ nguyên. Chúng tôi đã thử bỏ năm dòng trỏ đến Chrome trên một hồ sơ mẫu. Nút Hủy giữ nguyên tệp, nút Hoàn tác trả lại cấu hình ban đầu. Sáu liên kết mở bộ cài Windows được giữ nguyên.
+
+**Nhấp đúp và Hoàn tác đã hoạt động đến đâu?** Sau hai lần thay tệp Cài đặt bằng bản Cinnamon gốc đã biết, hệ thống đều tự áp lại thay đổi. Còn phải kiểm tra khi Mint ra phiên bản khác. Với gói Desktop thử riêng, chúng tôi đã khôi phục hai tệp liên tiếp, kể cả lần đầu chuyển tệp vào Thùng rác. Phép thử dùng danh sách chọn mô phỏng. Cần thử thêm phím Delete trong cửa sổ quản lý tệp.
+
+**Khi in tiếng Việt, nên kiểm tra gì?** Một cách chuyển văn bản thuần sang PDF bằng CUPS làm mất ba chữ có dấu trong mẫu hai trang. Cùng nội dung tạo bằng PangoCairo hiển thị đúng. Trước khi in, hãy mở bản PDF và xem lại các chữ có dấu. Chúng tôi chưa thử với máy in thật.
+
+**Bản chụp hệ thống đã dùng để phục hồi được chưa?** Trên máy ảo, 10 tệp kiểm tra trong bản chụp Timeshift khớp với hệ thống. Các thư mục dữ liệu cá nhân đã được loại trừ. Chúng tôi chưa thử khôi phục rồi khởi động lại từ bản chụp.
+
+**Vì sao vẫn là bản thử?** Chúng tôi còn phải kiểm tra một đợt cập nhật Mint, dữ liệu sau khi khôi phục, máy in và việc chia sẻ giữa các hệ điều hành. Kết quả cài đặt trên máy ảo chưa bao quát các thiết bị thật.
+
 ## R7
 
 Trên máy ảo BIOS, nhóm thử đã kiểm tra tìm kiếm bằng `Super + S`, tự lưu ảnh khi nhấn `Print Screen`, nhấp đúp trong Cài đặt hệ thống và bỏ nút tải báo cáo lên mạng. Tab PPA không còn mục CaramOS. Một số gói nền vẫn mang phiên bản tùy chỉnh từ dự án gốc.
@@ -84,7 +106,7 @@ Máy ảo UEFI được cấp 2 nhân và 4 GiB RAM. Lượt đầu dừng ở m
 
 ## Mạng văn phòng
 
-**Chưa xác nhận đầy đủ trên R8 Field 4.** Danh sách gói trên ISO có công cụ truy cập thư mục SMB, tiện ích chia sẻ của Nemo và hệ thống in CUPS. Gói máy chủ Samba chưa có trong danh sách này. Vì thế, chúng tôi sẽ thử riêng việc truy cập thư mục trên máy khác và việc cho máy khác truy cập thư mục trên NOVIRA.
+**Field 5 đã có công cụ truy cập thư mục SMB, tiện ích chia sẻ của Nemo và hệ thống in CUPS.** Máy thử chưa có gói máy chủ Samba. Việc thấy mục chia sẻ trong menu chưa chứng minh người dùng Windows có thể mở thư mục trên NOVIRA.
 
 Chúng tôi cũng sẽ thử máy in cắm vào máy Windows, máy in cắm vào NOVIRA và máy in có kết nối mạng riêng. Xem [cách kiểm tra từng trường hợp](r8-field4-plan.md#mạng-văn-phòng).
 

@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Sau Field 5 · Kiểm tra trên hệ đã cài
+
+Cập nhật [kết quả sau cài](docs/tinh-trang.md#sau-khi-cài-field-5) từ mốc 4c00632, gồm thử gỡ riêng trong môi trường Wine dùng chung và đọc lại bản chụp Timeshift. Không cần cài thêm gói. Mục [kiểm tra phiên bản](docs/tinh-trang.md#cách-kiểm-tra-bản-đang-dùng) giúp bạn đối chiếu máy đang dùng. Lần cập nhật tài liệu này không thay đổi hệ thống hay ISO.
+
 ## 26/12/2026 · R8 Field 5 · Bản cài thử nội bộ
 
 Nếu đang dùng Field 4, bạn không cần cài thêm gì từ trang này. Chúng tôi chưa mở nâng cấp tự động lên Field 5. Khi báo lỗi, hãy ghi số Field và phiên bản Bridge theo [hướng dẫn](docs/tinh-trang.md#cách-kiểm-tra-bản-đang-dùng).

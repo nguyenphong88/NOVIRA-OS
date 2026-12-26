@@ -1,6 +1,6 @@
 # Tài liệu NOVIRA OS
 
-**Chúng tôi đã dựng [R8 Field 5](tinh-trang.md#r8-field-5) để thử nội bộ.** Nếu bạn dùng Field 4 với bản vá Bridge riêng, hãy ghi cả hai phiên bản khi báo lỗi. Chưa có ISO công khai.
+**[R8 Field 5](tinh-trang.md#r8-field-5) đang được thử nội bộ.** Khi báo lỗi, hãy ghi cả phiên bản NOVIRA lẫn phiên bản Bridge. [Các gói thử sau Field 5](tinh-trang.md#sau-khi-cài-field-5) có thể khác với bản đi kèm ISO.
 
 | Bạn muốn biết | Đọc ở đâu |
 | --- | --- |

@@ -2,7 +2,7 @@
 
 Chúng tôi muốn người quen dùng Windows có thể tự cài NOVIRA, làm trọn một ngày công việc và lấy lại dữ liệu khi gặp sự cố. Đó là cách chúng tôi đánh giá bản 0.1.
 
-## Từ R8 Field 4 đến bản 0.1
+## Từ R8 Field 5 đến bản 0.1
 
 Chúng tôi đã đưa các bản vá từ đợt thử Field 4 vào [Field 5](docs/tinh-trang.md#r8-field-5). Các phản hồi trên máy thật giúp chúng tôi chọn việc cần làm trước trong [phạm vi ban đầu](PROJECT.md). Chưa có ngày phát hành ổn định.
 
@@ -10,7 +10,7 @@ Chúng tôi đã đưa các bản vá từ đợt thử Field 4 vào [Field 5](d
 | --- | --- | --- |
 | Cài máy và cập nhật an toàn | Giữ nhấp đúp và Thông tin hệ thống sau khi nâng Mint (S1). Tiếp tục theo dõi màn hình đen UEFI và quyền USB | Thử đăng nhập Google (S2), kiểm tra thiết bị, cập nhật và phục hồi bằng Timeshift |
 | Làm việc trên laptop | Đưa các tùy chọn giao diện về một nơi, tránh phóng to hai lần (D6) | Kiểm tra phím tắt (D5), hoàn tác xóa tệp (D7), Start, tìm kiếm, thông báo, lịch âm và tiếng Việt |
-| Quản lý ứng dụng | Hiện đúng tên và trạng thái sau khi gỡ ứng dụng Windows (B4) | Sắp xếp lại Bridge và App Center (B3), thử Zalo, HTKK và iTaxViewer. Kiểm tra danh mục ngoại tuyến và nguồn tải |
+| Quản lý ứng dụng | Kiểm tra việc gỡ từng phần mềm khi nhiều ứng dụng dùng chung thư mục cấu hình (B4) | Hoàn thiện Bridge và App Center (B3), thử Zalo, HTKK và iTaxViewer. Kiểm tra danh mục ngoại tuyến và nguồn tải |
 | [Mạng văn phòng](docs/r8-field4-plan.md#mạng-văn-phòng) | Thử mở và chia sẻ thư mục, dùng máy in chung với Windows 10/11 (N1–N3) | Đối chiếu với NOVIRA, Linux, macOS và NAS. Kiểm tra phân quyền, mất mạng và thu hồi quyền sau cập nhật |
 | Công việc văn phòng | Kiểm tra lỗi bỏ bước trong GridCraft và khả năng gõ tiếng Việt | Thử mở, sửa, in và xuất PDF, kiểm tra phông tùy chọn, ArtCraft và Mister Download Manager |
 | Xác nhận bản sửa | Đo kết quả trên bản cũ (Q1) | Thử nâng và quay lại từng gói (Q2), sau đó đối chiếu đúng ISO và máy đã cài (Q3) |

@@ -12,7 +12,7 @@ A project by Dong Duong Tech
 
 NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho người Việt đã quen dùng Windows. Chúng tôi muốn bạn có thể bật máy, gõ tiếng Việt, tìm tài liệu và cài ứng dụng mà không cần mở Terminal.
 
-**NOVIRA 0.1 Preview 10 R8 Field 5 đang được thử nội bộ.** Chúng tôi giữ Cinnamon trên Linux Mint 22.3 và Ubuntu 24.04 LTS. [Kết quả thử từng bản](docs/tinh-trang.md#r8-field-5) ghi rõ những lần máy khởi động được và những lần bị đen màn hình. Chưa có ISO công khai để tải về.
+**NOVIRA 0.1 Preview 10 R8 Field 5 đang được thử nội bộ.** Chúng tôi giữ Cinnamon trên Linux Mint 22.3 và Ubuntu 24.04 LTS. Trong [lượt thử trên hệ đã cài](docs/tinh-trang.md#sau-khi-cài-field-5), chúng tôi đã kiểm tra cách Bridge và App Center nhận tên ứng dụng, xử lý khi hủy gỡ và giữ dữ liệu sau khi gỡ. Chưa có ISO công khai để tải về.
 
 Field 5 đã có các thay đổi của **Files6.ole2** trong Bridge B4.6. Trên máy thật dùng Field 4 cài thêm Files6.ole2, chúng tôi đã kéo liên tiếp nhiều tệp từ màn hình nền vào Zalo. Vùng nhận tệp đôi lúc hiện chậm. Khi báo lỗi, bạn nhớ ghi cả phiên bản NOVIRA và phiên bản Bridge.
 
