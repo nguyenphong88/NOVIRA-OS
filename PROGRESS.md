@@ -1,5 +1,7 @@
 # NOVIRA đang ở đâu?
 
+**27/12/2026 · [Ứng dụng văn phòng](docs/tinh-trang.md#ứng-dụng-văn-phòng).** Chúng tôi đang sửa lỗi gõ tiếng Việt và chuyển ô trên các nhánh riêng, giữ cách dùng quen thuộc của bản gốc. Các thay đổi chưa có trong ISO Field 6. Nếu bạn đã cài ứng dụng qua Launcher, hãy giữ nguyên bản đang dùng.
+
 **26/12/2026 · [R8 Field 6](docs/tinh-trang.md#r8-field-6)** là bản thử nội bộ mới nhất. Máy ảo hai nhân, RAM 4 GiB đã vào được Cinnamon sau khi cài bằng BIOS và UEFI. Một số lần bật máy vẫn dừng trước khi hiện logo. Chúng tôi đã ghi được lỗi bộ định thời trong một lần khởi động lại. Chưa có ISO công khai.
 
 **Các thay đổi đang thử riêng.** Nếu bạn vừa xóa một nhóm tệp rồi tạo tệp mới trùng tên, nút Hoàn tác có thể chỉ trả lại một phần. Hãy kiểm tra cả thư mục ban đầu và Thùng rác. Alt+F4 trên màn hình nền mới mở hộp xem thử. [Xem kết quả thử trên Field 6](docs/tinh-trang.md#r8-field-6) và [tình trạng GridCraft](docs/tinh-trang.md#gridcraft).

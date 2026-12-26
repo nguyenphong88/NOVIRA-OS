@@ -1,4 +1,4 @@
-# NOVIRA 0.1 · Kết quả thử nghiệm ngày 26/12/2026
+# NOVIRA 0.1 · Kết quả thử nghiệm ngày 27/12/2026
 
 **R8 Field 6 là bản cài nội bộ mới nhất.** Chưa có ISO công khai. Nếu bạn đang thử NOVIRA, hãy xem [hướng dẫn sử dụng](huong-dan-su-dung.md) và đối chiếu đúng phiên bản trước khi báo lỗi.
 
@@ -189,11 +189,25 @@ Field 5 gốc có công cụ truy cập thư mục SMB và CUPS. Từ [Field 6](
 
 Chưa bật nâng cấp tự động Zalo. Bộ cài 26.11.12 từng gọi trình gỡ 26.11.11 và hỏi xóa dữ liệu. Xem [quy trình đánh giá cập nhật](architecture/novira-bridge-updates.md).
 
+## Ứng dụng văn phòng
+
+Chúng tôi đang duy trì bốn nhánh riêng dựa trên [WordCraft 0.22.0](https://github.com/storytold/wordcraft/tree/v0.22.0), [GridCraft 0.20.0](https://github.com/storytold/gridcraft/tree/v0.20.0), [PdfCraft 0.23.2](https://github.com/storytold/pdfcraft/tree/v0.23.2) và [DeckCraft 0.21.0](https://github.com/storytold/deckcraft/tree/v0.21.0) của nhóm ArtCraft. Mỗi nhánh giữ lịch sử và ghi công tác giả gốc. Các thay đổi do Novira team thực hiện.
+
+- **Văn bản.** Khi thử gõ tiếng Việt, chúng tôi kiểm tra cả chữ đang ghép dấu trước khi bấm cách và chữ đã lưu trong tài liệu. Nếu chỉ kiểm tra tệp đã lưu, rất dễ bỏ sót lỗi chữ hiện ngoài trang.
+- **Bảng tính.** Khi bạn gõ số rồi bấm phím mũi tên hai lần, chúng tôi kiểm tra cả ô đích và giá trị đã ghi. [Kết quả chuyển ô](#gridcraft) ở bên dưới.
+- **PDF và trình chiếu.** Chúng tôi kiểm tra chú thích, lưu bản sao PDF, gõ trong hộp văn bản và mở lại tệp trình chiếu.
+
+Trong mã thử, chúng tôi đã bỏ mục Discord và dùng tên mặc định `Novira` cho người chưa đặt tên. Tên này có thể xuất hiện trên bình luận mới hoặc trong thông tin người sửa cuối, tùy ứng dụng. Bạn vẫn có thể dùng tên riêng.
+
+Bản xem trước của Kho ứng dụng hiển thị bốn mục riêng thay cho lời mời cài Launcher. Chưa thể tải các bản này. Bạn không cần gỡ ứng dụng đã cài. Chúng tôi đang kiểm tra cách dùng [FontCraft](https://github.com/storytold/fontcraft/tree/v0.2.0) khi bạn muốn bổ sung phông chữ.
+
 ## GridCraft
 
 Trong GridCraft 0.20.0 trên Field 6, chúng tôi nhập `77` ở F4 rồi nhấn hai lần phím → hoặc ↓ cách nhau 40 mili giây. Khi ứng dụng nhận cả hai lần nhấn trong cùng một lượt xử lý, cả ba lần thử đều đi thiếu một ô. Bản sửa thử vẫn dừng ở G4 hoặc F5. Lần ứng dụng nhận hai phím ↓ ở hai lượt riêng, con trỏ đến đúng F6.
 
-Cả bốn lần, tệp đã lưu vẫn giữ đủ hai chữ số. Hoàn tác xóa đúng giá trị vừa nhập và không làm thay đổi ô mẫu khác. Mở lại bản sao đã lưu cũng thấy đúng số. Dù bản sửa đạt 32/32 tình huống kiểm thử đầu vào so với 22/32 ở bản gốc, lỗi di chuyển vẫn xảy ra khi dùng bàn phím trên máy ảo. Chúng tôi chưa ghép bản sửa vào NOVIRA.
+Cả bốn lần, tệp đã lưu vẫn giữ đủ hai chữ số. Hoàn tác xóa đúng giá trị vừa nhập và không làm thay đổi ô mẫu khác. Mở lại bản sao đã lưu cũng thấy đúng số. Đây là kết quả của vòng đối chiếu đầu tiên.
+
+**Thử bản sửa thứ hai ngày 27/12.** Có một lượt trên máy ảo nhận cả số `77` và hai phím → cùng lúc. Con trỏ đã đi từ F4 đến H4. Lưu, hoàn tác và mở lại đều đúng. Với hai lần nhấn ↓, chúng tôi thấy con trỏ đến F6 khi ứng dụng nhận từng phím ở hai lượt riêng. Chưa kiểm được hai lần nhấn ↓ trong cùng lượt trên bản này. Ở một số lượt khác, tệp chưa thay đổi khi chúng tôi kiểm tra sau Ctrl+S. Chúng tôi chưa kết luận được vì sao và chưa đưa bản sửa vào ISO.
 
 Trên mã gốc có thêm bộ đếm, cả bốn lần nhận hai mũi tên trong cùng lượt xử lý đều chọn sai ô. Khi tách thành hai lượt, cả 16 ca đều đúng. Trong cửa sổ thực trên R7, hai lần thử cách nhau khoảng 400 ms giữa hai phím lại cho kết quả khác nhau. Một lần vẫn đang sửa F4, lần kia đã đến H4. Chúng tôi giữ bản vá ngoài bộ cài.
 

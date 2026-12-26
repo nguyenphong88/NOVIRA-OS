@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 27/12/2026 · Văn phòng · Bốn nhánh thử riêng
+
+Ghi kết quả kiểm chuyển ô và cách hiển thị tên mặc định Novira. Giới thiệu bốn mục văn phòng trong giao diện xem trước.
+
 ## 26/12/2026 · Field 6 · Bản nháp và tệp trùng tên
 
 Bổ sung cách kiểm tra Thùng rác khi Hoàn tác chỉ trả lại một phần tệp. Ghi rõ cách Cinnamon xử lý bản nháp Xed và kết quả khởi động trên hai máy ảo BIOS.
