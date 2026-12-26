@@ -4,7 +4,7 @@ Chúng tôi muốn người quen dùng Windows có thể tự cài NOVIRA, làm 
 
 ## Từ R8 Field 4 đến bản 0.1
 
-R8 Field 4 đang được thử trên máy thật. Các phản hồi mới giúp chúng tôi chọn việc cần làm trước trong [phạm vi ban đầu](PROJECT.md). Chưa có ngày phát hành ổn định.
+Chúng tôi đã đưa các bản vá từ đợt thử Field 4 vào [Field 5](docs/tinh-trang.md#r8-field-5). Các phản hồi trên máy thật giúp chúng tôi chọn việc cần làm trước trong [phạm vi ban đầu](PROJECT.md). Chưa có ngày phát hành ổn định.
 
 | Mục tiêu của 0.1 | Việc làm trước | Bước tiếp theo |
 | --- | --- | --- |

@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · R8 Field 5 · Bản cài thử nội bộ
+
+Nếu đang dùng Field 4, bạn không cần cài thêm gì từ trang này. Chúng tôi chưa mở nâng cấp tự động lên Field 5. Khi báo lỗi, hãy ghi số Field và phiên bản Bridge theo [hướng dẫn](docs/tinh-trang.md#cách-kiểm-tra-bản-đang-dùng).
+
 ## 24/12/2026 · Tài liệu · Phạm vi Field 5
 
 Chỉ cập nhật tài liệu. Nếu bạn đã cài Bridge B4.6 riêng trên Field 4, hãy ghi cả hai phiên bản khi báo lỗi. Không cần cài lại hệ điều hành.

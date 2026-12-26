@@ -1,6 +1,6 @@
 # NOVIRA đang ở đâu?
 
-**24/12/2026 · Chuẩn bị R8 Field 5.** Chúng tôi đã kiểm tra sáu gói dự kiến đưa vào bản cài mới. Field 4 vẫn là ISO thử nghiệm gần nhất. Field 5 chưa có bản cài để tải.
+**26/12/2026 · [R8 Field 5](docs/tinh-trang.md#r8-field-5).** Đã cài mới và khởi động từ đĩa trên máy ảo BIOS và UEFI. Một lần khởi động BIOS bị đen màn hình. Chúng tôi vẫn cần kiểm tra trên máy thật. Bản cài dùng nội bộ.
 
 **24/12/2026 · [Nhận tên ứng dụng Windows](docs/tinh-trang.md#r8).** Trên R8 Live, chúng tôi đã thử một ứng dụng có tên tiếng Việt và 7-Zip. Bridge B4.6 và App Center cùng hiển thị tên mà bộ cài đăng ký, kể cả khi tên tệp khác hẳn. Đây là bộ thử riêng, chưa có trong ISO.
 

@@ -1,6 +1,6 @@
 # Tài liệu NOVIRA OS
 
-**Chúng tôi đang thử R8 Field 4 trên máy thật.** Một số tính năng của Zalo cần bản vá Bridge cài thêm. Chưa có ISO công khai.
+**Chúng tôi đã dựng [R8 Field 5](tinh-trang.md#r8-field-5) để thử nội bộ.** Nếu bạn dùng Field 4 với bản vá Bridge riêng, hãy ghi cả hai phiên bản khi báo lỗi. Chưa có ISO công khai.
 
 | Bạn muốn biết | Đọc ở đâu |
 | --- | --- |

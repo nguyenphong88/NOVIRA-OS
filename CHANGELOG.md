@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · R8 Field 5 · Bản cài thử nội bộ
+
+Gộp các bản vá Zalo, cách nhận tên ứng dụng Windows, phần kiểm tra nhấp đúp và hai thư viện camera 32 bit vào bản cài thử. Cập nhật [kết quả BIOS và UEFI](docs/tinh-trang.md#r8-field-5).
+
 ## 24/12/2026 · Tài liệu · Phạm vi Field 5
 
 Bổ sung [bảng phiên bản dự kiến](docs/tinh-trang.md#r8-field-5), kết quả kiểm tra tĩnh và [các bước thử còn lại](TASKS.md).

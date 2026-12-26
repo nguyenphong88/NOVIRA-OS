@@ -1,10 +1,10 @@
-# NOVIRA 0.1 · Kết quả thử nghiệm ngày 24/12/2026
+# NOVIRA 0.1 · Kết quả thử nghiệm ngày 26/12/2026
 
-**R8 Field 4 là bản ISO nội bộ đang thử trên máy thật.** Chúng tôi chưa phát hành ISO công khai. Nếu bạn cài thêm Bridge, hai máy dùng cùng ISO có thể hoạt động khác nhau.
+**R8 Field 5 là bản cài nội bộ mới nhất.** Chúng tôi ghi riêng kết quả trên máy ảo và trên máy thật. Chưa có bản ISO công khai.
 
 ## Cách kiểm tra bản đang dùng
 
-Trên R8 Field 4, mở Terminal và chạy hai lệnh sau. Lệnh đầu cho biết bộ cài ban đầu. Lệnh sau cho biết phiên bản Bridge hiện có trên máy.
+Trên Field 4 hoặc Field 5, mở Terminal và chạy hai lệnh sau. Lệnh đầu cho biết bộ cài ban đầu. Lệnh sau cho biết phiên bản Bridge hiện có trên máy.
 
 ```sh
 cat /etc/novira-bridge-build
@@ -23,9 +23,9 @@ Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `
 
 ## R8 Field 5
 
-**Chưa có ISO Field 5.** Chúng tôi đã kiểm tra sáu gói dự kiến dùng cho bản cài mới và đối chiếu danh sách gói với ISO Field 4.
+Ảnh cài có 2.232 gói. Chúng tôi đã kiểm tra danh sách gói, các tệp của Bridge và App Center cùng cơ chế khôi phục nhấp đúp sau khi Cinnamon cập nhật. Với Field 5 nguyên bản, hai lệnh trên cho biết `R8 Field 5` và phiên bản Bridge có đuôi `files6.ole2.b4.6`.
 
-| Thành phần | Phiên bản dự kiến | Thay đổi so với Field 4 |
+| Thành phần | Phiên bản trong ISO | Thay đổi so với Field 4 |
 | --- | --- | --- |
 | Windows Bridge | B4.6 | Nâng cấp |
 | Trình kiểm kê ứng dụng Windows | QA6 | Nâng cấp |
@@ -35,7 +35,19 @@ Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `
 
 15 bài kiểm tra tĩnh đã đạt. Trong đó, chúng tôi thử thay từng tệp trong 59 tệp của Bridge, trình kiểm kê và giao diện App Center để xác nhận công cụ phát hiện sai lệch.
 
-Tiếp theo, chúng tôi sẽ thử nâng và hạ gói trên bản sao Field 4. Khi có ISO mới, chúng tôi sẽ đối chiếu các gói trong ảnh và trên hệ đã cài, thử khởi động BIOS và UEFI trên máy ảo 2 nhân, RAM 4 GiB, rồi kiểm tra lại sau cập nhật Mint.
+### Kết quả máy ảo
+
+Chúng tôi đã cài mới với 2 nhân, RAM 4 GiB và tháo ISO trước khi khởi động từ đĩa. Cả hai máy dùng tài khoản thử tự đăng nhập và không kết nối mạng.
+
+| Lượt thử | Kết quả |
+| --- | --- |
+| BIOS | Cài xong nhưng lần khởi động nguội đầu bằng WHPX bị đen màn hình. Máy vào desktop sau khi khởi động lại. Cùng đĩa đó khởi động được ở chế độ TCG. |
+| UEFI mặc định | Với TCG, máy cài xong và tự vào Cinnamon từ đĩa. Với WHPX, trình giả lập dừng trước khi vào hệ điều hành. |
+| UEFI dự phòng (noapic) | Vào desktop với đủ hai nhân. Tài khoản thường ghi, đọc và tháo USB giả lập. Sau khi mô phỏng việc ghi đè tệp Cinnamon bằng bản gốc đã biết, hệ thống tự áp lại bản vá nhấp đúp. Đã kiểm tra lại bằng chuột. |
+
+Trên cả hai hệ đã cài, 59 tệp của Bridge và App Center khớp bản đã kiểm. App Center hiển thị Zalo 26.11.12 ở trạng thái chưa tải. Trên UEFI, một nhấp chọn mục Hiệu ứng và nhấp đúp mở mục đó. Trang Thông tin hệ thống hiển thị NOVIRA, không có nút tải thông tin lên Pastebin. Dòng bản dựng chỉ ghi R8, nên hãy dùng lệnh ở đầu trang để xem số Field.
+
+Chúng tôi còn thử nâng và hạ sáu gói trên một bản sao R8 có bộ gói của Field 4. Sau khi hạ gói và khởi động lại, danh sách gói và 37 tệp khớp ban đầu. Vẫn cần thử trên máy cài từ ISO Field 4, cập nhật Mint thực tế và kiểm tra phần cứng. Kết quả này chưa xác nhận nâng cấp tự động cho người dùng.
 
 ## R7
 

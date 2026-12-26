@@ -12,9 +12,9 @@ A project by Dong Duong Tech
 
 NOVIRA is a free, open-source Linux distribution for people in Vietnam who are used to Windows. We want everyday tasks like typing in Vietnamese, finding a document or installing an app to feel familiar from the first boot.
 
-**We’re testing NOVIRA 0.1 Preview 10 R8 Field 4.** It runs Cinnamon on Linux Mint 22.3 and Ubuntu 24.04 LTS. We’ve installed it and booted from disk in BIOS and UEFI virtual machines. Some boots still stall on a black screen. There’s no public ISO download yet.
+**We’re testing NOVIRA 0.1 Preview 10 R8 Field 5 internally.** It runs Cinnamon on Linux Mint 22.3 and Ubuntu 24.04 LTS. Our [test results](docs/tinh-trang.md#r8-field-5) cover successful boots and cases where the screen stayed black. There’s no public ISO download yet.
 
-When reporting an issue, please include any patches you installed. For example, **Files6.ole2** is a separate Bridge update. On a physical machine, we could drag several files from the desktop into Zalo in succession, though the drop area sometimes took a moment to appear.
+Bridge B4.6 in Field 5 includes the **Files6.ole2** changes. On a physical machine running Field 4 with that patch, we could drag several files from the desktop into Zalo in succession. The drop area sometimes took a moment to appear. Please include both the NOVIRA and Bridge versions when reporting an issue.
 
 [Results by build](docs/tinh-trang.md) · [Roadmap](ROADMAP.md) · [Documentation](docs/README.md) (in Vietnamese)
 
