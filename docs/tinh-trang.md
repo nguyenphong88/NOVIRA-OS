@@ -27,7 +27,9 @@ Xem kết quả của [Field 6](#r8-field-6) hoặc [Field 5](#r8-field-5). Bả
 
 **Nút Hoàn tác đang thử riêng.** Trong cửa sổ Tệp rộng 800 pixel, nút chữ bị khuất. Chúng tôi đổi sang biểu tượng mũi tên cong ngay bên trái ô tìm kiếm. Khi thử trên máy ảo, chúng tôi đưa hai tệp vào Thùng rác, nhấp nút để lấy lại cả hai, rồi làm lại với một tệp ngay trong cửa sổ đó. Cả tên và nội dung đều được giữ nguyên. Nút này làm cùng việc với Ctrl+Z. Nếu bạn đổi tên tệp sau khi xóa, thao tác được hoàn tác trước là lần đổi tên.
 
-**Alt+F4 trên màn hình nền.** Ở bản thử trước, bạn phải nhấp vào thanh tiêu đề để hộp Nguồn nhận phím. Với bản sửa mới trên máy ảo BIOS, hộp nhận ngay phím Esc. Nhấn rồi kéo chuột ra ngoài nút trước khi thả không làm hộp chuyển bước. Khi thử cả Tắt máy và Khởi động lại, chúng tôi dùng bộ đếm và ghi nhận mỗi lần xác nhận đúng một yêu cầu. Trên bản cài Field 6, bạn vẫn nên dùng menu chính để tắt máy.
+**Alt+F4 trên màn hình nền.** Hộp Nguồn đã nhận phím Esc ngay khi mở và vẫn hoạt động sau khi khởi động lại. Các nút trong hộp xem thử chỉ ghi nhận lựa chọn. Trên Field 6, bạn vẫn dùng menu chính để tắt máy.
+
+**Nếu bạn còn tài liệu chưa lưu.** Trong một phép thử riêng, chúng tôi để mở một bản nháp trong Xed rồi yêu cầu Cinnamon tắt máy và khởi động lại. Cả hai lần, Cinnamon đều báo còn tài liệu chưa lưu. Khi chọn Hủy, bản nháp vẫn mở. Sau khi lưu và khởi động lại, chúng tôi kiểm tra được nội dung tệp còn nguyên. Các ứng dụng khác có thể xử lý bản nháp theo cách riêng.
 
 Field 6 có thêm hai tiện ích để mở thư mục trên máy Windows và chia sẻ thư mục từ NOVIRA. Bạn tự chọn lúc nào bật chia sẻ. Nếu muốn cài Zalo PC, bạn có thể tải bộ cài riêng trong Kho ứng dụng.
 
@@ -53,9 +55,9 @@ Bản cài có 2.238 gói, gồm Bridge B4.8, App Center B4.1, công cụ nhận
 
 **Win+P trên bản thử đầu tiên.** Tùy chọn này mở thẳng bảng **Hiển thị** để bạn chọn cách dùng màn hình phụ. Trên máy ảo có hai màn hình, khi giữ Win+P khoảng một giây rưỡi, chúng tôi thấy tám cửa sổ cùng mở. Bản sửa giới hạn mỗi phiên ở một cửa sổ mở từ phím tắt này.
 
-**Hoàn tác trong cửa sổ Tệp.** Nút mới đã khôi phục đúng một tệp và cả nhóm hai tệp ngay sau khi xóa. Nếu xóa A rồi xóa B ở hai lượt riêng, nút chỉ trả lại B. Hãy mở **Thùng rác** để tìm A. Chúng tôi còn phải thử khi có tệp trùng tên hoặc một ứng dụng khác đang sửa tệp.
+**Hoàn tác trong cửa sổ Tệp.** Nút mới đã trả lại cả hai tệp khi chúng tôi bấm ngay sau khi xóa. Ở lần thử tiếp theo, chúng tôi xóa B và C cùng lúc rồi tạo một tệp B mới. Khi bấm Hoàn tác, chỉ C trở về. B mới vẫn ở thư mục ban đầu, B cũ vẫn trong **Thùng rác**. Nếu gặp trường hợp này, hãy kiểm tra Thùng rác trước khi dọn. Chúng tôi đã thêm lời nhắc vào bản thử tiếp theo, còn chờ kiểm tra trong cửa sổ Tệp.
 
-**Máy dừng trước hay sau logo?** Trên cả BIOS và UEFI trong máy ảo, chúng tôi đã ghi được lỗi bộ định thời trước khi hiện logo. Ở một lượt UEFI khác, màn hình tối sau logo nhưng máy vẫn đọc dữ liệu, rồi hiện con trỏ và thanh tác vụ. Chúng tôi chưa xác nhận nguyên nhân trên máy thật. Khi báo lỗi, bạn hãy cho biết đã thấy logo chưa, có thấy con trỏ không và máy có đang cắm màn hình phụ không.
+**Máy dừng trước hay sau logo?** Hai bản sao máy ảo BIOS vào được hệ đã cài sau khi tháo ISO và sau khi khởi động lại. Trước đó, cả BIOS và UEFI đều có lần dừng ở bước khởi tạo bộ định thời trước khi hiện logo. Ở một lượt UEFI khác, màn hình tối sau logo nhưng máy vẫn đọc dữ liệu, rồi hiện con trỏ và thanh tác vụ. Chúng tôi chưa xác nhận nguyên nhân trên máy thật. Khi báo lỗi, bạn hãy cho biết đã thấy logo chưa, có thấy con trỏ không và máy có đang cắm màn hình phụ không.
 
 **Thử lại Win+P.** Giữ phím trên bản thử mới chỉ mở một bảng, cả khi dùng một lẫn hai màn hình ảo. Đóng rồi bấm lại đều mở được. Trên máy hai màn hình, có lần chữ `p` lặp trong cửa sổ Terminal. Bố cục màn hình vẫn giữ nguyên. Chúng tôi đã thử trả phím về mặc định của Cinnamon.
 

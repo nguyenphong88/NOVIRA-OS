@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Field 6 · Bản nháp và tệp trùng tên
+
+Cập nhật PROGRESS.md và docs/tinh-trang.md. Các lần thử dùng dữ liệu mẫu trên máy ảo. Hộp Alt+F4 mới nhận lựa chọn ở chế độ xem thử. Bản có lời nhắc trùng tên chưa thử trong cửa sổ Tệp. Không thay ISO hay gói trên máy của bạn, không cần cài đặt hoặc hoàn nguyên.
+
 ## 26/12/2026 · Field 6 · Phím tắt và công việc văn phòng
 
 Cập nhật [tiến độ](PROGRESS.md) và [kết quả thử nghiệm](docs/tinh-trang.md) để phân biệt bản cài hiện có và các gói thử riêng. Nếu máy dừng khi khởi động, hãy ghi lại mốc cuối cùng nhìn thấy. Chưa có bản nâng cấp cần cài đặt hoặc gỡ bỏ.

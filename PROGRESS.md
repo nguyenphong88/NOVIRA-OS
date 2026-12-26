@@ -2,7 +2,7 @@
 
 **26/12/2026 · [R8 Field 6](docs/tinh-trang.md#r8-field-6)** là bản thử nội bộ mới nhất. Máy ảo hai nhân, RAM 4 GiB đã vào được Cinnamon sau khi cài bằng BIOS và UEFI. Một số lần bật máy vẫn dừng trước khi hiện logo. Chúng tôi đã ghi được lỗi bộ định thời trong một lần khởi động lại. Chưa có ISO công khai.
 
-**Các thay đổi đang thử riêng.** Trong Tệp, nút Hoàn tác đã trả lại đúng tệp khi thử ngay sau mỗi lần xóa. Alt+F4 trên nền mở hộp Nguồn và nhận phím Esc ngay, không cần nhấp vào tiêu đề. Chúng tôi dùng bộ đếm để kiểm tra bước xác nhận trước khi cho phép tắt máy thật. [Xem kết quả thử trên Field 6](docs/tinh-trang.md#r8-field-6) và [tình trạng GridCraft](docs/tinh-trang.md#gridcraft).
+**Các thay đổi đang thử riêng.** Nếu bạn vừa xóa một nhóm tệp rồi tạo tệp mới trùng tên, nút Hoàn tác có thể chỉ trả lại một phần. Hãy kiểm tra cả thư mục ban đầu và Thùng rác. Alt+F4 trên màn hình nền mới mở hộp xem thử. [Xem kết quả thử trên Field 6](docs/tinh-trang.md#r8-field-6) và [tình trạng GridCraft](docs/tinh-trang.md#gridcraft).
 
 **Phục hồi hệ thống.** Trên bản sao [Field 5](docs/tinh-trang.md#r8-field-5), chúng tôi đã vào lại Cinnamon sau khi khôi phục bằng Timeshift.
 

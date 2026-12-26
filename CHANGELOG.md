@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Field 6 · Bản nháp và tệp trùng tên
+
+Bổ sung cách kiểm tra Thùng rác khi Hoàn tác chỉ trả lại một phần tệp. Ghi rõ cách Cinnamon xử lý bản nháp Xed và kết quả khởi động trên hai máy ảo BIOS.
+
 ## 26/12/2026 · Field 6 · Phím tắt và công việc văn phòng
 
 Ghi lại kết quả giữ Win+P, Alt+F4 trên màn hình nền, Hoàn tác trong Tệp, nhập số trong GridCraft và mở tờ khai mẫu. Chúng tôi vẫn đang thử các thay đổi này ngoài bộ cài.
