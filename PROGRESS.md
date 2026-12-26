@@ -1,6 +1,6 @@
 # NOVIRA đang ở đâu?
 
-**26/12/2026 · [Thử nghiệm trước bản 0.1](docs/tinh-trang.md#sau-khi-cài-field-5).** Trên bản sao Field 5, chúng tôi nâng được 16 gói Ubuntu và kiểm lại sau khi bật máy. Trên mạng cách ly, Windows ghi được tệp sau khi lượt đọc giữ khóa đã đóng. Bridge B4.8 tự làm mới danh sách trong tình huống gỡ mô phỏng. ISO đang thử vẫn dùng B4.6.
+**26/12/2026 · [Thử nghiệm trước bản 0.1](docs/tinh-trang.md#sau-khi-cài-field-5).** Trên bản sao Field 5, chúng tôi nâng được 16 gói Ubuntu và kiểm lại sau khi bật máy. Chúng tôi cũng đã khôi phục trạng thái gói trước nâng trên đĩa ảo riêng và kiểm tra ở dòng lệnh. Trên mạng cách ly, Windows ghi được tệp sau khi lượt đọc giữ khóa đã đóng. Bridge B4.8 tự làm mới danh sách trong tình huống gỡ mô phỏng. ISO đang thử vẫn dùng B4.6.
 
 **26/12/2026 · [Mạng văn phòng](docs/tinh-trang.md#mạng-văn-phòng).** Chúng tôi đã thử mở tài liệu giữa Windows và NOVIRA, sửa lỗi phiên cũ vẫn có thể ghi sau khi dừng chia sẻ và kiểm tra lại trên mạng riêng. Còn chiều Windows làm máy chủ và các trường hợp in ra giấy.
 

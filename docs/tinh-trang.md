@@ -53,6 +53,8 @@ Chúng tôi còn thử nâng và hạ sáu gói trên một bản sao R8 có b�
 
 **Cập nhật hệ nền.** Trên bản sao ngoại tuyến, nếu chỉ chọn 14 gói Ubuntu, trình quản lý gói dự kiến gỡ tám gói khác. Chúng tôi đã chặn phương án đó, bổ sung hai gói phụ thuộc đúng phiên bản và tạo bản chụp Timeshift. Lượt thử tiếp theo nâng đúng 16 gói, không thêm hoặc gỡ gói nào. Chúng tôi đã kiểm tra lại danh sách sau khi bật máy từ nhân Linux vào phiên dòng lệnh. Đây là thử nghiệm riêng. Field 5 chưa nhận các gói này qua OTA.
 
+**Quay lại trạng thái trước nâng cấp.** Trên một đĩa ảo dùng riêng, chúng tôi khôi phục 2.371 mục hệ thống từ bản chụp Timeshift và loại 319 mục gỡ lỗi mới đã kiểm tra. Máy khởi động lại được vào dòng lệnh. Danh sách gói khớp với trước khi nâng, tệp thử trong thư mục cá nhân còn nguyên. Chúng tôi vẫn cần kiểm tra cách phục hồi bằng USB và đăng nhập vào Cinnamon. Bản chụp trên cùng ổ đĩa không bảo vệ được dữ liệu khi ổ hỏng.
+
 **Máy hai nhân với 4 GiB RAM.** Chúng tôi mở năm cửa sổ thử ở mỗi lượt, lần lượt ở chế độ Tiêu chuẩn, Nhẹ rồi Tiêu chuẩn. Thời gian trung vị đến khung hình đầu tiên là 21,87 ms, 21,90 ms và 18,23 ms. Lượt Nhẹ dùng ít CPU hơn, nhưng chưa cho thấy cửa sổ mở nhanh hơn. Máy ảo chỉ chạy một phần phiên Cinnamon. Cần đo lại với công việc thực tế.
 
 **Các gói thử mới nhất.** Với Bridge B4.8, khi mô phỏng gỡ một trong hai ứng dụng dùng chung môi trường, App Center tự hiện đúng ứng dụng còn lại. Chúng tôi cũng đã hủy và gỡ thật 7-Zip ở một môi trường riêng rồi khởi động lại. Vẫn cần thử trình gỡ thật khi hai ứng dụng dùng chung dữ liệu. Gói Desktop .18 đã qua kiểm tra giao diện tiếng Việt và tiếng Anh, nâng và hạ phiên bản trên máy ảo.

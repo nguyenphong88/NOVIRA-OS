@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Quay lại trạng thái gói trước nâng
+
+Bổ sung kết quả phục hồi sau khi nâng 16 gói vào tiến độ và trang tình trạng thử nghiệm. Chỉ cập nhật tài liệu. Không có gói cài mới hoặc thay đổi OTA.
+
 ## 26/12/2026 · Thử nghiệm trước bản 0.1
 
 Cập nhật tiến độ và hướng dẫn đọc kết quả thử Field 5. Những lần nâng và hạ gói diễn ra trên bản sao trong môi trường cách ly. Không có thay đổi cài đặt trên máy người dùng.

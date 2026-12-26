@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Quay lại trạng thái gói trước nâng
+
+Trên bản sao thử, máy ảo đã khởi động lại vào dòng lệnh sau khi phục hồi từ bản chụp Timeshift. Chưa kiểm tra đăng nhập đồ họa và cứu hộ bằng USB.
+
 ## 26/12/2026 · Thử nghiệm trước bản 0.1
 
 Thêm kết quả khi mở cùng một tệp từ Windows, cập nhật hệ nền, kiểm danh sách ứng dụng sau khi gỡ và đo cửa sổ trên máy 4 GiB. [Xem các giới hạn của từng phép thử](docs/tinh-trang.md).
