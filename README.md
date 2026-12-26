@@ -14,7 +14,7 @@ NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho ngư
 
 **[10 phút làm quen với NOVIRA](docs/huong-dan-su-dung.md)** · [Phím tắt](docs/huong-dan-su-dung.md#phím-tắt) · [Thử ứng dụng Windows](docs/huong-dan-su-dung.md#ứng-dụng-windows)
 
-**NOVIRA 0.1 Preview 10 R8 Field 6 đang được thử nội bộ.** Chúng tôi đã cài bằng BIOS trên máy ảo hai nhân, RAM 4 GiB và vào lại Cinnamon sau khi tháo ISO. Chưa có ISO công khai để tải về.
+**NOVIRA 0.1 Preview 10 R8 Field 6 đang được thử nội bộ.** Chúng tôi đã cài bằng cả BIOS và UEFI trên máy ảo hai nhân, RAM 4 GiB và vào lại Cinnamon sau khi tháo ISO. Chưa có ISO công khai để tải về.
 
 [Xem kết quả từng bản](docs/tinh-trang.md#r8-field-6) · [Lộ trình](ROADMAP.md) · [Mục lục tài liệu](docs/README.md)
 

@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Field 6 · Kiểm tra sau cài đặt
+
+Cập nhật phần giới thiệu, [tiến độ](PROGRESS.md), [bảng kiểm](docs/tinh-trang.md#r8-field-6) và [việc còn lại](TASKS.md). Tách kết quả thử in PDF và danh mục có chữ ký khỏi tính năng trên ISO. Chưa thử LAN và máy in thật. Đợt cập nhật này chỉ sửa tài liệu.
+
 ## 26/12/2026 · Hướng dẫn làm quen với NOVIRA OS
 
 Đợt này chỉ thay đổi tài liệu. Bạn có thể đọc hướng dẫn ngay trên GitHub. Nếu đang dùng Field 5 trở về trước, một số mục trong hướng dẫn có thể chưa có trên máy. [Kiểm tra bản đang dùng](docs/tinh-trang.md#cách-kiểm-tra-bản-đang-dùng) trước khi đối chiếu.

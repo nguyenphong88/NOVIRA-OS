@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Field 6 · Kiểm tra sau cài đặt
+
+[Cả BIOS và UEFI](docs/tinh-trang.md#r8-field-6) đã vào Cinnamon sau khi tháo ISO. Đã đối chiếu tệp gõ bằng Telex và VNI, hoàn tác trong Nemo và các phím tắt còn lỗi.
+
 ## 26/12/2026 · Hướng dẫn làm quen với NOVIRA OS
 
 Thêm [bài thực hành 10 phút](docs/huong-dan-su-dung.md), bảng phím tắt và hướng dẫn tìm ảnh chụp, mở tệp trong Zalo, dùng chung tài liệu với Windows. Cập nhật trang giới thiệu tiếng Việt và tiếng Anh theo bản thử R8 Field 6.

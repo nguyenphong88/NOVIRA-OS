@@ -12,7 +12,7 @@ A project by Dong Duong Tech
 
 NOVIRA is a free, open-source Linux distribution for people in Vietnam who are used to Windows. We want everyday tasks like typing in Vietnamese, finding a document or installing an app to feel familiar from the first boot.
 
-**NOVIRA 0.1 Preview 10 R8 Field 6 is in internal testing.** It runs Cinnamon on Linux Mint 22.3 and Ubuntu 24.04 LTS. We installed it in BIOS mode on a two-core virtual machine with 4 GiB of RAM and booted into Cinnamon after removing the ISO. There is no public ISO download yet.
+**NOVIRA 0.1 Preview 10 R8 Field 6 is in internal testing.** It runs Cinnamon on Linux Mint 22.3 and Ubuntu 24.04 LTS. We tested both BIOS and UEFI installations on a two-core virtual machine with 4 GiB of RAM and booted into Cinnamon after removing the ISO. There is no public ISO download yet.
 
 Field 6 includes Windows Bridge B4.8 and tools for opening and sharing folders on a local network. We are still testing file transfers between computers on this build.
 

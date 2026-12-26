@@ -1,6 +1,6 @@
 # Việc đang làm
 
-**Cập nhật ngày 26/12/2026.** [Field 6](docs/tinh-trang.md#r8-field-6) đã khởi động từ đĩa sau khi cài bằng BIOS trên máy ảo. Chúng tôi còn cần kiểm tra UEFI, thử máy thật và đối chiếu lại các thao tác trong [hướng dẫn sử dụng](docs/huong-dan-su-dung.md).
+**Cập nhật ngày 26/12/2026.** [Field 6](docs/tinh-trang.md#r8-field-6) đã khởi động từ đĩa sau khi cài bằng BIOS và UEFI trên máy ảo. Chúng tôi còn cần thử máy thật và đối chiếu lại các thao tác trong [hướng dẫn sử dụng](docs/huong-dan-su-dung.md).
 
 ## Bốn việc có thể làm song song
 
@@ -28,7 +28,7 @@ Chúng tôi đã [đọc, ghi và thu hồi quyền từ máy Windows](docs/tinh
 
 ## Những việc vẫn cần hoàn thành trước bản 0.1
 
-- [ ] Lặp lại khởi động nguội BIOS và UEFI sau khi tháo bộ cài. Kiểm tra màn hình đen, nhân dự phòng, quyền gắn USB và máy in thật.
+- [ ] Lặp lại khởi động nguội BIOS và UEFI trên máy thật sau khi tháo bộ cài. Kiểm tra màn hình đen, nhân dự phòng, quyền gắn USB và máy in thật.
 - [ ] Kiểm tra bộ gõ, dữ liệu và phím mũi tên trong GridCraft. Xác nhận từng ô giữ đúng giá trị sau khi nhập, di chuyển và hoàn tác.
 - [ ] Đo thời gian hiện vùng nhận tệp của Zalo. Trên máy thật, Files6.ole2 đã nhận nhiều lượt kéo và mở đúng hai thư mục. Cần kiểm tra lại sau nâng cấp.
 - [ ] Hoàn thành [các điều kiện của bản 0.1](ROADMAP.md), gồm hiệu năng trên máy 4 GB, danh mục ứng dụng, phục hồi, bảo mật và quyền riêng tư.

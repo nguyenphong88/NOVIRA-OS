@@ -28,10 +28,17 @@ Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `
 | Bước | Kết quả trên máy ảo 2 nhân, RAM 4 GiB |
 | --- | --- |
 | Cài bằng BIOS, tháo ISO và bật lại | Vào được Cinnamon. App Center hiện thẻ tải Zalo. |
+| Cài bằng UEFI, tháo ISO và bật lại | Máy dùng mục khởi động mặc định, vào Cinnamon và nhận đúng các phiên bản gói. |
 | Kiểm tra chia sẻ sau khi cài | Dịch vụ tắt và chưa có thư mục nào được chia sẻ. |
 | Bật rồi tắt chia sẻ trong phiên Live | Lần đầu bị từ chối. Sau khi nạp lại cấu hình dịch vụ, thao tác thành công trong mạng ảo trên cùng máy. |
 
-Chúng tôi còn cần thử Field 6 trên máy thật, kiểm tra UEFI và truyền tệp giữa hai máy. Kết quả [thử với Windows trên Field 5](#mạng-văn-phòng) chỉ áp dụng cho phiên bản và bộ gói của lần thử đó.
+**Dùng thử trên máy UEFI.** Trong Xed, chúng tôi gõ “chồng tiếng Việt” bằng Telex rồi bằng VNI. Cả hai tệp đều giữ đúng dấu sau khi lưu và đóng. Trong Nemo, Ctrl+Z khôi phục được tệp vừa xóa. Nút Hoàn tác cũng trả lại đúng nội dung, nhưng chỉ thấy nút sau khi đã mở menu chuột phải của tệp.
+
+Win+S tìm được ứng dụng. Win+I mở Cài đặt hệ thống. Một nhấp vào Hiệu ứng chỉ chọn biểu tượng. Chúng tôi mở được bằng nhấp đúp ở lần thử thứ hai. Alt+F4 đóng được cửa sổ ứng dụng, nhưng chưa hiện hộp nguồn trên nền desktop. Còn phải kiểm Win+P với hai màn hình.
+
+**Hai phép thử riêng ngoài ISO.** Tiện ích in thử tạo được PDF tiếng Việt hai trang. Chúng tôi đã xem từng trang và kiểm tra tệp sau khi gỡ tiện ích. Khi thử cập nhật danh mục, bản thử từ chối dữ liệu sai chữ ký và giữ danh mục đã nhận trước đó. Hai tính năng thử này chưa được đưa vào bản cài.
+
+Chúng tôi còn cần thử Field 6 trên máy thật, truyền tệp giữa hai máy và in ra giấy. Kết quả [thử với Windows trên Field 5](#mạng-văn-phòng) chỉ áp dụng cho phiên bản và bộ gói của lần thử đó.
 
 ## R8 Field 5
 
