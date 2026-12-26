@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 27/12/2026 · NOVIRA Office · Thử cài từng ứng dụng
+
+Ghi lại kết quả trên máy ảo Field 6 trong PROGRESS.md và docs/tinh-trang.md. Chưa có bản cập nhật cho máy đang sử dụng. Bạn không cần gỡ Launcher hay đổi trình mở tài liệu.
+
 ## 27/12/2026 · Văn phòng · Biểu tượng và kiểm tra bản dựng
 
 Bổ sung bốn SVG do Novira team vẽ, cập nhật PROGRESS.md và docs/tinh-trang.md. Đây là tài liệu và hình xem trước. Không có gói ứng dụng để cài hay gỡ, không thay tệp và cài đặt trên máy của bạn.

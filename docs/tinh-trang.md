@@ -206,7 +206,9 @@ Chúng tôi đã dựng thử cả bốn ứng dụng trên Linux và kiểm tra
 
 Trong mã thử, chúng tôi đã bỏ mục Discord và dùng tên mặc định `Novira` cho người chưa đặt tên. Tên này có thể xuất hiện trên bình luận mới hoặc trong thông tin người sửa cuối, tùy ứng dụng. Bạn vẫn có thể dùng tên riêng.
 
-Bản xem trước của Kho ứng dụng hiển thị bốn mục riêng thay cho lời mời cài Launcher. Chưa thể tải các bản này. Bạn không cần gỡ ứng dụng đã cài. Chúng tôi đang kiểm tra cách dùng [FontCraft](https://github.com/storytold/fontcraft/tree/v0.2.0) khi bạn muốn bổ sung phông chữ.
+Chúng tôi đã đóng gói Văn bản, Bảng tính, PDF và Trình chiếu cho kho ngoại tuyến. Trên máy ảo Field 6 hai nhân, RAM 4 GiB, cả bốn ứng dụng đều mở được cửa sổ mới và tệp mẫu. Trong App Center, mục Gợi ý → Văn phòng NOVIRA hiển thị đủ bốn lựa chọn. Chúng tôi đã kiểm tra trạng thái trước và sau khi cài, gỡ từng ứng dụng rồi đưa App Center trở về bản gốc. Phiên Live yêu cầu xác thực nên việc cài và gỡ được kiểm bằng công cụ quản lý gói. Vẫn cần thử toàn bộ thao tác qua giao diện trên máy thật. Một số menu còn dùng tiếng Anh và tên gốc của ứng dụng.
+
+Bốn bộ cài chưa có liên kết tải công khai. Nếu bạn đã dùng Launcher, cứ giữ bản đang có. Chúng tôi đang kiểm tra cách dùng [FontCraft](https://github.com/storytold/fontcraft/tree/v0.2.0) khi bạn muốn bổ sung phông chữ.
 
 ## GridCraft
 

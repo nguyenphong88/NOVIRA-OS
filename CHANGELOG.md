@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 27/12/2026 · NOVIRA Office · Thử cài từng ứng dụng
+
+[NOVIRA Office](docs/tinh-trang.md#ứng-dụng-văn-phòng) có bốn bộ cài thử nội bộ. Kho ứng dụng có các nút riêng cho từng ứng dụng.
+
 ## 27/12/2026 · Văn phòng · Biểu tượng và kiểm tra bản dựng
 
 Thêm [bốn biểu tượng NOVIRA](docs/tinh-trang.md#ứng-dụng-văn-phòng) và kết quả thử trên Linux. Bản Bảng tính thử đã nhận lại phím lưu sau khi chuyển ô nhanh.
