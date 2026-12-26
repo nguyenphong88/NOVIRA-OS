@@ -27,7 +27,7 @@ Xem kết quả của [Field 6](#r8-field-6) hoặc [Field 5](#r8-field-5). Bả
 
 **Nút Hoàn tác đang thử riêng.** Trong cửa sổ Tệp rộng 800 pixel, nút chữ bị khuất. Chúng tôi đổi sang biểu tượng mũi tên cong ngay bên trái ô tìm kiếm. Khi thử trên máy ảo, chúng tôi đưa hai tệp vào Thùng rác, nhấp nút để lấy lại cả hai, rồi làm lại với một tệp ngay trong cửa sổ đó. Cả tên và nội dung đều được giữ nguyên. Nút này làm cùng việc với Ctrl+Z. Nếu bạn đổi tên tệp sau khi xóa, thao tác được hoàn tác trước là lần đổi tên.
 
-**Hộp nguồn trên màn hình nền.** Trong lượt thử mới, Alt+F4 mở được hộp nhưng bàn phím vẫn điều khiển màn hình nền. Khi chúng tôi nhấp vào thanh tiêu đề, hộp nhận rồi mất tiêu điểm và đóng lại. Trong lúc chờ bản sửa, bạn vẫn có thể tắt máy từ menu chính.
+**Alt+F4 trên màn hình nền.** Ở bản thử trước, bạn phải nhấp vào thanh tiêu đề để hộp Nguồn nhận phím. Với bản sửa mới trên máy ảo BIOS, hộp nhận ngay phím Esc. Nhấn rồi kéo chuột ra ngoài nút trước khi thả không làm hộp chuyển bước. Khi thử cả Tắt máy và Khởi động lại, chúng tôi dùng bộ đếm và ghi nhận mỗi lần xác nhận đúng một yêu cầu. Trên bản cài Field 6, bạn vẫn nên dùng menu chính để tắt máy.
 
 Field 6 có thêm hai tiện ích để mở thư mục trên máy Windows và chia sẻ thư mục từ NOVIRA. Bạn tự chọn lúc nào bật chia sẻ. Nếu muốn cài Zalo PC, bạn có thể tải bộ cài riêng trong Kho ứng dụng.
 
@@ -51,15 +51,15 @@ Bản cài có 2.238 gói, gồm Bridge B4.8, App Center B4.1, công cụ nhận
 
 **Những gì chưa có trong bản cài.** Tiện ích in thử tạo được PDF tiếng Việt hai trang. Chúng tôi đã xem từng trang và kiểm tra tệp sau khi gỡ tiện ích. Khi thử cập nhật danh mục, bản thử từ chối dữ liệu sai chữ ký và giữ danh mục đã nhận trước đó.
 
-**Phím tắt đang thử riêng.** Sau khi sửa cách nhận phím trên màn hình nền, chúng tôi mở được hộp nguồn trong cả tám lần thử `Alt + F4`, kể cả lần đầu. Trên máy ảo, có lúc phải chờ vài giây. Các lần thử này chưa gọi lệnh tắt máy. Một tùy chọn khác cho phép dùng `Win + P` để mở thẳng bảng **Hiển thị** rồi tự chọn bố cục. Bảng mở được với một và hai màn hình ảo. Trong một lần máy phản hồi chậm, cửa sổ đang dùng còn nhận nhiều chữ `p`.
+**Win+P trên bản thử đầu tiên.** Tùy chọn này mở thẳng bảng **Hiển thị** để bạn chọn cách dùng màn hình phụ. Trên máy ảo có hai màn hình, khi giữ Win+P khoảng một giây rưỡi, chúng tôi thấy tám cửa sổ cùng mở. Bản sửa giới hạn mỗi phiên ở một cửa sổ mở từ phím tắt này.
 
-**Hoàn tác sau lần xóa đầu tiên.** Trong bản thử riêng, chúng tôi đã khôi phục đúng một tệp rồi thử lại thành công với hai tệp mà không cần mở menu chuột phải trước. Nếu một ứng dụng khác sửa tệp hoặc tạo tệp trùng tên đúng lúc khôi phục, nội dung có thể thay đổi hoặc chỉ một phần nhóm được trả về. Vì vậy, chúng tôi chưa đưa nút mới vào bản cài.
+**Hoàn tác trong cửa sổ Tệp.** Nút mới đã khôi phục đúng một tệp và cả nhóm hai tệp ngay sau khi xóa. Nếu xóa A rồi xóa B ở hai lượt riêng, nút chỉ trả lại B. Hãy mở **Thùng rác** để tìm A. Chúng tôi còn phải thử khi có tệp trùng tên hoặc một ứng dụng khác đang sửa tệp.
 
-**Khởi động UEFI.** Chúng tôi gặp hai tình huống trên máy ảo. Có lần màn hình tối sau logo, máy vẫn đọc dữ liệu rồi hiện con trỏ và thanh tác vụ. Ở lần khác, nhân Linux dừng khi kiểm tra bộ định thời IO-APIC trước khi hiện logo. Thay cách tính thời gian của máy ảo giúp một lần khởi động vào được Cinnamon. Chúng tôi chưa xác nhận nguyên nhân trên máy thật. Khi báo lỗi, bạn hãy cho biết đã thấy logo chưa, có thấy con trỏ không và máy có đang cắm màn hình phụ không.
+**Máy dừng trước hay sau logo?** Trên cả BIOS và UEFI trong máy ảo, chúng tôi đã ghi được lỗi bộ định thời trước khi hiện logo. Ở một lượt UEFI khác, màn hình tối sau logo nhưng máy vẫn đọc dữ liệu, rồi hiện con trỏ và thanh tác vụ. Chúng tôi chưa xác nhận nguyên nhân trên máy thật. Khi báo lỗi, bạn hãy cho biết đã thấy logo chưa, có thấy con trỏ không và máy có đang cắm màn hình phụ không.
 
-**Phím tắt trong gói thử.** Trên máy ảo một màn hình, chúng tôi bật tùy chọn Win+P rồi thử bốn lượt, gồm cả giữ phím. Mỗi lần chỉ mở một bảng **Hiển thị**, không gõ thêm chữ P vào cửa sổ. Chúng tôi đã trả phím về mặc định và gỡ gói. Hộp Alt+F4 trong bản thử chỉ mô phỏng thao tác xác nhận.
+**Thử lại Win+P.** Giữ phím trên bản thử mới chỉ mở một bảng, cả khi dùng một lẫn hai màn hình ảo. Đóng rồi bấm lại đều mở được. Trên máy hai màn hình, có lần chữ `p` lặp trong cửa sổ Terminal. Bố cục màn hình vẫn giữ nguyên. Chúng tôi đã thử trả phím về mặc định của Cinnamon.
 
-**Kiểm tra trước khi ghép gói.** Bốn gói thử đã nâng cấp rồi trở về phiên bản cũ trong phiên Live. Khi so hai mẫu in A4, cả bản cũ và bản mới đều giữ đủ tám vạch ở mỗi cạnh trên tệp kết quả. Chúng tôi vẫn cần kiểm tra bằng máy in thật.
+**Nâng cấp và in thử.** Trên bản sao hệ thống tệp của Field 6, chúng tôi đã nâng cùng lúc năm gói mà không phải cài thêm hay gỡ gói nào. Cả 2.238 phiên bản đều khớp với kế hoạch. Trong lần kiểm tra bố cục in A4, cả mẫu cũ và mẫu mới đều giữ đủ tám vạch ở mỗi cạnh trên tệp kết quả. Chúng tôi vẫn cần kiểm tra bằng máy in thật.
 
 Chúng tôi còn cần thử Field 6 trên máy thật, truyền tệp giữa hai máy và in ra giấy. Kết quả [thử với Windows trên Field 5](#mạng-văn-phòng) chỉ áp dụng cho phiên bản và bộ gói của lần thử đó.
 
@@ -179,8 +179,8 @@ Field 5 gốc có công cụ truy cập thư mục SMB và CUPS. Từ [Field 6](
 | Ứng dụng | Kết quả và giới hạn |
 | --- | --- |
 | Zalo PC 26.11.12 | R7 nhận diện ứng dụng đã cài. Field 3 bổ sung thẻ tải trong App Center và lựa chọn quyền theo phiên. Ở bản thử riêng dùng thiết bị âm thanh ảo, phía nhận đã thấy cả cuộc gọi thoại và video. Chưa xác nhận truyền âm thanh và hình ảnh bằng thiết bị thật. |
-| HTKK 5.8.6 | Bản thử riêng đã mở hồ sơ giả, gõ tiếng Việt và xuất XML. Cần thử lại toàn bộ quy trình từ cài mới. |
-| iTaxViewer 2.9.3 | Một cấu hình thử đã mở tờ khai và lưu PDF. Còn lỗi với hồ sơ mới và thao tác bàn phím trong chế độ thường. |
+| HTKK 5.8.6 | Khi mở trực tiếp ô ngành nghề, câu thử tiếng Việt giữ đúng dấu ở hai tốc độ gõ, sau khi mở lại hồ sơ và trong XML xuất ra. Cần thử lại từ lúc cài mới. |
+| iTaxViewer 2.9.3 | Đã mở tờ khai mẫu, cuộn và đối chiếu nội dung cả hai trang PDF. Máy ảo bị treo sau thông báo lưu. Chúng tôi chưa xác nhận mở lại được tệp đã lưu sau khi khởi động. |
 | UltraViewer | Chưa xác nhận điều khiển từ xa ổn định. Ưu tiên hiện tại là Zalo, HTKK và iTaxViewer. |
 
 **Riêng với Field 3.** Trong lần thử này, gõ có dấu đã hiện trực tiếp ở ô email thử. Phím `Ctrl + Alt + S` gọi Flameshot để chọn vùng, `Esc` để hủy. Nút chụp tích hợp của Zalo vẫn lỗi. Khi bật ổ D, ứng dụng đọc được toàn bộ thư mục Tài liệu và ghi được thư mục con Zalo. Khi cấp mạng, ứng dụng có thể truy cập cả mạng nội bộ.
@@ -189,9 +189,9 @@ Chưa bật nâng cấp tự động Zalo. Bộ cài 26.11.12 từng gọi trìn
 
 ## GridCraft
 
-Trong GridCraft 0.20.0 trên Field 6, chúng tôi nhập `77` ở F4 rồi nhấn hai lần phím → cách nhau 40 mili giây. Con trỏ dừng ở G4 thay vì H4. Khi mở lại tệp đã lưu, F4 vẫn có đủ hai chữ số.
+Trong GridCraft 0.20.0 trên Field 6, chúng tôi nhập `77` ở F4 rồi nhấn hai lần phím → hoặc ↓ cách nhau 40 mili giây. Khi ứng dụng nhận cả hai lần nhấn trong cùng một lượt xử lý, cả ba lần thử đều đi thiếu một ô. Bản sửa thử vẫn dừng ở G4 hoặc F5. Lần ứng dụng nhận hai phím ↓ ở hai lượt riêng, con trỏ đến đúng F6.
 
-Trong 32 tình huống kiểm thử nhập liệu, bản gốc đạt 22 và bản sửa thử đạt 32. Trên giao diện vẫn có lúc số hiện chậm. Chúng tôi đang kiểm tra lại việc lưu, hoàn tác và mở tệp trước khi quyết định đưa bản sửa vào NOVIRA.
+Cả bốn lần, tệp đã lưu vẫn giữ đủ hai chữ số. Hoàn tác xóa đúng giá trị vừa nhập và không làm thay đổi ô mẫu khác. Mở lại bản sao đã lưu cũng thấy đúng số. Dù bản sửa đạt 32/32 tình huống kiểm thử đầu vào so với 22/32 ở bản gốc, lỗi di chuyển vẫn xảy ra khi dùng bàn phím trên máy ảo. Chúng tôi chưa ghép bản sửa vào NOVIRA.
 
 Trên mã gốc có thêm bộ đếm, cả bốn lần nhận hai mũi tên trong cùng lượt xử lý đều chọn sai ô. Khi tách thành hai lượt, cả 16 ca đều đúng. Trong cửa sổ thực trên R7, hai lần thử cách nhau khoảng 400 ms giữa hai phím lại cho kết quả khác nhau. Một lần vẫn đang sửa F4, lần kia đã đến H4. Chúng tôi giữ bản vá ngoài bộ cài.
 

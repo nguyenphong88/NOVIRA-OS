@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Field 6 · Phím tắt và công việc văn phòng
+
+Ghi lại kết quả giữ Win+P, Alt+F4 trên màn hình nền, Hoàn tác trong Tệp, nhập số trong GridCraft và mở tờ khai mẫu. Chúng tôi vẫn đang thử các thay đổi này ngoài bộ cài.
+
 ## 26/12/2026 · Khởi động, phím tắt và nhập liệu trên Field 6
 
 Ghi rõ lúc nào máy ảo dừng trước logo, lúc nào máy vẫn đang nạp giao diện. Bổ sung kết quả Win+P trên một màn hình và cách tái hiện lỗi di chuyển trong GridCraft.

@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Field 6 · Phím tắt và công việc văn phòng
+
+Cập nhật [tiến độ](PROGRESS.md) và [kết quả thử nghiệm](docs/tinh-trang.md) để phân biệt bản cài hiện có và các gói thử riêng. Nếu máy dừng khi khởi động, hãy ghi lại mốc cuối cùng nhìn thấy. Chưa có bản nâng cấp cần cài đặt hoặc gỡ bỏ.
+
 ## 26/12/2026 · Khởi động, phím tắt và nhập liệu trên Field 6
 
 Cập nhật [tiến độ](PROGRESS.md) và [hồ sơ thử nghiệm](docs/tinh-trang.md). Các phép thử gói, màn hình và mẫu in thực hiện trong máy ảo. Không có thay đổi nào đối với bản cài đang dùng.
