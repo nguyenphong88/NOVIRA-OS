@@ -67,9 +67,9 @@ Chúng tôi còn thử nâng và hạ sáu gói trên một bản sao R8 có b�
 
 **Khi in tiếng Việt, nên kiểm tra gì?** Một cách chuyển văn bản thuần sang PDF bằng CUPS làm mất ba chữ có dấu trong mẫu hai trang. Cùng nội dung tạo bằng PangoCairo hiển thị đúng. Trước khi in, hãy mở bản PDF và xem lại các chữ có dấu. Chúng tôi chưa thử với máy in thật.
 
-**Bản chụp hệ thống đã dùng để phục hồi được chưa?** Trên máy ảo, 10 tệp kiểm tra trong bản chụp Timeshift khớp với hệ thống. Các thư mục dữ liệu cá nhân đã được loại trừ. Chúng tôi chưa thử khôi phục rồi khởi động lại từ bản chụp.
+**Đã phục hồi được những gì từ bản chụp?** Chúng tôi thử trên một bản sao máy ảo. Sau khi kiểm tra 10 tệp trong bản chụp Timeshift, chúng tôi làm sai nội dung tệp nhận diện phiên bản và chuyển tệp Cài đặt Cinnamon sang chỗ khác. Dùng rsync lấy lại đúng hai tệp từ bản chụp, chúng tôi kiểm tra thấy nội dung đã khớp cả sau khi khởi động lại ở chế độ chỉ đọc. Tệp mẫu trong thư mục cá nhân vẫn còn nguyên. Còn phải thử khôi phục toàn hệ thống và vào lại màn hình làm việc.
 
-**Vì sao vẫn là bản thử?** Chúng tôi còn phải kiểm tra một đợt cập nhật Mint, dữ liệu sau khi khôi phục, máy in và việc chia sẻ giữa các hệ điều hành. Kết quả cài đặt trên máy ảo chưa bao quát các thiết bị thật.
+**Vì sao vẫn là bản thử?** Chúng tôi còn phải kiểm tra một đợt cập nhật Mint, khôi phục toàn hệ thống, máy in và việc chia sẻ giữa các hệ điều hành. Kết quả trên máy ảo chưa bao quát các thiết bị thật.
 
 ## R7
 

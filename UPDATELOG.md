@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Khôi phục tệp trên máy ảo
+
+Bổ sung [phạm vi thử phục hồi](docs/tinh-trang.md#sau-khi-cài-field-5) từ mốc 6302499. Tài liệu không thay đổi hệ thống của bạn. Không có gói cài đặt đi kèm.
+
 ## 26/12/2026 · Sau Field 5 · Kiểm tra trên hệ đã cài
 
 Cập nhật [kết quả sau cài](docs/tinh-trang.md#sau-khi-cài-field-5) từ mốc 4c00632, gồm thử gỡ riêng trong môi trường Wine dùng chung và đọc lại bản chụp Timeshift. Không cần cài thêm gói. Mục [kiểm tra phiên bản](docs/tinh-trang.md#cách-kiểm-tra-bản-đang-dùng) giúp bạn đối chiếu máy đang dùng. Lần cập nhật tài liệu này không thay đổi hệ thống hay ISO.

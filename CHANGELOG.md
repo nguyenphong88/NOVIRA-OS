@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Khôi phục tệp trên máy ảo
+
+Đã thử lấy lại hai tệp hệ thống từ bản chụp Timeshift. Sau khi khởi động lại ở chế độ chỉ đọc, hai tệp khớp với bản chụp và tệp mẫu trong thư mục cá nhân vẫn còn. Chưa kiểm khôi phục toàn bộ hệ thống.
+
 ## 26/12/2026 · Sau Field 5 · Kiểm tra trên hệ đã cài
 
 [Kết quả sau cài](docs/tinh-trang.md#sau-khi-cài-field-5) ghi lại thử nghiệm hủy và gỡ 7-Zip trên Bridge B4.6 và B4.7, khôi phục tệp, cấu hình trình duyệt, nhấp đúp và lỗi chữ có dấu khi tạo PDF từ văn bản. Các gói thử mới chưa có trong ISO Field 5.
