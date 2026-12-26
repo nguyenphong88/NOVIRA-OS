@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Khởi động, phím tắt và nhập liệu trên Field 6
+
+Ghi rõ lúc nào máy ảo dừng trước logo, lúc nào máy vẫn đang nạp giao diện. Bổ sung kết quả Win+P trên một màn hình và cách tái hiện lỗi di chuyển trong GridCraft.
+
 ## 26/12/2026 · Hoàn tác trong cửa sổ Tệp và thử phím nguồn
 
 Trong bản thử riêng, nút Hoàn tác nằm bên trái ô tìm kiếm. Trên máy ảo, chúng tôi đã khôi phục hai tệp rồi khôi phục riêng một tệp trong cùng cửa sổ. Hộp nguồn vẫn có lúc không nhận phím.

@@ -55,9 +55,11 @@ Bản cài có 2.238 gói, gồm Bridge B4.8, App Center B4.1, công cụ nhận
 
 **Hoàn tác sau lần xóa đầu tiên.** Trong bản thử riêng, chúng tôi đã khôi phục đúng một tệp rồi thử lại thành công với hai tệp mà không cần mở menu chuột phải trước. Nếu một ứng dụng khác sửa tệp hoặc tạo tệp trùng tên đúng lúc khôi phục, nội dung có thể thay đổi hoặc chỉ một phần nhóm được trả về. Vì vậy, chúng tôi chưa đưa nút mới vào bản cài.
 
-**Khởi động UEFI.** Có lần máy ảo hiện màn hình đen hơn 54 giây trong khi vẫn đọc và ghi dữ liệu, rồi tự vào màn hình làm việc. Trong phiên Live, chúng tôi cũng thấy màn hình chuyển từ màu đen sang con trỏ rồi mới hiện thanh tác vụ. Ở một lần khác, máy đã chạy tới trình khởi động GRUB nhưng không vào được desktop. Chúng tôi chưa xác định chính xác bước bị kẹt. Nếu gặp tình trạng này trên máy thật, hãy ghi lại dòng cuối cùng trên màn hình, thời gian chờ và việc có cắm màn hình phụ hay không.
+**Khởi động UEFI.** Chúng tôi gặp hai tình huống trên máy ảo. Có lần màn hình tối sau logo, máy vẫn đọc dữ liệu rồi hiện con trỏ và thanh tác vụ. Ở lần khác, nhân Linux dừng khi kiểm tra bộ định thời IO-APIC trước khi hiện logo. Thay cách tính thời gian của máy ảo giúp một lần khởi động vào được Cinnamon. Chúng tôi chưa xác nhận nguyên nhân trên máy thật. Khi báo lỗi, bạn hãy cho biết đã thấy logo chưa, có thấy con trỏ không và máy có đang cắm màn hình phụ không.
 
-**Gói phím tắt thử riêng.** Trong phiên Live, chúng tôi đã cài và gỡ cả hai gói. Khi mới cài, Win+P vẫn hoạt động theo thiết lập của Cinnamon. Sau khi bật tùy chọn, phím này mở bảng **Hiển thị**. Chọn **Hoàn nguyên** để trả phím về mặc định trước khi gỡ. Gói Alt+F4 chỉ dùng để xem trước, chưa cho phép tắt máy.
+**Phím tắt trong gói thử.** Trên máy ảo một màn hình, chúng tôi bật tùy chọn Win+P rồi thử bốn lượt, gồm cả giữ phím. Mỗi lần chỉ mở một bảng **Hiển thị**, không gõ thêm chữ P vào cửa sổ. Chúng tôi đã trả phím về mặc định và gỡ gói. Hộp Alt+F4 trong bản thử chỉ mô phỏng thao tác xác nhận.
+
+**Kiểm tra trước khi ghép gói.** Bốn gói thử đã nâng cấp rồi trở về phiên bản cũ trong phiên Live. Khi so hai mẫu in A4, cả bản cũ và bản mới đều giữ đủ tám vạch ở mỗi cạnh trên tệp kết quả. Chúng tôi vẫn cần kiểm tra bằng máy in thật.
 
 Chúng tôi còn cần thử Field 6 trên máy thật, truyền tệp giữa hai máy và in ra giấy. Kết quả [thử với Windows trên Field 5](#mạng-văn-phòng) chỉ áp dụng cho phiên bản và bộ gói của lần thử đó.
 
@@ -187,7 +189,9 @@ Chưa bật nâng cấp tự động Zalo. Bộ cài 26.11.12 từng gọi trìn
 
 ## GridCraft
 
-Đã tái hiện lỗi nhập số rồi nhấn nhanh hai lần phím mũi tên nhưng chỉ di chuyển một ô trong GridCraft 0.20.0. Bản vá vượt qua bài kiểm thử tự động với hai phím đến cùng một khung hình trong egui. Khi chạy ứng dụng thật vẫn có lượt chỉ đi một ô và một lần ô thử trống sau khi nhập. Bản vá chưa được tích hợp.
+Trong GridCraft 0.20.0 trên Field 6, chúng tôi nhập `77` ở F4 rồi nhấn hai lần phím → cách nhau 40 mili giây. Con trỏ dừng ở G4 thay vì H4. Khi mở lại tệp đã lưu, F4 vẫn có đủ hai chữ số.
+
+Trong 32 tình huống kiểm thử nhập liệu, bản gốc đạt 22 và bản sửa thử đạt 32. Trên giao diện vẫn có lúc số hiện chậm. Chúng tôi đang kiểm tra lại việc lưu, hoàn tác và mở tệp trước khi quyết định đưa bản sửa vào NOVIRA.
 
 Trên mã gốc có thêm bộ đếm, cả bốn lần nhận hai mũi tên trong cùng lượt xử lý đều chọn sai ô. Khi tách thành hai lượt, cả 16 ca đều đúng. Trong cửa sổ thực trên R7, hai lần thử cách nhau khoảng 400 ms giữa hai phím lại cho kết quả khác nhau. Một lần vẫn đang sửa F4, lần kia đã đến H4. Chúng tôi giữ bản vá ngoài bộ cài.
 

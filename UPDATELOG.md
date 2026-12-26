@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Khởi động, phím tắt và nhập liệu trên Field 6
+
+Cập nhật [tiến độ](PROGRESS.md) và [hồ sơ thử nghiệm](docs/tinh-trang.md). Các phép thử gói, màn hình và mẫu in thực hiện trong máy ảo. Không có thay đổi nào đối với bản cài đang dùng.
+
 ## 26/12/2026 · Hoàn tác trong cửa sổ Tệp và thử phím nguồn
 
 Bản cài hiện có vẫn là R8 Field 6. Lượt này chỉ cập nhật [kết quả thử nghiệm](docs/tinh-trang.md#r8-field-6). Nếu chưa thấy nút Hoàn tác, bạn có thể dùng Ctrl+Z ngay sau khi đưa tệp vào Thùng rác. Kiểm tra tên thao tác trong menu Chỉnh sửa nếu bạn vừa làm thêm việc khác.

@@ -1,14 +1,10 @@
 # NOVIRA đang ở đâu?
 
-**26/12/2026 · [Thử nút Hoàn tác trong cửa sổ Tệp](docs/tinh-trang.md#r8-field-6).** Chúng tôi đã thử hai lượt liên tiếp ở chiều rộng 800 pixel. Cả hai lần tệp đều trở về đúng chỗ, giữ nguyên nội dung. Nút mới chưa có trong ISO. Chúng tôi vẫn đang xử lý khoảng đen khi khởi động và lỗi hộp nguồn không nhận phím.
+**26/12/2026 · [R8 Field 6](docs/tinh-trang.md#r8-field-6)** là bản thử nội bộ mới nhất. Máy ảo hai nhân, RAM 4 GiB đã vào được Cinnamon sau khi cài bằng BIOS và UEFI. Một số lần bật máy vẫn dừng trước khi hiện logo. Chúng tôi đã ghi được lỗi bộ định thời trong một lần khởi động lại. Chưa có ISO công khai.
 
-**26/12/2026 · [Kiểm tra gói phím tắt trong phiên Live](docs/tinh-trang.md#r8-field-6).** Cả hai gói đã cài và gỡ được trên máy ảo. Win+P mở đúng bảng Hiển thị và có thể trả về mặc định. Chúng tôi vẫn đang kiểm tra hiện tượng lặp phím, khoảng đen khi khởi động và các trường hợp xung đột khi khôi phục tệp. ISO mới nhất vẫn là R8 Field 6.
+**Các thay đổi đang thử riêng.** Trong cửa sổ Tệp, nút Hoàn tác đã trả lại đúng tệp ở hai lượt liên tiếp. Win+P mở bảng Hiển thị cả bốn lần trên máy ảo một màn hình. Alt+F4 vẫn cần kiểm tra việc chuyển tiêu điểm từ màn hình nền sang hộp nguồn. Xem [cách dùng](docs/huong-dan-su-dung.md) và [kết quả GridCraft](docs/tinh-trang.md#gridcraft).
 
-**26/12/2026 · [Phím tắt, Hoàn tác và khởi động UEFI](docs/tinh-trang.md#r8-field-6).** Trên bản thử riêng, Alt+F4 đã mở hộp nguồn 8/8 lần. Win+P mở được bảng Hiển thị trên máy ảo có một hoặc hai màn hình. Chúng tôi đang kiểm tra phím bị lặp khi máy chậm, việc khôi phục tệp khi có ứng dụng khác cùng sửa và lỗi màn hình đen lúc khởi động. Các thay đổi này chưa có trong ISO Field 6.
-
-**26/12/2026 · [Thử lại trên máy ảo](docs/tinh-trang.md#r8-field-6).** Bản thử Hoàn tác trả lại đúng một tệp và một nhóm hai tệp. Một số lần khởi động UEFI vẫn dừng ở màn hình đen. Riêng trên [Field 5](docs/tinh-trang.md#r8-field-5), chúng tôi đã vào lại Cinnamon sau khi phục hồi bằng Timeshift. Bản cài mới nhất vẫn là Field 6.
-
-**26/12/2026 · [R8 Field 6](docs/tinh-trang.md#r8-field-6).** Chúng tôi đã thử cả BIOS và UEFI trên máy ảo hai nhân, RAM 4 GiB, tháo ISO và khởi động vào Cinnamon. Đã kiểm tra gõ Telex và VNI trong Xed. Alt+F4 trên nền desktop vẫn chưa hiện hộp nguồn. Bản này có Bridge B4.8 và các tiện ích chia sẻ thư mục. [Hướng dẫn làm quen](docs/huong-dan-su-dung.md) dành cho người đang thử nội bộ. Chưa có ISO công khai.
+**Phục hồi hệ thống.** Trên bản sao [Field 5](docs/tinh-trang.md#r8-field-5), chúng tôi đã vào lại Cinnamon sau khi khôi phục bằng Timeshift.
 
 **26/12/2026 · [Thử nghiệm trước bản 0.1](docs/tinh-trang.md#sau-khi-cài-field-5).** Trên bản sao Field 5, chúng tôi nâng được 16 gói Ubuntu và kiểm lại sau khi bật máy. Chúng tôi cũng đã khôi phục trạng thái gói trước nâng trên đĩa ảo riêng và kiểm tra ở dòng lệnh. Trên mạng cách ly, Windows ghi được tệp sau khi lượt đọc giữ khóa đã đóng. Bridge B4.8 tự làm mới danh sách trong tình huống gỡ mô phỏng. ISO Field 5 dùng B4.6.
 
