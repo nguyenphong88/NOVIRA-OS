@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Thử nghiệm trước bản 0.1
+
+Cập nhật tiến độ và hướng dẫn đọc kết quả thử Field 5. Những lần nâng và hạ gói diễn ra trên bản sao trong môi trường cách ly. Không có thay đổi cài đặt trên máy người dùng.
+
 ## 26/12/2026 · Mạng văn phòng · Thử chia sẻ với Windows
 
 Cập nhật hai trang giới thiệu, tiến độ, danh sách công việc và kết quả thử Field 5. Chỉ thay tài liệu. Các gói thử chưa có trong ISO. Người đang dùng Field 5 không cần cài thêm gì để đọc tài liệu này.

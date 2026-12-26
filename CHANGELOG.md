@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Thử nghiệm trước bản 0.1
+
+Thêm kết quả khi mở cùng một tệp từ Windows, cập nhật hệ nền, kiểm danh sách ứng dụng sau khi gỡ và đo cửa sổ trên máy 4 GiB. [Xem các giới hạn của từng phép thử](docs/tinh-trang.md).
+
 ## 26/12/2026 · Mạng văn phòng · Thử chia sẻ với Windows
 
 [Kết quả trên mạng thử](docs/tinh-trang.md#mạng-văn-phòng) ghi rõ máy nào chia sẻ, máy nào mở tệp và điều gì xảy ra khi ngắt kết nối. Bổ sung các tình huống còn cần máy thật và máy in.

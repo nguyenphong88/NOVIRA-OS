@@ -51,6 +51,12 @@ Chúng tôi còn thử nâng và hạ sáu gói trên một bản sao R8 có b�
 
 ### Sau khi cài Field 5
 
+**Cập nhật hệ nền.** Trên bản sao ngoại tuyến, nếu chỉ chọn 14 gói Ubuntu, trình quản lý gói dự kiến gỡ tám gói khác. Chúng tôi đã chặn phương án đó, bổ sung hai gói phụ thuộc đúng phiên bản và tạo bản chụp Timeshift. Lượt thử tiếp theo nâng đúng 16 gói, không thêm hoặc gỡ gói nào. Chúng tôi đã kiểm tra lại danh sách sau khi bật máy từ nhân Linux vào phiên dòng lệnh. Đây là thử nghiệm riêng. Field 5 chưa nhận các gói này qua OTA.
+
+**Máy hai nhân với 4 GiB RAM.** Chúng tôi mở năm cửa sổ thử ở mỗi lượt, lần lượt ở chế độ Tiêu chuẩn, Nhẹ rồi Tiêu chuẩn. Thời gian trung vị đến khung hình đầu tiên là 21,87 ms, 21,90 ms và 18,23 ms. Lượt Nhẹ dùng ít CPU hơn, nhưng chưa cho thấy cửa sổ mở nhanh hơn. Máy ảo chỉ chạy một phần phiên Cinnamon. Cần đo lại với công việc thực tế.
+
+**Các gói thử mới nhất.** Với Bridge B4.8, khi mô phỏng gỡ một trong hai ứng dụng dùng chung môi trường, App Center tự hiện đúng ứng dụng còn lại. Chúng tôi cũng đã hủy và gỡ thật 7-Zip ở một môi trường riêng rồi khởi động lại. Vẫn cần thử trình gỡ thật khi hai ứng dụng dùng chung dữ liệu. Gói Desktop .18 đã qua kiểm tra giao diện tiếng Việt và tiếng Anh, nâng và hạ phiên bản trên máy ảo.
+
 **Khi hủy hoặc gỡ ứng dụng, danh sách có đúng không?** Chúng tôi thử 7-Zip và ứng dụng mẫu Sổ tay Mùa Thu trên bản sao đã cài. Bridge B4.6 và App Center đọc được cả hai tên. Hủy gỡ giữ nguyên 7-Zip và lối tắt. Sau khi gỡ 7-Zip, xác nhận dọn lối tắt và khởi động lại, hai danh sách chỉ còn Sổ tay Mùa Thu. Tệp mẫu vẫn nguyên vẹn. Chúng tôi chưa kiểm tra trình gỡ HWiNFO trên máy thật.
 
 **Bản gốc khác các gói thử ở đâu?** ISO vẫn chứa Bridge B4.6. Trên một bản sao khác, chúng tôi đã nâng lên B4.7, hạ về B4.6 rồi nâng lại. B4.7 dùng chung cách hiển thị mã bản cài với App Center. Bài thử hủy và gỡ 7-Zip cũng đạt trên B4.7.
@@ -108,6 +114,8 @@ Máy ảo UEFI được cấp 2 nhân và 4 GiB RAM. Lượt đầu dừng ở m
 
 **Windows đã mở và sửa được tệp trên NOVIRA trong mạng thử riêng.** Chúng tôi cài thêm Samba và hai tiện ích thử trên bản sao Field 5. Máy Windows dùng một ứng dụng khách SMB. Kết nối dùng SMB 3.1.1 có mã hóa. Chúng tôi tạo tệp có tên tiếng Việt, sửa tài liệu từ NOVIRA rồi mở lại trên Windows để kiểm tra nội dung.
 
+Windows đã mở cùng một tệp hai lần để đọc. Khi một lượt mở chỉ cho phép cùng đọc, yêu cầu ghi bị từ chối và tệp giữ nguyên nội dung. Sau khi đóng tệp, chúng tôi lưu được bản mới và đọc lại đúng nội dung ở cả hai đầu. Cả hai lượt mở dùng chung một tài khoản và phiên kết nối. Vẫn cần kiểm tra trường hợp hai người cùng sửa một tài liệu.
+
 Trong lần thử đầu, sau khi tắt chia sẻ, máy đã kết nối vẫn có thể ghi tệp. Bản thử tiếp theo ngắt cả phiên đang mở. Khi kiểm tra lại từ Windows, cả phiên cũ và kết nối mới đều bị từ chối. Tệp gốc còn nguyên.
 
 | Công việc | Đã kiểm tra | Việc cần thử tiếp |
@@ -131,13 +139,15 @@ Field 5 gốc có công cụ truy cập thư mục SMB và CUPS. Máy chủ Samb
 | iTaxViewer 2.9.3 | Một cấu hình thử đã mở tờ khai và lưu PDF. Còn lỗi với hồ sơ mới và thao tác bàn phím trong chế độ thường. |
 | UltraViewer | Chưa xác nhận điều khiển từ xa ổn định. Ưu tiên hiện tại là Zalo, HTKK và iTaxViewer. |
 
-**Riêng với Field 3.** Trong lần thử này,, gõ có dấu đã hiện trực tiếp ở ô email thử. Phím `Ctrl + Alt + S` gọi Flameshot để chọn vùng, `Esc` để hủy. Nút chụp tích hợp của Zalo vẫn lỗi. Khi bật ổ D, ứng dụng đọc được toàn bộ thư mục Tài liệu và ghi được thư mục con Zalo. Khi cấp mạng, ứng dụng có thể truy cập cả mạng nội bộ.
+**Riêng với Field 3.** Trong lần thử này, gõ có dấu đã hiện trực tiếp ở ô email thử. Phím `Ctrl + Alt + S` gọi Flameshot để chọn vùng, `Esc` để hủy. Nút chụp tích hợp của Zalo vẫn lỗi. Khi bật ổ D, ứng dụng đọc được toàn bộ thư mục Tài liệu và ghi được thư mục con Zalo. Khi cấp mạng, ứng dụng có thể truy cập cả mạng nội bộ.
 
 Chưa bật nâng cấp tự động Zalo. Bộ cài 26.11.12 từng gọi trình gỡ 26.11.11 và hỏi xóa dữ liệu. Xem [quy trình đánh giá cập nhật](architecture/novira-bridge-updates.md).
 
 ## GridCraft
 
 Đã tái hiện lỗi nhập số rồi nhấn nhanh hai lần phím mũi tên nhưng chỉ di chuyển một ô trong GridCraft 0.20.0. Bản vá vượt qua bài kiểm thử tự động với hai phím đến cùng một khung hình trong egui. Khi chạy ứng dụng thật vẫn có lượt chỉ đi một ô và một lần ô thử trống sau khi nhập. Bản vá chưa được tích hợp.
+
+Trên mã gốc có thêm bộ đếm, cả bốn lần nhận hai mũi tên trong cùng lượt xử lý đều chọn sai ô. Khi tách thành hai lượt, cả 16 ca đều đúng. Trong cửa sổ thực trên R7, hai lần thử cách nhau khoảng 400 ms giữa hai phím lại cho kết quả khác nhau. Một lần vẫn đang sửa F4, lần kia đã đến H4. Chúng tôi giữ bản vá ngoài bộ cài.
 
 Nếu mở bảng mới mà ô A1 đứng yên, hãy thử nhấp vào thanh tiêu đề rồi dùng lại phím mũi tên. Cách này có tác dụng trong một lần thử trên R7. Lỗi di chuyển sau khi nhập số vẫn cần kiểm tra riêng.
 
