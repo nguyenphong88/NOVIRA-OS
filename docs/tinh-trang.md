@@ -46,6 +46,10 @@ Bản cài có 2.238 gói, gồm Bridge B4.8, App Center B4.1, công cụ nhận
 
 **Những gì chưa có trong bản cài.** Tiện ích in thử tạo được PDF tiếng Việt hai trang. Chúng tôi đã xem từng trang và kiểm tra tệp sau khi gỡ tiện ích. Khi thử cập nhật danh mục, bản thử từ chối dữ liệu sai chữ ký và giữ danh mục đã nhận trước đó.
 
+**Hoàn tác sau lần xóa đầu tiên.** Trong một cửa sổ thử chỉ mở một thẻ, chúng tôi đã xóa rồi khôi phục thành công một tệp, sau đó thử lại với hai tệp. Tên và nội dung đều khớp. Khi mô phỏng tình huống có tệp trùng tên xuất hiện giữa chừng, chỉ một phần nhóm được khôi phục. Chúng tôi đang kiểm tra thêm trước khi đưa thay đổi này vào bản cài.
+
+**Khởi động UEFI.** Một số lần bật lại máy ảo bị dừng ở màn hình đen. Máy vào lại được Cinnamon ở lần khởi động sau. Nếu gặp hiện tượng tương tự trên máy thật, hãy ghi lại dòng cuối cùng trước khi màn hình tắt và cho biết máy có đang nối màn hình phụ hay không.
+
 Chúng tôi còn cần thử Field 6 trên máy thật, truyền tệp giữa hai máy và in ra giấy. Kết quả [thử với Windows trên Field 5](#mạng-văn-phòng) chỉ áp dụng cho phiên bản và bộ gói của lần thử đó.
 
 ## R8 Field 5
@@ -80,7 +84,7 @@ Chúng tôi còn thử nâng và hạ sáu gói trên một bản sao R8 có b�
 
 **Cập nhật hệ nền.** Trên bản sao ngoại tuyến, nếu chỉ chọn 14 gói Ubuntu, trình quản lý gói dự kiến gỡ tám gói khác. Chúng tôi đã chặn phương án đó, bổ sung hai gói phụ thuộc đúng phiên bản và tạo bản chụp Timeshift. Lượt thử tiếp theo nâng đúng 16 gói, không thêm hoặc gỡ gói nào. Chúng tôi đã kiểm tra lại danh sách sau khi bật máy từ nhân Linux vào phiên dòng lệnh. Đây là thử nghiệm riêng. Field 5 chưa nhận các gói này qua OTA.
 
-**Quay lại trạng thái trước nâng cấp.** Trên một đĩa ảo dùng riêng, chúng tôi khôi phục 2.371 mục hệ thống từ bản chụp Timeshift và loại 319 mục gỡ lỗi mới đã kiểm tra. Máy khởi động lại được vào dòng lệnh. Danh sách gói khớp với trước khi nâng, tệp thử trong thư mục cá nhân còn nguyên. Chúng tôi vẫn cần kiểm tra cách phục hồi bằng USB và đăng nhập vào Cinnamon. Bản chụp trên cùng ổ đĩa không bảo vệ được dữ liệu khi ổ hỏng.
+**Quay lại trạng thái trước nâng cấp.** Trên một đĩa ảo dùng riêng, chúng tôi đã khôi phục 2.371 mục hệ thống từ bản chụp Timeshift và gỡ 319 mục gỡ lỗi mới. Lần đầu thử vào giao diện, máy dừng ở màn hình đen. Sau khi đổi cách máy ảo chạy hai nhân, chúng tôi đã vào được Cinnamon, kiểm tra danh sách gói khớp với trước khi nâng cấp và xác nhận tệp thử trong thư mục cá nhân còn nguyên. Vẫn cần thử phục hồi bằng USB. Bản chụp trên cùng ổ đĩa không bảo vệ được dữ liệu khi ổ hỏng.
 
 **Máy hai nhân với 4 GiB RAM.** Chúng tôi mở năm cửa sổ thử ở mỗi lượt, lần lượt ở chế độ Tiêu chuẩn, Nhẹ rồi Tiêu chuẩn. Thời gian trung vị đến khung hình đầu tiên là 21,87 ms, 21,90 ms và 18,23 ms. Lượt Nhẹ dùng ít CPU hơn, nhưng chưa cho thấy cửa sổ mở nhanh hơn. Máy ảo chỉ chạy một phần phiên Cinnamon. Cần đo lại với công việc thực tế.
 

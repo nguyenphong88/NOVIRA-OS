@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 26/12/2026 · Thử lại Hoàn tác và khôi phục hệ thống
+
+Trong bản thử riêng trên Field 6, nút Hoàn tác đã trả lại một tệp và một nhóm hai tệp ngay sau lần xóa đầu tiên. Trên Field 5, chúng tôi đã vào lại Cinnamon sau khi phục hồi hệ thống từ Timeshift.
+
 ## 26/12/2026 · Tài liệu · Làm quen với NOVIRA qua hình minh họa
 
 [Trang giới thiệu](README.md) và [hướng dẫn 10 phút](docs/huong-dan-su-dung.md) có thêm bốn hình minh họa. Bạn có thể xem cách bật bộ gõ, gõ Telex, đặt hai cửa sổ cạnh nhau và tìm ảnh vừa chụp. Bảng phím tắt bổ sung `Win + S`. Phần nâng cấp Zalo PC nêu rõ khi nào cần dừng để giữ dữ liệu.

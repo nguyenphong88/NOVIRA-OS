@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 26/12/2026 · Thử lại Hoàn tác và khôi phục hệ thống
+
+Chúng tôi thử với tệp mẫu trong một thẻ của trình quản lý tệp. Khi trùng tên giữa chừng, mô phỏng cho thấy chỉ một phần nhóm có thể được khôi phục. Vẫn cần kiểm tra thêm trước khi đưa tính năng vào bản cài. Máy ảo dùng bản đã phục hồi vào được Cinnamon trong lần thử thứ hai. Kết quả này chỉ áp dụng cho Field 5.
+
 ## 26/12/2026 · Tài liệu · Làm quen với NOVIRA qua hình minh họa
 
 Sửa hai trang giới thiệu, [mục lục](docs/README.md), bài thực hành và [kết quả Field 6](docs/tinh-trang.md#r8-field-6). Đối chiếu hướng dẫn với kết quả thử trên máy ảo UEFI, ghi rõ các thao tác phải thử lại. Bốn hình là sơ đồ vẽ riêng có mô tả thay thế. Đã kiểm tra liên kết nội bộ, cấu trúc SVG và xem bản hiển thị của từng hình. Chỉ cập nhật tài liệu, không chạy lại máy ảo, thử máy thật hay dựng ISO trong đợt này.
