@@ -1037,6 +1037,17 @@
       header:has(details[open]) {position:relative}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+      .vm-gallery {padding:3rem 0 4rem;text-align:center}
+    .vm-gallery > p {margin: .75rem auto 1.8rem;max-width:64ch}
+    .vm-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:2rem}
+    .vm-grid figure {margin:0;min-width:0;text-align:left}
+    .vm-grid a,.vm-grid img {display:block;width:100%;border-radius:12px}
+    .vm-grid a {box-shadow:0 4px 22px #10204020;outline-offset:4px}
+    .vm-grid a:hover {box-shadow:0 4px 22px #00759955}
+    .vm-grid figcaption {margin:.8rem .3rem 0;line-height:1.55}
+    .vm-grid figcaption strong {display:block;color:var(--navy-900)}
+    .desktop-screen img {width:100%;height:auto;object-fit:contain}
+    .desktop-screen {aspect-ratio:auto}
   </style>
 </head>
 <body id="top">
@@ -1122,11 +1133,11 @@
         <div class="desktop-stage">
           <figure class="desktop-frame">
             <div class="desktop-screen">
-              <img src="./desktop.svg" alt="Minh họa màn hình nền của NOVIRA OS với giao diện Cinnamon" width="1600" height="1000" loading="eager">
+              <img src="./vm/desktop.png" alt="Ảnh chụp màn hình nền của NOVIRA OS với giao diện Cinnamon" width="1600" height="1000" loading="eager">
             </div>
             <figcaption class="desktop-caption">
-              <span><strong>Minh họa NOVIRA 0.1 Preview</strong> · Giao diện Cinnamon sáng rõ, menu góc trái và bộ gõ tiếng Việt Telex A/V</span>
-              <span></span>
+              <span><strong>NOVIRA 0.1 Preview</strong> · Ảnh chụp máy ảo với nền Hạ Long mặc định</span>
+              <a href="#hinh-anh">Xem thêm ảnh</a>
             </figcaption>
           </figure>
         </div>
@@ -1182,6 +1193,48 @@
       </div>
     </section>
 
+    <section class="vm-gallery container" id="hinh-anh">
+  <h2>Khám phá giao diện NOVIRA</h2>
+  <p>Máy ảo chạy NOVIRA Field 9.1 với hai nhân và 4 GB RAM. Chúng tôi đã cài bốn ứng dụng Office bản thử mới và mở tài liệu mẫu. Chọn ảnh để xem ở kích thước gốc.</p>
+  <div class="vm-grid">
+    <figure>
+      <a href="./vm/menu.png" target="_blank" rel="noopener noreferrer">
+        <img src="./vm/menu.png" alt="Ảnh chụp Menu bắt đầu trên máy ảo thử nghiệm NOVIRA OS" loading="lazy">
+      </a>
+      <figcaption><strong>Menu bắt đầu</strong> Mở danh sách ứng dụng từ góc dưới bên trái tương tự nút Start trên Windows.</figcaption>
+    </figure>
+    <figure>
+      <a href="./vm/store.png" target="_blank" rel="noopener noreferrer">
+        <img src="./vm/store.png" alt="Ảnh chụp Kho ứng dụng trên máy ảo thử nghiệm NOVIRA OS" loading="lazy">
+      </a>
+      <figcaption><strong>Kho ứng dụng</strong> Duyệt danh mục phần mềm tập trung tương tự Microsoft Store trên Windows.</figcaption>
+    </figure>
+    <figure>
+      <a href="./vm/writer.png" target="_blank" rel="noopener noreferrer">
+        <img src="./vm/writer.png" alt="Ảnh chụp NOVIRA Văn bản trên máy ảo thử nghiệm NOVIRA OS" loading="lazy">
+      </a>
+      <figcaption><strong>NOVIRA Văn bản</strong> Soạn và mở tài liệu DOCX, định dạng thường dùng trong Microsoft Word.</figcaption>
+    </figure>
+    <figure>
+      <a href="./vm/sheets.png" target="_blank" rel="noopener noreferrer">
+        <img src="./vm/sheets.png" alt="Ảnh chụp NOVIRA Bảng tính trên máy ảo thử nghiệm NOVIRA OS" loading="lazy">
+      </a>
+      <figcaption><strong>NOVIRA Bảng tính</strong> Làm việc với các hàng, cột và công thức trong tệp XLSX.</figcaption>
+    </figure>
+    <figure>
+      <a href="./vm/slides.png" target="_blank" rel="noopener noreferrer">
+        <img src="./vm/slides.png" alt="Ảnh chụp NOVIRA Trình chiếu trên máy ảo thử nghiệm NOVIRA OS" loading="lazy">
+      </a>
+      <figcaption><strong>NOVIRA Trình chiếu</strong> Mở bài trình bày PPTX và xem từng trang chiếu.</figcaption>
+    </figure>
+    <figure>
+      <a href="./vm/pdf.png" target="_blank" rel="noopener noreferrer">
+        <img src="./vm/pdf.png" alt="Ảnh chụp NOVIRA PDF trên máy ảo thử nghiệm NOVIRA OS" loading="lazy">
+      </a>
+      <figcaption><strong>NOVIRA PDF</strong> Mở tài liệu PDF và chuyển qua các trang.</figcaption>
+    </figure>
+  </div>
+</section>
     <section class="section section-soft" id="nguoi-dung">
       <div class="container">
         <div class="section-header">
