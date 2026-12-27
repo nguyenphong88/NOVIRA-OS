@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NOVIRA OS 0.1 Preview đang thử nghiệm cho công việc văn phòng trên máy x86-64 hai nhân 4 GB RAM với giao diện Cinnamon quen thuộc với người dùng Windows.">
+  <meta name="theme-color" content="#0a2342">
+  <title>NOVIRA OS · Hệ điều hành cho văn phòng</title>
+  <link rel="icon" type="image/png" href="./novira.png">
+  <style>
+    :root {
+      --bg: #f6fafe;
+      --bg-alt: #edf4fb;
+      --surface: #ffffff;
+      --surface-tint: #f1f8fc;
+      --navy-950: #071930;
+      --navy-900: #0a2342;
+      --navy-800: #12345d;
+      --navy-700: #1b4978;
+      --cyan-700: #0e7490;
+      --cyan-600: #0891b2;
+      --cyan-500: #06b6d4;
+      --cyan-400: #22d3ee;
+      --cyan-100: #ddf6fc;
+      --cyan-50: #effbfd;
+      --ink: #0f2238;
+      --ink-body: #344960;
+      --ink-muted: #566b82;
+      --border: #d8e5f2;
+      --border-strong: #bfd3e7;
+      --shadow-sm: 0 2px 10px rgba(10, 35, 66, 0.05);
+      --shadow-md: 0 12px 32px rgba(10, 35, 66, 0.08);
+      --shadow-lg: 0 24px 60px rgba(10, 35, 66, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --container: 1120px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-body);
+      background:
+        radial-gradient(1000px 520px at 88% -8%, rgba(6, 182, 212, 0.13), transparent 62%),
+        radial-gradient(820px 460px at 8% 4%, rgba(18, 52, 93, 0.06), transparent 60%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--cyan-700);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--navy-900);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--cyan-500);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      z-index: 200;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin-inline: auto;
+    }
+
+    .icon {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(216, 229, 242, 0.85);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--navy-900);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      color: var(--navy-900);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-desktop a {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--ink-body);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-desktop a:hover {
+      background: var(--bg-alt);
+      color: var(--navy-900);
+    }
+
+    .nav-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--navy-900);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-github:hover {
+      background: var(--navy-800);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .nav-mobile {
+      display: none;
+      position: relative;
+    }
+
+    .nav-mobile summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--navy-900);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-mobile summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .nav-mobile-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: min(280px, calc(100vw - 32px));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-mobile-panel a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .nav-mobile-panel a:hover {
+      background: var(--bg-alt);
+    }
+
+    .nav-mobile-panel .nav-github {
+      margin-top: 6px;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 40px;
+    }
+
+    .hero-head {
+      max-width: 970px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy-800);
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan-500);
+      box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.18);
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.05rem, 4.4vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.028em;
+      color: var(--navy-900);
+      font-weight: 780;
+    }
+
+    .hero h1 span {
+      color: var(--cyan-700);
+    }
+
+    .hero-lead {
+      margin: 0 auto 28px;
+      max-width: 64ch;
+      font-size: clamp(1.02rem, 1.5vw, 1.14rem);
+      color: var(--ink-body);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(10, 35, 66, 0.18);
+    }
+
+    .btn-primary:hover {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--navy-900);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      color: var(--navy-900);
+      border-color: var(--cyan-600);
+      background: var(--cyan-50);
+      transform: translateY(-1px);
+    }
+
+    .hero-credit {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .desktop-stage {
+      position: relative;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .desktop-stage::before {
+      content: "";
+      position: absolute;
+      inset: -16px 6% 18%;
+      background: radial-gradient(closest-side, rgba(6, 182, 212, 0.22), transparent 72%);
+      filter: blur(26px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .desktop-frame {
+      margin: 0;
+      padding: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #eef5fb 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .desktop-screen {
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid rgba(10, 35, 66, 0.12);
+      background: var(--navy-950);
+      aspect-ratio: 16 / 10;
+    }
+
+    .desktop-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .desktop-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 12px 10px 4px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .desktop-caption strong {
+      color: var(--navy-900);
+      font-weight: 600;
+    }
+
+    /* Fact Strip */
+    .facts-strip {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .fact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fact-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cyan-700);
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .fact-value {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+      scroll-margin-top: 78px;
+    }
+
+    .section-soft {
+      background: linear-gradient(180deg, rgba(237, 244, 251, 0.58) 0%, rgba(246, 250, 254, 0.25) 100%);
+      border-top: 1px solid rgba(216, 229, 242, 0.7);
+      border-bottom: 1px solid rgba(216, 229, 242, 0.7);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan-700);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--cyan-500);
+      border-radius: 2px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--navy-900);
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--ink-body);
+      font-size: 1.02rem;
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--cyan-50);
+      border: 1px solid var(--cyan-100);
+      color: var(--navy-800);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.35;
+      color: var(--navy-900);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-body);
+    }
+
+    /* Windows Transition */
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .map-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .map-pair {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    .tag-win {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-alt);
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .tag-arrow {
+      color: var(--cyan-600);
+      font-weight: 700;
+    }
+
+    .tag-novira {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--cyan-50);
+      border: 1px solid var(--cyan-100);
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+
+    .map-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-body);
+    }
+
+    /* Office Suite */
+    .office-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .office-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .format-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--navy-900);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .office-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--navy-900);
+    }
+
+    .office-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-body);
+    }
+
+    .notice-box {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--cyan-600);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notice-box .icon {
+      color: var(--cyan-700);
+      margin-top: 2px;
+    }
+
+    .notice-box h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--navy-900);
+    }
+
+    .notice-box p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-body);
+    }
+
+    /* Testing Guide */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--navy-900);
+      color: var(--cyan-400);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .step-card h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--navy-900);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-body);
+    }
+
+    .checklist-bar {
+      margin-top: 20px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+    }
+
+    .checklist-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .check-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+
+    .check-pill .icon {
+      width: 15px;
+      height: 15px;
+      color: var(--cyan-600);
+    }
+
+    /* Project Status */
+    .status-shell {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .status-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-panel h3 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      color: var(--navy-900);
+    }
+
+    .status-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .status-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.96rem;
+      color: var(--ink-body);
+    }
+
+    .status-list .icon {
+      color: var(--cyan-600);
+      margin-top: 2px;
+    }
+
+    .repo-panel {
+      background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: #e6f2fb;
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .repo-brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--navy-900);
+      width: fit-content;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .repo-brand-chip img {
+      height: 24px;
+      width: auto;
+    }
+
+    .repo-panel h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+
+    .repo-panel p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #cbe0f5;
+    }
+
+    .repo-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-cyan {
+      background: var(--cyan-500);
+      color: var(--navy-950);
+      font-weight: 700;
+    }
+
+    .btn-cyan:hover {
+      background: var(--cyan-400);
+      color: var(--navy-950);
+      transform: translateY(-1px);
+    }
+
+    .repo-meta {
+      font-size: 0.84rem;
+      color: #9ec0e0;
+      word-break: break-word;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 34px 0 42px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand img {
+      height: 30px;
+      width: auto;
+    }
+
+    .footer-meta {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .footer-links a {
+      color: var(--ink-body);
+    }
+
+    .footer-links a:hover {
+      color: var(--navy-900);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .facts-strip,
+      .grid-4,
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3,
+      .map-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .status-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-desktop,
+      .header-cta {
+        display: none;
+      }
+
+      .nav-mobile {
+        display: block;
+      }
+
+      .hero {
+        padding: 38px 0 32px;
+      }
+
+      .section {
+        padding: 50px 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .facts-strip,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .map-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .desktop-frame {
+        padding: 7px;
+        border-radius: 16px;
+      }
+
+      .desktop-screen {
+        border-radius: 10px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .status-panel,
+      .repo-panel {
+        padding: 22px;
+      }
+    }
+      .hero h1 {text-wrap:balance}
+    .hero-lead, h2 {text-wrap:balance}
+    .desktop-caption span:empty {display:none}
+    @media (max-width: 560px) {
+      .status-pill {font-size:.8rem}
+      .nav-mobile-panel {max-height:68vh;overflow:auto}
+      header:has(details[open]) {position:relative}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#noi-dung">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Trang đầu NOVIRA OS">
+        <img src="./novira.png" alt="Biểu trưng NOVIRA OS" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">NOVIRA OS</span>
+          <span class="brand-sub">A project by Dong Duong Tech</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Điều hướng chính">
+        <a href="#nguoi-dung">Người dùng</a>
+        <a href="#tu-windows">Từ Windows</a>
+        <a href="#van-phong">Văn phòng</a>
+        <a href="#huong-dan-thu">Hướng dẫn thử</a>
+        <a href="#trang-thai">Trạng thái</a>
+      </nav>
+
+      <a class="nav-github header-cta" href="https://github.com/nguyenphong88/NOVIRA-OS" target="_blank" rel="noopener noreferrer">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 19c-4.5 1.4-4.5-2.3-6.3-2.8"></path>
+          <path d="M15.3 21v-3.5a3.1 3.1 0 0 0-.9-2.4c3-.3 6.1-1.5 6.1-6.6a5.1 5.1 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.4-3.6 1.4a12.5 12.5 0 0 0-6.6 0C6.3 1 5.2 1.4 5.2 1.4a4.8 4.8 0 0 0-.1 3.5A5.1 5.1 0 0 0 3.7 8.5c0 5.1 3.1 6.3 6.1 6.6a3.1 3.1 0 0 0-.9 2.4V21"></path>
+        </svg>
+        <span>GitHub</span>
+      </a>
+
+      <details class="nav-mobile">
+        <summary>
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 17h16"></path>
+          </svg>
+          <span>Menu</span>
+        </summary>
+        <nav class="nav-mobile-panel" aria-label="Điều hướng di động">
+          <a href="#nguoi-dung">Người dùng</a>
+          <a href="#tu-windows">Từ Windows sang NOVIRA</a>
+          <a href="#van-phong">Bốn ứng dụng văn phòng</a>
+          <a href="#huong-dan-thu">Hướng dẫn thử</a>
+          <a href="#trang-thai">Trạng thái dự án</a>
+          <a class="nav-github" href="https://github.com/nguyenphong88/NOVIRA-OS" target="_blank" rel="noopener noreferrer">Xem mã nguồn trên GitHub</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="noi-dung">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-head">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>NOVIRA 0.1 Preview · Bản thử nghiệm nội bộ</span>
+          </div>
+          <h1><span>NOVIRA OS</span> cho công việc văn phòng</h1>
+          <p class="hero-lead">Soạn văn bản, xử lý bảng tính và trình chiếu bằng tiếng Việt. NOVIRA hướng đến máy tính văn phòng có bộ xử lý 64 bit, hai nhân và 4 GB RAM.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/nguyenphong88/NOVIRA-OS" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+              <span>Theo dõi dự án trên GitHub</span>
+            </a>
+            <a class="btn btn-secondary" href="#huong-dan-thu">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="M8 11l4 4 4-4"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+              <span>Hướng dẫn thử USB Live</span>
+            </a>
+          </div>
+          <p class="hero-credit">Bản thử được gửi riêng cho nhóm kiểm thử.</p>
+        </div>
+
+        <div class="desktop-stage">
+          <figure class="desktop-frame">
+            <div class="desktop-screen">
+              <img src="./desktop.svg" alt="Minh họa màn hình nền của NOVIRA OS với giao diện Cinnamon" width="1600" height="1000" loading="eager">
+            </div>
+            <figcaption class="desktop-caption">
+              <span><strong>Minh họa NOVIRA 0.1 Preview</strong> · Giao diện Cinnamon sáng rõ, menu góc trái và bộ gõ tiếng Việt Telex A/V</span>
+              <span></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="facts-strip" aria-label="Thông số tóm tắt">
+          <div class="fact-item">
+            <div class="fact-label">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="5" width="16" height="11" rx="2"></rect>
+                <path d="M8 20h8"></path>
+                <path d="M12 16v4"></path>
+              </svg>
+              <span>Phần cứng mục tiêu</span>
+            </div>
+            <p class="fact-value">Máy x86-64 hai nhân và 4 GB RAM</p>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l8 4.5-8 4.5-8-4.5L12 3z"></path>
+                <path d="M4 12l8 4.5 8-4.5"></path>
+                <path d="M4 16.5L12 21l8-4.5"></path>
+              </svg>
+              <span>Nền tảng hệ thống</span>
+            </div>
+            <p class="fact-value">Cinnamon, Linux Mint 22.3, Ubuntu 24.04</p>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+                <path d="M7 10h2"></path>
+                <path d="M11 10h2"></path>
+                <path d="M15 10h2"></path>
+                <path d="M8 14h8"></path>
+              </svg>
+              <span>Tiếng Việt mặc định</span>
+            </div>
+            <p class="fact-value">Gõ Telex với nút chuyển A/V trên khay</p>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 8v4"></path>
+                <path d="M12 16h.01"></path>
+              </svg>
+              <span>Trạng thái hiện tại</span>
+            </div>
+            <p class="fact-value">0.1 Preview thử nội bộ, chưa phát hành ổn định</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="nguoi-dung">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Người dùng</div>
+          <h2>NOVIRA dành cho ai?</h2>
+          <p>NOVIRA OS tập trung vào sự rõ ràng, gọn nhẹ và ổn định cho các tác vụ phổ biến trên máy tính cá nhân và máy văn phòng cấu hình vừa phải.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                <path d="M9 2v4"></path>
+                <path d="M15 2v4"></path>
+                <path d="M9 18v4"></path>
+                <path d="M15 18v4"></path>
+                <path d="M2 9h4"></path>
+                <path d="M2 15h4"></path>
+                <path d="M18 9h4"></path>
+                <path d="M18 15h4"></path>
+              </svg>
+            </div>
+            <h3>Máy tính văn phòng</h3>
+            <p>Hệ thống được định hướng cho máy x86-64 hai nhân và 4 GB RAM, giúp tận dụng tốt các máy tính văn phòng hoặc máy cá nhân đang dùng hiện tại.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                <path d="M3 14h18"></path>
+                <path d="M7 18l-1 2"></path>
+                <path d="M17 18l1 2"></path>
+              </svg>
+            </div>
+            <h3>Người quen cách dùng Windows</h3>
+            <p>Bố cục thanh tác vụ, menu góc trái và trình quản lý tệp được sắp xếp quen mắt để người mới chuyển sang Linux không bị bỡ ngỡ.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M9 11l3 3 6-6"></path>
+                <path d="M20 12a8 8 0 1 1-4.5-7.2"></path>
+              </svg>
+            </div>
+            <h3>Nhóm thử nghiệm</h3>
+            <p>Bản 0.1 Preview phục vụ kiểm tra thực tế trên máy thật và máy ảo trước khi chốt tính năng cho các cột mốc tiếp theo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tu-windows">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Từ Windows sang NOVIRA</div>
+          <h2>Tìm các chức năng quen thuộc</h2>
+          <p>Các thành phần chính trong NOVIRA OS được đặt tên tiếng Việt dễ hiểu, kèm Kho ứng dụng và công cụ hỗ trợ thử nghiệm ứng dụng Windows.</p>
+        </div>
+
+        <div class="map-grid">
+          <article class="map-card">
+            <div class="map-top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="map-pair">
+              <span class="tag-win">File Explorer</span>
+              <span class="tag-arrow" aria-hidden="true">→</span>
+              <span class="tag-novira">Tệp (Nemo)</span>
+            </div>
+            <p>Duyệt thư mục, sao chép dữ liệu, mở ổ USB và tìm tài liệu cá nhân theo bố cục cây thư mục quen thuộc.</p>
+          </article>
+
+          <article class="map-card">
+            <div class="map-top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+                  <path d="M8 20h8"></path>
+                  <path d="M12 17v3"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="map-pair">
+              <span class="tag-win">Desktop</span>
+              <span class="tag-arrow" aria-hidden="true">→</span>
+              <span class="tag-novira">Màn hình nền</span>
+            </div>
+            <p>Không gian làm việc chính ngay khi đăng nhập, nơi đặt biểu tượng ứng dụng và tài liệu đang mở thường xuyên.</p>
+          </article>
+
+          <article class="map-card">
+            <div class="map-top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="4" y="4" width="7" height="7" rx="1.5"></rect>
+                  <rect x="13" y="4" width="7" height="7" rx="1.5"></rect>
+                  <rect x="4" y="13" width="7" height="7" rx="1.5"></rect>
+                  <rect x="13" y="13" width="7" height="7" rx="1.5"></rect>
+                </svg>
+              </div>
+            </div>
+            <div class="map-pair">
+              <span class="tag-win">Start</span>
+              <span class="tag-arrow" aria-hidden="true">→</span>
+              <span class="tag-novira">Menu góc trái</span>
+            </div>
+            <p>Mở danh sách phần mềm theo nhóm, gõ từ khóa để tìm nhanh ứng dụng và thực hiện khóa máy, khởi động lại hoặc tắt máy.</p>
+          </article>
+
+          <article class="map-card">
+            <div class="map-top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+                  <path d="M7 10h.01"></path>
+                  <path d="M11 10h.01"></path>
+                  <path d="M15 10h.01"></path>
+                  <path d="M17 14H7"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="map-pair">
+              <span class="tag-win">Gõ tiếng Việt</span>
+              <span class="tag-arrow" aria-hidden="true">→</span>
+              <span class="tag-novira">Telex A/V</span>
+            </div>
+            <p>Tích hợp sẵn kiểu gõ Telex quen thuộc cùng chỉ báo chuyển đổi A/V trực quan để gõ tiếng Việt ngay sau khi vào hệ thống.</p>
+          </article>
+
+          <article class="map-card">
+            <div class="map-top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M6 7h12l1 13H5L6 7z"></path>
+                  <path d="M9 7V6a3 3 0 0 1 6 0v1"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="map-pair">
+              <span class="tag-win">Cài phần mềm</span>
+              <span class="tag-arrow" aria-hidden="true">→</span>
+              <span class="tag-novira">Kho ứng dụng</span>
+            </div>
+            <p>Cài đặt và quản lý phần mềm tập trung trong Kho ứng dụng, hạn chế việc phải tự tìm kiếm tệp cài đặt thủ công.</p>
+          </article>
+
+          <article class="map-card">
+            <div class="map-top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M4 16c2-5 5-7 8-7s6 2 8 7"></path>
+                  <path d="M2 16h20"></path>
+                  <path d="M8 16v3"></path>
+                  <path d="M16 16v3"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="map-pair">
+              <span class="tag-win">Tệp Windows</span>
+              <span class="tag-arrow" aria-hidden="true">→</span>
+              <span class="tag-novira">NOVIRA Windows Bridge</span>
+            </div>
+            <p>Hỗ trợ thử một số ứng dụng Windows qua Wine trong môi trường tách riêng. Tính năng này chưa bảo đảm chạy được mọi ứng dụng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="van-phong">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Bộ ứng dụng văn phòng</div>
+          <h2>Bốn ứng dụng Office cho tài liệu hằng ngày</h2>
+          <p>Bộ ứng dụng văn phòng trên NOVIRA OS được xây dựng dựa trên dự án của Storytold, phục vụ soạn thảo văn bản, bảng tính, trình chiếu và đọc PDF.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="office-card">
+            <div class="office-head">
+              <div class="icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
+                  <path d="M14 3v5h5"></path>
+                  <path d="M9 12h6"></path>
+                  <path d="M9 16h6"></path>
+                </svg>
+              </div>
+              <span class="format-pill">DOCX</span>
+            </div>
+            <h3>NOVIRA Văn bản</h3>
+            <p>Soạn thảo, chỉnh sửa và mở tài liệu văn bản định dạng DOCX cho công văn, báo cáo và ghi chú công việc.</p>
+          </article>
+
+          <article class="office-card">
+            <div class="office-head">
+              <div class="icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <path d="M4 10h16"></path>
+                  <path d="M4 15h16"></path>
+                  <path d="M10 4v16"></path>
+                </svg>
+              </div>
+              <span class="format-pill">XLSX</span>
+            </div>
+            <h3>NOVIRA Bảng tính</h3>
+            <p>Mở và làm việc với bảng tính XLSX, theo dõi danh sách, số liệu và các phép tính văn phòng thông dụng.</p>
+          </article>
+
+          <article class="office-card">
+            <div class="office-head">
+              <div class="icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                  <path d="M12 16v4"></path>
+                  <path d="M8 20h8"></path>
+                  <path d="M8 10h3"></path>
+                  <path d="M13 8l3 2-3 2V8z"></path>
+                </svg>
+              </div>
+              <span class="format-pill">PPTX</span>
+            </div>
+            <h3>NOVIRA Trình chiếu</h3>
+            <p>Mở, biên tập và trình bày các bài thuyết trình PPTX phục vụ họp nhóm, báo cáo và giảng dạy.</p>
+          </article>
+
+          <article class="office-card">
+            <div class="office-head">
+              <div class="icon-badge" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
+                  <path d="M14 3v4h4"></path>
+                  <circle cx="11" cy="14" r="2.5"></circle>
+                  <path d="M13 16l2.5 2.5"></path>
+                </svg>
+              </div>
+              <span class="format-pill">PDF</span>
+            </div>
+            <h3>NOVIRA PDF</h3>
+            <p>Mở và đọc tài liệu PDF rõ nét, gọn nhẹ cho việc tra cứu văn bản, biểu mẫu và tài liệu tham khảo.</p>
+          </article>
+        </div>
+
+        <aside class="notice-box" aria-label="Lưu ý tương thích tài liệu văn phòng">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8v5"></path>
+            <path d="M12 16h.01"></path>
+          </svg>
+          <div>
+            <h3>Lưu ý quan trọng khi thử tệp văn phòng</h3>
+            <p>Bốn ứng dụng này dựa trên dự án của Storytold và không chạy VBA. Khi thử nghiệm với tài liệu công việc, bạn nên thao tác trên bản sao và kiểm lại định dạng, căn lề cùng phông chữ khi mở lại tệp.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="huong-dan-thu">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Hướng dẫn thử</div>
+          <h2>Dùng thử NOVIRA từ USB</h2>
+          <p>Hiện chưa có liên kết tải ISO công khai vì NOVIRA 0.1 Preview chỉ đang thử nghiệm nội bộ. Nếu được cấp bản thử, bạn nên thực hiện đủ bốn bước sau để bảo vệ dữ liệu cá nhân.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="4" width="10" height="12" rx="2"></rect>
+                <path d="M9 16v4h6v-4"></path>
+                <path d="M10 8h4"></path>
+              </svg>
+            </div>
+            <h3>Chỉ thử khi được cấp bản thử</h3>
+            <p>Chỉ khởi động USB Live bằng tệp ảnh đĩa nhận trực tiếp từ đợt thử nghiệm nội bộ. Không dùng tệp chia sẻ lại từ nguồn không rõ ràng.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"></path>
+                <path d="M9.5 12l1.8 1.8 3.5-3.8"></path>
+              </svg>
+            </div>
+            <h3>Đối chiếu mã SHA-256</h3>
+            <p>So khớp mã kiểm tra SHA-256 của tệp ISO với mã công bố đi kèm trước khi ghi ra USB để chắc chắn tệp không lỗi hoặc bị thay đổi.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 18h14"></path>
+                <path d="M12 14V5"></path>
+                <path d="M8.5 8.5L12 5l3.5 3.5"></path>
+                <rect x="4" y="14" width="16" height="6" rx="2"></rect>
+              </svg>
+            </div>
+            <h3>Sao lưu dữ liệu trước</h3>
+            <p>Sao lưu toàn bộ tài liệu quan trọng sang ổ đĩa ngoài trước khi thử trên máy thật để có thể khôi phục khi cần.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-num">04</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5a10 10 0 0 1 14 0"></path>
+                <path d="M8.5 16a5 5 0 0 1 7 0"></path>
+                <circle cx="12" cy="19" r="1"></circle>
+              </svg>
+            </div>
+            <h3>Kiểm tra các mục thiết yếu</h3>
+            <p>Chạy thử trực tiếp trên USB Live để đánh giá độ ổn định của kết nối mạng, âm thanh, gõ tiếng Việt và máy in văn phòng.</p>
+          </article>
+        </div>
+
+        <div class="checklist-bar" aria-label="Danh mục cần kiểm tra trên USB Live">
+          <div class="checklist-title">Bốn hạng mục nên thử đầu tiên trên máy thật</div>
+          <div class="check-pills">
+            <span class="check-pill">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5a10 10 0 0 1 14 0"></path>
+                <path d="M8.5 16a5 5 0 0 1 7 0"></path>
+                <circle cx="12" cy="19" r="1"></circle>
+              </svg>
+              <span>Kết nối Wi-Fi</span>
+            </span>
+            <span class="check-pill">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 10v4h4l5 4V6l-5 4H5z"></path>
+                <path d="M17.5 9.5a4 4 0 0 1 0 5"></path>
+              </svg>
+              <span>Âm thanh</span>
+            </span>
+            <span class="check-pill">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+                <path d="M8 14h8"></path>
+              </svg>
+              <span>Gõ tiếng Việt Telex A/V</span>
+            </span>
+            <span class="check-pill">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 8V4h10v4"></path>
+                <rect x="4" y="8" width="16" height="8" rx="2"></rect>
+                <path d="M7 14h10v6H7v-6z"></path>
+              </svg>
+              <span>Máy in</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="trang-thai">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Trạng thái dự án</div>
+          <h2>NOVIRA 0.1 đã đến đâu?</h2>
+          <p>Dự án đặt trọng tâm vào kiểm chứng thực tế trước khi mở rộng phạm vi phát hành.</p>
+        </div>
+
+        <div class="status-shell">
+          <div class="status-panel">
+            <h3>Thông tin công khai hiện tại</h3>
+            <ul class="status-list">
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>NOVIRA 0.1 Preview đang ở giai đoạn thử nghiệm nội bộ và chưa công bố bản ổn định.</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>Chưa phát hành liên kết tải ISO công khai trên trang giới thiệu này cho tới khi hoàn tất các vòng kiểm tra cần thiết.</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>Hệ thống sử dụng môi trường Cinnamon trên nền Linux Mint 22.3 và Ubuntu 24.04, hướng tới máy x86-64 hai nhân với 4 GB RAM.</span>
+              </li>
+              <li>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>Novira team không nhúng mã theo dõi hay biểu mẫu thu thập thông tin. Trang này được lưu trữ trên GitHub Pages.</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="repo-panel">
+            <div>
+              <div class="repo-brand-chip">
+                <img src="./novira.png" alt="Biểu trưng NOVIRA OS" width="24" height="24">
+                <span>NOVIRA OS</span>
+              </div>
+              <h3 style="margin-top: 18px;">Kho mã nguồn công khai</h3>
+              <p>Theo dõi mã nguồn, tài liệu kỹ thuật và các ghi chú cập nhật của dự án trực tiếp tại kho lưu trữ GitHub chính thức.</p>
+            </div>
+
+            <div class="repo-actions">
+              <a class="btn btn-cyan" href="https://github.com/nguyenphong88/NOVIRA-OS" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
+                <span>Mở kho GitHub NOVIRA OS</span>
+              </a>
+              <span class="repo-meta">github.com/nguyenphong88/NOVIRA-OS · A project by Dong Duong Tech</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img src="./novira.png" alt="Biểu trưng NOVIRA OS" width="30" height="30">
+          <strong style="color: #0a2342;">NOVIRA OS</strong>
+        </div>
+        <p class="footer-meta">A project by Dong Duong Tech · NOVIRA 0.1 Preview đang thử nghiệm nội bộ</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Liên kết chân trang">
+        <a href="#nguoi-dung">Người dùng</a>
+        <a href="#tu-windows">Từ Windows</a>
+        <a href="#van-phong">Văn phòng</a>
+        <a href="#huong-dan-thu">Hướng dẫn thử</a>
+        <a href="#trang-thai">Trạng thái</a>
+        <a href="https://github.com/nguyenphong88/NOVIRA-OS" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
