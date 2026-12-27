@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 27/12/2026 · R8 Field 8 · Phím tắt và Hoàn tác
+
+Thêm [hướng dẫn dùng phím tắt và lấy lại tệp](docs/huong-dan-su-dung.md#ba-thao-tác-trên-field-8). Ghi rõ tình huống chữ đang ghép chưa hiện trong Bảng tính và gợi ý cập nhật Firefox chưa phù hợp.
+
 ## 27/12/2026 · R8 Field 7 · Cài và cập nhật NOVIRA Office ngoại tuyến
 
 Bản thử nội bộ [R8 Field 7](docs/tinh-trang.md#r8-field-7) có bốn ứng dụng mang tên NOVIRA với giao diện chính bằng tiếng Việt. Bạn chọn ứng dụng cần cài trong App Center.

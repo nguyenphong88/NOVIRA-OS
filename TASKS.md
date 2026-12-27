@@ -1,6 +1,6 @@
 # Việc đang làm
 
-**Cập nhật ngày 26/12/2026.** [Field 6](docs/tinh-trang.md#r8-field-6) đã khởi động từ đĩa sau khi cài bằng BIOS và UEFI trên máy ảo. Chúng tôi còn cần thử máy thật và đối chiếu lại các thao tác trong [hướng dẫn sử dụng](docs/huong-dan-su-dung.md).
+**Cập nhật ngày 27/12/2026.** [Field 8](docs/tinh-trang.md#r8-field-8) đã qua bước cài và khởi động từ ổ trên máy ảo BIOS và UEFI. Chúng tôi đang kiểm tra chữ tiếng Việt khi nhập trực tiếp trong Bảng tính và gợi ý cập nhật Firefox. Trên máy thật, cần thử thêm màn hình ngoài, chia sẻ với Windows và in giấy.
 
 ## Bốn việc có thể làm song song
 

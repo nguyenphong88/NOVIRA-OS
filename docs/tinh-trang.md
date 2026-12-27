@@ -1,10 +1,10 @@
 # NOVIRA 0.1 · Kết quả thử nghiệm ngày 27/12/2026
 
-**R8 Field 7 là bản cài nội bộ mới nhất.** Chưa có ISO công khai. Nếu bạn đang thử NOVIRA, hãy xem [hướng dẫn sử dụng](huong-dan-su-dung.md) và đối chiếu đúng phiên bản trước khi báo lỗi.
+**R8 Field 8 là bản cài nội bộ mới nhất.** Chưa có ISO công khai. Nếu bạn đang thử NOVIRA, hãy xem [hướng dẫn sử dụng](huong-dan-su-dung.md) và đối chiếu đúng phiên bản trước khi báo lỗi.
 
 ## Cách kiểm tra bản đang dùng
 
-Trên các bản từ Field 4 đến Field 7, mở Terminal và chạy hai lệnh sau. Lệnh đầu cho biết bản cài ban đầu. Lệnh sau cho biết phiên bản Bridge hiện có trên máy.
+Trên các bản từ Field 4 đến Field 8, mở Terminal và chạy hai lệnh sau. Lệnh đầu cho biết bản cài ban đầu. Lệnh sau cho biết phiên bản Bridge hiện có trên máy.
 
 ```sh
 cat /etc/novira-bridge-build
@@ -13,7 +13,7 @@ dpkg-query -W novira-windows-bridge
 
 Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `files6.ole2` hoặc `files6.ole2.b4.6`, bạn đang dùng Field 4 với bản vá riêng. Khi báo lỗi, bạn chỉ cần ghi hai phiên bản và thao tác gây lỗi.
 
-Xem kết quả của [Field 7](#r8-field-7), [Field 6](#r8-field-6) hoặc [Field 5](#r8-field-5). Bảng dưới đây tóm tắt các bản cũ hơn.
+Xem kết quả của [Field 8](#r8-field-8), [Field 7](#r8-field-7), [Field 6](#r8-field-6) hoặc [Field 5](#r8-field-5). Bảng dưới đây tóm tắt các bản cũ hơn.
 
 | Bản thử | Đã kiểm tra | Còn cần kiểm tra |
 | --- | --- | --- |
@@ -22,6 +22,17 @@ Xem kết quả của [Field 7](#r8-field-7), [Field 6](#r8-field-6) hoặc [Fie
 | R8 thử trên bản sao R7 | Nâng 340 gói, thêm 6 gói, gồm Linux 7.0 HWE. Không gỡ gói nào | Kết quả này chỉ áp dụng cho bản sao R7 |
 | [Field 3 cho R7](novira-r7-source.md) | Cài ba gói thử rồi khôi phục ba gói gốc trên R7 Live ngoại tuyến | Chưa kiểm tra đầy đủ tải ứng dụng, gõ và gọi trên cấu hình này |
 | R7 | Cài mới và khởi động lại từ đĩa trên máy ảo BIOS và UEFI, 2 nhân, 4 GiB RAM | Độ ổn định, phần cứng và bảo mật |
+
+## R8 Field 8
+
+Chúng tôi đã cài bản này trên máy ảo hai nhân, RAM 4 GiB, lần lượt với BIOS và UEFI. Sau khi tháo ISO, cả hai máy đều vào lại Cinnamon từ ổ đã cài.
+
+Trên máy UEFI, chúng tôi đã mở bảng nguồn bằng Alt+F4 từ màn hình nền, mở phần Hiển thị bằng Win+P và khôi phục tệp vừa chuyển vào Thùng rác bằng nút **Hoàn tác**. Tệp lấy lại có đúng nội dung ban đầu. Cần thử tiếp với máy thật và màn hình thứ hai.
+
+Hai điểm cần lưu ý khi thử bản này
+
+- **Bảng tính.** Khi gõ thẳng vào ô đang chọn, chữ tiếng Việt có thể chưa hiện trong lúc ghép dấu. Hãy thử với một bảng trống và kiểm tra lại sau khi lưu, đóng rồi mở tệp.
+- **Firefox.** Nếu thấy phiên bản đề xuất chứa `1snap1`, hãy bỏ qua riêng mục đó. Trên máy thử ngoại tuyến, gói này cần một thành phần không có sẵn nên thao tác cài mô phỏng đã dừng. Chúng tôi vẫn giữ bản Firefox của Mint.
 
 ## R8 Field 7
 

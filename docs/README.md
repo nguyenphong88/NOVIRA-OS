@@ -2,7 +2,7 @@
 
 **Bạn mới chuyển từ Windows?** Thử [viết và lưu một ghi chú trong 10 phút](huong-dan-su-dung.md). Nếu đang cần làm một việc cụ thể, bạn có thể mở thẳng [bảng phím tắt](huong-dan-su-dung.md#phím-tắt), [cách đính kèm tệp trong Zalo](huong-dan-su-dung.md#ứng-dụng-windows) hoặc [cách chia sẻ thư mục](huong-dan-su-dung.md#chia-sẻ-tài-liệu).
 
-[R8 Field 7](tinh-trang.md#r8-field-7) đang được thử nội bộ. Xem [cách cài NOVIRA Office](huong-dan-su-dung.md#novira-office). Nếu bạn dùng bản cũ có cài thêm gói, hãy ghi cả phiên bản NOVIRA và Bridge khi báo lỗi.
+[R8 Field 8](tinh-trang.md#r8-field-8) đang được thử nội bộ. Xem [cách cài NOVIRA Office](huong-dan-su-dung.md#novira-office). Nếu bạn dùng bản cũ có cài thêm gói, hãy ghi cả phiên bản NOVIRA và Bridge khi báo lỗi.
 
 | Bạn muốn biết | Đọc ở đâu |
 | --- | --- |

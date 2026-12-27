@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 27/12/2026 · R8 Field 8 · Phím tắt và Hoàn tác
+
+Cập nhật tài liệu từ Field 7 lên [Field 8](docs/tinh-trang.md#r8-field-8), giữ kết quả các bản trước. Đã thử cài trên máy ảo hai nhân, RAM 4 GiB và khởi động từ ổ BIOS và UEFI. Chưa xác nhận trên máy thật. Bạn không cần cài gì để đọc tài liệu. Chưa có ISO công khai.
+
 ## 27/12/2026 · R8 Field 7 · Cài và cập nhật NOVIRA Office ngoại tuyến
 
 Trên Field 7 vừa cài, cả bốn ứng dụng đều sẵn sàng để cài. Trên Field 6, chúng tôi đã thử thay kho ngoại tuyến rồi nâng từng ứng dụng từ qa1 lên qa3. Bấm Hủy sẽ giữ bản đang dùng. Xem [kết quả thử và giới hạn](docs/tinh-trang.md#ứng-dụng-văn-phòng).

@@ -1,5 +1,7 @@
 # NOVIRA đang ở đâu?
 
+**27/12 · [R8 Field 8](docs/tinh-trang.md#r8-field-8).** Đã thử cài và bật lại máy ảo BIOS và UEFI từ ổ đĩa. Trên UEFI, Alt+F4, Win+P và nút Hoàn tác đều hoạt động trong các tình huống đã thử. Chúng tôi đang kiểm tra bộ gõ trong Bảng tính và danh sách cập nhật Firefox.
+
 **27/12 · [R8 Field 7](docs/tinh-trang.md#r8-field-7).** Field 7 giữ bốn bộ cài trong máy. Mở **App Center → Gợi ý → Văn phòng NOVIRA**, chọn Văn bản, Bảng tính, PDF hoặc Trình chiếu rồi bấm **Cài đặt**. Bạn có thể chọn từng ứng dụng khi đang ngoại tuyến. Chúng tôi đã cài và khởi động lại trên máy ảo BIOS và UEFI. Còn bước kiểm tra trên máy thật.
 
 **27/12 · [Thử cài NOVIRA Office](docs/tinh-trang.md#ứng-dụng-văn-phòng).** Chúng tôi đã đóng gói Văn bản, Bảng tính, PDF và Trình chiếu cho kho ngoại tuyến. Trên máy ảo Field 6 hai nhân, RAM 4 GiB, cả bốn ứng dụng đều mở được cửa sổ mới và tệp mẫu. Đây là đợt thử nội bộ. Bản ISO Field 6 hiện có vẫn giữ nguyên.
