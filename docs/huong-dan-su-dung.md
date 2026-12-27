@@ -4,6 +4,16 @@ Trong bài này, bạn sẽ viết một ghi chú bằng tiếng Việt, mở l�
 
 Các ảnh trong bài được chụp trên máy ảo UEFI đã cài **NOVIRA 0.1 Preview 10 R8 Field 6**. Đây là bản thử nội bộ, chưa có ISO công khai. Nếu giao diện trên máy bạn khác với ảnh chụp, hãy [kiểm tra phiên bản](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng).
 
+## Dùng thử Field 7 từ USB
+
+Bản Field 7 đang thử nội bộ. Nếu đã có USB khởi động, bạn có thể mở NOVIRA từ USB để thử bàn phím, Wi-Fi và âm thanh. Bấm **Để sau** nếu Kho ứng dụng mở trước. Những thay đổi trong phiên dùng thử có thể mất khi bạn tắt máy.
+
+Chỉ cài trên máy thử có một ổ trống. Hãy sao lưu tài liệu, kiểm tra bản sao rồi rút ổ sao lưu trước khi cài. Nhấp đúp **Cài đặt NOVIRA** trên màn hình nền, chọn **Tiếng Việt** và thử phím trong ô bên dưới danh sách bàn phím.
+
+> **Dừng ở bước Kiểu cài đặt.** Trên máy ảo có một ổ trống, trình cài chọn sẵn **Xóa sạch đĩa và cài đặt NOVIRA**. Tùy chọn này xóa hệ điều hành và dữ liệu trên ổ đích. Nếu cần giữ Windows, có nhiều ổ hoặc chưa rõ sẽ ghi lên ổ nào, hãy bấm **Thoát**.
+
+Chỉ xác nhận sau khi kiểm tra đúng ổ trống dành riêng cho lần thử. Làm theo hướng dẫn tạo tài khoản. Khi máy yêu cầu, rút USB và khởi động lại.
+
 ## Lần đầu mở máy
 
 Nếu Kho ứng dụng (App Center) hiện trang **Chọn những ứng dụng bạn cần**, hãy bấm **Để sau** ở góc trên bên phải. Bạn đã có sẵn trình soạn thảo Xed và bộ gõ tiếng Việt để làm bài này.
@@ -68,7 +78,22 @@ Trong ảnh, **Hiệu ứng** có nền xanh vì đã được nhấp một lầ
 - **Chữ và biểu tượng quá nhỏ.** Mở **Màn hình** để xem các mức tỷ lệ máy hỗ trợ. Nếu có 125%, thử mức này và kiểm tra cả thanh tác vụ lẫn cửa sổ. Chỉnh từng mục một để tránh phóng lớn hai lần.
 - **Cần xem ngày âm.** Mở lịch trên thanh tác vụ và bật tùy chọn âm lịch nếu cần.
 
+## NOVIRA Office
+
+Trên máy đã cài **R8 Field 7**, mở **Kho ứng dụng → Gợi ý → Văn phòng NOVIRA**. Bấm **Cài đặt** cạnh ứng dụng bạn muốn dùng và xác nhận khi được hỏi. Bộ cài có sẵn trên máy. Nếu đang thử từ USB, ứng dụng vừa cài có thể mất khi bạn tắt máy.
+
+| Bạn muốn làm gì? | Chọn ứng dụng |
+| --- | --- |
+| Soạn báo cáo hoặc mở DOCX | NOVIRA Văn bản |
+| Nhập số liệu trong XLSX | NOVIRA Bảng tính |
+| Đọc tài liệu PDF | NOVIRA PDF |
+| Mở hoặc soạn bài PPTX | NOVIRA Trình chiếu |
+
+Khi máy đã nhận kho mới có phiên bản phù hợp, bấm **Cập nhật** ở dòng ứng dụng. Bạn có thể bấm **Hủy** để giữ bản cũ. Bản thử chưa tự tải bản cập nhật từ Internet. Nếu máy vẫn dùng Field 6 nguyên bản, bạn sẽ chưa thấy mục này.
+
 ## Ứng dụng Windows
+
+Ở Field 7, **Tải về** bên cạnh Zalo PC nghĩa là bạn cần kết nối mạng để lấy bộ cài. Với 7-Zip, chúng tôi đã kiểm tra việc nhận diện và gỡ trên máy ảo. HTKK và iTaxViewer mới được thử với hồ sơ mẫu. Có một lượt máy ảo bị treo sau thông báo lưu PDF. Hãy [xem kết quả theo từng phiên bản](tinh-trang.md) trước khi quyết định dùng cho công việc.
 
 Mở **Kho ứng dụng → Ứng dụng Windows** để xem ứng dụng đã cài qua Bridge. Trên Field 6, bạn có thể thấy thẻ Zalo PC ngay cả khi chưa cài. Thẻ này cho phép bạn tải bộ cài riêng.
 

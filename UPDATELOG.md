@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 27/12/2026 · R8 Field 7 · Cài và cập nhật NOVIRA Office ngoại tuyến
+
+Trên Field 7 vừa cài, cả bốn ứng dụng đều sẵn sàng để cài. Trên Field 6, chúng tôi đã thử thay kho ngoại tuyến rồi nâng từng ứng dụng từ qa1 lên qa3. Bấm Hủy sẽ giữ bản đang dùng. Xem [kết quả thử và giới hạn](docs/tinh-trang.md#ứng-dụng-văn-phòng).
+
 ## 27/12/2026 · NOVIRA Office · Thử cài từng ứng dụng
 
 Ghi lại kết quả trên máy ảo Field 6 trong PROGRESS.md và docs/tinh-trang.md. Chưa có bản cập nhật cho máy đang sử dụng. Bạn không cần gỡ Launcher hay đổi trình mở tài liệu.

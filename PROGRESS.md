@@ -1,5 +1,7 @@
 # NOVIRA đang ở đâu?
 
+**27/12 · [R8 Field 7](docs/tinh-trang.md#r8-field-7).** Field 7 giữ bốn bộ cài trong máy. Mở **App Center → Gợi ý → Văn phòng NOVIRA**, chọn Văn bản, Bảng tính, PDF hoặc Trình chiếu rồi bấm **Cài đặt**. Bạn có thể chọn từng ứng dụng khi đang ngoại tuyến. Chúng tôi đã cài và khởi động lại trên máy ảo BIOS và UEFI. Còn bước kiểm tra trên máy thật.
+
 **27/12 · [Thử cài NOVIRA Office](docs/tinh-trang.md#ứng-dụng-văn-phòng).** Chúng tôi đã đóng gói Văn bản, Bảng tính, PDF và Trình chiếu cho kho ngoại tuyến. Trên máy ảo Field 6 hai nhân, RAM 4 GiB, cả bốn ứng dụng đều mở được cửa sổ mới và tệp mẫu. Đây là đợt thử nội bộ. Bản ISO Field 6 hiện có vẫn giữ nguyên.
 
 **27/12/2026 · [Ứng dụng văn phòng](docs/tinh-trang.md#ứng-dụng-văn-phòng).** Chúng tôi đã dựng thử bốn ứng dụng trên Linux và kiểm tra các thao tác thường dùng như gõ tiếng Việt, chuyển ô, lưu bản sao PDF và mở lại bài trình chiếu. Bốn ứng dụng chưa có trong ISO Field 6. Nếu bạn đã cài qua Launcher, hãy giữ nguyên bản đang dùng.

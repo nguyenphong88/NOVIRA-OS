@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 27/12/2026 · R8 Field 7 · Cài và cập nhật NOVIRA Office ngoại tuyến
+
+Bản thử nội bộ [R8 Field 7](docs/tinh-trang.md#r8-field-7) có bốn ứng dụng mang tên NOVIRA với giao diện chính bằng tiếng Việt. Bạn chọn ứng dụng cần cài trong App Center.
+
 ## 27/12/2026 · NOVIRA Office · Thử cài từng ứng dụng
 
 [NOVIRA Office](docs/tinh-trang.md#ứng-dụng-văn-phòng) có bốn bộ cài thử nội bộ. Kho ứng dụng có các nút riêng cho từng ứng dụng.

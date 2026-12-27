@@ -14,7 +14,9 @@ NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho ngư
 
 **[10 phút làm quen với NOVIRA](docs/huong-dan-su-dung.md)** · [Tra phím tắt](docs/huong-dan-su-dung.md#phím-tắt) · [Dùng ứng dụng Windows](docs/huong-dan-su-dung.md#ứng-dụng-windows) · [Tất cả tài liệu](docs/README.md)
 
-> **Đã có bản tải về chưa?** NOVIRA 0.1 Preview 10 R8 Field 6 đang được [thử nội bộ](docs/tinh-trang.md#r8-field-6). Chúng tôi chưa phát hành ISO công khai.
+> **Đã có bản tải về chưa?** NOVIRA 0.1 Preview 10 R8 Field 7 đang được [thử nội bộ](docs/tinh-trang.md#r8-field-7). Chúng tôi chưa phát hành ISO công khai.
+
+[NOVIRA Office](docs/huong-dan-su-dung.md#novira-office) có bốn ứng dụng. Bạn có thể cài riêng từng ứng dụng trên Field 7 ngay cả khi máy không có mạng.
 
 ## Một vòng quanh màn hình làm việc
 
@@ -45,7 +47,7 @@ Mở [Kho ứng dụng](docs/huong-dan-su-dung.md#lần-đầu-mở-máy), chọ
 
 ## Máy nào phù hợp?
 
-NOVIRA hướng đến máy x86-64 hai nhân, RAM 4 GB. Chúng tôi đã [cài Field 6 bằng cả BIOS và UEFI](docs/tinh-trang.md#r8-field-6) trên máy ảo hai nhân, RAM 4 GiB và vào lại Cinnamon sau khi tháo ISO. Nếu thường mở trình duyệt và tài liệu cùng lúc, cấu hình khuyến nghị là CPU bốn nhân, RAM 8 GB và SSD. Chúng tôi còn cần thử Field 6 trên máy thật.
+NOVIRA hướng đến máy x86-64 hai nhân, RAM 4 GB. Chúng tôi đã [cài Field 7 bằng cả BIOS và UEFI](docs/tinh-trang.md#r8-field-7) trên máy ảo hai nhân, RAM 4 GiB và vào lại Cinnamon sau khi tháo ISO. Nếu thường mở trình duyệt và tài liệu cùng lúc, cấu hình khuyến nghị là CPU bốn nhân, RAM 8 GB và SSD. Chúng tôi còn cần thử Field 7 trên máy thật.
 
 ## Cùng phát triển NOVIRA
 

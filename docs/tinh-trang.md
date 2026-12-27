@@ -1,10 +1,10 @@
 # NOVIRA 0.1 · Kết quả thử nghiệm ngày 27/12/2026
 
-**R8 Field 6 là bản cài nội bộ mới nhất.** Chưa có ISO công khai. Nếu bạn đang thử NOVIRA, hãy xem [hướng dẫn sử dụng](huong-dan-su-dung.md) và đối chiếu đúng phiên bản trước khi báo lỗi.
+**R8 Field 7 là bản cài nội bộ mới nhất.** Chưa có ISO công khai. Nếu bạn đang thử NOVIRA, hãy xem [hướng dẫn sử dụng](huong-dan-su-dung.md) và đối chiếu đúng phiên bản trước khi báo lỗi.
 
 ## Cách kiểm tra bản đang dùng
 
-Trên Field 4, Field 5 hoặc Field 6, mở Terminal và chạy hai lệnh sau. Lệnh đầu cho biết bản cài ban đầu. Lệnh sau cho biết phiên bản Bridge hiện có trên máy.
+Trên các bản từ Field 4 đến Field 7, mở Terminal và chạy hai lệnh sau. Lệnh đầu cho biết bản cài ban đầu. Lệnh sau cho biết phiên bản Bridge hiện có trên máy.
 
 ```sh
 cat /etc/novira-bridge-build
@@ -13,7 +13,7 @@ dpkg-query -W novira-windows-bridge
 
 Nếu dòng đầu ghi `R8 Field 4` và phiên bản Bridge kết thúc bằng `files6.ole2` hoặc `files6.ole2.b4.6`, bạn đang dùng Field 4 với bản vá riêng. Khi báo lỗi, bạn chỉ cần ghi hai phiên bản và thao tác gây lỗi.
 
-Xem kết quả của [Field 6](#r8-field-6) hoặc [Field 5](#r8-field-5). Bảng dưới đây tóm tắt các bản cũ hơn.
+Xem kết quả của [Field 7](#r8-field-7), [Field 6](#r8-field-6) hoặc [Field 5](#r8-field-5). Bảng dưới đây tóm tắt các bản cũ hơn.
 
 | Bản thử | Đã kiểm tra | Còn cần kiểm tra |
 | --- | --- | --- |
@@ -22,6 +22,14 @@ Xem kết quả của [Field 6](#r8-field-6) hoặc [Field 5](#r8-field-5). Bả
 | R8 thử trên bản sao R7 | Nâng 340 gói, thêm 6 gói, gồm Linux 7.0 HWE. Không gỡ gói nào | Kết quả này chỉ áp dụng cho bản sao R7 |
 | [Field 3 cho R7](novira-r7-source.md) | Cài ba gói thử rồi khôi phục ba gói gốc trên R7 Live ngoại tuyến | Chưa kiểm tra đầy đủ tải ứng dụng, gõ và gọi trên cấu hình này |
 | R7 | Cài mới và khởi động lại từ đĩa trên máy ảo BIOS và UEFI, 2 nhân, 4 GiB RAM | Độ ổn định, phần cứng và bảo mật |
+
+## R8 Field 7
+
+Field 7 giữ bốn bộ cài trong máy. Mở **App Center → Gợi ý → Văn phòng NOVIRA**, chọn Văn bản, Bảng tính, PDF hoặc Trình chiếu rồi bấm **Cài đặt**. Bạn có thể chọn từng ứng dụng khi đang ngoại tuyến.
+
+Chúng tôi đã cài lên hai ổ ảo trống, tháo bộ cài và khởi động lại từ từng ổ. Cả máy BIOS lẫn máy UEFI đều có hai nhân và RAM 4 GiB. Sau khi đăng nhập, App Center nhận đủ bốn ứng dụng ở trạng thái chưa cài. Bản này giữ nhân Linux 7.0.0-44-generic và Bridge B4.8 của Field 6.
+
+Trên máy thật, chúng tôi cần kiểm tra bước nhập mật khẩu quản trị, cách hiển thị phông chữ, gõ tiếng Việt và mở lại tài liệu. Bạn nên thử bằng bản sao tài liệu.
 
 ## R8 Field 6
 
@@ -206,13 +214,17 @@ Chúng tôi đã dựng thử cả bốn ứng dụng trên Linux và kiểm tra
 
 Trong mã thử, chúng tôi đã bỏ mục Discord và dùng tên mặc định `Novira` cho người chưa đặt tên. Tên này có thể xuất hiện trên bình luận mới hoặc trong thông tin người sửa cuối, tùy ứng dụng. Bạn vẫn có thể dùng tên riêng.
 
-Chúng tôi đã đóng gói Văn bản, Bảng tính, PDF và Trình chiếu cho kho ngoại tuyến. Trên máy ảo Field 6 hai nhân, RAM 4 GiB, cả bốn ứng dụng đều mở được cửa sổ mới và tệp mẫu. Trong App Center, mục Gợi ý → Văn phòng NOVIRA hiển thị đủ bốn lựa chọn. Chúng tôi đã kiểm tra trạng thái trước và sau khi cài, gỡ từng ứng dụng rồi đưa App Center trở về bản gốc. Phiên Live yêu cầu xác thực nên việc cài và gỡ được kiểm bằng công cụ quản lý gói. Vẫn cần thử toàn bộ thao tác qua giao diện trên máy thật. Một số menu còn dùng tiếng Anh và tên gốc của ứng dụng.
+Các cửa sổ chính trên Linux dùng tên NOVIRA và tiếng Việt. Tên gốc vẫn có trong phần ghi công. Một số hộp thoại ít gặp có thể còn tiếng Anh.
+
+**Khi nào có nút Cập nhật?** Khi máy đã nhận kho mới có bản nâng phù hợp với ứng dụng đang cài, App Center sẽ cho bạn chọn **Cập nhật**. Bạn có thể xác nhận hoặc hủy riêng từng ứng dụng. Bản thử chưa tự tải kho mới qua Internet.
+
+Trên máy ảo Field 6, chúng tôi đã thử cài mới, hủy cập nhật, nâng từ qa1 lên qa3 rồi gỡ từng ứng dụng. Tệp đánh dấu trong hồ sơ thử vẫn còn. Cả bốn ứng dụng đều mở được cửa sổ mới và tệp mẫu. Chúng tôi kiểm tra nút hủy trên giao diện và thực hiện các giao dịch bằng công cụ quản lý gói với quyền quản trị trong máy ảo.
 
 Bốn bộ cài chưa có liên kết tải công khai. Nếu bạn đã dùng Launcher, cứ giữ bản đang có. Chúng tôi đang kiểm tra cách dùng [FontCraft](https://github.com/storytold/fontcraft/tree/v0.2.0) khi bạn muốn bổ sung phông chữ.
 
 ## GridCraft
 
-**Kết quả mới nhất.** Có trường hợp con trỏ đã tới đúng ô nhưng lưới không còn nhận phím sau khi đóng ô nhập. Trong tám tình huống thử, Ctrl+S ghi được tệp ở sáu tình huống trước khi sửa và cả tám sau khi sửa. Trên bản có ghi sự kiện trong máy ảo Field 6, nhập `77` ở F4 rồi nhấn → hai lần đã tới H4. Nhấn ↓ hai lần từ F4 đã tới F6. Cả hai lượt đều lưu, hoàn tác và mở lại đúng. Mỗi hướng mới thử một lần trên giao diện. Chưa đưa bản sửa vào ISO.
+**Kết quả mới nhất.** Có trường hợp con trỏ đã tới đúng ô nhưng lưới không còn nhận phím sau khi đóng ô nhập. Trong tám tình huống thử, Ctrl+S ghi được tệp ở sáu tình huống trước khi sửa và cả tám sau khi sửa. Trên bản có ghi sự kiện trong máy ảo Field 6, nhập `77` ở F4 rồi nhấn → hai lần đã tới H4. Nhấn ↓ hai lần từ F4 đã tới F6. Cả hai lượt đều lưu, hoàn tác và mở lại đúng. Mỗi hướng mới thử một lần trên giao diện. Thay đổi này nằm trong nhánh Bảng tính của NOVIRA. Cần thử lại với bộ cài trên máy thật.
 
 ### Các lượt đối chứng trước đó
 
