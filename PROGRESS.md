@@ -1,5 +1,7 @@
 # NOVIRA đang ở đâu?
 
+**27/12 · [R8 Field 9.1](docs/tinh-trang.md#r8-field-91).** Bạn có thể cài cả thư mục phông chữ ngay trong Tệp. Bảng tính hiện chữ tiếng Việt trong ô khi gõ, đôi khi Enter chưa chuyển sang ô kế tiếp. Cả hai máy ảo BIOS và UEFI đều đã vào lại màn hình làm việc từ ổ đã cài. [Tra tên gọi quen thuộc trên Windows](docs/tu-windows-sang-novira.md).
+
 **27/12 · [R8 Field 8](docs/tinh-trang.md#r8-field-8).** Đã thử cài và bật lại máy ảo BIOS và UEFI từ ổ đĩa. Trên UEFI, Alt+F4, Win+P và nút Hoàn tác đều hoạt động trong các tình huống đã thử. Chúng tôi đang kiểm tra bộ gõ trong Bảng tính và danh sách cập nhật Firefox.
 
 **27/12 · [R8 Field 7](docs/tinh-trang.md#r8-field-7).** Field 7 giữ bốn bộ cài trong máy. Mở **App Center → Gợi ý → Văn phòng NOVIRA**, chọn Văn bản, Bảng tính, PDF hoặc Trình chiếu rồi bấm **Cài đặt**. Bạn có thể chọn từng ứng dụng khi đang ngoại tuyến. Chúng tôi đã cài và khởi động lại trên máy ảo BIOS và UEFI. Còn bước kiểm tra trên máy thật.

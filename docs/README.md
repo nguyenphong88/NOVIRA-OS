@@ -1,22 +1,21 @@
 # Tài liệu NOVIRA OS
 
-**Bạn mới chuyển từ Windows?** Thử [viết và lưu một ghi chú trong 10 phút](huong-dan-su-dung.md). Nếu đang cần làm một việc cụ thể, bạn có thể mở thẳng [bảng phím tắt](huong-dan-su-dung.md#phím-tắt), [cách đính kèm tệp trong Zalo](huong-dan-su-dung.md#ứng-dụng-windows) hoặc [cách chia sẻ thư mục](huong-dan-su-dung.md#chia-sẻ-tài-liệu).
+## Bạn muốn làm gì?
 
-[R8 Field 8](tinh-trang.md#r8-field-8) đang được thử nội bộ. Xem [cách cài NOVIRA Office](huong-dan-su-dung.md#novira-office). Nếu bạn dùng bản cũ có cài thêm gói, hãy ghi cả phiên bản NOVIRA và Bridge khi báo lỗi.
-
-| Bạn muốn biết | Đọc ở đâu |
+| Việc cần làm | Hướng dẫn |
 | --- | --- |
-| NOVIRA hướng đến ai? | [Mục tiêu và phạm vi](../PROJECT.md) |
-| Làm sao biết máy đang dùng bản NOVIRA và Bridge nào? | [Hai lệnh kiểm tra phiên bản](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng) |
-| Dùng chung thư mục và máy in với Windows được chưa? | [Mạng văn phòng](tinh-trang.md#mạng-văn-phòng) |
-| Zalo PC, HTKK và iTaxViewer dùng được đến đâu? | [Ứng dụng Windows](tinh-trang.md#bridge) |
-| Lỗi phím mũi tên trong GridCraft đã hết chưa? | [Ứng dụng văn phòng](tinh-trang.md#gridcraft) |
-| Chúng tôi đang sửa gì? | [Việc đang làm](../TASKS.md) và [kế hoạch thử trên R8](r8-field4-plan.md) |
-| Muốn thay đổi giao diện hoặc danh mục ứng dụng? | [Thiết kế](../DESIGN.md) và [quyết định kỹ thuật](../DECISIONS.md) |
-| Cần chuẩn bị gì để gửi mã? | [Đóng góp](../CONTRIBUTING.md) |
-| Dự án kiểm tra bản phát hành như thế nào? | [Bảo mật và quyền riêng tư](security/novira-release-review.md) |
+| Tìm File Explorer, This PC hoặc Settings | [Từ Windows sang NOVIRA](tu-windows-sang-novira.md) |
+| Viết và tìm lại một ghi chú | [10 phút làm quen](huong-dan-su-dung.md) |
+| Mở nhanh cửa sổ, chụp màn hình hoặc khóa máy | [Bảng phím tắt](huong-dan-su-dung.md#phím-tắt) |
+| Làm việc với tài liệu | [Cài Office](huong-dan-su-dung.md#novira-office) · [Cài phông chữ](huong-dan-su-dung.md#cài-phông-chữ) |
+| Mở bộ cài Windows, đính kèm tệp trong Zalo | [Ứng dụng Windows](huong-dan-su-dung.md#ứng-dụng-windows) |
+| Lấy tệp từ máy đồng nghiệp | [Chia sẻ tài liệu](huong-dan-su-dung.md#chia-sẻ-tài-liệu) |
+| Xem tính năng mới và lỗi đã biết | [Field 9.1](tinh-trang.md#r8-field-91) · [Field 8](tinh-trang.md#r8-field-8) |
+| Báo một lỗi | [Kiểm tra phiên bản](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng) · [Thông tin cần gửi](huong-dan-su-dung.md#khi-cần-báo-lỗi) |
 
-[Lộ trình](../ROADMAP.md) giải thích điều kiện phát hành. [Nhật ký thay đổi](../CHANGELOG.md) ghi những điểm mới. [Hướng dẫn cập nhật](../UPDATELOG.md) cho biết khi nào cần cài thêm gói.
+## Tìm hiểu dự án
+
+[Mục tiêu](../PROJECT.md) · [Lộ trình](../ROADMAP.md) · [Tiến độ](../PROGRESS.md) · [Việc đang làm](../TASKS.md) · [Thiết kế](../DESIGN.md) · [Quyết định kỹ thuật](../DECISIONS.md) · [Đóng góp](../CONTRIBUTING.md) · [Kiểm tra trước khi phát hành](security/novira-release-review.md)
 
 ## Tra cứu kỹ thuật
 

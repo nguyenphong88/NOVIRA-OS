@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 27/12/2026 · Từ Windows sang NOVIRA · Field 9.1
+
+Thêm [bảng đối chiếu Windows và NOVIRA](docs/tu-windows-sang-novira.md), cách tìm lại tệp và [cài phông theo thư mục](docs/huong-dan-su-dung.md#cài-phông-chữ). Cập nhật trang giới thiệu tiếng Việt, tiếng Anh, mục lục và lộ trình.
+
 ## 27/12/2026 · R8 Field 8 · Phím tắt và Hoàn tác
 
 Thêm [hướng dẫn dùng phím tắt và lấy lại tệp](docs/huong-dan-su-dung.md#ba-thao-tác-trên-field-8). Ghi rõ tình huống chữ đang ghép chưa hiện trong Bảng tính và gợi ý cập nhật Firefox chưa phù hợp.

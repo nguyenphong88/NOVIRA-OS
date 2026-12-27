@@ -10,13 +10,22 @@ A project by Dong Duong Tech
 
 </div>
 
-NOVIRA là bản phân phối Linux miễn phí, mã nguồn mở dành cho người Việt đã quen dùng Windows. Bạn có thể tìm ứng dụng ngay cạnh nút Start, mở thư mục bằng `Win + E` và gõ tiếng Việt ngay khi vào máy.
+NOVIRA là hệ điều hành Linux miễn phí dành cho người Việt đã quen dùng Windows. Bạn vẫn có thể nhấn `Win + E` để tìm tài liệu, `Win + S` để mở ứng dụng và `Win + I` để chỉnh máy. Muốn gõ tiếng Việt, bấm chữ **A** cạnh đồng hồ để chuyển sang **V**.
 
-**[10 phút làm quen với NOVIRA](docs/huong-dan-su-dung.md)** · [Tra phím tắt](docs/huong-dan-su-dung.md#phím-tắt) · [Dùng ứng dụng Windows](docs/huong-dan-su-dung.md#ứng-dụng-windows) · [Tất cả tài liệu](docs/README.md)
+**[Từ Windows sang NOVIRA](docs/tu-windows-sang-novira.md)** · [Thử dùng trong 10 phút](docs/huong-dan-su-dung.md) · [Tra phím tắt](docs/huong-dan-su-dung.md#phím-tắt) · [Tất cả tài liệu](docs/README.md)
 
-> **Đã có bản tải về chưa?** NOVIRA 0.1 Preview 10 R8 Field 8 đang được [thử nội bộ](docs/tinh-trang.md#r8-field-8). Chúng tôi chưa phát hành ISO công khai.
+> **Có thể tải NOVIRA ở đâu?** Chúng tôi đang thử nội bộ [NOVIRA 0.1 Preview 10 · R8 Field 9.1](docs/tinh-trang.md#r8-field-91). Hiện chưa có ISO công khai.
 
-[NOVIRA Office](docs/huong-dan-su-dung.md#novira-office) có bốn ứng dụng. Bạn có thể cài riêng từng ứng dụng trên Field 8 ngay cả khi máy không có mạng.
+## Mới chuyển từ Windows?
+
+| Bạn đang tìm | Trên NOVIRA |
+| --- | --- |
+| Desktop | **Màn hình nền**. Nhấn `Win + D` để xem. |
+| File Explorer | **Tệp** (Nemo). Nhấn `Win + E` để mở. |
+| This PC | **Máy tính** trên màn hình nền. |
+| Word, Excel, PowerPoint | Thử **Văn bản**, **Bảng tính** và **Trình chiếu** trong [Văn phòng NOVIRA](docs/huong-dan-su-dung.md#novira-office). |
+
+**Điểm mới trong Field 9.1** · Bạn có thể [cài cả thư mục phông chữ](docs/huong-dan-su-dung.md#cài-phông-chữ) bằng chuột. Bảng tính đã hiển thị chữ tiếng Việt ngay trong ô khi gõ. Nếu nhập nhanh, hãy kiểm tra ô đã chuyển sau khi nhấn Enter.
 
 ## Một vòng quanh màn hình làm việc
 
@@ -35,7 +44,7 @@ Thích một cảnh khác ngoài vịnh Hạ Long? Bạn có thể [đổi hình
 
 Khi cần đối chiếu hai bảng số liệu, hãy nhấn `Win + ←` ở cửa sổ đầu rồi `Win + →` ở cửa sổ còn lại. Muốn gửi riêng một phần bảng cho đồng nghiệp? Nhấn `Win + Shift + S`, kéo chọn vùng cần chụp rồi sao chép ảnh.
 
-Nếu tệp nằm trên máy Windows trong cùng mạng, bạn có thể dùng **Mở thư mục Windows**. Nếu đồng nghiệp cần lấy tệp từ máy của bạn, Field 6 có tùy chọn [chia sẻ tạm thời](docs/huong-dan-su-dung.md#chia-sẻ-tài-liệu). Chúng tôi vẫn đang thử chuyển tệp giữa hai máy trên bản này.
+Nếu tài liệu nằm trên máy Windows của đồng nghiệp, mở **Mạng** trong Tệp. Khi đã biết đường dẫn thư mục chia sẻ, bạn có thể [kết nối trực tiếp](docs/huong-dan-su-dung.md#chia-sẻ-tài-liệu).
 
 ## Phần mềm Windows có chạy được không?
 
@@ -47,7 +56,7 @@ Mở [Kho ứng dụng](docs/huong-dan-su-dung.md#lần-đầu-mở-máy), chọ
 
 ## Máy nào phù hợp?
 
-NOVIRA hướng đến máy x86-64 hai nhân, RAM 4 GB. Chúng tôi đã [cài Field 8 bằng cả BIOS và UEFI](docs/tinh-trang.md#r8-field-8) trên máy ảo hai nhân, RAM 4 GiB và vào lại Cinnamon sau khi tháo ISO. Nếu thường mở trình duyệt và tài liệu cùng lúc, cấu hình khuyến nghị là CPU bốn nhân, RAM 8 GB và SSD. Chúng tôi còn cần thử Field 8 trên máy thật.
+Chúng tôi đã [cài và khởi động lại Field 9.1](docs/tinh-trang.md#r8-field-91) trên hai máy ảo x86-64, mỗi máy hai nhân và 4 GiB RAM. Nếu thường mở trình duyệt và nhiều tài liệu cùng lúc, chúng tôi khuyên dùng máy bốn nhân, RAM 8 GB và SSD. Còn cần kiểm tra trên máy thật.
 
 ## Cùng phát triển NOVIRA
 

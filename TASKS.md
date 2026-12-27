@@ -1,6 +1,12 @@
 # Việc đang làm
 
-**Cập nhật ngày 27/12/2026.** [Field 8](docs/tinh-trang.md#r8-field-8) đã qua bước cài và khởi động từ ổ trên máy ảo BIOS và UEFI. Chúng tôi đang kiểm tra chữ tiếng Việt khi nhập trực tiếp trong Bảng tính và gợi ý cập nhật Firefox. Trên máy thật, cần thử thêm màn hình ngoài, chia sẻ với Windows và in giấy.
+**27/12 · [Field 9.1](docs/tinh-trang.md#r8-field-91)** đã cài và vào lại màn hình làm việc trên máy ảo BIOS và UEFI. Còn ba nhóm việc cần thử trên máy thật.
+
+- **Sử dụng hằng ngày.** Gõ tiếng Việt liên tục trong Bảng tính, kiểm tra Enter đã chuyển ô, lưu và mở lại. Thử cài phông cho một tài khoản rồi mở tài liệu ở ứng dụng khác.
+- **Ứng dụng và thiết bị.** Cài mới HTKK, xuất hồ sơ giả rồi mở bằng iTaxViewer. Kiểm tra màn hình ngoài, chuyển tệp với máy Windows và in giấy.
+- **Sau khi cập nhật.** Kiểm tra nhấp đúp và Thông tin hệ thống sau khi nâng Cinnamon. Thử cập nhật từng ứng dụng qua Kho ứng dụng và kiểm tra lại dữ liệu.
+
+Các bảng dưới đây ghi cả những phép thử đã đặt ra ở các bản trước. Xem [kết quả theo từng bản](docs/tinh-trang.md) để biết bước nào đã xong.
 
 ## Bốn việc có thể làm song song
 

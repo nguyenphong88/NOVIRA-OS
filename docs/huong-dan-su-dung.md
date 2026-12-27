@@ -1,12 +1,14 @@
 # 10 phút làm quen với NOVIRA OS
 
+Bạn đang tìm File Explorer hoặc This PC? [Tra tên tương ứng trong NOVIRA](tu-windows-sang-novira.md).
+
 Trong bài này, bạn sẽ viết một ghi chú bằng tiếng Việt, mở lại để kiểm tra dấu rồi chụp màn hình. Cả ba việc đều làm được khi máy không có mạng.
 
 Các ảnh trong bài được chụp trên máy ảo UEFI đã cài **NOVIRA 0.1 Preview 10 R8 Field 6**. Đây là bản thử nội bộ, chưa có ISO công khai. Nếu giao diện trên máy bạn khác với ảnh chụp, hãy [kiểm tra phiên bản](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng).
 
-## Dùng thử Field 8 từ USB
+## Dùng thử từ USB
 
-Bản Field 8 đang thử nội bộ. Nếu đã có USB khởi động, bạn có thể mở NOVIRA từ USB để thử bàn phím, Wi-Fi và âm thanh. Bấm **Để sau** nếu Kho ứng dụng mở trước. Những thay đổi trong phiên dùng thử có thể mất khi bạn tắt máy.
+Field 9.1 đang được thử nội bộ. Nếu đã có USB khởi động, bạn có thể mở NOVIRA từ USB để thử bàn phím, Wi-Fi và âm thanh. Bấm **Để sau** nếu Kho ứng dụng mở trước. Những thay đổi trong phiên dùng thử có thể mất khi bạn tắt máy.
 
 Chỉ cài trên máy thử có một ổ trống. Hãy sao lưu tài liệu, kiểm tra bản sao rồi rút ổ sao lưu trước khi cài. Nhấp đúp **Cài đặt NOVIRA** trên màn hình nền, chọn **Tiếng Việt** và thử phím trong ô bên dưới danh sách bàn phím.
 
@@ -20,7 +22,9 @@ Nếu Kho ứng dụng (App Center) hiện trang **Chọn những ứng dụng b
 
 ![App Center đang mở mục Gợi ý với nút Để sau ở góc trên bên phải và mục Ứng dụng Windows ở cột trái](images/field6-kho-ung-dung.png)
 
-Khi cần cài thêm phần mềm, hãy mở lại **Kho ứng dụng** từ biểu tượng túi có chữ **N** trên thanh tác vụ. Trong bài này, `Win` là phím có biểu tượng Windows, còn gọi là `Super` trên Linux.
+Khi cần cài thêm phần mềm, hãy mở lại **Kho ứng dụng** từ biểu tượng túi có chữ **N** trên thanh tác vụ. Bạn đang tìm File Explorer hoặc This PC? [Tra tên tương ứng trong NOVIRA](tu-windows-sang-novira.md).
+
+Trong bài này, `Win` là phím có biểu tượng Windows, còn gọi là `Super` trên Linux.
 
 ## Phút 1–3 · Viết ghi chú đầu tiên
 
@@ -64,7 +68,7 @@ Trước khi chụp, hãy đóng hoặc che cửa sổ có thông tin riêng tư
 | Chọn vùng chụp | `Win + Shift + S` |
 | Khóa màn hình khi rời bàn | `Win + L` |
 
-Đây là các phím mặc định. [Kết quả thử trên Field 6](tinh-trang.md#r8-field-6) ghi rõ những thao tác đã kiểm tra. Chẳng hạn, `Alt + F4` đóng được cửa sổ đang mở nhưng chưa gọi được hộp thoại tắt máy khi ở màn hình nền.
+Đây là các phím mặc định. Nếu một tổ hợp phím hoạt động khác trên máy bạn, hãy [kiểm tra bản đang dùng](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng).
 
 ## Tùy chỉnh chỗ làm việc
 
@@ -84,9 +88,19 @@ Trong ảnh, **Hiệu ứng** có nền xanh vì đã được nhấp một lầ
 - Nhấn rồi thả **Win+P** để mở phần **Hiển thị**. Khi thử trên máy ảo, chúng tôi chỉ có một màn hình.
 - Lỡ chuyển tệp vào Thùng rác, hãy bấm ngay **Hoàn tác** trên thông báo. Cách này không áp dụng khi bạn xóa vĩnh viễn.
 
+## Cài phông chữ
+
+Từ Field 9.1, bạn có thể cài cả bộ phông bằng chuột. Nếu nhận được tệp ZIP, hãy giải nén trước.
+
+1. Nhấn `Win + E`. Nhấp phải vào **thư mục** chứa phông và chọn **Cài phông chữ từ thư mục…**. Bạn cũng có thể tìm **Cài phông chữ** trong Start rồi bấm **Chọn thư mục…**.
+2. Nếu bộ phông chia thành nhiều thư mục, bật **Tìm cả trong thư mục con**. Bấm **Xem trước** rồi chọn một dòng để xem dấu tiếng Việt.
+3. Xem số tệp sẵn sàng rồi bấm **Cài tất cả**. Mở lại ứng dụng soạn thảo nếu danh sách phông chưa thay đổi.
+
+Công cụ nhận TTF, OTF và TTC. Phông được cài cho tài khoản hiện tại. Hãy dùng bộ phông có nguồn rõ ràng và kiểm tra giấy phép trước khi gửi bộ phông cho người khác.
+
 ## NOVIRA Office
 
-Trên máy đã cài **R8 Field 8**, mở **Kho ứng dụng → Gợi ý → Văn phòng NOVIRA**. Bấm **Cài đặt** cạnh ứng dụng bạn muốn dùng và xác nhận khi được hỏi. Bộ cài có sẵn trên máy. Nếu đang thử từ USB, ứng dụng vừa cài có thể mất khi bạn tắt máy.
+Trên Field 8 và Field 9.1, mở **Kho ứng dụng → Gợi ý → Văn phòng NOVIRA**. Bấm **Cài đặt** cạnh ứng dụng bạn muốn dùng và xác nhận khi được hỏi. Bộ cài có sẵn trên máy. Nếu đang thử từ USB, ứng dụng vừa cài có thể mất khi bạn tắt máy.
 
 | Bạn muốn làm gì? | Chọn ứng dụng |
 | --- | --- |
@@ -95,15 +109,15 @@ Trên máy đã cài **R8 Field 8**, mở **Kho ứng dụng → Gợi ý → V�
 | Đọc tài liệu PDF | NOVIRA PDF |
 | Mở hoặc soạn bài PPTX | NOVIRA Trình chiếu |
 
-Nếu bạn gõ tiếng Việt trong Bảng tính mà chưa thấy chữ, hãy xem [lưu ý về Field 8](tinh-trang.md#r8-field-8) trước khi nhập dữ liệu thật.
+**Thử gõ tiếng Việt trong Bảng tính.** Bật V, chọn ô F4 trên một bảng trống rồi gõ `awn`. Trên Field 9.1, bạn có thể thấy “ăn” trước khi bấm cách. Nhấn Enter và kiểm tra ô chọn đã sang F5. Nếu vẫn ở F4, hãy kiểm tra nội dung trước khi gõ tiếp để tránh sửa nhầm ô. Nếu đang dùng [Field 8](tinh-trang.md#r8-field-8) và chữ chưa hiện, thử nhấn F2 trước khi gõ.
 
 Khi máy đã nhận kho mới có phiên bản phù hợp, bấm **Cập nhật** ở dòng ứng dụng. Bạn có thể bấm **Hủy** để giữ bản cũ. Bản thử chưa tự tải bản cập nhật từ Internet. Nếu máy vẫn dùng Field 6 nguyên bản, bạn sẽ chưa thấy mục này.
 
 ## Ứng dụng Windows
 
-Ở Field 8, **Tải về** bên cạnh Zalo PC nghĩa là bạn cần kết nối mạng để lấy bộ cài. Với 7-Zip, chúng tôi đã kiểm tra việc nhận diện và gỡ trên máy ảo. HTKK và iTaxViewer mới được thử với hồ sơ mẫu. Có một lượt máy ảo bị treo sau thông báo lưu PDF. Hãy [xem kết quả theo từng phiên bản](tinh-trang.md) trước khi quyết định dùng cho công việc.
+**Zalo PC** cần kết nối mạng để tải bộ cài. **HTKK** và **iTaxViewer** cũng cần bộ cài riêng. Nếu đang thử [Field 9.1](tinh-trang.md#r8-field-91), hãy dùng hồ sơ mẫu và xác nhận đúng phiên bản trước khi mở tệp.
 
-Mở **Kho ứng dụng → Ứng dụng Windows** để xem ứng dụng đã cài qua Bridge. Trên Field 6, bạn có thể thấy thẻ Zalo PC ngay cả khi chưa cài. Thẻ này cho phép bạn tải bộ cài riêng.
+Mở **Kho ứng dụng → Ứng dụng Windows** để xem ứng dụng đã cài qua Bridge. Bạn có thể thấy thẻ Zalo PC ngay cả khi chưa cài. Thẻ này cho phép bạn tải bộ cài riêng.
 
 Nếu đã có bộ cài EXE hoặc MSI từ nguồn tin cậy, hãy nhấp đúp vào tệp. **NOVIRA Windows Bridge** sẽ hỏi trước khi chạy qua Wine. Kiểm tra tên tệp và quyền được yêu cầu. Bạn có thể hủy ở bước này. Chỉ thử bằng dữ liệu mẫu vì một ứng dụng chạy qua Wine vẫn có thể truy cập những tệp bạn cho phép.
 

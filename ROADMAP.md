@@ -2,18 +2,24 @@
 
 Chúng tôi muốn người quen dùng Windows có thể tự cài NOVIRA, làm trọn một ngày công việc và lấy lại dữ liệu khi gặp sự cố. Đó là cách chúng tôi đánh giá bản 0.1.
 
-## Từ R8 Field 5 đến bản 0.1
+## Trước khi phát hành 0.1
 
-Chúng tôi đã đưa các bản vá từ đợt thử Field 4 vào [Field 5](docs/tinh-trang.md#r8-field-5). Các phản hồi trên máy thật giúp chúng tôi chọn việc cần làm trước trong [phạm vi ban đầu](PROJECT.md). Chưa có ngày phát hành ổn định.
+[Field 9.1](docs/tinh-trang.md#r8-field-91) là bản thử nội bộ mới nhất. Chúng tôi chưa ấn định ngày phát hành.
 
-| Mục tiêu của 0.1 | Việc làm trước | Bước tiếp theo |
-| --- | --- | --- |
-| Cài máy và cập nhật an toàn | Giữ nhấp đúp và Thông tin hệ thống sau khi nâng Mint (S1). Tiếp tục theo dõi màn hình đen UEFI và quyền USB | Thử đăng nhập Google (S2), kiểm tra thiết bị, cập nhật và phục hồi bằng Timeshift |
-| Làm việc trên laptop | Đưa các tùy chọn giao diện về một nơi, tránh phóng to hai lần (D6) | Kiểm tra phím tắt (D5), hoàn tác xóa tệp (D7), Start, tìm kiếm, thông báo, lịch âm và tiếng Việt |
-| Quản lý ứng dụng | Kiểm tra việc gỡ từng phần mềm khi nhiều ứng dụng dùng chung thư mục cấu hình (B4) | Hoàn thiện Bridge và App Center (B3), thử Zalo, HTKK và iTaxViewer. Kiểm tra danh mục ngoại tuyến và nguồn tải |
-| [Mạng văn phòng](docs/r8-field4-plan.md#mạng-văn-phòng) | Thử mở và chia sẻ thư mục, dùng máy in chung với Windows 10/11 (N1–N3) | Đối chiếu với NOVIRA, Linux, macOS và NAS. Kiểm tra phân quyền, mất mạng và thu hồi quyền sau cập nhật |
-| Công việc văn phòng | Kiểm tra lỗi bỏ bước trong GridCraft và khả năng gõ tiếng Việt | Thử mở, sửa, in và xuất PDF, kiểm tra phông tùy chọn, ArtCraft và Mister Download Manager |
-| Xác nhận bản sửa | Đo kết quả trên bản cũ (Q1) | Thử nâng và quay lại từng gói (Q2), sau đó đối chiếu đúng ISO và máy đã cài (Q3) |
+| Việc bạn cần làm | Chúng tôi còn phải kiểm tra |
+| --- | --- |
+| Cài và khởi động máy | Thử trên máy thật, kiểm tra USB và màn hình ngoài, xác nhận máy vẫn khởi động sau cập nhật. |
+| Làm việc với tài liệu | Gõ tiếng Việt, chuyển ô, lưu, mở lại và in. Đối chiếu bố cục khi máy thiếu phông. |
+| Chạy phần mềm Windows | Thử trọn quy trình cài đặt, sử dụng và gỡ. Đối chiếu dữ liệu còn lại và tên ứng dụng trong Kho ứng dụng. |
+| Làm việc cùng đồng nghiệp | Mở thư mục do Windows chia sẻ, gửi tệp theo chiều ngược lại, thu hồi quyền và in trên máy in dùng chung. |
+
+## Máy sẽ nhận bản cập nhật thế nào?
+
+Hiện bạn có thể cài từng ứng dụng Office từ bộ cài có sẵn. **Làm mới** trong Kho ứng dụng chỉ đọc lại danh sách trên máy. Chưa có kênh tự tải các bản vá NOVIRA qua Internet.
+
+- **Hệ điều hành.** Chúng tôi sẽ kiểm tra các bản vá Mint và Ubuntu riêng với các gói NOVIRA. Trước thay đổi lớn, cần kiểm tra khả năng đưa máy về trạng thái trước cập nhật.
+- **Kho ứng dụng.** Danh sách phần mềm và chương trình hiển thị danh sách sẽ được cập nhật riêng. Việc một ứng dụng biến mất khỏi danh sách gợi ý sẽ không tự gỡ ứng dụng đó.
+- **Từng ứng dụng.** Khi có gói mới phù hợp, bạn sẽ thấy phiên bản và chọn cập nhật ứng dụng mình cần. Mục tiêu là giữ tài liệu và thiết lập của bạn. Các ứng dụng Windows vẫn phụ thuộc vào bộ cài và điều khoản của từng nhà phát triển.
 
 [Việc đang làm](TASKS.md) ghi thứ tự và các lỗi còn mở. [Kế hoạch R8](docs/r8-field4-plan.md) mô tả cách thử từng thay đổi. [Kết quả theo bản dựng](docs/tinh-trang.md) cho biết có thể dùng được gì hôm nay.
 

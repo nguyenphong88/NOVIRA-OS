@@ -1,10 +1,24 @@
 # NOVIRA 0.1 · Kết quả thử nghiệm ngày 27/12/2026
 
-**R8 Field 8 là bản cài nội bộ mới nhất.** Chưa có ISO công khai. Nếu bạn đang thử NOVIRA, hãy xem [hướng dẫn sử dụng](huong-dan-su-dung.md) và đối chiếu đúng phiên bản trước khi báo lỗi.
+**[R8 Field 9.1](#r8-field-91) đang được thử nội bộ.** Chưa có ISO công khai. Nếu bạn vừa chuyển từ Windows, hãy xem [bảng tên gọi và thao tác](tu-windows-sang-novira.md).
+
+## R8 Field 9.1
+
+**Tôi có thể làm gì trên bản này?**
+
+- [Cài nhiều phông chữ](huong-dan-su-dung.md#cài-phông-chữ) từ một thư mục. Trên máy ảo đã cài NOVIRA, chúng tôi đã mở menu chuột phải, xem mẫu tiếng Việt của bộ DejaVu và thấy đủ tám tệp. Chúng tôi đã thử ghi phông và bỏ qua tệp trùng trên Field 8 với cùng trình cài.
+- [Cài riêng từng ứng dụng văn phòng](huong-dan-su-dung.md#novira-office) khi không có mạng. Bảng tính đã hiện chữ “ăn” ngay trong ô trước dấu cách. Trong 11 lượt có nhập liệu khi thử gói mới, 10 lượt lưu và mở lại đúng. Một lượt vẫn ở ô cũ sau khi nhấn Enter. Hãy thử trên bản sao.
+- Dùng Bridge B4.10 để thử **HTKK 5.8.9** và **iTaxViewer 2.8.4**. Với HTKK, giữ `setup.exe`, `HTKK.msi` và `Data1.cab` cùng thư mục sau giải nén. Mở bộ cài qua Bridge và kiểm tra tùy chọn Wine Mono. Với iTaxViewer, có thể chọn một tệp XML hoặc cho đọc thư mục Tài liệu/iTaxViewer qua ổ D và Màn hình nền qua ổ E trong phiên đó. Vẫn cần thử trọn quy trình bằng hồ sơ mẫu.
+
+**Máy nào đã được thử?** Hai máy ảo, mỗi máy hai nhân và RAM 4 GiB. Cả BIOS và UEFI đều vào được màn hình làm việc từ ổ đã cài sau khi tháo ISO. Lượt UEFI có tăng tốc WHPX dừng trước màn hình dùng thử. Lượt dùng chế độ mô phỏng TCG đã qua. Cần thử trên máy thật, với màn hình ngoài, máy Windows cùng mạng và máy in.
+
+**Tôi đang dùng bản cũ, máy có tự lên 9.1 không?** Chưa. Nút Làm mới trong Kho ứng dụng kiểm tra những gì máy đang có. [Lộ trình](../ROADMAP.md) tách phần cập nhật hệ thống, Kho ứng dụng và từng ứng dụng. Hãy giữ dữ liệu đã sao lưu và tránh cài đè chỉ để thử một tính năng.
 
 ## Cách kiểm tra bản đang dùng
 
-Trên các bản từ Field 4 đến Field 8, mở Terminal và chạy hai lệnh sau. Lệnh đầu cho biết bản cài ban đầu. Lệnh sau cho biết phiên bản Bridge hiện có trên máy.
+Trên Field 9.1, thông tin hệ thống của Bridge vẫn ghi `R8 Field 9`. Hãy ghi cả tên ISO ban đầu nếu bạn còn giữ.
+
+Để kiểm tra, mở Terminal và chạy hai lệnh sau. Lệnh đầu cho biết bản cài ban đầu. Lệnh sau cho biết phiên bản Bridge hiện có trên máy.
 
 ```sh
 cat /etc/novira-bridge-build
@@ -120,7 +134,7 @@ Chúng tôi còn thử nâng và hạ sáu gói trên một bản sao R8 có b�
 
 **Máy hai nhân với 4 GiB RAM.** Chúng tôi mở năm cửa sổ thử ở mỗi lượt, lần lượt ở chế độ Tiêu chuẩn, Nhẹ rồi Tiêu chuẩn. Thời gian trung vị đến khung hình đầu tiên là 21,87 ms, 21,90 ms và 18,23 ms. Lượt Nhẹ dùng ít CPU hơn, nhưng chưa cho thấy cửa sổ mở nhanh hơn. Máy ảo chỉ chạy một phần phiên Cinnamon. Cần đo lại với công việc thực tế.
 
-**Các gói thử mới nhất.** Với Bridge B4.8, khi mô phỏng gỡ một trong hai ứng dụng dùng chung môi trường, App Center tự hiện đúng ứng dụng còn lại. Chúng tôi cũng đã hủy và gỡ thật 7-Zip ở một môi trường riêng rồi khởi động lại. Vẫn cần thử trình gỡ thật khi hai ứng dụng dùng chung dữ liệu. Gói Desktop .18 đã qua kiểm tra giao diện tiếng Việt và tiếng Anh, nâng và hạ phiên bản trên máy ảo.
+**Các gói thử ở mốc này.** Với Bridge B4.8, khi mô phỏng gỡ một trong hai ứng dụng dùng chung môi trường, App Center tự hiện đúng ứng dụng còn lại. Chúng tôi cũng đã hủy và gỡ thật 7-Zip ở một môi trường riêng rồi khởi động lại. Vẫn cần thử trình gỡ thật khi hai ứng dụng dùng chung dữ liệu. Gói Desktop .18 đã qua kiểm tra giao diện tiếng Việt và tiếng Anh, nâng và hạ phiên bản trên máy ảo.
 
 **Khi hủy hoặc gỡ ứng dụng, danh sách có đúng không?** Chúng tôi thử 7-Zip và ứng dụng mẫu Sổ tay Mùa Thu trên bản sao đã cài. Bridge B4.6 và App Center đọc được cả hai tên. Hủy gỡ giữ nguyên 7-Zip và lối tắt. Sau khi gỡ 7-Zip, xác nhận dọn lối tắt và khởi động lại, hai danh sách chỉ còn Sổ tay Mùa Thu. Tệp mẫu vẫn nguyên vẹn. Chúng tôi chưa kiểm tra trình gỡ HWiNFO trên máy thật.
 
@@ -231,7 +245,7 @@ Các cửa sổ chính trên Linux dùng tên NOVIRA và tiếng Việt. Tên g�
 
 Trên máy ảo Field 6, chúng tôi đã thử cài mới, hủy cập nhật, nâng từ qa1 lên qa3 rồi gỡ từng ứng dụng. Tệp đánh dấu trong hồ sơ thử vẫn còn. Cả bốn ứng dụng đều mở được cửa sổ mới và tệp mẫu. Chúng tôi kiểm tra nút hủy trên giao diện và thực hiện các giao dịch bằng công cụ quản lý gói với quyền quản trị trong máy ảo.
 
-Bốn bộ cài chưa có liên kết tải công khai. Nếu bạn đã dùng Launcher, cứ giữ bản đang có. Chúng tôi đang kiểm tra cách dùng [FontCraft](https://github.com/storytold/fontcraft/tree/v0.2.0) khi bạn muốn bổ sung phông chữ.
+Bốn bộ cài chưa có liên kết tải công khai. Nếu bạn đã dùng Launcher, cứ giữ bản đang có. Từ Field 9.1, bạn có thể [cài phông trực tiếp](huong-dan-su-dung.md#cài-phông-chữ).
 
 ## GridCraft
 

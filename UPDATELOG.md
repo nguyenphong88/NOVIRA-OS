@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 27/12/2026 · Từ Windows sang NOVIRA · Field 9.1
+
+Cập nhật tài liệu lên [Field 9.1](docs/tinh-trang.md#r8-field-91). Giữ ảnh minh họa Field 6 và kết quả từng phiên bản. Cả BIOS và UEFI đã khởi động từ ổ trên máy ảo. Cần thử thêm trên máy thật. Chưa có ISO công khai hay cập nhật NOVIRA qua Internet. Bạn không cần cài phần mềm để đọc hướng dẫn.
+
 ## 27/12/2026 · R8 Field 8 · Phím tắt và Hoàn tác
 
 Cập nhật tài liệu từ Field 7 lên [Field 8](docs/tinh-trang.md#r8-field-8), giữ kết quả các bản trước. Đã thử cài trên máy ảo hai nhân, RAM 4 GiB và khởi động từ ổ BIOS và UEFI. Chưa xác nhận trên máy thật. Bạn không cần cài gì để đọc tài liệu. Chưa có ISO công khai.
