@@ -1,5 +1,9 @@
 # NOVIRA OS
 
+## 29/12/2026 · NOVIRA Office · Lưu ý khi thử PDF và DOCX
+
+Nền a1855d96. Cập nhật hướng dẫn theo kết quả thử trên máy ảo. PDF mới được kiểm tra ở bước nhập danh sách vào bản nháp. Lỗi định dạng Văn bản được ghi nhận qua API, chưa kiểm tra trên giao diện. Giữ nguyên ứng dụng và ảnh. Có thể đảo riêng commit này để hoàn tác.
+
 ## 29/12/2026 · Hướng dẫn NOVIRA · Field 11.3.1
 
 Nền 17070af1. Trang giới thiệu và bảng thao tác trên màn hình máy tính và điện thoại. Phạm vi chỉ gồm nội dung công khai. Giữ nguyên tên dự án, ghi công, quyền truy cập và phần mềm. Đối chiếu kết quả cài trên máy ảo với các giới hạn còn phải thử. Chưa xác nhận trên máy thật. Để hoàn tác, đảo riêng commit tài liệu này.
