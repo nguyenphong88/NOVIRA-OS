@@ -1,6 +1,21 @@
-# NOVIRA 0.1 · Kết quả thử nghiệm ngày 27/12/2026
+# NOVIRA 0.1 · Kết quả thử nghiệm ngày 29/12/2026
 
-**[R8 Field 9.1](#r8-field-91) đang được thử nội bộ.** Chưa có ISO công khai. Nếu bạn vừa chuyển từ Windows, hãy xem [bảng tên gọi và thao tác](tu-windows-sang-novira.md).
+**[Field 11.3.1](#r8-field-1131) đang được thử nội bộ.** Chưa có bộ cài công khai. [Tra các thao tác quen thuộc trên Windows](tu-windows-sang-novira.md).
+
+> **Dừng sử dụng bộ cài Field 10 và Field 11a.** Hai bản này đã bị thu hồi vì có chứa khóa riêng của máy dựng. Không cài đặt hoặc đăng ký khóa kèm theo. Nếu đã đăng ký, hãy báo riêng cho nhóm dự án. Đừng gửi khóa hoặc tự đặt lại firmware.
+
+## R8 Field 11.3.1
+
+**Đã kiểm tra trên máy ảo**
+
+- Nhóm đã cài đặt và khởi động từ ổ đĩa trên hai máy ảo x86-64, mỗi máy hai nhân và 4 GiB RAM. Cả hai lượt BIOS và UEFI đều cần mở lại Terminal khi công cụ kiểm tra hết thời gian chờ.
+- Trong phiên chạy thử từ bộ cài, nhóm đã kiểm tra sáu trường hợp nhập liệu trong Bảng tính sau khi nâng ứng dụng. Khi chuyển ô nhanh, hãy kiểm tra cả dấu tiếng Việt và vị trí con trỏ.
+
+**Lỗi đã gặp** · Sau lần đăng nhập đầu trên máy ảo UEFI, `Alt + F4` có thể đóng được cửa sổ nhưng chưa mở được bảng nguồn trên màn hình nền. Dùng Start để tắt máy.
+
+**Đang thử** · Còn phải xác nhận việc cập nhật, mở lại và gọi bằng Zalo PC, in qua mạng, truy cập thư mục Windows và hoạt động trên từng máy thật. Chưa mở cập nhật hệ thống qua mạng.
+
+## Lịch sử thử nghiệm
 
 ## R8 Field 9.1
 
@@ -15,6 +30,10 @@
 **Tôi đang dùng bản cũ, máy có tự lên 9.1 không?** Chưa. Nút Làm mới trong Kho ứng dụng kiểm tra những gì máy đang có. [Lộ trình](../ROADMAP.md) tách phần cập nhật hệ thống, Kho ứng dụng và từng ứng dụng. Hãy giữ dữ liệu đã sao lưu và tránh cài đè chỉ để thử một tính năng.
 
 ## Cách kiểm tra bản đang dùng
+
+Với bản thử mới, mở Terminal rồi gõ `cat /etc/novira-field-version`. Nếu kết quả là `11.3.1`, bạn đang dùng Field 11.3.1. Khi báo lỗi, hãy ghi lại con số này và thao tác vừa thực hiện. Nếu máy báo không có tệp, đối chiếu với tên bộ cài ban đầu.
+
+### Các bản cũ
 
 Trên Field 9.1, thông tin hệ thống của Bridge vẫn ghi `R8 Field 9`. Hãy ghi cả tên ISO ban đầu nếu bạn còn giữ.
 

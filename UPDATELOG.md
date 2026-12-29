@@ -1,5 +1,11 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 29/12/2026 · Hướng dẫn NOVIRA · Field 11.3.1
+
+Nền c9749049. README tiếng Việt và tiếng Anh, hướng dẫn, bảng chuyển từ Windows, tình trạng, tiến độ và lộ trình. Phạm vi chỉ gồm nội dung công khai. Giữ nguyên tên dự án, ghi công, quyền truy cập và phần mềm. Đối chiếu kết quả cài trên máy ảo với các giới hạn còn phải thử. Chưa xác nhận trên máy thật. Để hoàn tác, đảo riêng commit tài liệu này.
+
+Chín PNG 1600 × 1000 khớp từng byte với ảnh gốc Field 11.3.1 Live trên máy ảo hai nhân, 4 GiB RAM. Bốn ứng dụng được cài từ Kho vào bộ nhớ tạm. Giữ ghi công và dùng dữ liệu mẫu. Kiểm lại đường dẫn ảnh, nội dung thay đổi và các liên kết nội bộ trước khi đăng.
+
 ## 27/12/2026 · Từ Windows sang NOVIRA · Field 9.1
 
 Cập nhật tài liệu lên [Field 9.1](docs/tinh-trang.md#r8-field-91). Giữ ảnh minh họa Field 6 và kết quả từng phiên bản. Cả BIOS và UEFI đã khởi động từ ổ trên máy ảo. Cần thử thêm trên máy thật. Chưa có ISO công khai hay cập nhật NOVIRA qua Internet. Bạn không cần cài phần mềm để đọc hướng dẫn.

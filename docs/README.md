@@ -10,7 +10,7 @@
 | Làm việc với tài liệu | [Cài Office](huong-dan-su-dung.md#novira-office) · [Cài phông chữ](huong-dan-su-dung.md#cài-phông-chữ) |
 | Mở bộ cài Windows, đính kèm tệp trong Zalo | [Ứng dụng Windows](huong-dan-su-dung.md#ứng-dụng-windows) |
 | Lấy tệp từ máy đồng nghiệp | [Chia sẻ tài liệu](huong-dan-su-dung.md#chia-sẻ-tài-liệu) |
-| Xem tính năng mới và lỗi đã biết | [Field 9.1](tinh-trang.md#r8-field-91) · [Field 8](tinh-trang.md#r8-field-8) |
+| Xem tính năng mới và lỗi đã biết | [Field 11.3.1](tinh-trang.md#r8-field-1131) · [Field 9.1](tinh-trang.md#r8-field-91) · [Field 8](tinh-trang.md#r8-field-8) |
 | Báo một lỗi | [Kiểm tra phiên bản](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng) · [Thông tin cần gửi](huong-dan-su-dung.md#khi-cần-báo-lỗi) |
 
 ## Tìm hiểu dự án

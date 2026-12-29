@@ -4,11 +4,11 @@ Bạn đang tìm File Explorer hoặc This PC? [Tra tên tương ứng trong NOV
 
 Trong bài này, bạn sẽ viết một ghi chú bằng tiếng Việt, mở lại để kiểm tra dấu rồi chụp màn hình. Cả ba việc đều làm được khi máy không có mạng.
 
-Các ảnh trong bài được chụp trên máy ảo UEFI đã cài **NOVIRA 0.1 Preview 10 R8 Field 6**. Đây là bản thử nội bộ, chưa có ISO công khai. Nếu giao diện trên máy bạn khác với ảnh chụp, hãy [kiểm tra phiên bản](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng).
+Các ảnh trong bài được chụp trên máy ảo chạy **Field 11.3.1** trực tiếp từ bộ cài (phiên Live). Đây là bản thử nội bộ, chưa có bộ cài công khai. Nếu giao diện khác với ảnh, hãy [kiểm tra phiên bản](tinh-trang.md#cách-kiểm-tra-bản-đang-dùng).
 
 ## Dùng thử từ USB
 
-Field 9.1 đang được thử nội bộ. Nếu đã có USB khởi động, bạn có thể mở NOVIRA từ USB để thử bàn phím, Wi-Fi và âm thanh. Bấm **Để sau** nếu Kho ứng dụng mở trước. Những thay đổi trong phiên dùng thử có thể mất khi bạn tắt máy.
+[Field 11.3.1](tinh-trang.md#r8-field-1131) là bản thử nội bộ. Nếu được cấp USB thử, chọn **Để sau** khi Kho ứng dụng mở để kiểm tra bàn phím, Wi-Fi và âm thanh. Thay đổi trong phiên này có thể mất khi tắt máy. Không dùng hai bản đã thu hồi là Field 10 và Field 11a.
 
 Chỉ cài trên máy thử có một ổ trống. Hãy sao lưu tài liệu, kiểm tra bản sao rồi rút ổ sao lưu trước khi cài. Nhấp đúp **Cài đặt NOVIRA** trên màn hình nền, chọn **Tiếng Việt** và thử phím trong ô bên dưới danh sách bàn phím.
 
@@ -18,9 +18,11 @@ Chỉ xác nhận sau khi kiểm tra đúng ổ trống dành riêng cho lần t
 
 ## Lần đầu mở máy
 
-Nếu Kho ứng dụng (App Center) hiện trang **Chọn những ứng dụng bạn cần**, hãy bấm **Để sau** ở góc trên bên phải. Bạn đã có sẵn trình soạn thảo Xed và bộ gõ tiếng Việt để làm bài này.
+Khi cần trợ giúp, mở Start và tìm **Kiểm tra NOVIRA**. Chọn **Trợ giúp NOVIRA** để xem hướng dẫn.
 
-![App Center đang mở mục Gợi ý với nút Để sau ở góc trên bên phải và mục Ứng dụng Windows ở cột trái](images/field6-kho-ung-dung.png)
+Khi Kho ứng dụng mở ở mục **Gợi ý**, bấm **Để sau** ở góc trên bên phải để bắt đầu viết ghi chú. Máy đã có Xed và bộ gõ tiếng Việt. Muốn thử bộ văn phòng, mở nhóm **Văn phòng NOVIRA**. Ứng dụng cài vào bộ nhớ tạm trong phiên Live sẽ mất khi bạn tắt máy.
+
+![Kho ứng dụng trong phiên Live, mục Gợi ý có nhóm Văn phòng NOVIRA và nút Để sau](images/field1131-store.png)
 
 Khi cần cài thêm phần mềm, hãy mở lại **Kho ứng dụng** từ biểu tượng túi có chữ **N** trên thanh tác vụ. Bạn đang tìm File Explorer hoặc This PC? [Tra tên tương ứng trong NOVIRA](tu-windows-sang-novira.md).
 
@@ -35,9 +37,9 @@ Trong bài này, `Win` là phím có biểu tượng Windows, còn gọi là `Su
 
 **Chữ vẫn chưa có dấu?** Kiểm tra biểu tượng **V** rồi mở **Cài đặt Lotus → Tổng quan**. Trong phần **Nhập liệu**, xem dòng **Kiểu gõ**. Ảnh dưới đang chọn **Telex**. Nếu quen dùng **VNI**, hãy đổi ở dòng này, giữ **Bảng mã** là **Unicode**, rồi thử gõ lại trong Xed.
 
-![Cài đặt Lotus ở mục Tổng quan. Phần Nhập liệu hiển thị kiểu gõ Telex, chế độ Gạch chân và bảng mã Unicode](images/field6-go-tieng-viet.png)
+![Cài đặt Lotus ở mục Tổng quan. Phần Nhập liệu hiển thị kiểu gõ Telex, chế độ Gạch chân và bảng mã Unicode](images/field1131-lotus.png)
 
-Khi thử trên máy ảo Field 6, chúng tôi gõ “chồng tiếng Việt” bằng cả Telex và VNI. Hai tệp đều giữ đúng dấu sau khi lưu.
+Sau khi lưu, đóng ghi chú và mở lại để kiểm tra các dấu trong hai chữ “Tiếng Việt”.
 
 ## Phút 4–6 · Tìm lại ghi chú và mở hai cửa sổ cạnh nhau
 
@@ -74,17 +76,19 @@ Trước khi chụp, hãy đóng hoặc che cửa sổ có thông tin riêng tư
 
 Nhấn `Win + I` để mở **Cài đặt Hệ thống**. Nếu chưa biết mục mình cần nằm ở đâu, hãy gõ tên vào ô **Tìm kiếm** phía trên bên phải.
 
-![Cài đặt Hệ thống với mục Hiệu ứng được chọn màu xanh và mục Hình nền ngay bên phải trong hàng Diện mạo](images/field6-cai-dat.png)
+![Cài đặt Hệ thống có ô tìm kiếm ở góc trên bên phải. Nhóm Diện mạo gồm Chọn Kiểu chữ, Giao diện, Hiệu ứng và Hình nền](images/field1131-settings.png)
 
-Trong ảnh, **Hiệu ứng** có nền xanh vì đã được nhấp một lần. Để mở mục đang chọn, nhấn **Enter** hoặc nhấp đúp vào biểu tượng.
+Nhìn vào hàng **Diện mạo** ở đầu cửa sổ. Nhấp đúp vào biểu tượng của mục bạn muốn mở.
 
 - **Đổi hình nền.** Nhấp đúp vào **Hình nền** ngay bên phải **Hiệu ứng**. Bộ ảnh Việt Nam có sẵn trên máy nên bạn có thể chọn ảnh khi không có mạng.
 - **Chữ và biểu tượng quá nhỏ.** Mở **Màn hình** để xem các mức tỷ lệ máy hỗ trợ. Nếu có 125%, thử mức này và kiểm tra cả thanh tác vụ lẫn cửa sổ. Chỉnh từng mục một để tránh phóng lớn hai lần.
 - **Cần xem ngày âm.** Mở lịch trên thanh tác vụ và bật tùy chọn âm lịch nếu cần.
 
-## Ba thao tác trên Field 8
+<a id="ba-thao-tác-trên-field-8"></a>
 
-- Nhấp vào chỗ trống trên màn hình nền rồi nhấn **Alt+F4** để mở bảng nguồn. Nhấn **Esc** nếu đổi ý. Nếu đang ở trong một ứng dụng, Alt+F4 sẽ đóng cửa sổ đó.
+## Tắt máy, chọn màn hình và hoàn tác
+
+- Lưu tài liệu trước khi tắt máy. Dùng Start nếu `Alt + F4` trên màn hình nền chưa mở bảng nguồn sau lần đăng nhập đầu. Trong ứng dụng, tổ hợp này đóng cửa sổ.
 - Nhấn rồi thả **Win+P** để mở phần **Hiển thị**. Khi thử trên máy ảo, chúng tôi chỉ có một màn hình.
 - Lỡ chuyển tệp vào Thùng rác, hãy bấm ngay **Hoàn tác** trên thông báo. Cách này không áp dụng khi bạn xóa vĩnh viễn.
 
@@ -100,7 +104,7 @@ Công cụ nhận TTF, OTF và TTC. Phông được cài cho tài khoản hiện
 
 ## NOVIRA Office
 
-Trên Field 8 và Field 9.1, mở **Kho ứng dụng → Gợi ý → Văn phòng NOVIRA**. Bấm **Cài đặt** cạnh ứng dụng bạn muốn dùng và xác nhận khi được hỏi. Bộ cài có sẵn trên máy. Nếu đang thử từ USB, ứng dụng vừa cài có thể mất khi bạn tắt máy.
+Mở **Kho ứng dụng → Gợi ý → Văn phòng NOVIRA**. Bấm **Cài đặt** cạnh ứng dụng bạn muốn dùng và xác nhận khi được hỏi. Bộ cài có sẵn trên máy. Nếu đang thử từ USB, ứng dụng vừa cài có thể mất khi bạn tắt máy.
 
 | Bạn muốn làm gì? | Chọn ứng dụng |
 | --- | --- |
@@ -109,13 +113,13 @@ Trên Field 8 và Field 9.1, mở **Kho ứng dụng → Gợi ý → Văn phòn
 | Đọc tài liệu PDF | NOVIRA PDF |
 | Mở hoặc soạn bài PPTX | NOVIRA Trình chiếu |
 
-**Thử gõ tiếng Việt trong Bảng tính.** Bật V, chọn ô F4 trên một bảng trống rồi gõ `awn`. Trên Field 9.1, bạn có thể thấy “ăn” trước khi bấm cách. Nhấn Enter và kiểm tra ô chọn đã sang F5. Nếu vẫn ở F4, hãy kiểm tra nội dung trước khi gõ tiếp để tránh sửa nhầm ô. Nếu đang dùng [Field 8](tinh-trang.md#r8-field-8) và chữ chưa hiện, thử nhấn F2 trước khi gõ.
+**Thử gõ tiếng Việt trong Bảng tính.** Mở bảng trống và bật Telex. Chọn ô C8 rồi gõ `awn`. Nhấp vào D8 và gõ tiếp `awn`. Kiểm tra cả hai ô có chữ “ăn”. Nhấn Enter và xem ô nào đang được chọn trước khi gõ tiếp. Lưu bản thử, đóng tệp rồi mở lại để kiểm tra dấu.
 
-Khi máy đã nhận kho mới có phiên bản phù hợp, bấm **Cập nhật** ở dòng ứng dụng. Bạn có thể bấm **Hủy** để giữ bản cũ. Bản thử chưa tự tải bản cập nhật từ Internet. Nếu máy vẫn dùng Field 6 nguyên bản, bạn sẽ chưa thấy mục này.
+Khi máy đã nhận kho mới có phiên bản phù hợp, bấm **Cập nhật** ở dòng ứng dụng. Bạn có thể bấm **Hủy** để giữ bản cũ. Bản thử chưa tự tải bản cập nhật từ Internet.
 
 ## Ứng dụng Windows
 
-**Zalo PC** cần kết nối mạng để tải bộ cài. **HTKK** và **iTaxViewer** cũng cần bộ cài riêng. Nếu đang thử [Field 9.1](tinh-trang.md#r8-field-91), hãy dùng hồ sơ mẫu và xác nhận đúng phiên bản trước khi mở tệp.
+**Zalo PC** cần mạng để tải bộ cài. Sao lưu hồ sơ thử trước khi nâng cấp hoặc gỡ. Trình gỡ có thể xóa dữ liệu. Nếu chưa rõ lựa chọn nào giữ được dữ liệu, hãy hủy thao tác. **HTKK** và **iTaxViewer** cần bộ cài riêng. Chỉ dùng dữ liệu mẫu.
 
 Mở **Kho ứng dụng → Ứng dụng Windows** để xem ứng dụng đã cài qua Bridge. Bạn có thể thấy thẻ Zalo PC ngay cả khi chưa cài. Thẻ này cho phép bạn tải bộ cài riêng.
 
@@ -135,7 +139,7 @@ Nếu đã có bộ cài EXE hoặc MSI từ nguồn tin cậy, hãy nhấp đú
 2. Làm theo hướng dẫn trên màn hình nếu được yêu cầu thiết lập tài khoản chia sẻ. Quay lại cửa sổ chia sẻ, kiểm tra đúng kết nối mạng riêng rồi chọn **Bật đến khi khởi động lại**.
 3. Khi dùng xong, đóng tệp trên cả hai máy. Chọn **Dừng chia sẻ đã chọn** để thu hồi riêng thư mục, hoặc **Dừng chia sẻ** ở cửa sổ chính để tắt dịch vụ. Dừng chia sẻ trước khi đổi mạng.
 
-[Xem phạm vi đã kiểm tra trên Field 6](tinh-trang.md#r8-field-6). Nếu kết nối thất bại, giữ nguyên tường lửa và ghi lại bước gặp lỗi.
+Nếu kết nối thất bại, giữ nguyên tường lửa. Ghi lại bạn gặp lỗi khi tìm máy hay khi mở thư mục theo địa chỉ. [Xem tình trạng kiểm thử mạng](tinh-trang.md#r8-field-1131).
 
 ## Khi cần báo lỗi
 
@@ -143,7 +147,7 @@ Ghi phiên bản NOVIRA, phiên bản ứng dụng, thao tác vừa thực hiệ
 
 > Ví dụ minh họa
 >
-> Tôi dùng R8 Field 6 đã cài lên ổ đĩa. Khi đang mở Xed, tôi nhấn Print Screen. Máy báo đã lưu nhưng tôi không thấy ảnh mới trong Pictures/Screenshots.
+> Tôi dùng Field 11.3.1 đã cài trên ổ đĩa. Ngay sau lần đăng nhập đầu, tôi nhấp vào chỗ trống trên màn hình nền rồi nhấn Alt + F4. Tôi chờ bảng nguồn mở ra nhưng không thấy cửa sổ nào. Tôi vẫn tắt máy được từ Start.
 
 Che tên người dùng, địa chỉ mạng và nội dung tài liệu trong ảnh minh họa. Không gửi mật khẩu, mã QR hoặc lịch sử trò chuyện.
 

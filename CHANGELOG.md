@@ -1,5 +1,9 @@
 # Những thay đổi của NOVIRA OS
 
+## 29/12/2026 · Hướng dẫn NOVIRA · Field 11.3.1
+
+Cập nhật cách tìm tệp, nhập tiếng Việt trong Bảng tính và tắt máy từ Start khi phím tắt chưa phản hồi. Bản thử nội bộ chưa phát hành công khai. Thêm chín ảnh chụp từ phiên Live, gồm cách chọn kiểu gõ trong Lotus, tìm Hình nền và xem tài liệu mẫu về ngày hội đọc sách.
+
 ## 27/12/2026 · Từ Windows sang NOVIRA · Field 9.1
 
 Thêm [bảng đối chiếu Windows và NOVIRA](docs/tu-windows-sang-novira.md), cách tìm lại tệp và [cài phông theo thư mục](docs/huong-dan-su-dung.md#cài-phông-chữ). Cập nhật trang giới thiệu tiếng Việt, tiếng Anh, mục lục và lộ trình.

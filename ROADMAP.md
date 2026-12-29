@@ -4,7 +4,7 @@ Chúng tôi muốn người quen dùng Windows có thể tự cài NOVIRA, làm 
 
 ## Trước khi phát hành 0.1
 
-[Field 9.1](docs/tinh-trang.md#r8-field-91) là bản thử nội bộ mới nhất. Chúng tôi chưa ấn định ngày phát hành.
+[Field 11.3.1](docs/tinh-trang.md#r8-field-1131) là bản thử nội bộ mới nhất. Chúng tôi chưa ấn định ngày phát hành.
 
 | Việc bạn cần làm | Chúng tôi còn phải kiểm tra |
 | --- | --- |

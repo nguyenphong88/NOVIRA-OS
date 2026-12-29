@@ -1,6 +1,6 @@
 # Từ Windows sang NOVIRA
 
-Bạn quen mở File Explorer bằng `Win + E`? Cứ nhấn như cũ. Cửa sổ mở ra trên NOVIRA có tên **Tệp**. Nếu thấy chữ **Nemo** trong hướng dẫn, đó là tên của chương trình bạn vừa mở.
+Nhấn `Win + D` để xem **Màn hình nền** (Desktop), nơi có các biểu tượng và thanh tác vụ. Nhấn `Win + E` để mở **Tệp** (File Explorer). Nemo là tên ứng dụng quản lý tệp này.
 
 ## Màn hình và cửa sổ
 
@@ -12,7 +12,7 @@ Bạn quen mở File Explorer bằng `Win + E`? Cứ nhấn như cũ. Cửa sổ
 | Search | Tìm kiếm | Nhấn `Win + S` rồi gõ tên ứng dụng. |
 | Settings, Control Panel | Cài đặt hệ thống | Nhấn `Win + I` để chỉnh màn hình, âm thanh hoặc bàn phím. |
 | Project | Hiển thị | Nhấn rồi thả `Win + P` để mở cài đặt màn hình. Bố cục và lựa chọn phụ thuộc màn hình đang kết nối. |
-| Shut Down Windows | Menu nguồn | Nhấp vào chỗ trống trên màn hình nền rồi nhấn `Alt + F4`. Nhấn `Esc` để hủy. Trong ứng dụng, tổ hợp này đóng cửa sổ. |
+| Shut Down Windows | Menu nguồn | Nhấp vào chỗ trống trên màn hình nền rồi nhấn `Alt + F4`. Nhấn `Esc` để hủy. Nếu bảng nguồn chưa mở, dùng Start để tắt máy. Trong ứng dụng, tổ hợp này đóng cửa sổ. |
 
 **Cinnamon là gì?** Đó là phần giao diện bạn dùng để mở menu, sắp xếp cửa sổ và chỉnh thanh tác vụ. Bạn có thể gặp tên này trong Thông tin hệ thống.
 
@@ -53,4 +53,4 @@ Máy kia có thể chưa quảng bá thư mục chia sẻ. Nếu đã có quyề
 
 Nếu bạn đã cho Zalo dùng thư mục **Tài liệu → Zalo** làm ổ D, nhấn `Win + E` rồi vào chính thư mục đó. Ổ D trong hộp thoại này là cách ứng dụng nhìn thấy thư mục được cấp quyền. Ứng dụng khác có thể dùng cùng chữ D cho một thư mục khác.
 
-[Thử viết ghi chú đầu tiên](huong-dan-su-dung.md) · [Tra phím tắt](huong-dan-su-dung.md#phím-tắt) · [Có gì mới trong Field 9.1?](tinh-trang.md#r8-field-91)
+[Thử viết ghi chú đầu tiên](huong-dan-su-dung.md) · [Tra phím tắt](huong-dan-su-dung.md#phím-tắt) · [Có gì mới trong Field 11.3.1?](tinh-trang.md#r8-field-1131)

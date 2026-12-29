@@ -1,5 +1,9 @@
 # Việc đang làm
 
+**29/12 · [Field 11.3.1](docs/tinh-trang.md#r8-field-1131)** · Thử chuyển ô khi gõ tiếng Việt, mở lại Zalo sau khi cập nhật và in qua máy Windows. Ghi rõ bước gặp lỗi, chỉ dùng dữ liệu mẫu.
+
+## Các đợt trước
+
 **27/12 · [Field 9.1](docs/tinh-trang.md#r8-field-91)** đã cài và vào lại màn hình làm việc trên máy ảo BIOS và UEFI. Còn ba nhóm việc cần thử trên máy thật.
 
 - **Sử dụng hằng ngày.** Gõ tiếng Việt liên tục trong Bảng tính, kiểm tra Enter đã chuyển ô, lưu và mở lại. Thử cài phông cho một tài khoản rồi mở tài liệu ở ứng dụng khác.
