@@ -113,6 +113,10 @@ Mở **Kho ứng dụng → Gợi ý → Văn phòng NOVIRA**. Bấm **Cài đ�
 | Đọc tài liệu PDF | NOVIRA PDF |
 | Mở hoặc soạn bài PPTX | NOVIRA Trình chiếu |
 
+> **Chỉ thử với tài liệu mẫu.** Đừng dùng NOVIRA PDF bản này để che thông tin nhạy cảm. Khi nhập danh sách tìm chữ cần che, bản nháp có thể thiếu dòng hoặc mất dấu tiếng Việt ở cuối cụm từ dài.
+
+**Kiểm tra định dạng trong Văn bản.** Sau khi thay nhiều đoạn, lưu thành bản sao DOCX rồi mở lại. So sánh kiểu tiêu đề và định dạng đậm ở cuối vùng vừa thay với bản gốc. [Xem cách nhóm phát hiện lỗi](tinh-trang.md#r8-field-1131).
+
 **Thử gõ tiếng Việt trong Bảng tính.** Mở bảng trống và bật Telex. Chọn ô C8 rồi gõ `awn`. Nhấp vào D8 và gõ tiếp `awn`. Kiểm tra cả hai ô có chữ “ăn”. Nhấn Enter và xem ô nào đang được chọn trước khi gõ tiếp. Lưu bản thử, đóng tệp rồi mở lại để kiểm tra dấu.
 
 Khi máy đã nhận kho mới có phiên bản phù hợp, bấm **Cập nhật** ở dòng ứng dụng. Bạn có thể bấm **Hủy** để giữ bản cũ. Bản thử chưa tự tải bản cập nhật từ Internet.

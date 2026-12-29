@@ -11,6 +11,11 @@
 - Nhóm đã cài đặt và khởi động từ ổ đĩa trên hai máy ảo x86-64, mỗi máy hai nhân và 4 GiB RAM. Cả hai lượt BIOS và UEFI đều cần mở lại Terminal khi công cụ kiểm tra hết thời gian chờ.
 - Trong phiên chạy thử từ bộ cài, nhóm đã kiểm tra sáu trường hợp nhập liệu trong Bảng tính sau khi nâng ứng dụng. Khi chuyển ô nhanh, hãy kiểm tra cả dấu tiếng Việt và vị trí con trỏ.
 
+**Hai lỗi khi thử tài liệu mẫu**
+
+- **PDF.** Trên giao diện, nhóm nhập danh sách 1.001 dòng để tìm chữ cần che. Bản nháp chỉ giữ 1.000 dòng đầu. Một cụm từ dài cũng bị mất dấu tiếng Việt ở cuối. Nhóm dừng trước khi áp dụng vĩnh viễn. Không dùng bản này để che thông tin nhạy cảm.
+- **Văn bản.** Khi nhóm dùng API của ứng dụng để thay hai đoạn bằng ba đoạn, đoạn cuối vùng thay mất kiểu **Tiêu đề 2** và dấu kết thúc đoạn mất định dạng đậm. Hoàn tác khôi phục đúng định dạng. Lỗi xuất hiện lại khi làm lại và vẫn còn sau khi mở lại bản sao DOCX. Chưa kiểm tra thao tác tương đương trên giao diện.
+
 **Lỗi đã gặp** · Sau lần đăng nhập đầu trên máy ảo UEFI, `Alt + F4` có thể đóng được cửa sổ nhưng chưa mở được bảng nguồn trên màn hình nền. Dùng Start để tắt máy.
 
 **Đang thử** · Còn phải xác nhận việc cập nhật, mở lại và gọi bằng Zalo PC, in qua mạng, truy cập thư mục Windows và hoạt động trên từng máy thật. Chưa mở cập nhật hệ thống qua mạng.
