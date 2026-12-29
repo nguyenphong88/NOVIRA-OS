@@ -1043,11 +1043,31 @@
     .vm-grid figure {margin:0;min-width:0;text-align:left}
     .vm-grid a,.vm-grid img {display:block;width:100%;border-radius:12px}
     .vm-grid a {box-shadow:0 4px 22px #10204020;outline-offset:4px}
+    .vm-grid img {height:auto}
     .vm-grid a:hover {box-shadow:0 4px 22px #00759955}
     .vm-grid figcaption {margin:.8rem .3rem 0;line-height:1.55}
     .vm-grid figcaption strong {display:block;color:var(--navy-900)}
     .desktop-screen img {width:100%;height:auto;object-fit:contain}
     .desktop-screen {aspect-ratio:auto}
+    kbd {font:600 .95em/1.5 system-ui;color:#124260;background:#edf6fa;padding:.1em .35em;border-radius:4px;white-space:nowrap}
+    .hero-lead,.vm-grid figcaption,.status-list span {text-wrap:pretty}
+    .desktop-screen a {display:block}
+    .desktop-screen img {display:block}
+    .status-list li:nth-child(2) .icon {display:none}
+    .status-list li:nth-child(2)::before {content:"";flex:none;width:12px;height:12px;margin:6px 4px;border:2px solid #9c6100;border-radius:50%}
+    @media(max-width:600px){
+      .desktop-caption {flex-wrap:wrap;gap:.5rem}
+      .status-pill {white-space:normal;text-align:left}
+      .vm-gallery {padding-block:2rem}
+      .hero h1 {font-size:clamp(2rem,9vw,2.8rem)}
+      .hero-lead {font-size:1rem}
+    }
+    @media(max-width:365px){
+      .brand {gap:6px}
+      .brand-sub {white-space:normal;max-width:140px;line-height:1.15}
+      .nav-mobile summary {padding-inline:10px}
+      .header-inner {gap:6px}
+    }
   </style>
 </head>
 <body id="top">
@@ -1106,10 +1126,10 @@
         <div class="hero-head">
           <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>NOVIRA 0.1 Preview · Bản thử nghiệm nội bộ</span>
+            <span>NOVIRA 0.1 · Field 11.3.1 · Thử nội bộ</span>
           </div>
           <h1><span>NOVIRA OS</span> cho công việc văn phòng</h1>
-          <p class="hero-lead">Soạn văn bản, xử lý bảng tính và trình chiếu bằng tiếng Việt. NOVIRA hướng đến máy tính văn phòng có bộ xử lý 64 bit, hai nhân và 4 GB RAM.</p>
+          <p class="hero-lead">Bạn quen dùng Windows? Nhấn Win + E để tìm tài liệu, bấm chữ A cạnh đồng hồ để gõ tiếng Việt và chọn ứng dụng văn phòng trong Kho ứng dụng.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://github.com/nguyenphong88/NOVIRA-OS" target="_blank" rel="noopener noreferrer">
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
@@ -1118,25 +1138,25 @@
               </svg>
               <span>Theo dõi dự án trên GitHub</span>
             </a>
-            <a class="btn btn-secondary" href="#huong-dan-thu">
+            <a class="btn btn-secondary" href="#hinh-anh">
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3v12"></path>
-                <path d="M8 11l4 4 4-4"></path>
-                <path d="M5 20h14"></path>
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8" cy="8" r="1.5"></circle>
+                <path d="m3 17 5-5 4 4 4-6 5 6"></path>
               </svg>
-              <span>Hướng dẫn thử USB Live</span>
+              <span>Xem giao diện</span>
             </a>
           </div>
-          <p class="hero-credit">Bản thử được gửi riêng cho nhóm kiểm thử.</p>
+          <p class="hero-credit">Chưa có bộ cài công khai.</p>
         </div>
 
         <div class="desktop-stage">
           <figure class="desktop-frame">
             <div class="desktop-screen">
-              <img src="./vm/desktop.png" alt="Ảnh chụp màn hình nền của NOVIRA OS với giao diện Cinnamon" width="1600" height="1000" loading="eager">
+              <a href="./vm/desktop.png"><img src="./vm/desktop.png" alt="Màn hình nền vịnh Hạ Long với Tệp, Kho ứng dụng, ô Tìm kiếm và chữ V cạnh đồng hồ" width="1600" height="1000" loading="eager"></a>
             </div>
             <figcaption class="desktop-caption">
-              <span><strong>NOVIRA 0.1 Preview</strong> · Ảnh chụp máy ảo với nền Hạ Long mặc định</span>
+              <span><strong>Màn hình nền</strong> · Field 11.3.1 · Phiên Live</span>
               <a href="#hinh-anh">Xem thêm ảnh</a>
             </figcaption>
           </figure>
@@ -1176,7 +1196,7 @@
               </svg>
               <span>Tiếng Việt mặc định</span>
             </div>
-            <p class="fact-value">Gõ Telex với nút chuyển A/V trên khay</p>
+            <p class="fact-value">Telex · Nút A/V cạnh đồng hồ</p>
           </div>
           <div class="fact-item">
             <div class="fact-label">
@@ -1187,7 +1207,7 @@
               </svg>
               <span>Trạng thái hiện tại</span>
             </div>
-            <p class="fact-value">0.1 Preview thử nội bộ, chưa phát hành ổn định</p>
+            <p class="fact-value">Field 11.3.1 · Thử nội bộ</p>
           </div>
         </div>
       </div>
@@ -1195,43 +1215,43 @@
 
     <section class="vm-gallery container" id="hinh-anh">
   <h2>Khám phá giao diện NOVIRA</h2>
-  <p>Máy ảo chạy NOVIRA Field 9.1 với hai nhân và 4 GB RAM. Chúng tôi đã cài bốn ứng dụng Office bản thử mới và mở tài liệu mẫu. Chọn ảnh để xem ở kích thước gốc.</p>
+  <p>Bảy ảnh chụp từ phiên Live của Field 11.3.1 trên máy ảo hai nhân, RAM 4 GiB. Nhóm đã cài bốn ứng dụng từ Kho ứng dụng vào bộ nhớ tạm và mở tài liệu mẫu về ngày hội đọc sách. Chọn ảnh để xem ở kích thước gốc.</p>
   <div class="vm-grid">
     <figure>
       <a href="./vm/menu.png" target="_blank" rel="noopener noreferrer">
-        <img src="./vm/menu.png" alt="Ảnh chụp Menu bắt đầu trên máy ảo thử nghiệm NOVIRA OS" loading="lazy">
+        <img src="./vm/menu.png" alt="Menu Start mở ở góc trái, ô tìm kiếm nằm trên danh sách ứng dụng và nút Nguồn ở dưới" width="1600" height="1000" loading="lazy">
       </a>
-      <figcaption><strong>Menu bắt đầu</strong> Mở danh sách ứng dụng từ góc dưới bên trái tương tự nút Start trên Windows.</figcaption>
+      <figcaption><strong>Menu Start</strong> Gõ tên ứng dụng vào ô tìm kiếm hoặc chọn một nhóm trong danh sách.</figcaption>
     </figure>
     <figure>
       <a href="./vm/store.png" target="_blank" rel="noopener noreferrer">
-        <img src="./vm/store.png" alt="Ảnh chụp Kho ứng dụng trên máy ảo thử nghiệm NOVIRA OS" loading="lazy">
+        <img src="./vm/store.png" alt="Kho ứng dụng trong phiên Live, mục Gợi ý có nhóm Văn phòng NOVIRA và nút Để sau" width="1600" height="1000" loading="lazy">
       </a>
-      <figcaption><strong>Kho ứng dụng</strong> Duyệt danh mục phần mềm tập trung tương tự Microsoft Store trên Windows.</figcaption>
+      <figcaption><strong>Kho ứng dụng</strong> Mở nhóm Văn phòng NOVIRA để chọn ứng dụng. Bấm Để sau nếu bạn chỉ muốn xem màn hình nền.</figcaption>
     </figure>
     <figure>
       <a href="./vm/writer.png" target="_blank" rel="noopener noreferrer">
-        <img src="./vm/writer.png" alt="Ảnh chụp NOVIRA Văn bản trên máy ảo thử nghiệm NOVIRA OS" loading="lazy">
+        <img src="./vm/writer.png" alt="NOVIRA Văn bản mở bản tin Ngày hội đọc sách với lịch hoạt động buổi sáng" width="1600" height="1000" loading="lazy">
       </a>
-      <figcaption><strong>NOVIRA Văn bản</strong> Soạn và mở tài liệu DOCX, định dạng thường dùng trong Microsoft Word.</figcaption>
+      <figcaption><strong>NOVIRA Văn bản</strong> Đọc bản tin “Ngày hội đọc sách” và xem lịch hoạt động của thư viện.</figcaption>
     </figure>
     <figure>
       <a href="./vm/sheets.png" target="_blank" rel="noopener noreferrer">
-        <img src="./vm/sheets.png" alt="Ảnh chụp NOVIRA Bảng tính trên máy ảo thử nghiệm NOVIRA OS" loading="lazy">
+        <img src="./vm/sheets.png" alt="NOVIRA Bảng tính hiển thị lượt mượn sách theo nhóm và tổng cộng trong quý" width="1600" height="1000" loading="lazy">
       </a>
-      <figcaption><strong>NOVIRA Bảng tính</strong> Làm việc với các hàng, cột và công thức trong tệp XLSX.</figcaption>
+      <figcaption><strong>NOVIRA Bảng tính</strong> So sánh lượt mượn sách theo tháng và xem tổng số lượt trong quý.</figcaption>
     </figure>
     <figure>
       <a href="./vm/slides.png" target="_blank" rel="noopener noreferrer">
-        <img src="./vm/slides.png" alt="Ảnh chụp NOVIRA Trình chiếu trên máy ảo thử nghiệm NOVIRA OS" loading="lazy">
+        <img src="./vm/slides.png" alt="NOVIRA Trình chiếu mở trang Ngày đọc sách với ba hoạt động sáng, chiều và tối" width="1600" height="1000" loading="lazy">
       </a>
-      <figcaption><strong>NOVIRA Trình chiếu</strong> Mở bài trình bày PPTX và xem từng trang chiếu.</figcaption>
+      <figcaption><strong>NOVIRA Trình chiếu</strong> Xem lịch “Ngày đọc sách” với ba khung giờ trên một trang chiếu.</figcaption>
     </figure>
     <figure>
       <a href="./vm/pdf.png" target="_blank" rel="noopener noreferrer">
-        <img src="./vm/pdf.png" alt="Ảnh chụp NOVIRA PDF trên máy ảo thử nghiệm NOVIRA OS" loading="lazy">
+        <img src="./vm/pdf.png" alt="NOVIRA PDF mở trang đầu của Thư viện xanh với hình cuốn sách và lịch ngày hội" width="1600" height="1000" loading="lazy">
       </a>
-      <figcaption><strong>NOVIRA PDF</strong> Mở tài liệu PDF và chuyển qua các trang.</figcaption>
+      <figcaption><strong>NOVIRA PDF</strong> Đọc chương trình “Thư viện xanh” và chuyển giữa ba trang.</figcaption>
     </figure>
   </div>
 </section>
@@ -1283,7 +1303,7 @@
               </svg>
             </div>
             <h3>Nhóm thử nghiệm</h3>
-            <p>Bản 0.1 Preview phục vụ kiểm tra thực tế trên máy thật và máy ảo trước khi chốt tính năng cho các cột mốc tiếp theo.</p>
+            <p>Hãy thử trên tài liệu mẫu. Khi báo lỗi, ghi lại phiên bản NOVIRA và bước gặp lỗi. Đừng gửi tệp cá nhân.</p>
           </article>
         </div>
       </div>
@@ -1294,7 +1314,7 @@
         <div class="section-header">
           <div class="eyebrow">Từ Windows sang NOVIRA</div>
           <h2>Tìm các chức năng quen thuộc</h2>
-          <p>Các thành phần chính trong NOVIRA OS được đặt tên tiếng Việt dễ hiểu, kèm Kho ứng dụng và công cụ hỗ trợ thử nghiệm ứng dụng Windows.</p>
+          <p>Phím Win là phím có biểu tượng Windows trên bàn phím của bạn.</p>
         </div>
 
         <div class="map-grid">
@@ -1311,7 +1331,7 @@
               <span class="tag-arrow" aria-hidden="true">→</span>
               <span class="tag-novira">Tệp (Nemo)</span>
             </div>
-            <p>Duyệt thư mục, sao chép dữ liệu, mở ổ USB và tìm tài liệu cá nhân theo bố cục cây thư mục quen thuộc.</p>
+            <p>Nhấn <kbd>Win + E</kbd> để mở thư mục cá nhân. Trong Tệp, bạn có thể tìm tài liệu, chép tệp hoặc mở USB.</p>
           </article>
 
           <article class="map-card">
@@ -1329,7 +1349,7 @@
               <span class="tag-arrow" aria-hidden="true">→</span>
               <span class="tag-novira">Màn hình nền</span>
             </div>
-            <p>Không gian làm việc chính ngay khi đăng nhập, nơi đặt biểu tượng ứng dụng và tài liệu đang mở thường xuyên.</p>
+            <p>Nhấn <kbd>Win + D</kbd> để xem màn hình nền. Nhấp đúp vào Máy tính để xem các ổ đĩa.</p>
           </article>
 
           <article class="map-card">
@@ -1348,7 +1368,7 @@
               <span class="tag-arrow" aria-hidden="true">→</span>
               <span class="tag-novira">Menu góc trái</span>
             </div>
-            <p>Mở danh sách phần mềm theo nhóm, gõ từ khóa để tìm nhanh ứng dụng và thực hiện khóa máy, khởi động lại hoặc tắt máy.</p>
+            <p>Bấm biểu tượng NOVIRA ở góc dưới bên trái để mở ứng dụng hoặc tắt máy. Dùng Start nếu Alt + F4 trên màn hình nền chưa mở bảng nguồn.</p>
           </article>
 
           <article class="map-card">
@@ -1368,7 +1388,7 @@
               <span class="tag-arrow" aria-hidden="true">→</span>
               <span class="tag-novira">Telex A/V</span>
             </div>
-            <p>Tích hợp sẵn kiểu gõ Telex quen thuộc cùng chỉ báo chuyển đổi A/V trực quan để gõ tiếng Việt ngay sau khi vào hệ thống.</p>
+            <p>Bấm chữ A cạnh đồng hồ để chuyển sang V. Với Telex, gõ <kbd>awn</kbd> để thử chữ “ăn”.</p>
           </article>
 
           <article class="map-card">
@@ -1385,7 +1405,7 @@
               <span class="tag-arrow" aria-hidden="true">→</span>
               <span class="tag-novira">Kho ứng dụng</span>
             </div>
-            <p>Cài đặt và quản lý phần mềm tập trung trong Kho ứng dụng, hạn chế việc phải tự tìm kiếm tệp cài đặt thủ công.</p>
+            <p>Mở Gợi ý → Văn phòng NOVIRA. Chọn Cài đặt bên cạnh ứng dụng bạn cần.</p>
           </article>
 
           <article class="map-card">
@@ -1404,7 +1424,7 @@
               <span class="tag-arrow" aria-hidden="true">→</span>
               <span class="tag-novira">NOVIRA Windows Bridge</span>
             </div>
-            <p>Hỗ trợ thử một số ứng dụng Windows qua Wine trong môi trường tách riêng. Tính năng này chưa bảo đảm chạy được mọi ứng dụng.</p>
+            <p>Bridge hỏi trước khi chạy bộ cài qua Wine. Ứng dụng có thể truy cập tệp cá nhân. Chỉ dùng bộ cài đáng tin cậy và dữ liệu mẫu.</p>
           </article>
         </div>
       </div>
@@ -1448,7 +1468,7 @@
               <span class="format-pill">XLSX</span>
             </div>
             <h3>NOVIRA Bảng tính</h3>
-            <p>Mở và làm việc với bảng tính XLSX, theo dõi danh sách, số liệu và các phép tính văn phòng thông dụng.</p>
+            <p>Thử gõ tiếng Việt trong bảng mẫu. Sau khi nhấn Enter, kiểm tra ô đang chọn trước khi gõ tiếp. Lưu bản sao rồi mở lại để so sánh.</p>
           </article>
 
           <article class="office-card">
@@ -1518,7 +1538,7 @@
               </svg>
             </div>
             <h3>Chỉ thử khi được cấp bản thử</h3>
-            <p>Chỉ khởi động USB Live bằng tệp ảnh đĩa nhận trực tiếp từ đợt thử nghiệm nội bộ. Không dùng tệp chia sẻ lại từ nguồn không rõ ràng.</p>
+            <p>Chỉ dùng bản do nhóm thử nghiệm cấp. Field 10 và Field 11a đã bị thu hồi. Không cài đặt hoặc đăng ký khóa kèm theo hai bản này.</p>
           </article>
 
           <article class="step-card">
@@ -1604,7 +1624,7 @@
         <div class="section-header">
           <div class="eyebrow">Trạng thái dự án</div>
           <h2>NOVIRA 0.1 đã đến đâu?</h2>
-          <p>Dự án đặt trọng tâm vào kiểm chứng thực tế trước khi mở rộng phạm vi phát hành.</p>
+          <p>Field 11.3.1 đang được thử nội bộ. Nhóm chưa ấn định ngày phát hành.</p>
         </div>
 
         <div class="status-shell">
@@ -1615,19 +1635,19 @@
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 13l4 4L19 7"></path>
                 </svg>
-                <span>NOVIRA 0.1 Preview đang ở giai đoạn thử nghiệm nội bộ và chưa công bố bản ổn định.</span>
+                <span><strong>Đã kiểm tra trên máy ảo.</strong> NOVIRA đã khởi động từ ổ sau khi cài ở cả hai chế độ BIOS và UEFI. Nhóm cần mở lại Terminal khi công cụ kiểm tra hết thời gian chờ.</span>
               </li>
               <li>
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 13l4 4L19 7"></path>
                 </svg>
-                <span>Chưa phát hành liên kết tải ISO công khai trên trang giới thiệu này cho tới khi hoàn tất các vòng kiểm tra cần thiết.</span>
+                <span><strong>Đang thử.</strong> Khả năng tương thích trên máy thật, cuộc gọi Zalo, máy in mạng và thư mục dùng chung của Windows còn cần xác nhận.</span>
               </li>
               <li>
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 13l4 4L19 7"></path>
                 </svg>
-                <span>Hệ thống sử dụng môi trường Cinnamon trên nền Linux Mint 22.3 và Ubuntu 24.04, hướng tới máy x86-64 hai nhân với 4 GB RAM.</span>
+                <span><strong>Cập nhật hệ thống.</strong> Chưa mở cập nhật qua mạng. NOVIRA dùng Cinnamon trên nền Linux Mint 22.3 và Ubuntu 24.04 LTS.</span>
               </li>
               <li>
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
