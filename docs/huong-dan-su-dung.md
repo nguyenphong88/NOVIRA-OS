@@ -104,6 +104,8 @@ Công cụ nhận TTF, OTF và TTC. Phông được cài cho tài khoản hiện
 
 ## NOVIRA Office
 
+[Tra từng thao tác và giới hạn](novira-office.md) trong Kho thử nghiệm Field 11.4.2. Bảng tra tách kết quả thử trực tiếp khỏi những mục mới đọc mã nguồn. Ảnh và lưu ý bên dưới thuộc Field 11.3.1.
+
 Mở **Kho ứng dụng → Gợi ý → Văn phòng NOVIRA**. Bấm **Cài đặt** cạnh ứng dụng bạn muốn dùng và xác nhận khi được hỏi. Bộ cài có sẵn trên máy. Nếu đang thử từ USB, ứng dụng vừa cài có thể mất khi bạn tắt máy.
 
 | Bạn muốn làm gì? | Chọn ứng dụng |

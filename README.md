@@ -46,6 +46,10 @@ Thích một cảnh khác ngoài vịnh Hạ Long? Bạn có thể [đổi hình
 
 ## Làm việc với tài liệu
 
+[Tra 112 thao tác của NOVIRA Office](docs/novira-office.md) · [Tìm và lọc theo ứng dụng](https://nguyenphong88.github.io/NOVIRA-OS/office.html)
+
+Bạn chọn cài từng ứng dụng trong Kho. Bảng tra mô tả phạm vi của Kho thử nghiệm Field 11.4.2, chưa được nghiệm thu hay phát hành. Ảnh bên trên thuộc Field 11.3.1.
+
 Khi cần đối chiếu hai bảng số liệu, hãy nhấn `Win + ←` ở cửa sổ đầu rồi `Win + →` ở cửa sổ còn lại. Muốn gửi riêng một phần bảng cho đồng nghiệp? Nhấn `Win + Shift + S`, kéo chọn vùng cần chụp rồi sao chép ảnh.
 
 Nếu tài liệu nằm trên máy Windows của đồng nghiệp, mở **Mạng** trong Tệp. Khi đã biết đường dẫn thư mục chia sẻ, bạn có thể [kết nối trực tiếp](docs/huong-dan-su-dung.md#chia-sẻ-tài-liệu).

@@ -1,5 +1,7 @@
 # NOVIRA 0.1 · Kết quả thử nghiệm ngày 29/12/2026
 
+**30/12/2026 · [Phạm vi NOVIRA Office](novira-office.md)** gồm 112 thao tác của bốn ứng dụng chọn cài trong Kho thử nghiệm Field 11.4.2. Chỉ năm thao tác Bảng tính có kết quả trực tiếp trên phiên Live của bản này trong bảng tra. Chưa nghiệm thu hoặc phát hành Field 11.4.2. Các kết quả bên dưới ghi theo từng bản cũ.
+
 **[Field 11.3.1](#r8-field-1131) đang được thử nội bộ.** Chưa có bộ cài công khai. [Tra các thao tác quen thuộc trên Windows](tu-windows-sang-novira.md).
 
 > **Dừng sử dụng bộ cài Field 10 và Field 11a.** Hai bản này đã bị thu hồi vì có chứa khóa riêng của máy dựng. Không cài đặt hoặc đăng ký khóa kèm theo. Nếu đã đăng ký, hãy báo riêng cho nhóm dự án. Đừng gửi khóa hoặc tự đặt lại firmware.

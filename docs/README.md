@@ -7,7 +7,7 @@
 | Tìm File Explorer, This PC hoặc Settings | [Từ Windows sang NOVIRA](tu-windows-sang-novira.md) |
 | Viết và tìm lại một ghi chú | [10 phút làm quen](huong-dan-su-dung.md) |
 | Mở nhanh cửa sổ, chụp màn hình hoặc khóa máy | [Bảng phím tắt](huong-dan-su-dung.md#phím-tắt) |
-| Làm việc với tài liệu | [Cài Office](huong-dan-su-dung.md#novira-office) · [Cài phông chữ](huong-dan-su-dung.md#cài-phông-chữ) |
+| Làm việc với tài liệu | [Tra 112 thao tác Office](novira-office.md) · [Cài Office](huong-dan-su-dung.md#novira-office) · [Cài phông chữ](huong-dan-su-dung.md#cài-phông-chữ) |
 | Mở bộ cài Windows, đính kèm tệp trong Zalo | [Ứng dụng Windows](huong-dan-su-dung.md#ứng-dụng-windows) |
 | Lấy tệp từ máy đồng nghiệp | [Chia sẻ tài liệu](huong-dan-su-dung.md#chia-sẻ-tài-liệu) |
 | Xem tính năng mới và lỗi đã biết | [Field 11.3.1](tinh-trang.md#r8-field-1131) · [Field 9.1](tinh-trang.md#r8-field-91) · [Field 8](tinh-trang.md#r8-field-8) |

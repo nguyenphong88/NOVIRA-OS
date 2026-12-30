@@ -18,6 +18,10 @@ NOVIRA is a free, open-source Linux distribution for people in Vietnam who are u
 
 ## Coming from Windows?
 
+[Explore 112 NOVIRA Office tasks in Vietnamese](docs/novira-office.md) · [Search by app and support level](https://nguyenphong88.github.io/NOVIRA-OS/office.html)
+
+The guide covers optional apps in the Field 11.4.2 test catalog. This build has not been approved or released. Screenshots below show Field 11.3.1.
+
 - Press `Win + E` to open **Tệp** (Files). Nemo is the file manager, the equivalent of File Explorer. Press `Win + D` to see the desktop or `Win + I` for system settings.
 - To install several fonts for your account, right-click their folder in Files, choose **Cài phông chữ từ thư mục…**, review the list and select **Cài tất cả**.
 - Open **App Center → Gợi ý → Văn phòng NOVIRA** to install individual office apps offline. In Sheets, try typing `awn` with Vietnamese Telex enabled. Check for “ăn” and confirm the selected cell after pressing Enter. Save and reopen a test copy.

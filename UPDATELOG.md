@@ -1,5 +1,9 @@
 # Nhật ký cập nhật NOVIRA OS
 
+## 30/12/2026 · NOVIRA Office · Bảng tra 112 thao tác
+
+Bảng tra theo Kho thử nghiệm Field 11.4.2. Tách kết quả thử trực tiếp, phiên bản trước, mã nguồn và mục chưa kiểm. Giữ ảnh Field 11.3.1. Chỉ cập nhật tài liệu, không cần cài lại ứng dụng.
+
 ## 29/12/2026 · NOVIRA Office · Lưu ý khi thử PDF và DOCX
 
 Nền 75bfd153. Cập nhật hướng dẫn theo kết quả thử trên máy ảo. PDF mới được kiểm tra ở bước nhập danh sách vào bản nháp. Lỗi định dạng Văn bản được ghi nhận qua API, chưa kiểm tra trên giao diện. Giữ nguyên ứng dụng và ảnh. Có thể đảo riêng commit này để hoàn tác.
