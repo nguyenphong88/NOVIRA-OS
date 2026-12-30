@@ -1,5 +1,9 @@
 # NOVIRA OS
 
+## 30/12/2026 · NOVIRA Office · Bảng tra 112 thao tác
+
+Thêm [bảng tra NOVIRA Office](office.html) cho bốn ứng dụng chọn cài. Xem mức hỗ trợ, giới hạn và tài liệu Microsoft cho từng thao tác.
+
 ## 29/12/2026 · NOVIRA Office · Lưu ý khi thử PDF và DOCX
 
 Bổ sung cảnh báo về danh sách tìm chữ cần che trong PDF và cách kiểm tra định dạng khi mở lại bản sao DOCX.
